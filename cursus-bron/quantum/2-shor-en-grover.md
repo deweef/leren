@@ -32,15 +32,15 @@ Na dit hoofdstuk kun je…
 **Ga dieper.** Shor geeft een versnelling van "bijna onmogelijk" (superpolynomiaal, ~exp(n^(1/3))) naar "praktisch haalbaar" (polynomiaal, ongeveer n³ stappen). Dezelfde techniek lost het **discrete-logaritmeprobleem** op, waaronder elliptische curves (ECDSA, gebruikt door Bitcoin en Ethereum) vallen. Belangrijk detail: voor een sleutel van vergelijkbare sterkte heeft een elliptische curve (256 bit) volgens recente schattingen minder qubits nodig dan RSA-2048 (zie hoofdstuk 4).
 
 ### Kaartje 4 — Hoeveel is "groot genoeg"? Het verschil tussen een demo en een bedreiging
-**Uitleg.** Shor draaien voor 15 = 3 × 5 is al gedaan, en dat bewijst vooral dat het werkt. Voor RSA-2048 heb je vele duizenden foutgecorrigeerde logische qubits nodig, draaiend over uren tot weken. Dat is orders van grootte meer dan de machines van eind 2026.
+**Uitleg.** Shor draaien voor 15 = 3 × 5 is al gedaan, en dat bewijst vooral dat het werkt. Voor RSA-2048 heb je volgens de nieuwste schattingen ruim duizend foutgecorrigeerde logische qubits nodig (oudere schattingen: enkele duizenden), die dagen tot weken achter elkaar foutloos moeten draaien. Dat is orders van grootte meer dan de machines van eind 2026.
 **Beeld.** Het verschil tussen een modelvliegtuigje dat vliegt en een Boeing 747 die een oceaan oversteekt: hetzelfde principe, een compleet andere bouwopgave.
 **Cijfers (schattingen, dateer ze):**
 - 2012: ruwweg een miljard fysieke qubits voor RSA-2048 (oude schatting, Fowler e.a.).
 - 2019: ~20 miljoen fysieke qubits, 8 uur (Gidney & Ekerå).
 - Mei 2025: minder dan 1 miljoen fysieke qubits, minder dan een week (Gidney, Google; arXiv 2505.15917).
-- Feb 2026: een voorstel (de "Pinnacle-architectuur", Webster e.a., arXiv 2602.11457) claimt ongeveer 100 000 fysieke qubits (~1 maand), maar onder gunstige aannames (zeer goede qubits, snelle verbindingen, nog niet bewezen decoders). Dat is een rekenontwerp op papier, geen bewezen machine.
-- Maart 2026: schattingen voor elliptische curves (256-bit) van ongeveer 1200 logische qubits en minder dan een half miljoen fysieke qubits (Babbush e.a.; zij hielden de details geheim en publiceerden een zero-knowledge-bewijs; arXiv 2603.28846).
-**Trend.** De geschatte benodigde omvang daalt snel door slimmere algoritmen en betere foutcorrectie. Dat is de echte reden dat beveiligers nu haast maken. Wat niemand weet: wanneer de hardware die omvang haalt.
+- Feb 2026: een voorstel van het bedrijf Iceberg Quantum (de "Pinnacle-architectuur", Webster e.a., arXiv 2602.11457) claimt minder dan 100 000 fysieke qubits (~1 maand rekentijd), met nieuwere qLDPC-codes. Aannames: 0,1% foutkans per poort, 1 µs per foutcorrectieronde, en qubits die ook met verder weg gelegen qubits verbonden zijn. Een vervolgstuk (sept 2026, arXiv 2609.21249) komt voor vaste chipverbindingen op ~120 000. Rekenontwerpen op papier, geen bewezen machine.
+- Maart 2026: Google Quantum AI (Babbush e.a., arXiv 2603.28846) schat voor een 256-bit elliptische curve (die van Bitcoin) minder dan 1200 logische qubits en minder dan een half miljoen fysieke qubits, met een rekentijd van **minuten** in plaats van dagen. Google publiceerde de schakelingen bewust niet, alleen een zero-knowledge-bewijs ("we kunnen bewijzen dat we het hebben zonder het te laten zien"). Kanttekening: het beveiligingsbedrijf Trail of Bits liet in april 2026 zien dat het zo'n bewijs kon namaken; het bewijs alleen garandeert de getallen dus niet (Trail of Bits-blog, 17 april 2026; IEEE Spectrum).
+**Trend.** De geschatte benodigde omvang daalt snel (van een miljard naar honderdduizend in ruim tien jaar) door slimmere algoritmen en betere foutcorrectie. Dat is de echte reden dat beveiligers nu haast maken. Wat niemand weet: wanneer de hardware die omvang haalt.
 **Snap je het zo?** Waarom schrikken beveiligers van papieren schattingen, ook al bestaat de machine nog niet? → De benodigde omvang daalt steeds; vervangen kost jaren, dus je begint vóór de dreiging er is.
 **Ga dieper.** Het verschil tussen logische en fysieke qubits (hoofdstuk 1): "1200 logische qubits" klinkt klein maar betekent honderdduizenden fysieke bij een code met een overhead van ~100-1000. Daarnaast tellen de duur (hoe lang blijven de qubits goed?) en de snelheid van de foutcorrectie-decoder mee.
 
@@ -54,7 +54,7 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Shor is *exponentieel* sneller: een tijd die met de grootte van het getal explodeert, wordt bescheiden. Grover is maar *kwadratisch* sneller: de wortel. Bij een zoekruimte van 2¹²⁸ (een 128-bit sleutel) heeft Grover nog 2⁶⁴ stappen nodig. Dat blijft onbereikbaar groot.
 **Praktijk voor versleuteling.** Tegen Grover helpt de simpele oplossing: de sleutel verdubbelen. AES-256 is "quantumveilig genoeg": 2²⁵⁶ → 2¹²⁸ stappen. Tegen Shor helpt verdubbelen niet; je moet een ander soort wiskunde gebruiken (hoofdstuk 5).
 **Snap je het zo?** Waarom is Grover voor AES een kleine dreiging en Shor voor RSA een grote? → Grover halveert alleen het aantal "bits" aan veiligheid (te repareren met een langere sleutel); Shor breekt het probleem zelf.
-**Ga dieper.** Hashfuncties (zoals SHA-256, die Bitcoin gebruikt voor mining) worden door Grover ook "gehalveerd" (collision-zoeken is volgens Brassard-Høyer-Tapp ongeveer 2^(n/3)). Voor mining betekent dit dat een quantumcomputer in theorie wat voordeel kan halen, maar de overhead van foutcorrectie maakt dat eind 2026 niet concurrerend met speciale chips (ASIC's). Dat is een mening/analyse, geen bewezen feit; de meeste experts zien mining niet als het eerste probleem.
+**Ga dieper.** Hashfuncties (zoals SHA-256, die Bitcoin gebruikt voor mining) worden door Grover ook "gehalveerd" bij het terugzoeken van een invoer (2²⁵⁶ → 2¹²⁸ stappen). Voor het zoeken naar twee invoeren met dezelfde uitkomst (een "botsing") bestaat op papier een quantumalgoritme van ongeveer 2^(n/3) stappen (Brassard-Høyer-Tapp), maar dat vraagt zoveel quantumgeheugen dat het in de praktijk niet beter is dan de beste klassieke methode (analyse van o.a. Bernstein, 2009). Voor mining betekent dit dat een quantumcomputer in theorie wat voordeel kan halen, maar de overhead van foutcorrectie maakt dat eind 2026 niet concurrerend met speciale chips (ASIC's). Dat is een mening/analyse, geen bewezen feit; de meeste experts zien mining niet als het eerste probleem.
 
 ### Kaartje 7 — Waar quantum waarschijnlijk niet helpt, en waar wel
 **Uitleg.** Waarschijnlijk geen voordeel: je gewone programma's, websites, video, de meeste databanken, en het trainen van grote AI-modellen (daar is "data erin en eruit" zelf de bottleneck). Waarschijnlijk wel voordeel: het simuleren van quantumsystemen (moleculen, materialen, katalysatoren), sommige optimaliseringsproblemen (onzeker!), en dus Shor.
@@ -68,19 +68,19 @@ Na dit hoofdstuk kun je…
 A: Het factoriseert grote getallen (en lost discrete logaritmen op) door een herhalingspatroon te vinden, veel sneller dan gewone computers.
 Fout: Het zoekt snel in een ongesorteerde lijst | Het maakt elke computer tien keer sneller | Het versleutelt berichten onkraakbaar.
 💡 Denk: welk wiskundig probleem hangt aan RSA?
-U: Zoeken in een lijst is Grover. Shor maakt niet alles sneller, en versleutelt niets: het breekt.
+U: Zoeken in een lijst is Grover. Shor maakt niet "elke computer tien keer sneller": het werkt alleen voor dit soort wiskundige problemen. En het versleutelt niets: het breekt versleuteling juist.
 
 **M2** V: Wat doet het algoritme van Grover?
 A: Het zoekt een oplossing in een ongeordende verzameling in ongeveer √N stappen in plaats van N.
 Fout: Het factoriseert getallen exponentieel sneller | Het kopieert qubits | Het meet qubits sneller.
 💡 Hoeveel kaartjes kijk je door in een stapel van een miljoen?
-U: Factoriseren is Shor. Kopiëren is verboden (no-cloning); meten is geen algoritme.
+U: Factoriseren is Shor. Kopiëren is verboden (no-cloning). Meten gebeurt aan het eind van elk algoritme, maar "sneller meten" is niet wat Grover doet.
 
 **M3** V: Een versleuteling heeft een sleutel van 128 bits en wordt alleen bedreigd door Grover. Hoeveel "bits veiligheid" houd je dan ongeveer over?
 A: ongeveer 64
 Fout: 128 | 256 | 0
 💡 Grover pakt de wortel van het aantal mogelijkheden: wat gebeurt er met de exponent?
-U: 2¹²⁸ mogelijkheden → √ = 2⁶⁴. Dus verdubbel de sleutel (256 bits) voor ongeveer 128 bits veiligheid.
+U: 2¹²⁸ mogelijkheden → √ = 2⁶⁴. Dus verdubbel de sleutel (256 bits) voor ongeveer 128 bits veiligheid. "128" zou betekenen dat Grover niets doet; "256" is meer dan je had; "0" geldt alleen bij Shor tegen RSA/curves, niet bij Grover.
 
 **M4** V: Waarom is AES-256 volgens de gangbare opvatting "quantumbestendig genoeg", maar RSA niet?
 A: Tegen Grover helpt een langere sleutel (AES-256), tegen Shor niet: dat breekt het wiskundige probleem achter RSA zelf.
@@ -92,13 +92,13 @@ U: De leeftijd maakt niet uit. Het gaat om het soort wiskunde: AES is "schudden 
 A: Exponentieel maakt een onmogelijke taak haalbaar; kwadratisch (wortel) maakt een taak veel korter, maar een gigantische zoekruimte blijft gigantisch.
 Fout: Er is geen verschil | Kwadratisch is sneller dan exponentieel | Exponentieel betekent twee keer zo snel.
 💡 Probeer het met een tabel: N = 100, 10 000, 1 000 000 → √N.
-U: √1 000 000 = 1000 is mooi, maar bij N = 2¹²⁸ blijft √N = 2⁶⁴ enorm.
+U: √1 000 000 = 1000 is mooi, maar bij N = 2¹²⁸ blijft √N = 2⁶⁴ enorm. Er is wél verschil; kwadratisch is juist de kleinere winst; en "exponentieel" betekent niet "twee keer", maar dat de winst zelf explosief groeit met de grootte van het probleem.
 
 **M6** V: Waarom schatten onderzoekers steeds opnieuw "minder qubits nodig om RSA-2048 te kraken"?
 A: Slimmere algoritmes en betere foutcorrectie verlagen de benodigde omvang.
 Fout: Omdat quantumcomputers steeds sneller zijn gaan draaien | Omdat RSA zwakker is geworden | Omdat bedrijven de aantallen verzinnen.
 💡 Het gaat om de rekenopgave (software), niet de machine zelf.
-U: Het zijn rekenontwerpen op papier (Gidney 2019 → 2025, Pinnacle 2026). RSA zelf is niet zwakker geworden. Let op: de getallen zijn schattingen met aannames; de nieuwste (2026) zijn nog niet door veel anderen nagerekend.
+U: Het zijn rekenontwerpen op papier (Gidney 2019 → 2025, Pinnacle 2026). De machines zelf zijn niet ineens sneller geworden; RSA zelf is niet veranderd; en "verzinnen" is te kort door de bocht: de berekeningen staan in openbare artikelen. Let op: het blijven schattingen met aannames; de nieuwste (2026) zijn nog niet door veel anderen nagerekend.
 
 **M7** V: Welke taak is waarschijnlijk níet geschikt voor een quantumcomputer?
 A: Een video streamen.
@@ -113,16 +113,16 @@ Fout: Welke kleur heeft de computer? | Wie is de uitgever? | Hoe duur is de kran
 U: Eind 2026 is geen enkele quantumcomputer in de buurt van RSA-2048; een kop die het zo brengt is bijna zeker fout of gaat over een schatting of een veel kleiner getal.
 
 **I1** (invul, getal) V: Grover zoekt in een lijst van 10 000 elementen. Ongeveer hoeveel stappen? A: 100.
-💡 Wortel.
-U: √10 000 = 100.
+💡 Grover kost ongeveer de wortel van het aantal elementen. Welk getal keer zichzelf geeft 10 000?
+U: √10 000 = 100. Een gewone computer heeft er gemiddeld 5000 nodig.
 
 **I2** (invul, getal) V: Een gewone computer heeft gemiddeld 500 stappen nodig om iets te vinden in 1000 kaartjes. Grover heeft er ongeveer √1000. Rond af: hoeveel? A: 32 (31,6 → 32; ook 31 accepteren).
 💡 √1000 ligt tussen 31 en 32.
 U: Bij kleine lijsten is de winst klein; de kracht komt bij heel grote lijsten.
 
 **I3** (invul, woord) V: Het algoritme dat grote getallen opbreekt in priemgetallen, heet het algoritme van … A: Shor.
-💡 Peter …
-U: Shor (1994).
+💡 Er zijn in dit hoofdstuk twee recepten; welk van de twee hoort bij factoriseren en welk bij zoeken?
+U: Shor (1994). Grover (1996) is het zoekrecept; dat breekt geen getallen op.
 
 ## Spel-ideeën
 1. **Shor of Grover?** Kaartjes met situaties ("zoek een naam in een ongesorteerde lijst", "breek een RSA-slot", "raad een wachtwoord met brute kracht", "vind de periode in een reeks"). Speler sleept naar Shor, Grover of Geen van beide.
@@ -137,5 +137,7 @@ Kamp 1 (wat quantum wel/niet kan): M7, I3. Kamp 2 (Shor): M1, M6, M8. Kamp 3 (Gr
 - Gidney & Ekerå 2019 (arXiv 1905.09749); Gidney, mei 2025: "How to factor 2048 bit RSA integers with less than a million noisy qubits" (arXiv 2505.15917).
 - Webster e.a., "The Pinnacle Architecture", feb 2026 (arXiv 2602.11457, herzien mei 2026): ~100 000 fysieke qubits onder gunstige aannames, claim, niet bevestigd.
 - Babbush e.a., maart 2026, elliptische curves (arXiv 2603.28846): schatting; circuits niet gepubliceerd, zero-knowledge-bewijs.
-- Chevignard, Fouque, Schrottenloher (EUROCRYPT 2026): 256-bit-curve met ~1193 logische qubits (zoals samengevat in een overzicht uit 2026).
+- Chevignard, Fouque, Schrottenloher (2024): RSA met ongeveer de helft van het aantal bits aan logische qubits (~0,5n); Gidney 2025 bouwt hierop voort.
+- Trail of Bits, 17 april 2026: zero-knowledge-bewijs van Google nagemaakt; IEEE Spectrum (2026) over de discussie.
+- Iceberg Quantum, "Frozen Pinnacle" (arXiv 2609.21249, sept 2026): ~120 000 fysieke qubits bij vaste verbindingen.
 - Onzekerheid: alle qubit-schattingen zijn rekenontwerpen met aannames; of de hardware die omvang haalt, en wanneer, is onbekend.
