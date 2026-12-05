@@ -126,9 +126,9 @@ U: De kop overdrijft twee keer: de reikwijdte en het tijdstip.
 💡 Tel op.
 U: 12 + 6 = 18. Komt de machine eerder dan na 18 jaar, dan is er een probleem.
 
-**I2** (invul, woord) V: Hoe heet het aanvalsplan "nu opslaan, later lezen"? Geef de Nederlandse bedoeling in één woord: oogsten of ____ (tweede deel): later ontcijferen. A: ontcijferen.
-💡 Het zit in de vraag.
-U: Harvest now, decrypt later.
+**I2** (invul, woord) V: Bij "harvest now, decrypt later" slaat de aanvaller nu versleuteld verkeer op en wil hij het later … (werkwoord, begint met "ont"). A: ontcijferen.
+💡 Wat doe je met een slot als je de sleutel hebt?
+U: Ontcijferen: het opgeslagen archief wordt pas gelezen als de machine er is.
 
 ## Spel-ideeën
 1. **Kwetsbaar of veilig?** Technologieën sorteren (RSA, ECDH, AES-256, SHA-256, ECDSA, wachtwoordhash, TLS-certificaat, firmware-handtekening).
