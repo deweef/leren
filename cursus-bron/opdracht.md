@@ -77,12 +77,30 @@ in deze map; de Leerhoek-chat bouwt daar de pagina's uit, in het vaste format va
    (DPA) en waarom is "twee aanbieders zonder duidelijke afspraak" een aandachtspunt. Zeg er
    duidelijk bij: de echte status check je bij de aanbieder/beheerder; dit hoofdstuk legt de
    begrippen uit, het is geen juridisch advies.
-5. Twee AI's laten samenwerken: één laten maken, de ander kritisch laten reviewen; en het idee
-   van een AI die een browser bestuurt om een andere AI (bv. een office-assistent) te
-   bedienen — kansen én risico's (toegang, toestemming, data).
+5. Meerdere AI's samen laten werken — wat kan er, en is het verstandig?
+   - Patronen: maker + kritische reviewer, twee modellen die debatteren, een pijplijn waarin de
+     ene het werk van de andere doorgeeft.
+   - De praktijk: een AI die een browser bestuurt om een andere AI (bv. een office-assistent) te
+     bedienen; een derde model toevoegen. Dit is een reëel, experimenteel terrein.
+   - De eerlijke risicovraag (belangrijk, de lezer zit in de experimentele fase): wat kan er
+     misgaan als je een AI toegang geeft tot ingelogde accounts en een browser — datalekken,
+     verkeerde of onbedoelde acties, "prompt injection" (de ene AI die de andere misleidt),
+     dingen die zonder toezicht doorlopen. Leer hoe je dit stap voor stap en met toezicht doet,
+     wat je beter niet zonder nadenken aanzet, en waar de grens ligt tussen handig en onverstandig.
 6. Quantum × AI en "bubbel of niet": de analytische bril (waarderingen, kringfinanciering,
    uitgaven vs. omzet, echt gebruik), met de vergelijking met de internetzeepbel rond 2000.
    Geen advies; leer de lezer zelf wegen.
+
+## Lacunes en aanvullend onderzoek
+Kom je iets tegen dat je niet goed kunt onderbouwen, of dat recenter onderzoek vraagt dan je nu
+kunt doen? Markeer dat in het bestand op een eigen regel als `> LACUNE: <wat uitgezocht moet
+worden>`. Zo blijft duidelijk waar later nog iets bij moet, en kan dat alsnog uitgezocht worden.
+
+## Beoordeling (review)
+Nadat een hoofdstuk gepusht is, beoordeelt een aparte Opus-agent het op: juistheid en actualiteit,
+het niveau in twee lagen (basis begrijpelijk voor een slimme 15-16-jarige, met optionele "Ga
+dieper"), de privacyregels, en of het goed te bouwen is in het Leerhoek-format. Die agent geeft
+feedback of verbetert direct, en lost waar mogelijk de LACUNE-punten op.
 
 ## Attributie voor commits
 Sluit commitberichten af met:
