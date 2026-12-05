@@ -7,7 +7,7 @@ bouwt het samen met Claude; hij wil ook zelf kunnen meeleren (scheikunde: hij be
 
 - `index.html`: wachtwoord (SHA-256 in `H`, alleen een drempel: de repo is openbaar), daarna "Wie ben jij?"
   (`leren-wie` = `ben`, `dana`, `marcel`, `anja` of `gast`) en per persoon eerst de **vakken** (kaarten gebundeld op de vaknaam vóór ' · ' in de titel, zoals ‘Scheikunde · H1 …’;
-  tik = alleen de opdrachten van dat vak, met ‹ Alle vakken; laatst geopende vak in `sessionStorage['leren-vak-<wie>']`). Nieuwe opdracht: kaart in de juiste
+  tik = alleen de opdrachten van dat vak, met ‹ Alle vakken; laatst geopende vak in `sessionStorage['leren-vak-<wie>']`; bij Marcel/Anja (Ben en Dana onder elkaar) verbergt een open vak het blok van de ander, klasse `vakdicht`). Nieuwe opdracht: kaart in de juiste
   `<section data-who>` met titel ‘Vak · onderwerp’, dan komt hij vanzelf onder het goede vak. Marcel en Anja zien
   alles en zitten achter een pincode (SHA-256 in `PIN`, drempel). "Ik ben een vriend(in)" = gast: naam + klas in
   `leren-gast` ({naam, klas: 'havo4' = vakken van Ben, 'vwo3' = vakken van Dana}). Het oude `alle` (Ouder) wordt

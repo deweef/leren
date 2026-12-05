@@ -41,6 +41,7 @@ a.card{display:flex;gap:14px;align-items:center;text-decoration:none;color:inher
 .vak button.licht[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .vak .klein{color:var(--muted);font-size:14px;margin:0}
 .foot{display:flex;gap:18px;flex-wrap:wrap}
+[data-who].vakdicht{display:none!important}
 </style></head><body><div class="wrap">
 <h1>Leerhoek</h1><p class="sub">Oefenen voor de toetsen. Je voortgang wordt bewaard op je eigen telefoon of laptop.</p>
 <form id="gate" hidden><label for="pw"><b>Wachtwoord</b></label><input id="pw" type="password" autocomplete="current-password"><button type="submit">Naar binnen</button><div class="err" id="err"></div></form>
@@ -144,9 +145,13 @@ document.querySelectorAll('[data-who] .grid').forEach(grid=>{const kaarten=[...g
   const t=document.createElement('a');t.className='card';t.href='#';t.style.setProperty('--c',c);
   t.innerHTML=`<span class="ic">${ic}</span><div><b>${g.v}${nieuw?'<span class="nieuw">nieuw</span>':''}</b><span>${g.k.length===1?ond:g.k.length+' opdrachten: '+ond}</span></div>`;
   t.onclick=e=>{e.preventDefault();open(g.v)};lijst.appendChild(t)});
- const open=v=>{lijst.hidden=!!v;kop.hidden=!v;grid.hidden=!v;if(v){kop.querySelector('.vakkop').textContent=v;kaarten.forEach(a=>a.hidden=a.querySelector('b').textContent.split(' · ')[0]!==v);scrollTo(0,0)}
+ const sec=grid.closest('[data-who]');
+ const open=v=>{lijst.hidden=!!v;kop.hidden=!v;grid.hidden=!v;
+  // Marcel/Anja zien Ben en Dana onder elkaar: een open vak verbergt het blok van de ander
+  document.querySelectorAll('[data-who]').forEach(x=>{if(x!==sec)x.classList.toggle('vakdicht',!!v)});
+  if(v)document.querySelectorAll('[data-who]').forEach(x=>{if(x!==sec)try{sessionStorage.removeItem('leren-vak-'+x.dataset.who)}catch(e){}});if(v){kop.querySelector('.vakkop').textContent=v;kaarten.forEach(a=>a.hidden=a.querySelector('b').textContent.split(' · ')[0]!==v);scrollTo(0,0)}
   try{sessionStorage.setItem('leren-vak-'+grid.closest('[data-who]').dataset.who,v||'')}catch(e){}};
  kop.querySelector('.vakterug').onclick=()=>open('');
- let terug='';try{terug=sessionStorage.getItem('leren-vak-'+grid.closest('[data-who]').dataset.who)||''}catch(e){}if(terug&&vakken.some(g=>g.v===terug&&g.k.length>1))open(terug)});
+ let terug='';try{terug=sessionStorage.getItem('leren-vak-'+grid.closest('[data-who]').dataset.who)||''}catch(e){}if(terug&&vakken.some(g=>g.v===terug&&g.k.length>1)&&!sec.classList.contains('vakdicht'))open(terug)});
 </script>
 </body></html>
