@@ -58,12 +58,12 @@ Na dit hoofdstuk kun je…
 ### Kaartje 7 — Hoe ver zijn we? Eerlijk lezen van "aantal qubits"
 **Uitleg.** Headlines zeggen "1000 qubits!". Maar het getal alleen zegt weinig. Vraag altijd: (1) fysiek of logisch? (2) hoe goed zijn de poorten (foutkans)? (3) hoe goed zijn ze verbonden? (4) hoe lang blijven ze goed? (5) wat is er mee uitgerekend?
 **Stand eind 2026 (gedateerde voorbeelden, uit bedrijfsberichten; onafhankelijk nog niet altijd bevestigd):**
-- Quantinuum: Helios, 98 fysieke qubits (trapped ion), 48 foutgecorrigeerde logische qubits gemeld in een 2-op-1 code, november 2025; een groter experiment met tientallen beschermde logische qubits in maart 2026 (The Quantum Insider, 10 maart 2026).
+- Quantinuum: Helios, 98 fysieke qubits (gevangen ionen), november 2025; daarop 48 foutgecorrigeerde logische qubits gemeld (2 fysieke per logische). In oktober 2026 meldde Quantinuum een logische betrouwbaarheid van 99,9995% (ongeveer 5 fouten per miljoen bewerkingen) met een andere code die tot 37 fysieke qubits per logische gebruikt (HPCwire en The Quantum Insider, 19 okt 2026; eigen claim van het bedrijf). Zie je het patroon? Minder fysieke qubits per logische = meer logische qubits, maar minder bescherming.
 - IBM en Univ. of Chicago: een experiment met 70 logische qubits dat volgens hen niet klassiek na te bootsen is (IBM-persbericht, 30 juli 2026). "Quantumvoordeel" bij een kunstmatige taak, niet bij een praktisch probleem.
 - Google: Willow (105 fysieke qubits, 2024); in maart 2026 kondigde Google aan ook aan neutrale-atomen-quantumcomputing te gaan werken naast supergeleidende qubits (Google-blog, maart 2026).
 **Belangrijk.** Dit zijn demonstraties, geen machines die iets nuttigs doen dat een gewone computer niet kan. Een quantumcomputer die versleuteling kraakt vraagt veel meer (hoofdstuk 4).
 **Snap je het zo?** Waarom zegt "1000 qubits" op zich weinig? → Niet duidelijk of ze fysiek of logisch zijn, en niet hoe foutgevoelig; zonder foutcorrectie zijn veel qubits nog onbruikbaar voor lange berekeningen.
-**Ga dieper.** Er zijn twee uitleggen van "voordeel": (a) een taak die een quantumcomputer sneller doet dan welke bekende klassieke methode ook (vaak daarna door theoretici met slimme klassieke trucs deels ingehaald), en (b) nuttig voordeel. Nuttig voordeel (bijv. in scheikunde of materialen) is eind 2026 nog niet overtuigend aangetoond. Wees dus kritisch bij "we zijn 10 septiljoen jaar sneller" (Quantinuum/Google-claims op een random-circuit-benchmark, een taak zonder praktisch nut).
+**Ga dieper.** Er zijn twee uitleggen van "voordeel": (a) een taak die een quantumcomputer sneller doet dan welke bekende klassieke methode ook (vaak daarna door theoretici met slimme klassieke trucs deels ingehaald), en (b) nuttig voordeel. Nuttig voordeel (bijv. in scheikunde of materialen) is eind 2026 nog niet overtuigend aangetoond. Wees dus kritisch bij "een supercomputer zou er 10 septiljoen jaar over doen" (Googles claim bij Willow, december 2024, op een random-circuit-benchmark: een taak zonder praktisch nut).
 
 ## Oefenvragen
 
@@ -91,13 +91,13 @@ U: Jij kunt de uitkomst van je meting niet kiezen, dus je kunt er geen informati
 A: Het verlies van de fragiele quantumtoestand door invloed van de omgeving (warmte, trillingen, straling).
 Fout: Het aantal qubits dat een chip heeft | Het uitlezen van een qubit | Het kopiëren van een qubit.
 💡 Denk aan het kaartenhuis tijdens een aardbeving.
-U: Decoherentie is de verstoring door de omgeving. Uitlezen heet meten; kopiëren is verboden (no-cloning); het aantal qubits is gewoon de grootte.
+U: Decoherentie is de verstoring door de omgeving. De foute opties: uitlezen heet meten; kopiëren is verboden (no-cloning); het aantal qubits is gewoon de grootte van de chip.
 
 **M5** V: Waarom kun je een qubit niet gewoon kopiëren om fouten te controleren?
 A: De quantummechanica verbiedt het kopiëren van een onbekende quantumtoestand (no-cloning); je moet de informatie slim spreiden over veel qubits.
 Fout: Omdat kopiëren te duur is | Omdat qubits te klein zijn om aan te raken | Omdat een kopie altijd een fout bevat die even groot is.
 💡 Het is een natuurregel, geen kostenvraag.
-U: No-cloning is een fundamentele regel. Daarom gebruikt foutcorrectie verstrengeling en controles die alleen "is er een fout?" meten.
+U: No-cloning is een fundamentele regel. Daarom gebruikt foutcorrectie verstrengeling en controles die alleen "is er een fout?" meten. Het is dus geen kwestie van geld ("te duur"), niet van afmeting ("te klein"), en een kopie "met even grote fout" bestaat niet, want een kopie kan helemaal niet.
 
 **M6** V: Een bedrijf meldt "1000 qubits". Wat vraag je als eerste?
 A: Zijn het fysieke of logische qubits, en hoe goed zijn ze (foutkans)?
@@ -109,13 +109,13 @@ U: Het getal zegt weinig zonder kwaliteit en soort. De andere opties zeggen niet
 A: Eén betrouwbare qubit, opgebouwd uit veel samenwerkende fysieke qubits met foutcorrectie.
 Fout: Een qubit die alleen logische poorten kan doen | Een qubit in een supergeleidende chip | Een qubit die nooit verstrengeld is.
 💡 Denk aan het geheim dat je aan 9 mensen vertelt.
-U: Logisch betekent hier "foutgecorrigeerd", niet "van logica". Het type techniek maakt een qubit niet logisch.
+U: Logisch betekent hier "foutgecorrigeerd", niet "van logica" (dus niet "alleen logische poorten"). Het type techniek (supergeleidend) maakt een qubit niet logisch. En "nooit verstrengeld" is juist omgekeerd: een logische qubit bestaat uit verstrengelde fysieke qubits.
 
 **M8** V: Waarom zijn grotere foutcorrectiecodes alleen nuttig als de fysieke qubits goed genoeg zijn?
 A: Onder een bepaalde foutkans (de drempel) verbetert een grotere code de logische qubit; boven de drempel maakt meer qubits het juist erger.
 Fout: Omdat meer qubits altijd meer ruis geven | Omdat grotere codes alleen werken in het donker | Omdat de drempel bepaalt hoe groot de koelkast moet zijn.
 💡 Meer mensen in de groep helpt alleen als de meeste ervan het geheim goed doorgeven.
-U: Dat is het drempelidee. Google liet in 2024 zien dat Willow onder de drempel zat.
+U: Dat is het drempelidee. Google liet in 2024 zien dat Willow onder de drempel zat. "Altijd meer ruis" is fout: onder de drempel geeft een grotere code juist mínder logische fouten. Het donker en de grootte van de koelkast hebben niets met de drempel te maken; de drempel is een foutkans.
 
 **I1** (invul, getal) V: Hoeveel verschillende standen heeft een rij van 5 gewone bits (op één moment is er maar één aan)? A: 32.
 💡 Elke bit verdubbelt het aantal mogelijkheden: 2 × 2 × …
@@ -126,8 +126,8 @@ U: 2⁵ = 32. Bij 5 qubits zijn er ook 32 amplitudes, maar die tellen allemaal t
 U: 100 × 50 = 5000. Daarom is de verhouding fysiek:logisch zo belangrijk.
 
 **I3** (invul, woord) V: Het verlies van quantum-eigenschappen door de omgeving heet … A: decoherentie.
-💡 Het woord begint met "deco-".
-U: Decoherentie.
+💡 Kijk bij kaartje 5: welk woord gebruikten we voor "de quantumtoestand raakt kwijt door de omgeving"?
+U: Decoherentie: de omgeving (warmte, trilling, straling) verstoort de fragiele quantumtoestand.
 
 ## Spel-ideeën
 1. **Mythe of feit?** Een stelling per ronde ("Een qubit is tegelijk 0 en 1", "Verstrengeling stuurt berichten", "1000 qubits = 1000 bruikbare qubits", "Foutcorrectie kost veel qubits") — sorteer in Mythe / Feit / Half waar. Na elk antwoord de uitleg uit het kaartje.
@@ -139,8 +139,9 @@ Kamp 1 (qubit en superpositie): M1, M2, I1. Kamp 2 (verstrengeling): M3. Kamp 3 
 
 ## Bronnen en dateringen (stand 5 dec 2026)
 - Google Quantum AI, "Quantum error correction below the surface code threshold", Nature (dec 2024), Willow 105 qubits.
-- Quantinuum Helios: persbericht en arXiv 2511.05465 (nov 2025); 48 logische qubits gemeld. Maart 2026: bericht van The Quantum Insider over tientallen beschermde logische qubits (let op: tel foutdetectie en foutcorrectie niet door elkaar).
-- IBM, 30 juli 2026, samen met Univ. of Chicago: 70 logische qubits, "quantumvoordeel op logisch circuit" (IBM Newsroom). Eigen claim van het bedrijf.
-- Google-blog 25 maart 2026: PQC-migratie 2029 en onderzoek naar neutrale atomen naast supergeleiding.
+- Quantinuum Helios: persbericht en arXiv 2511.05465 (nov 2025); 48 logische qubits gemeld. Oktober 2026: 99,9995% logische betrouwbaarheid met een kleurcode (HPCwire, The Quantum Insider, 19 okt 2026; bedrijfsclaim). Let op: tel foutdetectie en foutcorrectie niet door elkaar.
+- IBM, 30 juli 2026, samen met Univ. of Chicago: 70 logische qubits, 2415 logische tweequbitpoorten, "quantumvoordeel op logisch circuit" (IBM Newsroom; UChicago News). Eigen claim; circuits staan open op IBM's Quantum Advantage Tracker zodat anderen het klassiek kunnen proberen te evenaren.
+- Google-blogs 24 maart 2026 (neutrale atomen naast supergeleiding, team in Boulder) en 25 maart 2026 (eigen PQC-migratie in 2029).
+- Review 5 dec 2026: feiten hierboven nagezocht via webzoekopdrachten; het eerdere "maart 2026"-bericht over Quantinuum is vervangen door het beter gedocumenteerde resultaat van oktober 2026.
 - Bell-experimenten: Nobelprijs natuurkunde 2022.
 - Onzekerheid: "quantumvoordeel"-claims worden vaak later deels klassiek ingehaald; behandel bedrijfsclaims als claim, niet als feit.
