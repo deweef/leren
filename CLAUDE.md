@@ -102,6 +102,15 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   `frans-5.html` (via `sessionStorage['v5-rt']` weer naar het pad). "Gekend" = niveau ≥ 3 in de combi (`S.w[id]`)
   óf in de spelletjes (`frans-spel-v1`, `S.w[Franse tekst]`). Wijzig je de combi, kijk of versie 5 mee moet.
 
+- **Engels Unit 4 & 5** (`engels-u45.html`, Ben, `engels-u45-v1`; toets wo 9 dec): kopie van de engine van `engels.html` (woordjespad, Woordenberg, Blitz,
+  Schiettent, Vliegroute, Stroomdraad) met nieuwe data. Toetsstof volgens de opgave: **Word lists Unit 4 en 5 (incl. Word Stores)** + grammatica articles,
+  4 manieren van toekomst (+ shall bij aanbod, present simple na if/when), future continuous/perfect, question tags, defining/non-defining relative clauses.
+  Bron: Focus on the Wider World havo 4, scans OneDrive `Leren/Engels` (SB-woordenlijsten blz 57 en 71, alleen Engels: NL is eigen vertaling). Alleen woorden uit
+  die woordenlijsten (+ `tasty` uit Word Store 4B); **niets uit werkboek-glossaries, Speaking Bank of teksten** (Ben: "dit moesten we niet leren"). Grammatica volgt
+  wat de school behandelt (SB Grammar Reference, werkbladen): geen articles bij maaltijden/sport/instrumenten, geen tags met nobody/everything, geen `when`/`which`
+  voor een hele zin. Woorden per stukje van ~20 (`PLAB`: § 4.1a …), `GITEMS` 120 zinnen met `mc` voor kies-vragen (q mag HTML bevatten), `GTOP` met `hint`
+  (💡-uitklapper onder elke grammaticavraag, weg na nakijken). **Proeftoets** `toets()` (25 grammatica + 6 woorden, cijfer in `S.toets`, routestap 9%). Brondata en
+  bouwscript stonden in de scratchpad (`en45/build.py`): wijzig voortaan direct in de html.
 - **Natuurkunde H1** (`natuurkunde.html`, Dana, Newton 3 vwo deel A): zelfde opbouw als wiskunde (SECS 1.2-1.5, `GENS`, `MC` met
   theorie-sleutel als 6e veld voor `LEES`, `LP`, `ROUTE`). Toetsstof volgens Marcel: § 1.1 t/m 1.5 plus de **verdieping van 1.2, 1.4 en 1.5**
   (rendementsformule; super-/halfgeleiders en R = ρ·l/A; combinatieschakelingen en wetenschappelijke notatie). § 1.1 Starten zit in het eerste
