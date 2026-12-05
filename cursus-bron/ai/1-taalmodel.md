@@ -1,7 +1,7 @@
 # BOUW: paginanaam = ai-h1.html | titel = "AI: wat is een taalmodel?"
 # Uitleg in gewone taal van wat een taalmodel doet: voorspellen, trainen, en waarom het soms "hallucineert".
 
-*Stand: eind 2026 (december). De kern van dit hoofdstuk verandert nauwelijks; modelnamen en cijfers wel. Waar iets snel veroudert, staat de datum erbij.*
+*Stand: eind 2026 (december; review 5 dec 2026). De kern van dit hoofdstuk verandert nauwelijks; modelnamen en cijfers wel. Waar iets snel veroudert, staat de datum erbij.*
 
 ## Leerdoelen
 Na dit hoofdstuk kun je:
@@ -16,7 +16,7 @@ Na dit hoofdstuk kun je:
 ### Kaartje 1 — Het automatisch aanvullen, maar dan gigantisch
 Op je telefoon stelt het toetsenbord het volgende woord voor: "Ik ben onderweg naar…" → *huis*, *school*, *jou*. Een taalmodel (in het Engels *LLM*, large language model) doet in de kern hetzelfde, alleen is het niet getraind op jouw appjes maar op een enorme hoeveelheid tekst, en kijkt het naar een hele pagina vooraf, niet naar drie woorden.
 - Je typt een vraag. Het model kiest een stukje antwoord. Dat stukje wordt aan de tekst vastgeplakt. Dan kiest het het volgende stukje. Zo ontstaat een heel antwoord, stuk voor stuk.
-- Het kiest niet altijd het meest waarschijnlijke stuk. Een beetje toeval (de "temperatuur") maakt antwoorden gevarieerder; daarom krijg je bij dezelfde vraag niet twee keer exact dezelfde tekst.
+- Het kiest niet altijd het meest waarschijnlijke stuk. Een beetje toeval (de "temperatuur") maakt antwoorden gevarieerder; daarom krijg je bij dezelfde vraag meestal niet twee keer exact dezelfde tekst.
 
 **Snap je het zo?** Waarom kun je dezelfde vraag twee keer stellen en twee verschillende antwoorden krijgen? (Antwoord: er zit toeval in het kiezen van het volgende stukje.)
 
@@ -24,14 +24,14 @@ Op je telefoon stelt het toetsenbord het volgende woord voor: "Ik ben onderweg n
 
 ### Kaartje 2 — Tokens: de legosteentjes van tekst
 Het model leest geen letters of hele woorden maar **tokens**: stukjes van gemiddeld ongeveer een woord of kleiner (korte woorden = één token, lange of zeldzame woorden = meerdere). Dat verklaart rare dingen, zoals dat modellen soms moeite hebben met "hoeveel letters r zitten er in aardbei": ze zien stukjes, geen letters.
-- **Contextvenster** = hoeveel tokens het model tegelijk "voor zich" heeft: jouw vraag, het gesprek tot nu toe, en bijgevoegde documenten. Wat daarbuiten valt, is voor het model weg.
+- **Contextvenster** = hoeveel tokens het model tegelijk "voor zich" heeft: jouw vraag, het gesprek tot nu toe, en bijgevoegde documenten. Wat daarbuiten valt, is voor het model weg. Stand eind 2026: bij de grote aanbieders gaat het om honderdduizenden tot ongeveer een miljoen tokens (een dik boek is grofweg 150.000 tokens); de precieze limiet verschilt per model en per abonnement. Groot betekent niet dat het model alles even goed gebruikt: informatie midden in een heel lange tekst wordt vaker over het hoofd gezien.
 - Een gesprek is dus geen geheugen: bij elk antwoord leest het model de hele tekst-tot-nu-toe opnieuw. (Sommige apps voegen daarnaast een apart "geheugen" toe; dat is een extra functie, zie hoofdstuk 4.)
 
 **Snap je het zo?** Je plakt een heel lang document in een gesprek en het model "vergeet" het begin. Wat is er waarschijnlijk gebeurd? (Het past niet meer helemaal in het contextvenster, of belangrijke stukken worden minder goed gebruikt.)
 
 ### Kaartje 3 — Trainen: oefenen met gaten invullen
 Hoe komt het model aan zijn "kennis"? Door **trainen**:
-1. **Vooraf trainen (pre-training):** het model krijgt enorme hoeveelheden tekst (boeken, websites, code) met telkens een stukje weggelaten, en moet raden wat er stond. Miljarden keren. Elke fout past kleine "knoppen" in het model aan. Die knoppen heten **parameters** (tegenwoordig vaak honderden miljarden).
+1. **Vooraf trainen (pre-training):** het model krijgt enorme hoeveelheden tekst (boeken, websites, code) met telkens een stukje weggelaten, en moet raden wat er stond. Miljarden keren. Elke fout past kleine "knoppen" in het model aan. Die knoppen heten **parameters**. Bij de grote modellen gaat het om honderden miljarden tot meer dan een biljoen (duizend miljard); de makers van de bekendste gesloten modellen maken het precieze aantal niet bekend, bij open modellen is het wel openbaar.
 2. **Bijschaven (fine-tuning, feedback):** mensen en software beoordelen antwoorden (behulpzaam, eerlijk, veilig). Het model leert zich als een bruikbare assistent te gedragen in plaats van alleen tekst te vervolgen.
 3. Daarna staat het **vast**: het model leert niet vanzelf bij tijdens jouw gesprek. Wat het weet, is de stand tot de **kennisgrens** (de datum waarop de trainingsdata ophield). Nieuwer nieuws kent het alleen als de app het via internet zoekt of als jij het meegeeft.
 
@@ -39,7 +39,7 @@ Vergelijking: een student die één keer een enorme bibliotheek heeft doorgeleze
 
 **Snap je het zo?** Het model werd getraind tot begin dit jaar. Kan het zonder zoekfunctie iets zeggen over nieuws van vorige week? (Nee, dan raadt het of zegt het dat het dit niet weet.)
 
-> **Ga dieper:** de techniek erachter heet een *transformer* (2017). Kern is *attention*: bij elk token bekijkt het model welke andere tokens in de tekst nu het belangrijkst zijn (in "De hond beet de man omdat hij boos was" bepaalt attention of *hij* de hond of de man is). De parameters zijn getallen in grote tabellen (matrices) die door *gradient descent* worden bijgesteld: na elke gok wordt elk getal een heel klein beetje verschoven in de richting die de fout kleiner maakt. Trainen kost enorm veel rekenkracht (gespecialiseerde chips, GPU's/TPU's, in datacenters); gebruiken ("inference") is per vraag veel goedkoper.
+> **Ga dieper:** de techniek erachter heet een *transformer* (2017). Kern is *attention*: bij elk token bekijkt het model welke andere tokens in de tekst nu het belangrijkst zijn (in "De hond beet de man omdat hij boos was" bepaalt attention of *hij* de hond of de man is). De parameters zijn getallen in grote tabellen (matrices) die door *gradient descent* worden bijgesteld: na elke gok wordt elk getal een heel klein beetje verschoven in de richting die de fout kleiner maakt. Trainen kost enorm veel rekenkracht (gespecialiseerde chips, GPU's/TPU's, in datacenters); gebruiken ("inference") is per vraag veel goedkoper. Sinds 2024-2025 komt er een extra trainingsstap bij voor **redeneermodellen**: het model oefent op opgaven waarvan je het antwoord kunt controleren (wiskunde, code) en wordt beloond als het via tussenstappen op het goede antwoord uitkomt.
 
 ### Kaartje 4 — Hallucineren: overtuigend, soms onzin
 Een **hallucinatie** is een antwoord dat zeker klinkt maar niet klopt: een verzonnen bron, een niet-bestaand wetsartikel, een fout jaartal.
@@ -51,6 +51,8 @@ Wanneer extra oppassen:
 - Rekenwerk en tellen zonder rekenhulp.
 Wat helpt: vraag om bronnen en **klik ze na**; laat de app zoeken op internet; geef zelf het document mee en vraag "antwoord alleen op basis hiervan"; vraag "hoe zeker ben je?" (let op: ook die zekerheid kan misleiden); controleer belangrijke dingen op een tweede plek.
 Stand eind 2026: nieuwere modellen hallucineren minder, vooral mét zoekfunctie en bronnen, maar **niet nul**. Wie het als feit presenteert dat het probleem "opgelost" is, overdrijft.
+
+> **Ga dieper:** waarom gokken modellen in plaats van "weet ik niet" te zeggen? Onderzoekers van OpenAI legden het in september 2025 uit met een toets-vergelijking: bij een meerkeuzetoets zonder strafpunten voor fout is gokken slimmer dan niets invullen. Veel trainingen en ranglijsten belonen modellen net zo: een goede gok levert punten op, "weet ik niet" levert nul op. Zo leert het model dat zelfverzekerd raden loont. Hun voorstel: zekerheid belonen en een zelfverzekerd fout antwoord zwaarder bestraffen dan eerlijk twijfelen. (Bron: OpenAI, "Why language models hallucinate", sept 2025.)
 
 **Snap je het zo?** Het model geeft een bronvermelding met titel, auteur en jaartal. Is die daarmee betrouwbaar? (Nee: bronvermeldingen kunnen verzonnen zijn. Zoek de bron zelf op.)
 
@@ -106,12 +108,12 @@ Handige vuistregel: gebruik het als een **snelle, belezen, maar soms overmoedige
 
 **V6 (invul)** Het deel van het model dat tijdens het trainen wordt bijgesteld, heten ______ (één woord; meervoud).
 Antwoord: *parameters* (ook geaccepteerd: gewichten).
-💡 *Hint:* dit zijn de "knoppen" waar het hoofdstuk het over had; er zijn er honderden miljarden.
+💡 *Hint:* denk aan de "knoppen" in het model die na elke fout een klein beetje worden verschoven.
 *Uitleg:* parameters (of "gewichten") zijn de getallen in het model. Tokens zijn de invoer, niet iets wat verandert. De context is wat je meegeeft in het gesprek en blijft los van het model.
 
 **V7 (invul)** Het stuk tekst dat het model tegelijk kan overzien, heet het ______ (twee woorden: context…).
 Antwoord: *contextvenster*.
-💡 *Hint:* denk aan een venster waar steeds een deel van de tekst doorheen te zien is.
+💡 *Hint:* het gaat om de hoeveelheid tekst die het model "voor zich" heeft; zie kaartje 2.
 *Uitleg:* het contextvenster is begrensd. Past er meer in dan het venster, dan valt iets weg.
 
 **V8 (meerkeuze)** Het model geeft je een verwijzing naar een wetsartikel. Wat doe je?
@@ -131,6 +133,6 @@ Kampen langs de leerdoelen, elk 4-5 vragen; alle vragen V1-V8 plus:
 - **Kamp "voorspellen":** V1, V2, V7 + *Welk effect heeft een lagere temperatuur?* (A. Voorspelbaarder ✅; B. Slimmer; C. Altijd waar; D. Sneller)
 - **Kamp "trainen en kennisgrens":** V3, V6 + *Wat is het verschil tussen trainen en gebruiken?* (A. Trainen = het model aanpassen, gebruiken = het vast model antwoorden laten maken ✅ …)
 - **Kamp "hallucinatie":** V4, V5, V8.
-- **Eindbaas:** een scenario ("Je gebruikt een AI voor een werkstuk…"): kies wat je controleert.
+- **Eindbaas:** scenario: *"Je gebruikt een AI voor een werkstuk. Het antwoord bevat een jaartal, een citaat met bron en een samenvatting van een tekst die je zelf hebt meegegeven. Wat controleer je zeker?"* (A. Het jaartal en het citaat met bron, in een echte bron ✅; B. Niets, het klinkt goed; C. Alleen de samenvatting; D. Alleen de spelling. Uitleg: specifieke details en bronnen zijn de klassieke plekken voor hallucinaties; de samenvatting van jouw eigen tekst is minder riskant, al loont een snelle blik ook daar.)
 
-*Bronnen / achtergrond:* algemene uitleg over transformers (Vaswani e.a., "Attention Is All You Need", 2017); documentatie van de aanbieders over tokens en contextvensters (check actuele limieten bij de aanbieder, die veranderen vaak).
+*Bronnen / achtergrond:* algemene uitleg over transformers (Vaswani e.a., "Attention Is All You Need", 2017); OpenAI, "Why language models hallucinate" (Kalai e.a., sept 2025); over informatie midden in lange teksten: Liu e.a., "Lost in the Middle" (2023); documentatie van de aanbieders over tokens en contextvensters (check actuele limieten bij de aanbieder, die veranderen vaak).
