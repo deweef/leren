@@ -144,3 +144,6 @@ Kamp 1 (twee slots): M1, M5, M8. Kamp 2 (oogsten): M2, M3, M7, I1, I2. Kamp 3 (k
 - NSA/ONCD/CISA december 2026: oproep om versneld over te stappen (gemeld door vakmedia; originele tekst niet door mij gelezen).
 - Bitcoin: BIP-360 en BIP-361 zijn concepten (dec 2026); exacte aantallen kwetsbare BTC variëren per bron (ca. 5,6 tot 7 miljoen); CoinDesk 22 nov 2026 en eerdere artikelen.
 - Onzekerheid: het aandeel "open" verkeer en het aantal kwetsbare munten verandert snel en hangt af van definitie.
+
+> LACUNE: NSA/ONCD/CISA-verklaring van dec 2026 (en de gemelde AI-bevindingen over ML-KEM/ML-DSA) in het origineel lezen; ook controleren of dit door NIST is bevestigd.
+> LACUNE: huidig aandeel https-verkeer met hybride PQC (bijv. Cloudflare Radar) en actuele NIST IR 8547 / OMB-data controleren.

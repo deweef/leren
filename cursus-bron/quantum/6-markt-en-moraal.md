@@ -148,3 +148,5 @@ Kamp 1 (wat zijn ze): M1, I2. Kamp 2 (probleem en dilemma): M2, M5. Kamp 3 (argu
 - Markt: Yahoo Finance/247WallSt/TechTimes/CoinCentral, 3-5 dec 2026. Percentages en bitcoinkoersen verschillen per bron; behandel ze als ruwe orde van grootte. Het P=BQP-gerucht: niet bevestigd, door het lab ontkend.
 - Geen beleggingsadvies; geen koopsignalen. Rechtspositie van crypto-eigendom verschilt per land.
 - Onzekerheid: de aantallen "verloren" munten zijn gissingen; de oorzaak van een koersbeweging is zelden met zekerheid vast te stellen.
+
+> LACUNE: koersdata en percentages van 3-5 dec 2026 uit primaire koersbron halen; stand BIP-360/361 bij de BIP-repo nagaan.

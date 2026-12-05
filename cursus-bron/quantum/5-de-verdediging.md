@@ -142,3 +142,6 @@ Kamp 1 (PQC vs QKD): M1. Kamp 2 (standaarden): M2, M3, I2. Kamp 3 (vertrouwen): 
 - NSA CNSA 2.0 (2022); December 2026: NSA/ONCD/CISA-berichten (gemeld door vakmedia; originele tekst niet door mij gelezen). De bewering over "nieuwe onderzoeksresultaten tegen lattice-standaarden" is onbevestigd door mij.
 - EU-roadmap: controleer de actuele tekst.
 - Onzekerheid: aandelen browser/CDN-verkeer met hybride PQC veranderen snel; kijk bij de aanbieder.
+
+> LACUNE: status FIPS 206 (FN-DSA) en HQC-standaard eind 2026 bij NIST nagaan; NSA-bericht dec 2026 in origineel lezen.
+> LACUNE: controleren of de gemelde lattice-aanval (dec 2026) bestaat en wat de reikwijdte is.

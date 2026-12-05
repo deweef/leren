@@ -134,3 +134,6 @@ Kamp 1 (technieken): M1, M2, M3, I1. Kamp 2 (spelers): I2, M4. Kamp 3 (nieuws le
 - China: staatsmedia en vakmedia (People's Daily, Quantum Insider, mei 2026 Wukong-180); onafhankelijke verificatie ontbreekt grotendeels.
 - NIST IR 8547 (finaal okt 2026 volgens vakmedia): controleer bij NIST. Global Risk Institute "Quantum Threat Timeline Report": raadpleeg de laatste editie voor de percentages.
 - Onzekerheid: alle roadmaps zijn plannen; qubit-aantallen en benchmarks verschillen per bedrijf en zijn lastig te vergelijken.
+
+> LACUNE: laatste editie Global Risk Institute Quantum Threat Timeline (percentages), Google Willow-opvolger, en onafhankelijke verificatie van Chinese claims (Tianyan-504, Wukong-180) opzoeken.
+> LACUNE: DARPA QBI-stand en IBM Kookaburra-status (2026) bevestigen.

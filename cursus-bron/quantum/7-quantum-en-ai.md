@@ -135,3 +135,5 @@ Kamp 1 (twee richtingen): M5, M6. Kamp 2 (decoder): M1, M2, M3, M4, I1, I3. Kamp
 - Google magic state cultivation op Willow (okt 2026): alleen secundaire bron gezien.
 - NSA-bericht en het P=BQP-gerucht: vakmedia/financiële media, 3-5 dec 2026; original niet gelezen; lab ontkende het gerucht.
 - Onzekerheid: quantum-voor-AI is onderzoek; claims van voordeel moeten door anderen nagerekend worden.
+
+> LACUNE: Google magic-state-cultivation (okt 2026) in origineel controleren; bewijs voor door AI ontdekte quantumalgoritmen (eind 2026) verder zoeken.
