@@ -61,16 +61,16 @@ Na dit hoofdstuk kun je…
 - **Hier moet nog iets mee:** de hele keten (certificaten, firmware, opslag van oude gegevens).
 **De "kwetsbare hoeveelheid".** Het overgrote deel van het internetverkeer gebruikt nog klassieke sleuteluitwisseling, alleen een groeiend deel (grote browsers en CDN's) gebruikt al hybride post-quantum (bijv. X25519 + ML-KEM). Het exacte percentage verandert snel: kijk bij de aanbieders. Handtekeningen en certificaten lopen achter op sleuteluitwisseling.
 **Snap je het zo?** Is "alles ligt open" waar? → Nee: AES en hashes zijn met lange sleutels goed; het gaat om de publieke-sleutelonderdelen.
-**Ga dieper.** Er is een recent bericht (december 2026) dat de NSA op korte termijn aandringt op snellere overstap en verwijst naar nieuwe onderzoeksresultaten van AI-bedrijven over de wiskunde onder sommige quantumbestendige standaarden. Tegelijk zou een gezamenlijke verklaring van Amerikaanse instanties hebben gezegd dat dit "geen onmiddellijke en wijdverbreide dreiging" is. Ik kon de originele verklaring niet zelf lezen; behandel dit als gemeld nieuws en controleer het bij NSA/CISA/NIST. Het toont wel iets belangrijks: ook de "nieuwe" standaarden zijn jong, en daarom is het verstandig ze flexibel te kunnen vervangen (crypto-agility, hoofdstuk 5).
+**Ga dieper (actueel, december 2026).** Op 2 december 2026 riep de NSA de beheerders en leveranciers van Amerikaanse nationale-veiligheidssystemen op de overstap naar quantumbestendige crypto "onmiddellijk" te versnellen (advies "Immediate Actions to Push Toward Post-Quantum"). Aanleiding volgens vakmedia (Nextgov, Quantum Computing Report): recente onderzoeksresultaten van AI-bedrijven. Twee dagen eerder (30 november) had Anthropic vier theoretische artikelen gepubliceerd waarin interne Claude-modellen een quantumaanval vonden op bepaalde rooster-problemen, de wiskundige familie onder ML-KEM en ML-DSA (hoofdstuk 5). In een gezamenlijke verklaring zeiden NSA, CISA en het Witte Huis-bureau ONCD dat deze vondsten "geen onmiddellijke en wijdverbreide dreiging" vormen. Wat je eruit leert: (1) de oude publieke-sleutelcrypto (RSA, curves) blijft het grote probleem, dus overstappen blijft nodig; (2) ook de nieuwe standaarden zijn jong, dus ontwerp systemen zo dat je ze kunt vervangen (crypto-agility, hoofdstuk 5). Let op het belang: deze cursus is gemaakt met Claude, een product van Anthropic; lees daarom ook onafhankelijke beoordelingen (zie hoofdstuk 5).
 
 ### Kaartje 7 — Crypto-munten: waarom zijn ze een speciaal geval?
 **Uitleg.** Bij een munt zoals Bitcoin is de privésleutel jouw bezit. Wie hem uit je publieke sleutel kan afleiden, kan je munten uitgeven. Bitcoin gebruikt elliptische curves (ECDSA, en Schnorr bij "Taproot"), dus Shor kan dat in principe.
 **Wanneer ligt de publieke sleutel open?**
 - Bij **nieuwe adressen** wordt de publieke sleutel pas bekend op het moment dat je uitgeeft. Dan heeft een aanvaller maar een kort venster (een blok van ~10 minuten) om hem af te leiden. Dat is lastig, maar niet onmogelijk voor een snelle machine.
 - Bij **oudere adresvormen** en bij **hergebruikte adressen** (en bij Taproot-adressen) staat de publieke sleutel al openbaar op de keten. Die munten zijn bij een voldoende grote quantumcomputer in principe aanvallen "op het gemak".
-**Schatting.** Schattingen van het aantal bitcoin met zichtbare publieke sleutels lopen uiteen: ruim 5 tot 7 miljoen BTC (circa een derde van alles wat ooit uitgegeven wordt), afhankelijk van definitie en bron (december 2026: berichten noemen 5,6 tot ~7 miljoen). Houd dat als schatting.
+**Schatting.** Schattingen van het aantal bitcoin met zichtbare publieke sleutels lopen uiteen: ruwweg 5 tot 7 miljoen BTC, dat is grofweg een kwart tot een derde van de maximaal 21 miljoen die er ooit komen. Het hangt af van definitie en bron (berichten in 2026 noemen 5,6 tot ~7 miljoen; CoinDesk, Decrypt). Houd dat als schatting.
 **Snap je het zo?** Wanneer ligt een publieke sleutel van een bitcoin-adres open? → Als het adres al eens is gebruikt om uit te geven (of van een oud type is).
-**Ga dieper.** Dit is waarom voorstellen als **BIP-360** (nieuw type adres dat de publieke sleutel verbergt) en **BIP-361** (stapsgewijze overgang, mogelijk met een uiteindelijke "bevriezing" van niet-gemigreerde munten) bestaan (nog concepten, december 2026). Ethereum en andere ketens hebben eigen plannen. In hoofdstuk 6 komt de morele discussie.
+**Ga dieper.** Dit is waarom voorstellen als **BIP-360** (nieuw type adres zonder de kwetsbare route via de publieke sleutel; in februari 2026 opgenomen in de officiële lijst met voorstellen, maar dat is geen goedkeuring en het is niet geactiveerd) en **BIP-361** (concept van april 2026: stapsgewijze overgang, met na ongeveer vijf jaar een "bevriezing" van niet-verplaatste munten) bestaan. Stand 5 dec 2026: geen van beide is in gebruik op het netwerk. Ethereum en andere ketens hebben eigen plannen. In hoofdstuk 6 komt de morele discussie.
 
 ## Oefenvragen
 
@@ -78,7 +78,7 @@ Na dit hoofdstuk kun je…
 A: Publieke-sleutelcryptografie (RSA en elliptische curves).
 Fout: AES met een 256-bit sleutel | Hashfuncties zoals SHA-256 | Alle versleuteling, zonder uitzondering.
 💡 Welke soort "slot" berust op factoriseren of een curve?
-U: AES-256 en hashes zijn tegen Grover goed genoeg met lange sleutels. "Alles" is te sterk.
+U: AES-256 en hashes zijn tegen Grover goed genoeg met lange sleutels (Grover halveert alleen de veiligheidsbits). "Alles, zonder uitzondering" is dus te sterk.
 
 **M2** V: Wat is "nu oogsten, later ontcijferen"?
 A: Versleuteld verkeer nu opslaan om het later te lezen zodra er een quantumcomputer is.
@@ -96,25 +96,25 @@ U: Hoe langer het geheim moet blijven, hoe eerder je moet beschermen.
 A: Veel oude systemen, apparaten met moeilijk te updaten chips, afspraken met andere partijen en het risico dat betalingen stilvallen.
 Fout: Omdat banken geen computers gebruiken | Omdat quantum-veilige crypto niet bestaat | Omdat updates verboden zijn.
 💡 Denk aan het wisselen van straatkabels terwijl het verkeer rijdt.
-U: Quantumbestendige standaarden bestaan (hoofdstuk 5). De moeilijkheid zit in de keten.
+U: Quantumbestendige standaarden bestaan (hoofdstuk 5), banken draaien op computers en updates zijn niet verboden. De moeilijkheid zit in de keten.
 
 **M5** V: Waarom is AES-256 "veilig genoeg" tegen quantum, en RSA niet?
 A: Grover halveert de veiligheidsbits (verdubbel de sleutel), Shor breekt RSA zelf.
 Fout: Omdat AES jonger is | Omdat AES geheim is | Omdat RSA nooit in gebruik is.
 💡 Zie hoofdstuk 2: kwadratisch vs. exponentieel.
-U: Het gaat om het soort probleem.
+U: Het gaat om het soort probleem. Leeftijd maakt niet uit; AES is een openbaar algoritme (alleen de sleutel is geheim); en RSA wordt juist heel veel gebruikt.
 
 **M6** V: Wanneer is een bitcoin-adres het meest kwetsbaar voor een toekomstige quantumcomputer?
 A: Als de publieke sleutel al openbaar op de keten staat (bij hergebruik of oude adresvormen).
 Fout: Als het adres nooit is gebruikt | Als je de privésleutel op papier hebt | Als het adres veel munten heeft maar nooit is uitgegeven en de sleutel nog verborgen is.
 💡 Wat moet de aanvaller weten om te beginnen?
-U: Hij heeft de publieke sleutel nodig; zolang die verborgen is, is er alleen een kort venster tijdens het uitgeven.
+U: Hij heeft de publieke sleutel nodig; zolang die verborgen is, is er alleen een kort venster tijdens het uitgeven. Een nooit gebruikt adres (ook met veel munten) verbergt de sleutel nog. Een privésleutel op papier is een ander risico (diefstal of verlies), geen quantumrisico.
 
 **M7** V: Wat is het Mosca-idee?
 A: Als bewaartijd + migratietijd groter is dan de tijd tot de quantumcomputer, ben je te laat.
 Fout: Dat quantumcomputers elk jaar twee keer zo groot worden | Dat je beter niets kunt doen | Dat je alleen hashes hoeft te vervangen.
 💡 Tel twee tijden bij elkaar op en vergelijk.
-U: Het is een rekenregel voor planning, geen voorspelling.
+U: Het is een rekenregel voor planning, geen voorspelling. Het zegt niets over hoe snel quantumcomputers groeien; "niets doen" is juist wat het afraadt; en het gaat om publieke-sleutelcrypto, niet om hashes.
 
 **M8** V: Een kop meldt: "Quantum maakt alle versleuteling waardeloos." Wat klopt er niet?
 A: Symmetrische versleuteling en hashes blijven met lange sleutels veilig; het gaat om publieke-sleutelonderdelen, en een machine die dat kan bestaat (eind 2026) niet.
@@ -139,11 +139,10 @@ U: Ontcijferen: het opgeslagen archief wordt pas gelezen als de machine er is.
 Kamp 1 (twee slots): M1, M5, M8. Kamp 2 (oogsten): M2, M3, M7, I1, I2. Kamp 3 (keten en banken): M4. Kamp 4 (munten): M6. Naam: "De kluis".
 
 ## Bronnen en dateringen (stand 5 dec 2026)
-- NIST: FIPS 203/204/205 (aug 2024), IR 8547 (definitief oktober 2026 volgens vakmedia): quantum-kwetsbare algoritmen uitfaseren na 2030, verbieden na 2035. Controleer de actuele tekst bij NIST.
-- OMB-memo M-26-15 / nieuwe federale regels (2026): doel om uiterlijk eind 2030 zoveel mogelijk risico te verminderen (secundaire bronnen; controleer).
-- NSA/ONCD/CISA december 2026: oproep om versneld over te stappen (gemeld door vakmedia; originele tekst niet door mij gelezen).
-- Bitcoin: BIP-360 en BIP-361 zijn concepten (dec 2026); exacte aantallen kwetsbare BTC variëren per bron (ca. 5,6 tot 7 miljoen); CoinDesk 22 nov 2026 en eerdere artikelen.
+- NIST: FIPS 203/204/205 (aug 2024); NIST IR 8547 definitief 27 okt 2026 (csrc.nist.gov/pubs/ir/8547/final): quantum-kwetsbare algoritmen verouderd na 2030, niet toegestaan na 2035. De NIST-pagina noemt ook Executive Order 14412 en OMB-memo M-26-15; de federale deadlines (eind 2030 sleutels, eind 2031 handtekeningen) komen uit samenvattingen door vaksites.
+- NSA-advies "Immediate Actions to Push Toward Post-Quantum" (2 dec 2026) en gezamenlijke verklaring NSA/CISA/ONCD ("no immediate and widespread threat"); via Nextgov, Quantum Computing Report, The Hacker News (dec 2026). Originele NSA-tekst niet zelf ingezien.
+- Anthropic, 30 nov 2026: vier theoretische artikelen over rooster-crypto; samengevat door o.a. Tenable en F5 ("geen praktische aanval op ML-KEM/ML-DSA").
+- Bitcoin: BIP-360 opgenomen in de BIP-lijst (11 feb 2026, Bitcoin Magazine), niet geactiveerd; BIP-361 concept (april 2026, Cointelegraph/Decrypt); exacte aantallen kwetsbare BTC variëren per bron (ca. 5,6 tot 7 miljoen).
 - Onzekerheid: het aandeel "open" verkeer en het aantal kwetsbare munten verandert snel en hangt af van definitie.
 
-> LACUNE: NSA/ONCD/CISA-verklaring van dec 2026 (en de gemelde AI-bevindingen over ML-KEM/ML-DSA) in het origineel lezen; ook controleren of dit door NIST is bevestigd.
-> LACUNE: huidig aandeel https-verkeer met hybride PQC (bijv. Cloudflare Radar) en actuele NIST IR 8547 / OMB-data controleren.
+> LACUNE (review 5 dec 2026): NSA-advies en AI-bevindingen zijn via meerdere vakmedia bevestigd en verwerkt; een eigen reactie van NIST op de Anthropic-artikelen vond ik nog niet. Het actuele aandeel https-verkeer met hybride PQC (Cloudflare Radar) kon ik niet uitlezen (grafiek laadt dynamisch); bij het bouwen opzoeken of zo laten ("kijk bij de aanbieder").
