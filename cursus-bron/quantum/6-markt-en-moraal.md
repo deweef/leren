@@ -18,7 +18,7 @@ Na dit hoofdstuk kun je…
 **Het cruciale punt.** Je kunt van buiten niet zien of een munt "verloren" is of "slapend". Dat een adres 12 jaar niet bewoog, bewijst niets: de eigenaar kan een langetermijnbelegger zijn, kan zijn overleden, of kan zijn sleutel kwijt zijn. Schattingen van "verloren" lopen daarom sterk uiteen; behandel ze als gissing.
 **Beeld.** Een kluis op een station die al jaren dicht zit: is de sleutel zoek of komt de eigenaar volgend jaar terug?
 **Snap je het zo?** Betekent "12 jaar niet bewogen" dat een munt verloren is? → Nee, het kan slapend zijn.
-**Ga dieper.** Onderzoekers schatten dat een flink deel van de voorraad nooit meer bewogen wordt. Het aantal munten met openbare publieke sleutel (kwetsbaar voor Shor) is ruim 5 tot 7 miljoen BTC volgens verschillende bronnen (dec 2026); daarvan zijn sommige actief, andere slapend of verloren. Een deel ervan zijn de vroegste, grote voorraden (waaronder een grote voorraad van de anonieme bedenker van Bitcoin). Het is een schatting.
+**Ga dieper.** Onderzoekers schatten dat een flink deel van de voorraad nooit meer bewogen wordt. Het aantal munten met openbare publieke sleutel (kwetsbaar voor Shor) is ruim 5 tot 7 miljoen BTC volgens verschillende bronnen (dec 2026); daarvan zijn sommige actief, andere slapend of verloren. Een deel ervan zijn de vroegste, grote voorraden (waaronder naar schatting ruim een miljoen munten die worden toegeschreven aan de anonieme bedenker van Bitcoin, "Satoshi Nakamoto"). Het zijn schattingen.
 
 ### Kaartje 2 — Waarom quantum dit probleem scherp maakt
 **Uitleg.** Zonder quantum zijn verloren munten gewoon weg. Met een voldoende grote quantumcomputer (hoofdstuk 2 en 4) kan iemand uit een openbare publieke sleutel de privésleutel afleiden en de munten verplaatsen. Dan bepaalt niet de eigenaar maar de eerste met de machine wat ermee gebeurt.
@@ -45,24 +45,27 @@ Na dit hoofdstuk kun je…
 
 ### Kaartje 5 — De opties die op tafel liggen (stand dec 2026)
 **Uitleg.** Voor Bitcoin zijn de discussies concreet:
-- **Niets doen / vrijwillig migreren.** Elke eigenaar verplaatst zijn munten zelf naar nieuwe, quantumbestendige adressen zodra die bestaan. Wie dat niet doet (slapend of verloren) blijft kwetsbaar. Voorstander o.a. Adam Back (voorstander van vrijwillig upgraden zonder dwang).
-- **Nieuw adrestype (BIP-360)** dat de publieke sleutel verbergt. Concept (dec 2026).
-- **Overgang met bevriezing (BIP-361, concept, voorgesteld april 2026).** Stapsgewijs: eerst nieuw adrestype; later nieuwe uitgaven vanaf kwetsbare adressen onmogelijk maken (bevriezen via een "flag day"-softfork), zodat een quantumdief ze niet kan afromen. Voorstanders (o.a. Jameson Lopp en medeauteurs; in december 2026 sprak ook Michael Saylor steun uit voor bevriezen van verloren munten): beter bevroren dan gestolen en weggezet op de markt. Tegenstanders (o.a. Adam Back, en Tether's CEO riep op 4 dec 2026 "No freeze"): bevriezen is confiscatie en breekt het principe dat niemand je munten kan afnemen.
-- **Splitsing van twee vragen.** Meerdere ontwikkelaars (o.a. Mike Schmidt en Bryan Bishop, volgens berichten van 5-6 dec 2026) willen de technische upgrade (nieuwe handtekening) los zien van de politieke beslissing over bevriezen, om het besluit over de upgrade niet te vertragen.
+- **Niets doen / vrijwillig migreren.** Elke eigenaar verplaatst zijn munten zelf naar nieuwe, quantumbestendige adressen zodra die bestaan. Wie dat niet doet (slapend of verloren) blijft kwetsbaar. Voorstander o.a. Adam Back (Blockstream; april 2026: bouw nu optionele upgrades, geen gedwongen bevriezing; CoinDesk). Tether-topman Paolo Ardoino schreef in februari 2026 dat munten in verloren wallets op den duur gekraakt en weer in omloop gebracht zullen worden, en dat hij dat liever ziet dan dat de regels veranderen (Cointelegraph).
+- **Nieuw adrestype (BIP-360)** zonder de kwetsbare route via de publieke sleutel. In februari 2026 opgenomen in de officiële lijst met voorstellen; dat is geen goedkeuring en het is (5 dec 2026) niet geactiveerd.
+- **Overgang met bevriezing (BIP-361, concept, april 2026).** Stapsgewijs: eerst geen nieuwe betalingen naar kwetsbare adressen; ongeveer vijf jaar na activering worden de oude handtekeningen ongeldig, zodat niet-verplaatste munten vastzitten en een quantumdief ze niet kan afromen. Voorstanders (o.a. Jameson Lopp en vijf medeauteurs): beter bevroren dan gestolen en op de markt gedumpt. Michael Saylor (Strategy) opperde eind 2025 al dat verloren munten via een regelwijziging bevroren zouden kunnen blijven; zijn standpunt over BIP-361 zelf wordt in de media verschillend weergegeven. Tegenstanders noemen bevriezen confiscatie: het breekt het principe dat niemand je munten kan afnemen.
+- **Splitsing van twee vragen.** Op de Bitcoin-ontwikkelaarsmaillijst pleitten in 2026 meerdere ontwikkelaars ervoor de technische upgrade (een quantumbestendige handtekening beschikbaar maken) los te zien van de politieke beslissing over bevriezen, zodat het een niet hoeft te wachten op het ander. BitMEX Research stelde een tussenvorm voor: pas bevriezen als er echt een quantumdiefstal te zien is (een "kanariepot" van munten als alarm).
 **Waar ethisch om te strijden valt:** is "geen verandering" ook een keuze (de aanvaller wint), is "bevriezen" ook een keuze (de gemeenschap beslist over andermans munten)? Beide hebben verliezers.
 **Snap je het zo?** Welke twee vragen worden nu los van elkaar gezien? → De technische upgrade (nieuwe handtekening) en de beslissing over bevriezen.
 **Ga dieper.** Een soft fork is een regelwijziging die oude software nog accepteert; een hard fork splitst het netwerk. Voor bevriezen is een soft fork genoeg (nodes weigeren simpelweg transacties van oude adressen), maar ook die vraagt brede steun van miners/nodes/gebruikers. Bitcoin heeft geen centrale baas; veranderingen vergen consensus, en de geschiedenis (de blokgroottegrens-oorlog van 2015-2017) laat zien dat dat jaren kan duren.
 
-### Kaartje 6 — Hoe reageert een markt op quantumnieuws? (voorbeeld: week van 1-5 december 2026)
-**Uitleg.** Markten reageren op wat mensen *denken dat het betekent*, niet op bewezen feiten. In de week van 1 tot 5 december 2026 zagen we twee dingen in tegenovergestelde richting (volgens persberichten en financiële media; precieze percentages verschillen per bron en kunnen later bijgesteld zijn):
-- **Donderdag 3 december:** berichten over een oproep van de NSA om sneller over te stappen op quantumbestendige versleuteling. Aandelen van quantumbedrijven (bijv. IonQ, D-Wave, Rigetti) stegen sterk (volgens media 9% tot ruim 20% op één dag, afhankelijk van bedrijf) terwijl bitcoin tegelijk daalde (volgens media >10%).
-- **Vrijdag 4 december:** een niet-bevestigd gerucht (afkomstig van een bekende online persoon) dat een AI-lab een fundamentele quantumdoorbraak had bewezen ("P = BQP"), werd door een medewerker van dat lab ontkend. Quantumaandelen daalden meer dan 10% (gaven een deel van een week-rally van ~40% terug); bitcoin zakte verder.
+### Kaartje 6 — Hoe reageert een markt op quantumnieuws? (voorbeeld: week van 30 november - 4 december 2026)
+**Uitleg.** Markten reageren op wat mensen *denken dat het betekent*, niet op bewezen feiten. In de eerste week van december 2026 gebeurde dit (volgens financiële media; percentages verschillen per bron, dus alleen orde van grootte):
+- **Maandag-dinsdag:** aandelen van kleine quantumbedrijven (zoals IonQ, Rigetti en D-Wave) stegen al, op sommige dagen zonder eigen nieuws ("herstel in een techrally", TIKR, 1 dec).
+- **Woensdag 2 december:** de NSA riep op de overstap naar quantumbestendige versleuteling "onmiddellijk" te versnellen, mede na nieuwe theoretische AI-vondsten (hoofdstuk 4 en 5).
+- **Donderdag 3 december:** bitcoin daalde hard, volgens verschillende media 8% tot bijna 15% op één dag, de grootste dagdaling in twee jaar (Fortune, Al Jazeera, Bitcoin Magazine). Analisten noemden angst over de versleuteling als één oorzaak; gedwongen verkopen door beleggers met geleend geld (ongeveer 2 miljard dollar aan posities) maakten de daling groter. Quantumaandelen stegen die dag verder.
+- **Vrijdag 4 december:** een bekende, omstreden online persoon beweerde zonder bewijs dat OpenAI "P = BQP" had bewezen. Onderzoekers van OpenAI ontkenden dat publiekelijk. Quantumaandelen daalden die dag meer dan 10%, na een stijging van ongeveer 40% sinds maandag (Yahoo Finance, The Decoder). Eén verslag merkt op dat de verkoop al vóór het gerucht begon. Berichten over hoeveel bitcoin die dag verder daalde lopen sterk uiteen.
 **Wat je hieruit leert (analyse, geen advies):**
 1. **Nieuws en koers hangen aan verwachting.** Een oproep om te migreren is voor beveiligers een voorzorgsbericht, maar voor beleggers klonk het als "quantum komt dichterbij": goed voor quantumaandelen, slecht voor een munt die erdoor bedreigd wordt.
 2. **Een gerucht is geen feit.** Een niet-bevestigde claim bewoog de koers voordat er iets gecontroleerd was. Dat is normaal bij onzekerheid: de markt prijst eerst en checkt later.
 3. **Dezelfde stap, tegengestelde effecten.** Wat goed is voor de ene partij (quantumbedrijven) kan slecht zijn voor een andere (bitcoin, gevoelig voor quantumrisico).
-4. **Aandelen met een verhaal bewegen hard.** Kleine bedrijven met hoge verwachtingen maar weinig omzet reageren overdreven op nieuws. Een week van +40% gevolgd door -10% in een dag is normaal voor dit soort aandelen en zegt niets over de technische voortgang.
-5. **Nieuws is niet automatisch een signaal.** Dit is geen advies om te kopen of te verkopen.
+4. **Aandelen met een verhaal bewegen hard.** Kleine bedrijven met hoge verwachtingen maar weinig omzet reageren sterk op nieuws. Een week van +40% gevolgd door -10% op één dag komt bij dit soort aandelen vaker voor en zegt niets over de technische voortgang: er was die week geen enkele nieuwe quantumcomputer.
+5. **Oorzaak is lastig vast te stellen.** Meerdere dingen gebeurden tegelijk (een NSA-oproep, AI-nieuws, een gerucht, beleggers met geleend geld, een algemene stemming). Wie zegt "het kwam door X", geeft een verklaring, geen bewijs.
+6. **Nieuws is niet automatisch een signaal.** Dit is geen advies om te kopen of te verkopen.
 **Beeld.** Een emmer water op een rand: een kleine duw kan hem laten schommelen, maar zegt niets over de hoeveelheid water.
 **Snap je het zo?** Waarom kunnen quantumaandelen stijgen en bitcoin dalen op hetzelfde bericht? → Het bericht betekent "quantum komt dichterbij": goed voor wie quantum bouwt, slecht voor wie ermee bedreigd wordt.
 **Ga dieper.** Vragen die je jezelf kunt stellen bij een koersdaling na een bericht: wat is er precies aangekondigd (feit/gerucht/mening)? Is dit nieuw of al bekend? Zijn er partijen met een financieel belang bij het verhaal (het bedrijf, de verkoper, een influencer)? Hoe vaak daalde dezelfde koers de maand ervoor zonder nieuws? Verwarring tussen *correlatie* en *oorzaak* is het meest voorkomende denkfout.
@@ -74,7 +77,7 @@ Na dit hoofdstuk kun je…
 3. Wat is het ergste en het beste dat er volgens de bron uit kan volgen, en hoe lang duurt dat?
 4. Wie verdient eraan als jij het gelooft?
 5. Wat zou ik zien als het niet waar was?
-**Snap je het zo?** Bij een bericht "AI-lab bewijst P = BQP": welke stap gebruik je als eerste? → Wat is er gemeld en door wie (en is het bevestigd door het lab zelf)?
+**Snap je het zo?** Bij een bericht "AI-lab bewijst P = BQP": welke stap gebruik je als eerste? → Wat is er gemeld en door wie (en is het bevestigd door het lab zelf)? In december 2026 ontkende het lab het binnen een dag.
 
 ## Oefenvragen
 
@@ -82,43 +85,43 @@ Na dit hoofdstuk kun je…
 A: Verloren = de sleutel is weg en de munt is onbereikbaar; slapend = al lang niet bewogen, maar de eigenaar kan er nog zijn. Van buiten zie je het verschil niet.
 Fout: Ze zijn hetzelfde | Slapend zijn gestolen munten | Verloren munten zijn altijd van de uitgever.
 💡 Wat zie je van buiten: alleen of iets beweegt, of ook waarom niet?
-U: Je ziet alleen beweging; de reden niet.
+U: Je ziet alleen beweging; de reden niet. Ze zijn dus niet hetzelfde; "slapend" zegt niets over diefstal; en Bitcoin heeft geen "uitgever" die verloren munten terugkrijgt.
 
 **M2** V: Waarom maakt een toekomstige quantumcomputer verloren munten een probleem?
 A: Hij kan uit een openbare publieke sleutel de privésleutel afleiden, waardoor iemand anders de munten kan verplaatsen.
 Fout: Hij zou munten bijmaken | Hij zou de blockchain wissen | Hij maakt het netwerk sneller.
 💡 Welke sleutel moet je kennen om munten te verplaatsen?
-U: Shor kraakt het verband tussen publieke en privésleutel.
+U: Shor kraakt het verband tussen publieke en privésleutel. Munten bijmaken kan niet (de maximale hoeveelheid ligt vast in de regels), de blockchain wissen kan niet (duizenden kopieën), en sneller maken heeft er niets mee te maken.
 
 **M3** V: Welk argument hoort bij "bevriezen is confiscatie"?
 A: Het netwerk beslist over andermans bezit, terwijl niemand je munten zou mogen afnemen.
 Fout: Bevriezen maakt Bitcoin sneller | Bevriezen is verboden door quantum | Bevriezen is gratis.
 💡 Wie beslist bij bevriezen, en over wiens munten?
-U: Dat is het kernargument van tegenstanders van BIP-361-achtige plannen.
+U: Dat is het kernargument van tegenstanders van BIP-361-achtige plannen. Snelheid, kosten en "verboden door quantum" hebben niets met het eigendomsargument te maken.
 
 **M4** V: Welk argument hoort bij "bevriezen is beter dan laten stelen"?
 A: Als niets gebeurt, pakt de eerste met een quantumcomputer de munten en kan hij de markt overspoelen; bevriezen voorkomt dat.
 Fout: Bevriezen geeft de munten aan de bevriezers | Bevriezen is altijd populair | Quantum kan niet stelen.
 💡 Wat gebeurt er als niemand ingrijpt?
-U: Niets doen is ook een keuze, met een winnaar.
+U: Niets doen is ook een keuze, met een winnaar (wie het eerst een quantumcomputer heeft). Bevriezen geeft de munten aan niemand, het is zeker niet altijd populair, en quantum kán in principe stelen (hoofdstuk 4).
 
 **M5** V: Waarom is een "veiling van verloren munten" niet vanzelf eerlijk?
 A: Zonder sleutel kun je eigendom niet bewijzen; iedereen kan zich als eigenaar voordoen.
 Fout: Omdat veilingen verboden zijn | Omdat de munten niets waard zijn | Omdat een veiling altijd te lang duurt.
 💡 Hoe bewijs je dat het jouw munt was?
-U: Geen sleutel = geen bewijs.
+U: Geen sleutel = geen bewijs. Veilingen zijn niet verboden, de munten zijn wél waard, en de duur is het probleem niet: het gaat om bewijs van eigendom.
 
-**M6** V: In de week van 1-5 dec 2026 stegen quantumaandelen op een NSA-bericht, terwijl bitcoin daalde. Wat is de beste verklaring?
+**M6** V: Begin december 2026 stegen quantumaandelen rond een NSA-oproep om sneller over te stappen op quantumbestendige versleuteling, terwijl bitcoin hard daalde. Wat is de beste verklaring?
 A: Het bericht werd gelezen als "quantum komt dichterbij": goed voor wie quantum bouwt, slecht voor wat ermee bedreigd wordt.
 Fout: Bitcoin was ineens technisch kapot | Quantumaandelen zijn altijd goedkoper op donderdag | De NSA kocht bitcoin.
 💡 Wat betekent het bericht voor een quantumbouwer, wat voor een munt met kwetsbare handtekening?
-U: Het is verwachting, geen feit. Let op: dit is een verklaring (analyse) en geen bewezen oorzaak.
+U: Het is verwachting, geen feit. Bitcoin was technisch niet kapot, de weekdag doet er niet toe, en dat de NSA bitcoin kocht is verzonnen. Let op: ook de goede optie is een verklaring (analyse), geen bewezen oorzaak; er speelden die week meer dingen.
 
 **M7** V: Een niet-bevestigd gerucht beweegt de koers. Wat is de verstandigste eerste stap?
 A: Vragen wie het zegt, of het door de bron wordt bevestigd of ontkend, en wie belang heeft.
 Fout: Direct kopen | Direct verkopen | Het gerucht doorsturen.
 💡 Gerucht ≠ feit.
-U: De markt prijst eerst en checkt later. Wie het gerucht rondstuurt kan er zelf aan verdienen.
+U: De markt prijst eerst en checkt later. Direct kopen of verkopen is handelen op iets ongecontroleerds; doorsturen verspreidt het gerucht. Wie een gerucht rondstuurt kan er zelf aan verdienen.
 
 **M8** V: Welk deel is een feit, geen mening? ("Bitcoin daalde op donderdag", "bevriezen is onrechtvaardig", "de quantumbedreiging is overdreven", "quantum komt in 2029")
 A: "Bitcoin daalde op donderdag" (te controleren in koersdata).
@@ -127,12 +130,12 @@ Fout: "Bevriezen is onrechtvaardig" | "De quantumbedreiging is overdreven" | "Qu
 U: De rest zijn meningen of voorspellingen. Let op: ook de koersbeweging moet je met een betrouwbare bron controleren; bij kleine details lopen bronnen uiteen.
 
 **I1** (invul, woord) V: Een regelwijziging die oude software nog accepteert, heet een ___ fork (zacht). A: soft.
-💡 Het tegenovergestelde van hard.
-U: Soft fork.
+💡 Er zijn twee soorten fork in kaartje 5: één die het netwerk splitst en één die oude software laat meedoen. Welke is de "zachte"?
+U: Soft fork. Een hard fork splitst het netwerk; een soft fork niet.
 
-**I2** (invul, woord) V: Munten die lang niet bewogen zijn en waarvan we niet weten of de eigenaar bestaat, noemen we ... (Engels, dormant) of "slapende" munten. Vul het Nederlandse woord in. A: slapende.
-💡 Denk aan een winterslaap.
-U: Slapende munten.
+**I2** (invul, woord) V: Munten die al heel lang niet bewogen zijn, maar waarvan de eigenaar misschien nog bestaat, noemen we ___ munten (Engels: dormant). A: slapende (ook: slapend).
+💡 Wat doet een beer in de winter? Hij is er nog wel, maar beweegt niet.
+U: Slapende munten. Let op het verschil met verloren munten: bij verloren munten is de sleutel echt weg.
 
 ## Spel-ideeën
 1. **Feit, schatting, gerucht, mening.** Uitspraken uit een nepnieuwsbericht over quantum en munten sorteren in vier bakken.
@@ -143,10 +146,11 @@ U: Slapende munten.
 Kamp 1 (wat zijn ze): M1, I2. Kamp 2 (probleem en dilemma): M2, M5. Kamp 3 (argumenten): M3, M4, I1. Kamp 4 (markt en nieuws): M6, M7, M8. Naam: "Het dilemma".
 
 ## Bronnen en dateringen (stand 5 dec 2026)
-- CoinDesk 22 nov 2026 (Bitcoin quantum: custodians, bridges, ~6 miljoen munten) en 26 apr 2026 (bevriezing 5,6 miljoen BTC); Forbes 2 aug 2026; CryptoTimes 6 dec 2026 (Mike Schmidt); aantallen kwetsbare BTC verschillen per bron (5,6 tot ~7 miljoen).
-- BIP-360 en BIP-361: concepten, niet geactiveerd (dec 2026).
-- Markt: Yahoo Finance/247WallSt/TechTimes/CoinCentral, 3-5 dec 2026. Percentages en bitcoinkoersen verschillen per bron; behandel ze als ruwe orde van grootte. Het P=BQP-gerucht: niet bevestigd, door het lab ontkend.
+- Aantallen kwetsbare BTC: CoinDesk, Decrypt, KuCoin-samenvattingen (2026); verschillen per bron (5,6 tot ~7 miljoen).
+- BIP-360 opgenomen in de BIP-lijst 11 feb 2026 (Bitcoin Magazine), niet geactiveerd; BIP-361 concept april 2026 (Cointelegraph, Decrypt). Adam Back: CoinDesk 16 apr 2026. Ardoino: Cointelegraph, feb 2026. Saylor: Protos/Bitcoinist, dec 2025. Ontkoppelen van upgrade en bevriezing: bitcoindev-maillijst 2026; BitMEX Research "canary fund".
+- Markt 1-4 dec 2026: TIKR (1 dec), Fortune, Al Jazeera, Bitcoin Magazine, CryptoSlate (3 dec); Yahoo Finance, The Decoder, CoinCentral (4 dec, P=BQP-gerucht en ontkenning door OpenAI). Percentages verschillen per bron; alleen orde van grootte gebruiken.
+- Review 5 dec 2026: eerdere claims over "Saylor dec 2026", "Tether 'No freeze' 4 dec" en "Schmidt/Bishop 5-6 dec" waren niet te bevestigen en zijn vervangen door wat aantoonbaar is.
 - Geen beleggingsadvies; geen koopsignalen. Rechtspositie van crypto-eigendom verschilt per land.
 - Onzekerheid: de aantallen "verloren" munten zijn gissingen; de oorzaak van een koersbeweging is zelden met zekerheid vast te stellen.
 
-> LACUNE: koersdata en percentages van 3-5 dec 2026 uit primaire koersbron halen; stand BIP-360/361 bij de BIP-repo nagaan.
+> LACUNE (review 5 dec 2026): koersdata zelf niet uit een primaire koersbron gehaald (bewust: de cursus gebruikt alleen orde van grootte). BIP-360/361-status verwerkt (via vakmedia, niet rechtstreeks in de BIP-repo gecontroleerd).
