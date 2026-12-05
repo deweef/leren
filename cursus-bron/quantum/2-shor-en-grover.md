@@ -35,7 +35,7 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Shor draaien voor 15 = 3 × 5 is al gedaan, en dat bewijst vooral dat het werkt. Voor RSA-2048 heb je vele duizenden foutgecorrigeerde logische qubits nodig, draaiend over uren tot weken. Dat is orders van grootte meer dan de machines van eind 2026.
 **Beeld.** Het verschil tussen een modelvliegtuigje dat vliegt en een Boeing 747 die een oceaan oversteekt: hetzelfde principe, een compleet andere bouwopgave.
 **Cijfers (schattingen, dateer ze):**
-- 2012: ruwweg honderden miljoenen fysieke qubits voor RSA-2048 (oude schatting, Fowler et al.).
+- 2012: ruwweg een miljard fysieke qubits voor RSA-2048 (oude schatting, Fowler e.a.).
 - 2019: ~20 miljoen fysieke qubits, 8 uur (Gidney & Ekerå).
 - Mei 2025: minder dan 1 miljoen fysieke qubits, minder dan een week (Gidney, Google; arXiv 2505.15917).
 - Feb 2026: een voorstel (de "Pinnacle-architectuur", Webster e.a., arXiv 2602.11457) claimt ongeveer 100 000 fysieke qubits (~1 maand), maar onder gunstige aannames (zeer goede qubits, snelle verbindingen, nog niet bewezen decoders). Dat is een rekenontwerp op papier, geen bewezen machine.
