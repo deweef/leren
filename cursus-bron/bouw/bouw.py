@@ -269,6 +269,11 @@ def hoofdstuk(pad, hid, ic):
     # LACUNE-regels uit de leerstof halen (staan al bij de bronnen)
     for c in lp:
         c[1] = re.sub(r'<div class="beeld"><p>LACUNE.*?</div>', '', c[1])
+    # plaatjes: cursus-bron/fig/<hid>-<n>.svg komt bovenaan kaartje n (n = nummer van het kaartje in de bron, 1 = eerste na 'Wat ga je leren?')
+    for n, c in enumerate(lp[1:], start=1):
+        fp = BRON / 'fig' / f'{hid}-{n}.svg'
+        if fp.exists():
+            c[1] = '<div class="lpfig">' + fp.read_text().strip() + '</div>' + c[1]
     kale = titel.split(':', 1)[-1].strip() if ':' in titel else titel
     kale = kale[0].upper() + kale[1:]
     return {'id': hid, 't': f'{hid[1:]} · {kale}', 'kort': kort, 'ic': ic,
@@ -300,7 +305,7 @@ DELEN = {
 def bouw(naam):
     c = DELEN[naam]
     files = sorted((BRON / c['map']).glob('*.md'), key=lambda p: int(p.name.split('-')[0]))
-    H, MCQ, KC, FEIT, BEGR = [], {}, [], {}, []
+    H, MCQ, KC, FEIT, BEGR, POD = [], {}, [], {}, [], {}
     for n, f in enumerate(files):
         hid = f'{c["pre"]}{n + 1}'
         h, mcq, kamp = hoofdstuk(f, hid, c['ics'][n])
@@ -308,6 +313,9 @@ def bouw(naam):
         KC.append([hid, kamp, c['kleur'][n]])
         FEIT[hid] = SPEL['feit'].get(hid, [])
         BEGR += [[b[0], b[1], hid] for b in SPEL['begr'].get(hid, [])]
+        pp = BRON / 'podcast' / f'{hid}.json'   # podcast: [{"t": titel, "s": [["E"|"D", tekst], ...], "q": [...]}]
+        if pp.exists():
+            POD[hid] = json.loads(pp.read_text())
     nh = len(H); per = 84 // nh; rest = 84 - per * nh
     lpw = (per - 2) // 2
     gewicht = [lpw, per - 2 - lpw, 2, 8 + rest // 2 + rest % 2, 8 + rest // 2]
@@ -317,7 +325,8 @@ def bouw(naam):
             'const H=' + json.dumps(H, ensure_ascii=False) + ';\n'
             'const MCQ=' + json.dumps(MCQ, ensure_ascii=False) + ';\n'
             'const FEIT=' + json.dumps(FEIT, ensure_ascii=False) + ';\n'
-            'const BEGR=' + json.dumps(BEGR, ensure_ascii=False) + ';\n')
+            'const BEGR=' + json.dumps(BEGR, ensure_ascii=False) + ';\n'
+            'const POD=' + json.dumps(POD, ensure_ascii=False) + ';\n')
     out = SJAB.replace('/*DATA*/', data.replace('</', '<\\/'))
     for k, v in {'TITEL': c['titel'], 'SUB': c['sub'], 'KEY': c['key'], 'BERG': c['berg'], 'BERGIC': c['bergic'],
                  'TOP': c['top'], 'STAND': 'Stand van zaken: begin december 2026. Bij elk hoofdstuk staan de bronnen onder “Alles nog eens lezen”.'}.items():
