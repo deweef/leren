@@ -3,7 +3,7 @@
 
 > **Geen beleggingsadvies.** Dit hoofdstuk leert je *vragen stellen*, niet wat je moet kopen of verkopen. Niemand weet vooraf of iets een bubbel is; vaak blijkt dat pas achteraf. **Belang:** deze cursus is gemaakt met Claude (Anthropic), een van de bedrijven waar het hier over gaat. Lees de cijfers kritisch en check ze zelf.
 
-*Stand: december 2026. Cijfers hieronder zijn **openbare meldingen uit de media, niet door mij geverifieerd tegen jaarverslagen**, en zijn bedoeld als voorbeeld voor "hoe lees je zulke cijfers", niet als feit om op te beleggen. Controleer in de echte bron (jaarverslagen, beursprospectus).*
+*Stand: december 2026 (review 5 dec 2026). De cijfers hieronder komen uit openbare berichtgeving en analyses en zijn **afgerond en gedateerd**. Ze dienen als voorbeeld voor "hoe lees je zulke cijfers", niet als feit om op te beleggen. Wil je ze echt gebruiken: kijk in de bron (jaarverslagen, kwartaalcijfers).*
 
 ## Leerdoelen
 Na dit hoofdstuk kun je:
@@ -26,7 +26,7 @@ Je kunt "ja" op 1 zeggen en "weet ik niet / waarschijnlijk te hoog" op 2.
 
 ### Kaartje 2 — Vijf vragen voor de analytische bril
 1. **Waardering:** hoeveel is een bedrijf waard ten opzichte van wat het verdient of omzet maakt (koers-omzetverhouding, koerswinstverhouding)? Hoe verhoudt dat zich tot gewone bedrijven en tot de geschiedenis? Vraag erbij: *welke groei is al ingeprijsd?*
-2. **Uitgaven versus omzet:** hoeveel wordt er geïnvesteerd (datacenters, chips, stroom) ten opzichte van wat AI-diensten aan omzet en winst opleveren? Meldingen in de media spreken van investeringsbedragen in de **honderden miljarden dollars per jaar** wereldwijd (stand 2026, schatting) terwijl de omzet van AI-diensten sterk groeit maar nog kleiner is. Let op: omzet is geen winst, en een "run-rate" (de huidige maand maal twaalf) is geen jaaromzet.
+2. **Uitgaven versus omzet:** hoeveel wordt er geïnvesteerd (datacenters, chips, stroom) ten opzichte van wat AI-diensten aan omzet en winst opleveren? Om een idee te geven: de vier grootste cloudbedrijven (Amazon, Microsoft, Alphabet/Google en Meta) gaven volgens hun eigen verwachtingen in 2026 samen ruim **700 miljard dollar** uit aan investeringen, grotendeels voor AI-datacenters (analyses van hun kwartaalcijfers, 2026; schattingen lopen uiteen van ongeveer 700 tot 750 miljard, en niet alles is AI). Dat is meer dan het hele jaarlijkse bruto binnenlands product van een land als België. De omzet van AI-diensten groeit snel, maar is nog een stuk kleiner dan die uitgaven. Let op: omzet is geen winst, en een "run-rate" (de huidige maand maal twaalf) is geen jaaromzet.
 3. **Kringfinanciering:** zie kaartje 3.
 4. **Echt gebruik:** hoeveel mensen en bedrijven *betalen* en *blijven* betalen? Gaan proefprojecten in bedrijven over in dagelijks gebruik, of verdwijnen ze? Hoe lang gaan chips en datacenters mee (afschrijving)?
 5. **Concurrentie en kosten:** als meerdere aanbieders hetzelfde ongeveer kunnen, daalt de prijs en daarmee de winst (zoals bij vliegtuigmaatschappijen: veel nut, weinig winst). Stand 2026: de kosten per gebruikte "token" dalen snel; dat is goed voor gebruikers, niet automatisch voor de winst van aanbieders.
@@ -40,6 +40,12 @@ Dat is niet per se fout of verboden: leveranciers financieren wel vaker hun klan
 - de eindklanten (mensen en bedrijven die betalen voor het *resultaat*) maar een deel van de keten betalen;
 - afspraken in toekomstige "toezeggingen" (aankoopverplichtingen over jaren) in de cijfers terechtkomen alsof het al omzet is.
 Dit speelde ook rond 2000: leveranciers van netwerkapparatuur financierden klanten die later omvielen. Maar niet alle bedrijven die geld uit "de cirkel" kregen, zijn zwak: sommigen verdienen ook echt van buiten de cirkel. Stand 2026: media en analisten melden dat zulke constructies bestaan; hoe groot hun aandeel is en of het gevaarlijk is, wordt verschillend beoordeeld; bedrijven zelf wijzen het vaak af als te klein om uit te maken.
+
+> **Ga dieper (voorbeelden uit het nieuws, 2025):** het patroon kwam in het najaar van 2025 breed in de media. Drie afspraken die vaak genoemd werden (bedragen zoals aangekondigd, afgerond):
+> - **Nvidia en OpenAI** (sept 2025): Nvidia zou tot 100 miljard dollar in OpenAI investeren, en OpenAI zou datacenters vol Nvidia-chips bouwen. Het was een **niet-bindende intentie**, gekoppeld aan mijlpalen; later meldden media dat de uitwerking haperde en kleiner werd. Een mooi voorbeeld van "aankondiging ≠ getekend contract".
+> - **AMD en OpenAI** (okt 2025): OpenAI kocht veel AMD-chips en kreeg het recht om tot ongeveer 10% van de aandelen van AMD te kopen, in stappen naarmate de chips geleverd worden. De leverancier betaalt de klant dus deels in eigen aandelen.
+> - **Oracle en OpenAI** (2025): een rekenkrachtcontract van naar verluidt rond de 300 miljard dollar over vijf jaar. Oracle moet daarvoor zelf weer voor tientallen miljarden chips kopen, bij Nvidia.
+> Samen leveren zulke afspraken "toezeggingen" op van honderden miljarden, ver boven wat het afnemende bedrijf op dat moment aan omzet had. Dat bewijst niet dat het misgaat, maar het is precies het soort cirkel waar vraag 3 over gaat. (Bronnen: Fortune, 28 sept 2025; Bloomberg, 7 okt 2025; The Register, 4 nov 2025; NBC News, okt 2025.)
 
 **Snap je het zo?** Waarom kan kringfinanciering twee bedrijven er sterker laten uitzien dan ze zijn? (Een deel van de omzet komt uit hun eigen geld; het zegt dan weinig over wat eindklanten echt willen betalen.)
 
@@ -152,4 +158,4 @@ Antwoord: *bubbel* (ook goed: zeepbel).
 - Doel 4: V1, V8, V9
 - Doel 5: V6, V7 + stappenplan
 
-*Bronnen / datering (stand eind 2026, media-meldingen, niet door mij geverifieerd tegen primaire documenten; check zelf):* berichtgeving en analyses over investeringsuitgaven, kringfinanciering en waarderingen van AI-bedrijven (o.a. NPR, 23 nov 2025; analyses van Takshashila Institution, juli 2026; verschillende marktberichten 2026). Berichten over waarderingen en omzet van grote AI-bedrijven verschillen sterk per bron; bedrijven berekenen "run-rate" niet altijd op dezelfde manier, en de cijfers van particuliere bedrijven zijn vaak niet door een accountant gecontroleerd. De vergelijking met 2000 komt uit algemene economische literatuur. **Geen beleggingsadvies.**
+*Bronnen / datering (review 5 dec 2026; check zelf in primaire documenten):* investeringsuitgaven 2026 van Amazon, Microsoft, Alphabet en Meta: analyses van hun kwartaalcijfers en verwachtingen (o.a. TMT Finance en andere marktanalyses, 2026; totalen tussen ca. 700 en 750 miljard dollar); kringfinanciering: Fortune (28 sept 2025), Bloomberg (7 okt 2025, "OpenAI's Nvidia, AMD deals boost $1 trillion AI boom with circular deals"), The Register (4 nov 2025), NBC News (okt 2025), NPR (23 nov 2025). Berichten over waarderingen en omzet van grote AI-bedrijven verschillen sterk per bron; bedrijven berekenen "run-rate" niet altijd op dezelfde manier, en de cijfers van particuliere bedrijven zijn vaak niet door een accountant gecontroleerd. De vergelijking met 2000 komt uit algemene economische literatuur. **Geen beleggingsadvies.**
