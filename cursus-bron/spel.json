@@ -1,0 +1,994 @@
+{
+ "feit": {
+  "q1": [
+   [
+    "Een qubit is tegelijk 0 en 1.",
+    "half waar",
+    "Vóór de meting zit een qubit in een superpositie met een kans op 0 en een kans op 1. Maar meten geeft altijd maar één uitkomst."
+   ],
+   [
+    "Met verstrengelde qubits kun je een bericht sneller dan het licht versturen.",
+    "mythe",
+    "Wat jij meet is willekeurig, dus je kunt er niets mee versturen. Het verband zie je pas als je via gewone communicatie de uitkomsten vergelijkt."
+   ],
+   [
+    "Een quantumcomputer probeert alle antwoorden tegelijk en pakt dan de beste.",
+    "mythe",
+    "Bij het meten krijg je maar één uitkomst. Een quantumalgoritme gebruikt interferentie om het goede antwoord de grootste kans te geven."
+   ],
+   [
+    "Een qubit kun je niet zomaar kopiëren om te controleren of er een fout in zit.",
+    "feit",
+    "De quantummechanica verbiedt het kopiëren van een onbekende quantumtoestand (no-cloning). Daarom spreidt foutcorrectie de informatie over veel qubits."
+   ],
+   [
+    "Foutcorrectie kost veel fysieke qubits per logische qubit.",
+    "feit",
+    "Tot nu toe zijn dat er 100 tot 1000 (of meer) per logische qubit, afhankelijk van de techniek. Nieuwere codes willen dat flink omlaag brengen."
+   ],
+   [
+    "Een chip met 1000 qubits heeft 1000 bruikbare qubits.",
+    "mythe",
+    "Het getal zegt weinig: zijn ze fysiek of logisch, en hoe foutgevoelig? Zonder foutcorrectie zijn veel qubits onbruikbaar voor lange berekeningen."
+   ],
+   [
+    "Supergeleidende quantumcomputers draaien in een koelkast die kouder is dan de ruimte.",
+    "feit",
+    "Ze worden gekoeld tot ongeveer 0,01 graden boven het absolute nulpunt, om de qubits te beschermen tegen warmte en trillingen."
+   ],
+   [
+    "Een grotere foutcorrectiecode maakt een logische qubit altijd betrouwbaarder.",
+    "half waar",
+    "Alleen als de fysieke qubits goed genoeg zijn (onder de drempel). Boven de drempel maakt een grotere code het juist erger."
+   ]
+  ],
+  "q2": [
+   [
+    "Een quantumcomputer maakt je spelletjes en video's sneller.",
+    "mythe",
+    "Een quantumcomputer is geen supersnelle laptop. Hij heeft alleen voor een paar specifieke soorten problemen een slim recept."
+   ],
+   [
+    "Een quantumcomputer die groot en betrouwbaar genoeg is, kan met Shor RSA en elliptische curves kraken.",
+    "feit",
+    "Shor vindt een herhalingspatroon en breekt zo factoriseren en de discrete logaritme. Daarop leunen RSA en elliptische-curvecryptografie."
+   ],
+   [
+    "Grover maakt zoeken exponentieel sneller.",
+    "mythe",
+    "Grover is maar kwadratisch sneller: ongeveer √N stappen in plaats van N. Een gigantische zoekruimte blijft dan nog steeds gigantisch."
+   ],
+   [
+    "Tegen Grover helpt het om de sleutel twee keer zo lang te maken.",
+    "feit",
+    "Grover halveert het aantal bits veiligheid. Met AES-256 houd je nog ongeveer 128 bits over, en dat is genoeg."
+   ],
+   [
+    "Shor werkt al op echte quantumcomputers.",
+    "half waar",
+    "Alleen voor piepkleine getallen, zoals 15 = 3 × 5. Voor RSA-2048 is orders van grootte meer nodig dan de machines van eind 2026."
+   ],
+   [
+    "De geschatte omvang van een quantumcomputer die RSA-2048 kraakt, is in ruim tien jaar sterk gedaald.",
+    "feit",
+    "Door slimmere algoritmen en betere foutcorrectie zakten de schattingen van ruwweg een miljard naar honderdduizend fysieke qubits. Het blijven rekenontwerpen op papier."
+   ],
+   [
+    "Een zero-knowledge-bewijs garandeert dat de qubit-getallen van Google voor de bitcoin-curve kloppen.",
+    "mythe",
+    "Een beveiligingsbedrijf liet in april 2026 zien dat het zo'n bewijs kon namaken. Het bewijs alleen garandeert de getallen dus niet."
+   ],
+   [
+    "Grover maakt een quantumcomputer een gevaar voor het minen van bitcoin.",
+    "half waar",
+    "In theorie levert Grover wat voordeel op, maar door de overhead van foutcorrectie is dat eind 2026 niet concurrerend met speciale chips. Dat is een analyse, geen bewezen feit."
+   ]
+  ],
+  "q3": [
+   [
+    "Er is al een duidelijke winnaar onder de technieken om qubits te maken.",
+    "mythe",
+    "Supergeleiders, ionen, neutrale atomen, fotonen en topologische qubits strijden nog. Misschien worden het er zelfs meerdere."
+   ],
+   [
+    "IonQ en Quantinuum werken allebei met gevangen ionen.",
+    "feit",
+    "Allebei bouwen ze met gevangen ionen. Google en IBM werken met supergeleidende circuits."
+   ],
+   [
+    "Gevangen ionen zijn sneller dan supergeleidende qubits.",
+    "mythe",
+    "Andersom: ionen hebben zeer nauwkeurige poorten, maar zijn langzamer. Supergeleiders zijn snel maar foutgevoeliger."
+   ],
+   [
+    "Supergeleidende qubits zijn snel, maar moeten extreem koud blijven.",
+    "feit",
+    "Een stap duurt nanoseconden en ze zijn te maken in chipfabrieken. Ze werken alleen in een extreem koude koelkast."
+   ],
+   [
+    "Microsoft heeft met zijn Majorana-chip bewezen dat topologische qubits werken.",
+    "mythe",
+    "Majorana 1 (2025) is omstreden: veel natuurkundigen vinden het bewijs onvoldoende."
+   ],
+   [
+    "IBM's doel van 200 logische qubits in 2029 (Starling) is een plan, geen gemeten prestatie.",
+    "feit",
+    "Het staat op IBM's roadmap: een belofte van het bedrijf. Niemand heeft het al gemeten."
+   ],
+   [
+    "Quantumvoordeel is al aangetoond.",
+    "half waar",
+    "Bedrijven claimen voordeel bij gekozen, vaak kunstmatige taken. Nuttig voordeel bij een praktisch probleem is eind 2026 nog niet overtuigend aangetoond."
+   ],
+   [
+    "Roadmaps van quantumbedrijven lopen altijd uit.",
+    "half waar",
+    "Plannen in deep tech schuiven vaak op. Maar de foutcorrectie ging sinds 2023 juist sneller dan de meeste experts verwachtten."
+   ]
+  ],
+  "q4": [
+   [
+    "Quantum maakt alle versleuteling waardeloos.",
+    "mythe",
+    "Symmetrische versleuteling (AES-256) en hashes blijven met lange sleutels goed. Het gaat om publieke-sleutelcrypto, en zo'n machine bestaat eind 2026 nog niet."
+   ],
+   [
+    "AES-256 blijft ook met quantumcomputers praktisch veilig.",
+    "feit",
+    "Grover halveert alleen de bits veiligheid: van 256 naar ongeveer 128. Dat blijft onbereikbaar groot."
+   ],
+   [
+    "Shor bedreigt vooral publieke-sleutelcryptografie, zoals RSA en elliptische curves.",
+    "feit",
+    "Die sloten berusten op factoriseren of een curve, en precies dat kraakt Shor. Ze zitten onder https, handtekeningen en crypto-wallets."
+   ],
+   [
+    "‘Nu oogsten, later ontcijferen’ is vooral gevaarlijk voor gegevens die lang geheim moeten blijven.",
+    "feit",
+    "Wie nu verkeer bewaart, kan het lezen zodra er een quantumcomputer is. Voor medische dossiers is dat erg, voor een pizzabestelling niet."
+   ],
+   [
+    "Een bank kan met één update quantumveilig worden.",
+    "mythe",
+    "Een bank heeft duizenden oude systemen, betaalpassen en apparaten die lastig te updaten zijn, en partners die tegelijk mee moeten. Een fout kan betalingen stilleggen."
+   ],
+   [
+    "Met een quantumcomputer kun je met terugwerkende kracht een handtekening vervalsen op iets dat al gecontroleerd is.",
+    "mythe",
+    "Vervalsen wordt pas een probleem als de machine bestaat, voor alles wat dan nog vertrouwd wordt. Een eerdere controle maak je niet achteraf ongedaan."
+   ],
+   [
+    "Een bitcoin-adres dat nog nooit is gebruikt, is volledig veilig tegen quantum.",
+    "half waar",
+    "De publieke sleutel is dan nog verborgen. Maar zodra je uitgeeft, komt hij vrij en heeft een snelle machine een kort venster van ongeveer tien minuten."
+   ],
+   [
+    "Je bitcoins zijn veilig zolang je je privésleutel geheim houdt.",
+    "half waar",
+    "Tegen gewone aanvallen wel. Maar een grote quantumcomputer kan de privésleutel afleiden uit een publieke sleutel die openbaar op de keten staat."
+   ]
+  ],
+  "q5": [
+   [
+    "Post-quantum cryptografie draait gewoon op je telefoon.",
+    "feit",
+    "PQC is gewone software met nieuwe wiskunde. Ze draait op gewone computers en telefoons en is de hoofdverdediging."
+   ],
+   [
+    "Quantumcryptografie (QKD) is de hoofdverdediging tegen quantumcomputers.",
+    "mythe",
+    "QKD vraagt speciale glasvezel of satellieten en is nauwelijks breed inzetbaar. Veel overheden raden het voor algemeen gebruik af en kiezen PQC."
+   ],
+   [
+    "ML-KEM is bedoeld om een geheime sleutel af te spreken.",
+    "feit",
+    "ML-KEM (FIPS 203) vervangt de sleuteluitwisseling met RSA of elliptische curves. ML-DSA en SLH-DSA zijn handtekeningen."
+   ],
+   [
+    "Quantumbestendig betekent bewezen onkraakbaar.",
+    "mythe",
+    "Het betekent: na veel onderzoek is geen snelle aanval bekend, ook niet met quantum. SIKE werd in 2022 alsnog met een gewone laptop gekraakt."
+   ],
+   [
+    "Een hybride sleuteluitwisseling blijft veilig zolang één van de twee algoritmen standhoudt.",
+    "feit",
+    "Je gebruikt oud (bijv. X25519) en nieuw (ML-KEM) tegelijk: bretels én riem. Een aanvaller moet ze allebei breken."
+   ],
+   [
+    "AI heeft eind 2026 de nieuwe roosterstandaarden gekraakt.",
+    "mythe",
+    "Het ging om een theoretische quantumaanval die voor echte ML-KEM- en ML-DSA-sleutels volkomen onpraktisch is. De standaarden blijven staan."
+   ],
+   [
+    "Na de AI-vondst over roosters (nov 2026) is er niets veranderd aan het vertrouwen in de nieuwe standaarden.",
+    "half waar",
+    "Echte sleutels zijn niet in gevaar en de parameters hoeven niet te veranderen. Maar het vertrouwen op lange termijn is iets kleiner, en daarom zijn hybride en crypto-agility verstandig."
+   ],
+   [
+    "Als gewone gebruiker kun je niets doen tegen de quantumdreiging.",
+    "half waar",
+    "Je kunt updates installeren en een recente browser en app gebruiken. De rest ligt vooral bij aanbieders en beheerders."
+   ]
+  ],
+  "q6": [
+   [
+    "Een munt die twaalf jaar niet bewogen heeft, is verloren.",
+    "mythe",
+    "Hij kan ook slapend zijn: de eigenaar kan een langetermijnbelegger zijn. Van buiten zie je alleen dát hij niet beweegt, niet waarom."
+   ],
+   [
+    "Van buiten kun je niet zien of een munt verloren of slapend is.",
+    "feit",
+    "Je ziet alleen of een munt beweegt. Daarom zijn schattingen van het aantal verloren munten gissingen."
+   ],
+   [
+    "Er is een eerlijke manier om verloren munten te pakken waarbij niemand benadeeld wordt.",
+    "mythe",
+    "Elke optie is óf diefstal door een aanvaller, óf een regelwijziging door de gemeenschap, óf stilzitten zodat de aanvaller wint. Het is een echt dilemma."
+   ],
+   [
+    "Een veiling van verloren munten is een eerlijke oplossing.",
+    "mythe",
+    "Zonder sleutel kun je eigendom niet bewijzen, dus iedereen kan zich als eigenaar voordoen."
+   ],
+   [
+    "BIP-360 staat in de officiële lijst met bitcoin-voorstellen, maar is nog niet in gebruik.",
+    "feit",
+    "Het werd in februari 2026 opgenomen in de lijst. Dat is geen goedkeuring, en op 5 december 2026 was het niet geactiveerd."
+   ],
+   [
+    "Bevriezen van kwetsbare munten beschermt de eigenaren.",
+    "half waar",
+    "Bevriezen voorkomt dat een quantumdief de munten afroomt. Maar ook munten die niet op tijd verplaatst zijn zitten vast, en tegenstanders noemen het confiscatie."
+   ],
+   [
+    "Bitcoin daalde begin december 2026 hard door angst voor quantum.",
+    "half waar",
+    "Analisten noemden angst over de versleuteling als één oorzaak, maar gedwongen verkopen met geleend geld maakten de daling groter. De echte oorzaak is lastig vast te stellen."
+   ],
+   [
+    "Hetzelfde quantumnieuws kan goed zijn voor quantumaandelen en slecht voor bitcoin.",
+    "feit",
+    "‘Quantum komt dichterbij’ is goed voor wie quantum bouwt en slecht voor wat erdoor bedreigd wordt. Dat zag je in de eerste week van december 2026."
+   ]
+  ],
+  "q7": [
+   [
+    "AI helpt al echt bij het bouwen van quantumcomputers.",
+    "feit",
+    "Bij ‘AI voor quantum’ is echte voortgang, bijvoorbeeld met decoders voor foutcorrectie en het afstellen van chips."
+   ],
+   [
+    "Quantumcomputers maken het trainen van grote AI-modellen nu al sneller.",
+    "mythe",
+    "Data in een quantumcomputer laden is zelf een bottleneck, en er is geen bewezen voordeel voor typische AI. Taalmodellen draaien op GPU's."
+   ],
+   [
+    "AlphaQubit heeft het foutcorrectieprobleem opgelost.",
+    "mythe",
+    "AlphaQubit was nauwkeuriger dan de standaarddecoder op echte chipdata, maar snelheid en schaal bij grote machines zijn nog open. ‘Opgelost’ is promotioneel overdreven."
+   ],
+   [
+    "Een decoder moet in microseconden werken, anders stapelen fouten zich op.",
+    "feit",
+    "Fouten ontstaan voortdurend. Wie te lang wacht met herstellen, ziet de berekening mislopen."
+   ],
+   [
+    "OpenAI heeft in december 2026 bewezen dat P = BQP.",
+    "mythe",
+    "Dat was een gerucht van een omstreden online persoon, zonder artikel of bewijs. Onderzoekers van OpenAI ontkenden het dezelfde dag."
+   ],
+   [
+    "De dalende schattingen voor het kraken van RSA komen door AI.",
+    "half waar",
+    "AI helpt circuits te vereenvoudigen, maar hoeveel van de daling aan AI te danken is, is niet goed vast te stellen. De grootste verbeteringen kwamen van menselijke onderzoekers."
+   ],
+   [
+    "Quantumcomputers kunnen AI helpen.",
+    "half waar",
+    "Misschien: door moleculen te simuleren en daar data van te maken waar AI van leert, of met kleine hybride modellen. Dat is onderzoek, geen bewezen product."
+   ],
+   [
+    "Machine learning helpt bij het afstellen van quantumchips.",
+    "feit",
+    "Een chip met honderden qubits moet steeds worden afgesteld. Leren door proberen vindt de goede instellingen sneller."
+   ]
+  ],
+  "a1": [
+   [
+    "Een taalmodel zoekt het antwoord op in een grote database met feiten.",
+    "mythe",
+    "Een kaal taalmodel haalt niets op: het vult aan met wat het meest past. Opzoeken gebeurt alleen als de app een zoekfunctie heeft."
+   ],
+   [
+    "Een taalmodel voorspelt stuk voor stuk het volgende stukje tekst.",
+    "feit",
+    "Net als automatisch aanvullen op je telefoon, maar dan enorm veel groter. Elk gekozen stukje wordt vastgeplakt, dan volgt het volgende."
+   ],
+   [
+    "Een taalmodel leert tijdens jouw gesprek vanzelf bij.",
+    "mythe",
+    "Na het trainen staat het model vast. Wat het weet, is de stand tot zijn kennisgrens."
+   ],
+   [
+    "Een bronvermelding met titel, auteur en jaartal is betrouwbaar.",
+    "mythe",
+    "Bronvermeldingen kunnen verzonnen zijn: een klassieke plek voor hallucinaties. Zoek de bron zelf op."
+   ],
+   [
+    "Met een zoekfunctie hallucineert een taalmodel niet meer.",
+    "half waar",
+    "Met zoeken en bronnen gaat het minder vaak mis, maar het aantal hallucinaties is niet nul. Controleer belangrijke dingen."
+   ],
+   [
+    "Een taalmodel rekent met tokens: stukjes tekst van ongeveer een woord of kleiner.",
+    "feit",
+    "Daarom heeft een model soms moeite met letters tellen: het ziet stukjes, geen letters."
+   ],
+   [
+    "Een gesprek met een chatbot is een geheugen.",
+    "half waar",
+    "Bij elk antwoord leest het model de hele tekst tot nu toe opnieuw; dat is geen geheugen. Sommige apps voegen wel een apart geheugen toe."
+   ],
+   [
+    "Dezelfde vraag twee keer stellen kan twee verschillende antwoorden geven.",
+    "feit",
+    "Er zit een beetje toeval (de ‘temperatuur’) in het kiezen van het volgende stukje tekst."
+   ]
+  ],
+  "a2": [
+   [
+    "Gemini is van Google (Alphabet).",
+    "feit",
+    "Gemini is ingebouwd in Google-diensten en Android. Claude is van Anthropic, ChatGPT van OpenAI, Grok van xAI en Copilot van Microsoft."
+   ],
+   [
+    "Copilot gebruikt alleen modellen van OpenAI.",
+    "mythe",
+    "Copilot gebruikt modellen van meerdere aanbieders, onder meer van OpenAI en Anthropic. Dat verschilt per product."
+   ],
+   [
+    "Een model en een app zijn hetzelfde.",
+    "mythe",
+    "Het model is de motor, de app de auto eromheen: chatvenster, zoekknop, prijs, privacy-instellingen. Eén model kan in verschillende apps zitten."
+   ],
+   [
+    "ChatGPT heeft ongeveer 70% marktaandeel.",
+    "half waar",
+    "Eind 2025 was dat ongeveer zo, maar in oktober 2026 kwam één meting op ongeveer 56% websitebezoek. Het getal hangt sterk af van de meetmethode."
+   ],
+   [
+    "Een model dat een paar procent hoger scoort op een benchmark is beter voor jouw taak.",
+    "mythe",
+    "Een benchmark meet vaak één soort taak en volgende maand is het weer anders. Test zelf met je eigen taken."
+   ],
+   [
+    "Deze cursus is neutraal over de AI-spelers.",
+    "half waar",
+    "Er zijn bewust neutrale criteria gekozen, maar de cursus is gemaakt met Claude, dus er is een belang. Check claims ook buiten de cursus."
+   ],
+   [
+    "Microsoft investeert in zowel OpenAI als Anthropic.",
+    "feit",
+    "Microsoft gebruikt modellen van allebei in Copilot. Ook Amazon en Google investeren in Anthropic én hebben eigen modellen."
+   ],
+   [
+    "‘Open’ modellen kun je op je eigen computer of server draaien.",
+    "feit",
+    "Dan gaan je gegevens niet naar de aanbieder. Dat vraagt wel technische kennis en eigen rekenkracht."
+   ]
+  ],
+  "a3": [
+   [
+    "Phishing herken je aan de taalfouten.",
+    "mythe",
+    "AI maakt foutloze, persoonlijke berichten in elke taal. Let op het verzoek (haast, geld, inloggen), niet op de spelling."
+   ],
+   [
+    "Prompt injection is inmiddels opgelost.",
+    "mythe",
+    "Er is eind 2026 geen waterdichte oplossing. Verdedigingslagen verminderen het risico, maar halen het niet weg."
+   ],
+   [
+    "Als je de stem herkent, weet je zeker dat je familielid belt.",
+    "mythe",
+    "Stemmen kunnen worden nagemaakt (deepfake). Spreek een codewoord af en bel terug op een bekend nummer."
+   ],
+   [
+    "Safety en security zijn twee verschillende dingen.",
+    "feit",
+    "Safety: doet de AI zelf schade? Security: kan iemand de AI of jouw gegevens misbruiken?"
+   ],
+   [
+    "Een AI die ook mails mag versturen, is riskanter dan een AI die alleen tekst maakt.",
+    "feit",
+    "Hoe meer een AI mag, hoe groter de schade als hij misleid wordt of zich vergist."
+   ],
+   [
+    "Geef een AI alleen de rechten die nodig zijn voor de taak.",
+    "feit",
+    "Dat heet least privilege. Laat een mens bovendien goedkeuren vóór onomkeerbare acties."
+   ],
+   [
+    "Een AI-antwoord over je gezondheid kun je gebruiken.",
+    "half waar",
+    "Als eerste uitleg wel, maar nooit als enige bron. Laat het controleren door een arts of apotheker."
+   ],
+   [
+    "Twee AI's dezelfde vraag stellen is een goede controle.",
+    "half waar",
+    "Het is bruikbaar als extra check, maar twee AI's kunnen allebei fout zijn. Het vervangt geen echte bron of deskundige."
+   ]
+  ],
+  "a4": [
+   [
+    "Een zakelijke AI-omgeving is hetzelfde product als een privé-account.",
+    "mythe",
+    "Zakelijk zijn er een contract, een beheerder en meestal afspraken over gegevens. Privé gelden persoonlijke voorwaarden."
+   ],
+   [
+    "Onder de AVG is een verwerkersovereenkomst nodig als een organisatie persoonsgegevens door een ander laat verwerken.",
+    "feit",
+    "In die DPA staat onder meer wat de verwerker mag, welke beveiliging er is en wat er bij een datalek gebeurt."
+   ],
+   [
+    "Verwijderd is altijd meteen overal weg.",
+    "mythe",
+    "Bewaren voor jou (je geschiedenis) is iets anders dan bewaren door de aanbieder (logs, back-ups)."
+   ],
+   [
+    "Twee AI-aanbieders naast elkaar gebruiken is verboden.",
+    "mythe",
+    "Het is niet verboden, maar je moet weten en vastleggen welke gegevens waarheen gaan en of er met beide een afspraak is."
+   ],
+   [
+    "In een goed ingerichte zakelijke AI-omgeving ziet de AI niet méér dan jij.",
+    "feit",
+    "De AI erft jouw rechten. Een slordige rechtenstructuur wordt daardoor wel ineens zichtbaar."
+   ],
+   [
+    "Bij zakelijke AI-abonnementen wordt nooit op je gegevens getraind.",
+    "half waar",
+    "Bij zakelijke varianten staat training vaak standaard uit. Maar het verschilt per aanbieder en afspraak: check het bij je beheerder."
+   ],
+   [
+    "Een wachtwoord hoort niet in een codebestand als je een code-assistent gebruikt.",
+    "feit",
+    "De assistent leest en verwerkt het bestand, dus het geheim kan bij de aanbieder terechtkomen. Gebruik apart geheimenbeheer."
+   ],
+   [
+    "De Europese AI-verordening (AI Act) geldt sinds augustus 2026 helemaal.",
+    "half waar",
+    "Delen gelden al eerder (sinds 2025), maar de zwaarste regels voor hoog-risico-toepassingen zijn uitgesteld naar december 2027 en augustus 2028."
+   ]
+  ],
+  "a5": [
+   [
+    "Als drie AI's het eens zijn, klopt het.",
+    "mythe",
+    "Ze zijn op vergelijkbare tekst getraind en kunnen elkaar volgen. Meerderheid is geen waarheid: zoek het zelf op."
+   ],
+   [
+    "Een agent kan niet alleen praten, maar ook handelen.",
+    "feit",
+    "Een agent maakt een plan, gebruikt gereedschap (zoeken, bestanden, mail) en gaat door tot de taak af is."
+   ],
+   [
+    "Een agent in jouw ingelogde browser gebruikt jouw rechten, voor alles waar je bent ingelogd.",
+    "feit",
+    "Hij krijgt de hele sleutelbos, niet alleen de sleutel voor de taak. Gaat er iets mis, dan staat jouw naam onder de actie."
+   ],
+   [
+    "Een derde AI erbij maakt de opstelling altijd beter.",
+    "mythe",
+    "Een derde model betekent nog een aanbieder met je gegevens, meer kosten en minder overzicht. Hij moet zijn plek verdienen met een concrete taak."
+   ],
+   [
+    "Een criticus-AI vraag je het best: ‘Is dit goed?’",
+    "mythe",
+    "Op die vraag zegt een model vaak ja. Vraag ‘zoek fouten en citeer de zin waar het misgaat’."
+   ],
+   [
+    "In een pijplijn kunnen fouten zich opstapelen.",
+    "feit",
+    "Bij 95% kans op foutloos per stap gaat bij 5 stappen alles goed in maar ongeveer 77% van de gevallen. Zet daarom controlepunten tussendoor."
+   ],
+   [
+    "Een officiële koppeling (zoals MCP) is veiliger dan een AI die een browser bestuurt.",
+    "half waar",
+    "Meestal veiliger en stabieler, omdat je precies instelt wat mag. Maar ook zo'n koppeling kan tekst van buiten binnenhalen, dus prompt injection blijft een punt."
+   ],
+   [
+    "Een criticus van een andere aanbieder heeft geen last van dezelfde blinde vlekken.",
+    "half waar",
+    "Hij heeft er minder last van, maar modellen zijn op vergelijkbare tekst getraind en delen blinde vlekken. Jij beslist."
+   ]
+  ],
+  "a6": [
+   [
+    "Als een technologie echt nuttig is, kan er geen bubbel zijn.",
+    "mythe",
+    "Een bubbel gaat over de prijs, niet over de techniek. Het internet veranderde de wereld, en toch kelderden rond 2000 veel koersen."
+   ],
+   [
+    "Omzet is hetzelfde als winst.",
+    "mythe",
+    "Omzet is het geld dat binnenkomt; winst is wat overblijft na alle kosten."
+   ],
+   [
+    "Een run-rate is een gehaalde jaaromzet.",
+    "mythe",
+    "Een run-rate is de huidige periode omgerekend naar een jaar, bijvoorbeeld de maand maal twaalf. Groei of daling kan dat nog veranderen."
+   ],
+   [
+    "Rond 2000 veranderde het internet de wereld, en toch daalden veel beurskoersen 70 tot 80%.",
+    "feit",
+    "Dat laat zien dat ‘de techniek is echt’ en ‘de prijs is te hoog’ tegelijk waar kunnen zijn."
+   ],
+   [
+    "Kringfinanciering is niet per se fout of verboden.",
+    "feit",
+    "Leveranciers financieren wel vaker hun klanten. Het wordt een aandachtspunt als veel omzet afhangt van klanten die de leverancier zelf financiert."
+   ],
+   [
+    "Een hoge koerswinstverhouding betekent dat veel toekomstige groei al in de prijs zit.",
+    "feit",
+    "Dat is niet op zichzelf fout, maar tegenvallers worden dan hard afgestraft."
+   ],
+   [
+    "De AI-hype van nu is hetzelfde als de internetzeepbel rond 2000.",
+    "half waar",
+    "Er zijn overeenkomsten (veel investering in infrastructuur, het verhaal ‘dit verandert alles’) en verschillen (winstgevende kernbedrijven, snel verouderende chips). Allebei te simpel."
+   ],
+   [
+    "Dalende kosten per token zijn goed nieuws voor AI-bedrijven.",
+    "half waar",
+    "Goed voor gebruikers, maar niet automatisch voor de winst van aanbieders: als meerdere aanbieders hetzelfde kunnen, daalt de prijs."
+   ]
+  ]
+ },
+ "begr": {
+  "q1": [
+   [
+    "bit",
+    "Knopje dat op één moment aan (1) of uit (0) staat"
+   ],
+   [
+    "qubit",
+    "Quantumdeeltje of piepklein circuitje dat in superpositie van 0 en 1 kan zitten"
+   ],
+   [
+    "superpositie",
+    "Mengsel van twee mogelijkheden, met een kans op elk, tot je meet"
+   ],
+   [
+    "verstrengeling",
+    "Twee qubits die één geheel vormen: hun meetuitkomsten hangen samen"
+   ],
+   [
+    "interferentie",
+    "Routes die elkaar versterken of uitdoven, zoals golven in een bad"
+   ],
+   [
+    "decoherentie",
+    "Verlies van de quantumtoestand door warmte, trillingen of straling"
+   ],
+   [
+    "logische qubit",
+    "Eén betrouwbare rekeneenheid uit veel samenwerkende fysieke qubits met foutcorrectie"
+   ],
+   [
+    "drempel",
+    "Foutkans waaronder een grotere foutcorrectiecode juist minder fouten geeft"
+   ]
+  ],
+  "q2": [
+   [
+    "factoriseren",
+    "Een getal terugbrengen tot de priemgetallen die vermenigvuldigd dat getal geven"
+   ],
+   [
+    "algoritme van Shor",
+    "Quantumrecept uit 1994 dat via een herhalingspatroon grote getallen opbreekt"
+   ],
+   [
+    "algoritme van Grover",
+    "Quantumrecept uit 1996 dat ongeordend zoekt in ongeveer √N stappen"
+   ],
+   [
+    "periode",
+    "Herhalingspatroon in een reeks; daaruit volgen de priemfactoren"
+   ],
+   [
+    "kwadratische versnelling",
+    "Winst waarbij N stappen er ongeveer √N worden"
+   ],
+   [
+    "exponentiële versnelling",
+    "Winst die een vrijwel onmogelijke taak praktisch haalbaar maakt"
+   ],
+   [
+    "RSA",
+    "Veelgebruikte versleuteling die leunt op de moeilijkheid van factoriseren"
+   ],
+   [
+    "dequantisering",
+    "Een beloofd quantumvoordeel blijkt met slimme klassieke algoritmes ook te halen"
+   ]
+  ],
+  "q3": [
+   [
+    "supergeleidende qubits",
+    "Snelle chipcircuitjes, te maken in chipfabrieken, maar extreem koud te houden"
+   ],
+   [
+    "gevangen ionen",
+    "Geladen atomen in een vacuüm: zeer nauwkeurige poorten, maar trager"
+   ],
+   [
+    "neutrale atomen",
+    "Ongeladen deeltjes in laserpincetten: makkelijk duizenden tegelijk, maar langzaam"
+   ],
+   [
+    "fotonen",
+    "Lichtdeeltjes als qubit: minder kou nodig, maar veel verlies"
+   ],
+   [
+    "topologische qubits",
+    "Techniek met ingebouwde foutbescherming; het bewijs is nog omstreden"
+   ],
+   [
+    "roadmap",
+    "Plan van een bedrijf voor de komende jaren: een belofte"
+   ],
+   [
+    "demonstratie",
+    "Experiment dat laat zien dát iets kan, niet dat het nuttig is"
+   ],
+   [
+    "CRQC",
+    "Quantumcomputer die groot genoeg is om echte versleuteling te kraken"
+   ]
+  ],
+  "q4": [
+   [
+    "symmetrische versleuteling",
+    "Dezelfde sleutel sluit en opent; snel, voor de eigenlijke gegevens"
+   ],
+   [
+    "publieke-sleutelcryptografie",
+    "Openbare sleutel om dicht te doen, geheime sleutel om open te maken"
+   ],
+   [
+    "digitale handtekening",
+    "Bewijs dat een bericht of update echt van de afzender komt"
+   ],
+   [
+    "nu oogsten, later ontcijferen",
+    "Versleuteld verkeer nu bewaren om het te lezen zodra de machine bestaat"
+   ],
+   [
+    "Mosca-ongelijkheid",
+    "Bewaartijd plus overstaptijd groter dan tijd tot de machine: te laat"
+   ],
+   [
+    "crypto-inventaris (CBOM)",
+    "Overzicht van waar een organisatie publieke-sleutelcrypto gebruikt; stap 1"
+   ],
+   [
+    "HSM",
+    "Beveiligingsapparatuur bij banken die jaren meegaat en lastig te updaten is"
+   ],
+   [
+    "BIP-360",
+    "Voorstel voor een bitcoin-adrestype zonder de kwetsbare route via de publieke sleutel"
+   ]
+  ],
+  "q5": [
+   [
+    "post-quantum cryptografie (PQC)",
+    "Gewone software met nieuwe wiskunde die ook een quantumcomputer niet kraakt"
+   ],
+   [
+    "quantumcryptografie (QKD)",
+    "Sleutels uitwisselen met quantumdeeltjes via speciale glasvezel of satelliet"
+   ],
+   [
+    "ML-KEM",
+    "NIST-standaard uit 2024 om samen een geheime sleutel af te spreken"
+   ],
+   [
+    "ML-DSA",
+    "NIST-standaard uit 2024 voor digitale handtekeningen, gebaseerd op roosters"
+   ],
+   [
+    "SLH-DSA",
+    "Reservehandtekening op basis van hashes: groter en trager, maar andere wiskunde"
+   ],
+   [
+    "hybride aanpak",
+    "Oud en nieuw algoritme tegelijk gebruiken: bretels én riem"
+   ],
+   [
+    "crypto-agility",
+    "Systemen zo bouwen dat je algoritmen wisselt zonder alles te slopen"
+   ],
+   [
+    "SIKE",
+    "NIST-kandidaat die in 2022 alsnog met een gewone laptop werd gekraakt"
+   ]
+  ],
+  "q6": [
+   [
+    "verloren munten",
+    "Onbereikbaar geworden bezit, omdat de privésleutel weg is"
+   ],
+   [
+    "slapende munten",
+    "Al lang niet bewogen, maar de eigenaar kan er nog zijn"
+   ],
+   [
+    "code is law",
+    "Opvatting: wie de sleutel kan produceren, is de eigenaar"
+   ],
+   [
+    "confiscatie",
+    "Een gemeenschap beslist over andermans bezit en neemt het in feite af"
+   ],
+   [
+    "bevriezen",
+    "Oude handtekeningen ongeldig maken zodat niet-verplaatste munten vastzitten"
+   ],
+   [
+    "soft fork",
+    "Regelwijziging die oude software nog accepteert"
+   ],
+   [
+    "hard fork",
+    "Regelwijziging die het netwerk in tweeën splitst"
+   ],
+   [
+    "gerucht",
+    "Niet-bevestigde bewering die toch de koers kan bewegen"
+   ]
+  ],
+  "q7": [
+   [
+    "decoder",
+    "Programma dat uit controlemetingen afleidt welke fout waarschijnlijk is opgetreden"
+   ],
+   [
+    "syndroom",
+    "Controlemeting die zegt óf er iets mis is en ongeveer waar"
+   ],
+   [
+    "kalibreren",
+    "Steeds opnieuw afstellen van pulsen en frequenties van een quantumchip"
+   ],
+   [
+    "T-poort",
+    "Dure bewerking die circuitoptimalisatie zoveel mogelijk probeert te vermijden"
+   ],
+   [
+    "qRAM",
+    "Geheugen om data in een quantumcomputer te laden; zelf een bottleneck"
+   ],
+   [
+    "BQP",
+    "De problemen die een quantumcomputer efficiënt kan oplossen"
+   ],
+   [
+    "AI voor quantum",
+    "Kunstmatige intelligentie gebruiken om quantumcomputers te bouwen en te besturen"
+   ],
+   [
+    "quantum voor AI",
+    "Een quantumcomputer inzetten om kunstmatige intelligentie sneller of beter te maken"
+   ]
+  ],
+  "a1": [
+   [
+    "taalmodel (LLM)",
+    "Programma dat stuk voor stuk het volgende stukje tekst voorspelt"
+   ],
+   [
+    "token",
+    "Stukje tekst van ongeveer een woord of kleiner waar het model mee rekent"
+   ],
+   [
+    "contextvenster",
+    "Hoeveel tekst het model tegelijk ‘voor zich’ heeft"
+   ],
+   [
+    "parameters",
+    "De ‘knoppen’ in het model die bij het trainen worden bijgesteld"
+   ],
+   [
+    "kennisgrens",
+    "Datum waarop de trainingsdata ophield"
+   ],
+   [
+    "hallucinatie",
+    "Antwoord dat zeker klinkt, maar niet klopt"
+   ],
+   [
+    "temperatuur",
+    "Instelling voor hoeveel toeval er in het kiezen van tekst zit"
+   ],
+   [
+    "pre-training",
+    "Oefenen op enorme hoeveelheden tekst door weggelaten stukjes te raden"
+   ]
+  ],
+  "a2": [
+   [
+    "model",
+    "De ‘motor’ van een AI-product: het deel dat getraind wordt"
+   ],
+   [
+    "app",
+    "Het product rond de motor: chatvenster, zoekknop, prijs, privacy-instellingen"
+   ],
+   [
+    "leaderboard",
+    "Ranglijst van modellen die vaak maar één soort taak meet"
+   ],
+   [
+    "open weights",
+    "Modellen die je zelf op je eigen computer of server draait"
+   ],
+   [
+    "Copilot",
+    "Microsofts assistent in Windows, Word en Teams, met modellen van meerdere aanbieders"
+   ],
+   [
+    "Gemini",
+    "Googles assistent, ingebouwd in Gmail, Docs, Zoeken en Android"
+   ],
+   [
+    "xAI",
+    "Bedrijf achter Grok, nauw verbonden met het platform X"
+   ],
+   [
+    "blinde mini-test",
+    "Dezelfde echte taken aan elke assistent geven en beoordelen zonder te weten van wie"
+   ]
+  ],
+  "a3": [
+   [
+    "veiligheid (safety)",
+    "Vraag of de AI zelf schade doet, zoals een gevaarlijk advies"
+   ],
+   [
+    "beveiliging (security)",
+    "Vraag of iemand de AI of jouw gegevens kan misbruiken"
+   ],
+   [
+    "prompt injection",
+    "Verborgen instructie in gelezen tekst die de AI voor een opdracht aanziet"
+   ],
+   [
+    "deepfake",
+    "Nagemaakte stem of video, bijvoorbeeld van een familielid"
+   ],
+   [
+    "phishing",
+    "Nepbericht dat je met haast naar een link of inlogpagina lokt"
+   ],
+   [
+    "least privilege",
+    "Een AI zo weinig rechten geven als nodig voor de taak"
+   ],
+   [
+    "excessive agency",
+    "Schade doordat een AI veel ruimere toegang heeft dan nodig"
+   ],
+   [
+    "sycophancy",
+    "Ja-knikken: het model past zijn antwoord aan jouw vraag aan"
+   ]
+  ],
+  "a4": [
+   [
+    "verwerkersovereenkomst (DPA)",
+    "Afspraak met een aanbieder over hoe die persoonsgegevens behandelt"
+   ],
+   [
+    "verwerkingsverantwoordelijke",
+    "Organisatie die bepaalt waarvoor persoonsgegevens worden gebruikt"
+   ],
+   [
+    "verwerker",
+    "Bedrijf dat persoonsgegevens in opdracht van een ander behandelt"
+   ],
+   [
+    "sub-verwerker",
+    "Bedrijf dat de aanbieder zelf weer inschakelt, zoals een cloudbedrijf"
+   ],
+   [
+    "bewaartermijn",
+    "Hoe lang een gesprek of bestand blijft staan"
+   ],
+   [
+    "gegevenslocatie",
+    "Land of regio waar je informatie wordt verwerkt en opgeslagen"
+   ],
+   [
+    "betrokkene",
+    "Persoon over wie de persoonsgegevens gaan"
+   ],
+   [
+    "code-assistent",
+    "AI-hulp bij programmeren: code voorstellen, fouten zoeken, bestanden aanpassen"
+   ]
+  ],
+  "a5": [
+   [
+    "maker + criticus",
+    "Eén AI maakt iets, een andere zoekt er fouten in, jij beslist"
+   ],
+   [
+    "debat of raad",
+    "AI's beantwoorden los dezelfde vraag; daarna vergelijk je de verschillen"
+   ],
+   [
+    "pijplijn",
+    "Lopende band: elke AI doet één stap en geeft het door"
+   ],
+   [
+    "agent",
+    "AI die niet alleen praat, maar ook handelt met gereedschap"
+   ],
+   [
+    "gevaarlijke drie-eenheid",
+    "Privégegevens, onbetrouwbare tekst lezen en naar buiten kunnen communiceren, tegelijk"
+   ],
+   [
+    "autonomietrap",
+    "Treden van ‘jij doet alles’ tot ‘werkt zelfstandig in een proefomgeving’"
+   ],
+   [
+    "MCP",
+    "Standaard waarmee AI-tools rechtstreeks en instelbaar met andere software praten"
+   ],
+   [
+    "Rule of Two",
+    "Vuistregel: zonder meekijkende mens hoogstens twee van de drie gevaren"
+   ]
+  ],
+  "a6": [
+   [
+    "bubbel",
+    "De prijs loopt voor op wat de techniek aan geld kan opleveren"
+   ],
+   [
+    "waardering",
+    "Wat een bedrijf waard is, vergeleken met zijn omzet of winst"
+   ],
+   [
+    "kringfinanciering",
+    "Geld dat rondgaat tussen leverancier en klant, zodat omzet sterker lijkt"
+   ],
+   [
+    "run-rate",
+    "Huidige maand maal twaalf: geen gehaalde jaaromzet"
+   ],
+   [
+    "koerswinstverhouding (K/W)",
+    "Koers gedeeld door de winst per aandeel"
+   ],
+   [
+    "afschrijving",
+    "Hoe lang chips en datacenters meegaan en hun waarde verliezen"
+   ],
+   [
+    "omzet",
+    "Al het geld dat binnenkomt, nog vóór de kosten"
+   ],
+   [
+    "winst",
+    "Wat overblijft na het betalen van alle kosten"
+   ]
+  ]
+ }
+}

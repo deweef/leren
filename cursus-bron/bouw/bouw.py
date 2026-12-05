@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Bouwt quantum.html en ai.html (Leerhoek) uit de bronbestanden in cursus-bron/.
+
+Gebruik (vanuit de map leren):  python3 cursus-bron/bouw/bouw.py
+De bron (de .md-bestanden en spel.json) is leidend: pas daar de inhoud aan en bouw opnieuw.
+Het sjabloon (bouw/sjabloon.html) bevat de engine (afgeleid van maatschappijleer.html).
+"""
+import json, re, html, pathlib, sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]   # .../leren
+BRON = ROOT / 'cursus-bron'
+SJAB = (BRON / 'bouw' / 'sjabloon.html').read_text()
+_sp = BRON / 'spel.json'
+SPEL = json.loads(_sp.read_text()) if _sp.exists() else {'feit': {}, 'begr': {}}
+
+# ---------------------------------------------------------------- inline markdown
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+    t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', t)
+    t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    return t
+
+def blokken(lines):
+    """Een rij markdown-regels naar html: alinea's, lijstjes, tabellen, citaten."""
+    out, i = [], 0
+    lines = [l.rstrip() for l in lines]
+    while i < len(lines):
+        l = lines[i]
+        s = l.strip()
+        if not s:
+            i += 1; continue
+        if s.startswith('|'):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith('|'):
+                r = [c.strip() for c in lines[i].strip().strip('|').split('|')]
+                if not all(re.fullmatch(r':?-{2,}:?', c) for c in r if c):
+                    rows.append(r)
+                i += 1
+            h = '<table><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in rows[0]) + '</tr>'
+            h += ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows[1:]) + '</table>'
+            out.append(h); continue
+        if re.match(r'^[-*•] ', s):
+            items = []
+            while i < len(lines) and re.match(r'^\s*[-*•] ', lines[i]):
+                items.append(re.sub(r'^\s*[-*•] ', '', lines[i])); i += 1
+            out.append('<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in items) + '</ul>'); continue
+        if re.match(r'^\d+[.)] ', s):
+            items = []
+            while i < len(lines) and re.match(r'^\s*\d+[.)] ', lines[i]):
+                items.append(re.sub(r'^\s*\d+[.)] ', '', lines[i])); i += 1
+            out.append('<ol>' + ''.join(f'<li>{inline(x)}</li>' for x in items) + '</ol>'); continue
+        if s.startswith('>'):
+            q = []
+            while i < len(lines) and lines[i].strip().startswith('>'):
+                q.append(re.sub(r'^\s*>\s?', '', lines[i])); i += 1
+            out.append('<div class="beeld">' + blokken(q) + '</div>'); continue
+        out.append(f'<p>{inline(s)}</p>'); i += 1
+    return ''.join(out)
+
+# ---------------------------------------------------------------- kaartjes
+LAB = re.compile(r'^\*\*([^*]+?)[.:]?\*\*[.:]?\s*(.*)$')
+
+def snap_html(t):
+    t = t.strip()
+    vraag, antw = t, ''
+    if '→' in t:
+        vraag, antw = [x.strip() for x in t.split('→', 1)]
+    else:
+        m = re.match(r'^(.*?[?])\s*\((.+)\)\s*$', t)
+        if m:
+            vraag, antw = m.group(1), m.group(2)
+        else:
+            m = re.match(r'^(.*?[?])\s+(Antwoord:.*)$', t)
+            if m:
+                vraag, antw = m.group(1), m.group(2)
+    antw = re.sub(r'^(Antwoord|Bijvoorbeeld):\s*', '', antw)
+    h = f'<div class="snap"><div class="label">🤔 Snap je het zo?</div><p style="margin:4px 0 0">{inline(vraag)}</p>'
+    if antw:
+        h += f'<details><summary>Bekijk het antwoord</summary><p>{inline(antw)}</p></details>'
+    return h + '</div>'
+
+def kaartje(body):
+    """body = regels onder een ### Kaartje-kop."""
+    html_, buf, dieper, snaps = [], [], [], []
+    i = 0
+    def flush():
+        if buf:
+            html_.append(blokken(buf)); buf.clear()
+    while i < len(body):
+        l = body[i]; s = l.strip()
+        # Ga dieper als citaatblok:  > **Ga dieper:** ...
+        if re.match(r'^>\s*\*\*Ga dieper', s):
+            flush()
+            q = []
+            while i < len(body) and body[i].strip().startswith('>'):
+                q.append(re.sub(r'^\s*>\s?', '', body[i])); i += 1
+            q[0] = re.sub(r'^\*\*Ga dieper[.:]?\*\*[.:]?\s*', '', q[0])
+            dieper.append(blokken(q)); continue
+        m = LAB.match(s)
+        if m:
+            lab, rest = m.group(1).strip(), m.group(2)
+            low = lab.lower()
+            if low.startswith('snap je het zo'):
+                flush()
+                extra = [rest]
+                i += 1
+                while i < len(body) and body[i].strip() and not LAB.match(body[i].strip()) and not body[i].strip().startswith('>'):
+                    extra.append(body[i].strip()); i += 1
+                snaps.append(snap_html(' '.join(extra))); continue
+            if low.startswith('ga dieper'):
+                flush()
+                q = [rest]; i += 1
+                while i < len(body) and not LAB.match(body[i].strip()) and not body[i].strip().startswith('### '):
+                    q.append(body[i]); i += 1
+                dieper.append(blokken(q)); continue
+            if low == 'uitleg':
+                buf.append(rest); i += 1; continue
+            if low == 'beeld':
+                flush(); html_.append(f'<div class="beeld">🖼️ {inline(rest)}</div>'); i += 1; continue
+        buf.append(l); i += 1
+    flush()
+    h = ''.join(html_) + ''.join(snaps)
+    if dieper:
+        h += '<details class="dieper"><summary>🔍 Ga dieper</summary>' + ''.join(dieper) + '</details>'
+    return h
+
+# ---------------------------------------------------------------- vragen
+def vragen(lines, hid):
+    tekst = '\n'.join(lines)
+    delen = re.split(r'\n(?=\*\*(?:[MI]\d+|V\d+)\b)', '\n' + tekst)
+    out = []
+    for d in delen:
+        d = d.strip()
+        m = re.match(r'^\*\*(([MI])(\d+)|V(\d+))[^*]*\*\*\s*(.*)$', d, re.S)
+        if not m:
+            continue
+        code = m.group(1); rest = m.group(5)
+        kop = d.split('\n', 1)[0]
+        invul = code.startswith('I') or 'invul' in kop
+        L = rest.split('\n')
+        q = {'id': f'{hid}-{code}', 'invul': invul}
+        # quantum-stijl: V: / A: / Fout: / 💡 / U:
+        if re.search(r'(^|\s)V:', rest):
+            body = rest
+            mV = re.search(r'V:\s*(.*?)(?=\s+A:)', body, re.S)
+            mA = re.search(r'\sA:\s*(.*?)(?=\n|$)', body)
+            mF = re.search(r'Fout:\s*(.*?)(?=\n|$)', body)
+            mH = re.search(r'💡\s*(.*?)(?=\n|$)', body)
+            mU = re.search(r'\nU:\s*(.*)$', body, re.S)
+            q['v'] = mV.group(1).strip(); q['a'] = mA.group(1).strip()
+            q['f'] = [x.strip() for x in mF.group(1).split('|')] if mF else []
+            q['h'] = mH.group(1).strip() if mH else ''
+            q['u'] = mU.group(1).strip() if mU else ''
+        else:
+            vr = [L[0]]; opts = []; h = ''; u = ''; ant = ''
+            for l in L[1:]:
+                s = l.strip()
+                mo = re.match(r'^[-*] [A-H][.)]\s*(.*)$', s)
+                if mo:
+                    opts += [x.strip() for x in re.split(r'\s(?=[B-H][.)]\s)', mo.group(1))]
+                    opts = [re.sub(r'^[B-H][.)]\s*', '', x) for x in opts]; continue
+                if s.startswith('💡'):
+                    h = re.sub(r'^💡\s*(\*Hint:\*|Hint:)?\s*', '', s); continue
+                if re.match(r'^\*?Uitleg:?\*?', s):
+                    u = re.sub(r'^\*?Uitleg:?\*?:?\s*', '', s); continue
+                if re.match(r'^\*?Antwoord:?\*?', s):
+                    ant = re.sub(r'^\*?Antwoord:?\*?:?\s*', '', s); continue
+                if u:
+                    u += ' ' + s
+                elif s and not opts:
+                    vr.append(s)
+            q['v'] = ' '.join(vr).strip(); q['h'] = h; q['u'] = u
+            if opts:
+                goed = [o for o in opts if '✅' in o]
+                if not goed:
+                    sys.exit(f'geen ✅ in {q["id"]}')
+                q['a'] = goed[0].replace('✅', '').strip()
+                q['f'] = [o.strip() for o in opts if '✅' not in o]
+            else:
+                q['a'] = ant; q['f'] = []
+        out.append(q)
+    return out
+
+def accepteer(a):
+    """Uit een invul-antwoord de geaccepteerde varianten halen."""
+    a = a.strip()
+    ook = []
+    m = re.search(r'\((?:ook (?:goed|geaccepteerd)|of)[:]?\s*([^)]*)\)', a)
+    if m:
+        ook = [x.strip(' *.') for x in re.split(r',|\bof\b|/', m.group(1)) if x.strip(' *.')]
+        a = a[:m.start()]
+    a = re.sub(r'\(.*?\)', '', a)
+    hoofd = a.strip().strip('*').strip().rstrip('.').strip().strip('*').strip()
+    alts = [x.strip(' *') for x in re.split(r'\s+of\s+|/', hoofd) if x.strip(' *')]
+    acc = []
+    for x in [hoofd] + alts + ook:
+        x = x.strip().strip('"“”').strip()
+        if x and x not in acc:
+            acc.append(x)
+    return (alts[0] if alts else hoofd), acc
+
+# Extra goede invul-antwoorden die niet netjes uit de bron te halen zijn (id = hoofdstuk-vraagcode)
+EXTRA = {'a3-V7': ('safety, security', ['safety security', 'safety en security', 'safety/security']),
+         'a5-V5': ('66', ['65', '66', '65,6', '65,61'])}
+
+# ---------------------------------------------------------------- hoofdstuk lezen
+def hoofdstuk(pad, hid, ic):
+    L = pad.read_text().split('\n')
+    m = re.match(r'# BOUW: paginanaam = (\S+) \| titel = "(.*)"', L[0])
+    titel = m.group(2)
+    kort = L[1].lstrip('# ').strip()
+    secties, cur = {}, None
+    for l in L[2:]:
+        if l.startswith('## '):
+            cur = l[3:].strip(); secties[cur] = []
+        elif cur:
+            secties[cur].append(l)
+        else:
+            secties.setdefault('_intro', []).append(l)
+    def sec(start):
+        for k, v in secties.items():
+            if k.lower().startswith(start):
+                return v
+        return []
+    # leerdoelen -> eerste kaartje
+    doel = [l for l in sec('leerdoelen') if l.strip()]
+    intro = [l for l in secties.get('_intro', []) if l.strip()]
+    lp = [['Wat ga je leren?', (blokken(intro) if intro else '') + '<div class="doelen">' + blokken(doel) + '</div>'
+           '<p class="sub">Elk kaartje heeft een <b>🤔 Snap je het zo?</b>. Wil je meer weten, klap dan <b>🔍 Ga dieper</b> open. Dat is extra: zonder kun je alles ook.</p>', None]]
+    # kaartjes
+    lpl = sec('leerpad'); kaart, body = None, []
+    def klaar():
+        if kaart:
+            lp.append([kaart, kaartje(body), None])
+    for l in lpl:
+        if l.startswith('### '):
+            klaar()
+            kaart = re.sub(r'^### (Kaartje \d+\s*[—–-]\s*)?', '', l).strip(); body = []
+        else:
+            body.append(l)
+    klaar()
+    # vragen
+    qs = vragen(sec('oefenvragen'), hid)
+    mcq = []
+    for q in qs:
+        if q['invul']:
+            a, acc = accepteer(q['a'])
+            if q['id'] in EXTRA:
+                a, ex = EXTRA[q['id']]; acc = [a] + [x for x in ex if x != a]
+            mcq.append([inline(q['v']), inline(a), '', inline(q['u']), inline(q['h']), acc])
+        else:
+            if len(q['f']) < 2:
+                sys.exit(f'te weinig foute opties in {q["id"]}')
+            mcq.append([inline(q['v']), inline(q['a']), '|'.join(inline(x) for x in q['f']), inline(q['u']), inline(q['h'])])
+    # bergnaam uit de eindcheck (Naam: "..." of bergnaam: "...")
+    berg = ' '.join(sec('eindcheck'))
+    mb = re.search(r'(?:[Bb]ergnaam|[Nn]aam)[^"“]*["“]([^"”]+)["”]', berg)
+    kamp = mb.group(1) if mb else titel.split(':')[-1].strip()
+    # bronnen (en LACUNE-regels) -> voor 'alles nog eens lezen'
+    bron = sec('bronnen')
+    los = [l for l in L if l.startswith('> LACUNE')]
+    if not bron:  # AI-bestanden: *Bronnen / datering ...* staat onder de eindcheck
+        bron = [l for l in sec('eindcheck') if 'Bronnen' in l or 'bron' in l.lower()[:20]]
+    bron_html = blokken([l for l in bron if not l.startswith('> LACUNE')])
+    if los:
+        bron_html += ''.join(f'<p class="lacune">{inline(l[2:])}</p>' for l in los)
+    # LACUNE-regels uit de leerstof halen (staan al bij de bronnen)
+    for c in lp:
+        c[1] = re.sub(r'<div class="beeld"><p>LACUNE.*?</div>', '', c[1])
+    kale = titel.split(':', 1)[-1].strip() if ':' in titel else titel
+    kale = kale[0].upper() + kale[1:]
+    return {'id': hid, 't': f'{hid[1:]} · {kale}', 'kort': kort, 'ic': ic,
+            'lp': lp, 'bron': bron_html}, mcq, kamp
+
+# ---------------------------------------------------------------- pagina's
+DELEN = {
+    'quantum': dict(
+        titel='Quantum & AI · Deel A Quantum', key='quantum-ai-a-v1', map='quantum', pre='q',
+        ics=['🪙', '🧪', '🏁', '🔓', '🛡️', '⚖️', '🤝'],
+        sub='Wat is een quantumcomputer, wat kan hij (nog) niet, en wat betekent dat voor versleuteling, crypto en banken? '
+            'Voor iedereen zonder voorkennis: gewone taal, en “Ga dieper” als je meer wilt. Geen beleggingsadvies.',
+        intro='<b>Deel A: Quantum.</b> Van bits en qubits, via de twee recepten (Shor en Grover) en de race om de eerste bruikbare machine, '
+              'naar wat er openligt bij crypto en banken, hoe we ons verdedigen, de morele vragen rond verloren munten en de wisselwerking met AI. '
+              'Stand van zaken: begin december 2026.',
+        berg='De koude koelkast', bergic='🧊', top='een bruikbare quantumcomputer',
+        kleur=['#AED6F1', '#85C1E9', '#5DADE2', '#3498DB', '#2E86C1', '#2471A3', '#1B4F72']),
+    'ai': dict(
+        titel='Quantum & AI · Deel B AI', key='quantum-ai-b-v1', map='ai', pre='a',
+        ics=['🧠', '🏟️', '🔐', '🏢', '🤖', '🫧'],
+        sub='Hoe werkt een taalmodel, wie zijn de spelers, wat kan er misgaan en hoe laat je AI’s veilig samenwerken? '
+            'Plus: is het een bubbel? Voor iedereen zonder voorkennis, met “Ga dieper” als je meer wilt. Geen beleggingsadvies.',
+        intro='<b>Deel B: AI.</b> Wat een taalmodel is, de spelers eerlijk vergeleken (deze cursus is met Claude gemaakt: daar staat een eerlijk kaartje over), '
+              'veiligheid, jouw eigen werkomgeving en gegevens, meerdere AI’s laten samenwerken en de vraag of het een bubbel is. Stand van zaken: begin december 2026.',
+        berg='De servertoren', bergic='🗼', top='de wolk',
+        kleur=['#D2B4DE', '#BB8FCE', '#A569BD', '#8E44AD', '#7D3C98', '#6C3483']),
+}
+
+def bouw(naam):
+    c = DELEN[naam]
+    files = sorted((BRON / c['map']).glob('*.md'), key=lambda p: int(p.name.split('-')[0]))
+    H, MCQ, KC, FEIT, BEGR = [], {}, [], {}, []
+    for n, f in enumerate(files):
+        hid = f'{c["pre"]}{n + 1}'
+        h, mcq, kamp = hoofdstuk(f, hid, c['ics'][n])
+        H.append(h); MCQ[hid] = mcq
+        KC.append([hid, kamp, c['kleur'][n]])
+        FEIT[hid] = SPEL['feit'].get(hid, [])
+        BEGR += [[b[0], b[1], hid] for b in SPEL['begr'].get(hid, [])]
+    nh = len(H); per = 84 // nh; rest = 84 - per * nh
+    lpw = (per - 2) // 2
+    gewicht = [lpw, per - 2 - lpw, 2, 8 + rest // 2 + rest % 2, 8 + rest // 2]
+    assert nh * per + rest == 84 and sum(gewicht[:3]) * nh + gewicht[3] + gewicht[4] == 100, gewicht
+    D = dict(kcamps=KC, intro=c['intro'], gewicht=gewicht)
+    data = ('const D=' + json.dumps(D, ensure_ascii=False) + ';\n'
+            'const H=' + json.dumps(H, ensure_ascii=False) + ';\n'
+            'const MCQ=' + json.dumps(MCQ, ensure_ascii=False) + ';\n'
+            'const FEIT=' + json.dumps(FEIT, ensure_ascii=False) + ';\n'
+            'const BEGR=' + json.dumps(BEGR, ensure_ascii=False) + ';\n')
+    out = SJAB.replace('/*DATA*/', data.replace('</', '<\\/'))
+    for k, v in {'TITEL': c['titel'], 'SUB': c['sub'], 'KEY': c['key'], 'BERG': c['berg'], 'BERGIC': c['bergic'],
+                 'TOP': c['top'], 'STAND': 'Stand van zaken: begin december 2026. Bij elk hoofdstuk staan de bronnen onder “Alles nog eens lezen”.'}.items():
+        out = out.replace('{{' + k + '}}', v)
+    assert '{{' not in out
+    (ROOT / f'{naam}.html').write_text(out)
+    nq = sum(len(v) for v in MCQ.values())
+    print(f'{naam}.html: {nh} hoofdstukken, {sum(len(h["lp"]) for h in H)} kaartjes, {nq} vragen, gewicht {gewicht}')
+
+if __name__ == '__main__':
+    for n in (sys.argv[1:] or DELEN):
+        bouw(n)

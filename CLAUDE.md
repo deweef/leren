@@ -279,6 +279,17 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   `figBoom`, `figWegen`; spellen Hoeveel manieren? (`telVraag`: n^k, nPr, nCr, n!, keer/plus, routes, munt, complement) en Welke formule? (`welkeVraag`); berg =
   **Kraak het combinatieslot** (4 wielen). Boekfout: test 5b = 344 (niet 334). Kaartjes uit het boek nagetekend (na scherpe foto's van Marcel): `figRivier()` (P→Q over twee bruggen = 14), `figWandel(blauw)` (A-B 3, A-D 2, B-D 2, A-C 2, C-D 4; blauw gestippeld = pad langs het meer), `figBad(n, pt)` (schuin stratenplan badplaats, S onderaan; T = 3L+7R, U = 9L+1R, Y = 3L+2R) via de generieke `figGraaf(nodes, edges, o)`. H3: Conconitest nagemeten A(10, 120), B(15, 160) → H = 8v + 40; opgave 30: l: y = ⅓x + 1⅔, m: y = −0,15x + 47,5, n: y = 1,25x + 5. Na een meeleesronde op 4 havo-niveau (twee agents, nov): routes in een rooster altijd O = oost (rechts) en N = noord (omhoog); procentuele afwijking deelt altijd door de **werkelijke** waarde (zoals het kaartje ‘Procentuele afwijking’); H3 3.4 heeft het kaartje ‘Handige truc: invullen’ (y = 52 − x invullen, haakjes wegwerken), oplossingen met twee onbekenden gebruiken gelijkstellen of invullen, geen eliminatie; begrippen uit 4.2 (nCr) niet al in 4.1 gebruiken; deelteken in uitleg ‘:’. Proeftoets voegt generatorvragen toe via `window.TOETSGEN`. rekenmachine.js staat erin.
 
+- **Quantum & AI** (`quantum.html` = Deel A, 7 hoofdstukken q1-q7, `quantum-ai-a-v1`; `ai.html` = Deel B, 6 hoofdstukken a1-a6, `quantum-ai-b-v1`; dec 2026): zelfstudiecursus,
+  hoofdpubliek Marcel, Ben en Dana mogen meedoen. Staat op de startpagina in het nieuwe blok **Voor iedereen** (`<section data-who="iedereen">`, zichtbaar voor iedereen incl.
+  gasten, met kop). **Gebouwd, niet met de hand geschreven**: de inhoud staat in `cursus-bron/` (opdracht.md, quantum/*.md, ai/*.md, door onderzoeks-agenten geschreven en
+  door een review-agent gecontroleerd, stand eind 2026) plus `cursus-bron/spel.json` (Feit/mythe/half waar + begrippen). `python3 cursus-bron/bouw/bouw.py` maakt beide
+  pagina's uit `cursus-bron/bouw/sjabloon.html` (engine afgeleid van maatschappijleer.html, zonder podcast). **Wijzig de bron of het sjabloon en bouw opnieuw**, nooit de html.
+  Parser: kaartjes (`### Kaartje n — titel`; **Uitleg.**, **Beeld.** → `.beeld`, **Snap je het zo?** → `.snap` met uitklap-antwoord, **Ga dieper** of `> **Ga dieper:**` →
+  `details.dieper`), vragen in twee stijlen (quantum `**M1** V: … A: … Fout: a | b` / `**I1** (invul)`; AI `**V1 (meerkeuze)**` met `- A. … ✅`, `**V6 (invul)** … Antwoord: *x*
+  (ook geaccepteerd: y)`), `EXTRA` in bouw.py voor lastige invul-antwoorden. Typvragen (`v[5]` = goede antwoorden, `typOk`: hoofdletters/lidwoorden tellen niet, getallen
+  met kleine afronding, woorden uit de vraag mogen erbij: ‘least privilege’). Eerste kaartje = leerdoelen, bronnen + LACUNE-regels onder ‘Alles nog eens lezen’. Route per
+  hoofdstuk leerpad/oefenronde/kamp (5/5/2 resp. 6/6/2), Feit-spel 8, blitz 8. Bergen: De koude koelkast (A), De servertoren (B), kampnaam uit de eindcheck van de bron.
+
 ## Leerlogboek en scores (gedeeld met deweef/spelletjes)
 - `leerlog.js` staat in de `<head>` van elke vakpagina (vóór de andere scripts). Per bezoek stuurt het stil één
   regel (wie, vak, actieve minuten, wat erbij kwam, stand) met `sendBeacon` naar het Apps Script van het
