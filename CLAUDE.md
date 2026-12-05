@@ -108,8 +108,8 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   Bron: Focus on the Wider World havo 4, scans OneDrive `Leren/Engels` (SB-woordenlijsten blz 57 en 71, alleen Engels: NL is eigen vertaling). Alleen woorden uit
   die woordenlijsten (+ `tasty` uit Word Store 4B); **niets uit werkboek-glossaries, Speaking Bank of teksten** (Ben: "dit moesten we niet leren"). Grammatica volgt
   wat de school behandelt (SB Grammar Reference, werkbladen): geen articles bij maaltijden/sport/instrumenten, geen tags met nobody/everything, geen `when`/`which`
-  voor een hele zin. Woorden per stukje van ~20 (`PLAB`: § 4.1a …), `GITEMS` 120 zinnen met `mc` voor kies-vragen (q mag HTML bevatten), `GTOP` met `hint`
-  (💡-uitklapper onder elke grammaticavraag, weg na nakijken). **Proeftoets** `toets()` (25 grammatica + 6 woorden, cijfer in `S.toets`, routestap 9%). Brondata en
+  voor een hele zin. Woorden per stukje van ~20 (`PLAB`: § 4.1a …), `GITEMS` 141 zinnen (ook Verbeter-/Combineer-items) met `mc` voor kies-vragen (q mag HTML bevatten), `GTOP` met `hint`
+  (💡-uitklapper onder elke grammaticavraag, weg na nakijken). **Proeftoets** `toets()` (20 grammatica + 10 woorden, cijfer in `S.toets`, routestap 9%). Na een controle door een aparte agent (dec): elke werkwoordsvorm helemaal in het gat (niet 'It ___ rain. (rain)'), geen 'had better', items met maar één goed antwoord; woorden met dezelfde betekenis via `ALT` (broad/wide, crispy/crunchy). Brondata en
   bouwscript stonden in de scratchpad (`en45/build.py`): wijzig voortaan direct in de html.
 - **Natuurkunde H1** (`natuurkunde.html`, Dana, Newton 3 vwo deel A): zelfde opbouw als wiskunde (SECS 1.2-1.5, `GENS`, `MC` met
   theorie-sleutel als 6e veld voor `LEES`, `LP`, `ROUTE`). Toetsstof volgens Marcel: § 1.1 t/m 1.5 plus de **verdieping van 1.2, 1.4 en 1.5**
