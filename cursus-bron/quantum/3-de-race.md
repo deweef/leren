@@ -25,16 +25,16 @@ Na dit hoofdstuk kun je…
 **Ga dieper.** Qubits vergelijken: (a) fysieke foutkans per tweequbitpoort (ionen 99,9%+, supergeleiders ~99,5-99,9%); (b) kloktijd (supergeleiders ~µs per foutcorrectiecyclus, ionen/atomen ms); (c) connectiviteit (alle-met-alle vs. rooster). Een snelle, matig nauwkeurige machine en een trage, nauwkeurige kunnen even ver komen op andere manieren.
 
 ### Kaartje 2 — De grote spelers (met bronnen, stand dec 2026)
-**Google Quantum AI.** Supergeleidend. Willow (105 qubits) liet eind 2024 foutcorrectie "onder de drempel" zien (Nature). Oktober 2025: "Quantum Echoes" op Willow, een "verifieerbaar quantumvoordeel" volgens Google (claim, Nature okt 2025). Maart 2026: Google kondigde aan ook aan neutrale atomen te werken, naast supergeleidende qubits, en zette een migratietijdlijn voor eigen versleuteling op 2029 (Google-blog, 25 maart 2026). Een opvolger van Willow zag ik in december 2026 niet bevestigd.
-**IBM.** Supergeleidend, en transparant over zijn roadmap: Nighthawk en Loon (2025), Kookaburra (2026, eerste module met qLDPC-geheugen en logische verwerking), en **Starling** (2029, doel: 200 logische qubits, 100 miljoen poorten), daarna Blue Jay (2033+). Juli 2026: experiment met 70 logische qubits, door IBM "quantumvoordeel op een logisch circuit" genoemd (IBM Newsroom, 30 juli 2026).
-**Quantinuum.** Gevangen ionen (Honeywell-afsplitsing). Helios (98 qubits, nov 2025), 48 foutgecorrigeerde logische qubits gemeld; doel Apollo (2029, volledig fouttolerant). Maart 2026: experimenten met tientallen beschermde logische qubits (meldingen in vakmedia). Waardering ~10 miljard dollar bij een financieringsronde in 2025 (media).
+**Google Quantum AI.** Supergeleidend. Willow (105 qubits) liet eind 2024 foutcorrectie "onder de drempel" zien (Nature). Oktober 2025: "Quantum Echoes" op Willow, een "verifieerbaar quantumvoordeel" volgens Google (claim, Nature okt 2025). Maart 2026: Google kondigde aan ook aan neutrale atomen te werken, naast supergeleidende qubits, en zette een migratietijdlijn voor eigen versleuteling op 2029 (Google-blog, 25 maart 2026). Oktober 2026: "magic state cultivation" op Willow (Science, 15 okt 2026): een lastig soort quantumbewerking werd ongeveer 40 keer minder foutgevoelig, nog wel op kleine schaal. Een opvolger van Willow was op 5 dec 2026 niet aangekondigd (niets gevonden bij zoeken).
+**IBM.** Supergeleidend, en transparant over zijn roadmap: Nighthawk en Loon (2025), Kookaburra (2026, eerste module met qLDPC-geheugen en logische verwerking), en **Starling** (2029, doel: 200 logische qubits, 100 miljoen poorten), daarna Blue Jay (2033+). Juli 2026: experiment met 70 logische qubits, door IBM "quantumvoordeel op een logisch circuit" genoemd (IBM Newsroom, 30 juli 2026). November 2026 (ontwikkelaarsconferentie QDC): nieuwe Nighthawk-processorplannen (vakmedia). Of Kookaburra in 2026 echt is gedemonstreerd, kon ik op 5 dec 2026 niet bevestigen: op de roadmap staat het voor 2026.
+**Quantinuum.** Gevangen ionen (Honeywell-afsplitsing). Helios (98 qubits, nov 2025), 48 foutgecorrigeerde logische qubits gemeld; doel Apollo (2029, volledig fouttolerant). Oktober 2026: 99,9995% logische betrouwbaarheid gemeld op Helios, tien keer beter dan hun vorige record (bedrijfsclaim; HPCwire, 19 okt 2026). Quantinuum zegt er zelf bij dat dit niet vanzelf opschaalt. Waardering ~10 miljard dollar bij een financieringsronde in 2025 (media).
 **IonQ.** Gevangen ionen; nam Oxford Ionics over (aankondiging juni 2025, afgerond sept 2025, ~1,075 miljard dollar). Roadmap: 256 fysieke qubits met 99,99% nauwkeurigheid in 2026; >10 000 in 2027; ~2 miljoen fysieke / ~80 000 logische in 2030 (eigen roadmap). Let op: dit is het meest ambitieuze plan van de markt; commentatoren noemen het sprongetje 256 → 10 000 in één jaar zeer ambitieus. IonQ is beursgenoteerd en gevoelig voor nieuws (hoofdstuk 6).
-**QuEra, Atom Computing, Pasqal** (neutrale atomen): begin 2026 meldingen van ~100 logische qubits (QuEra) en continue foutcorrectie (Atom Computing, met Microsoft). Moeilijk onafhankelijk te toetsen.
+**QuEra, Atom Computing, Pasqal** (neutrale atomen): veel experimenten met logische qubits en continu bijladen van atomen (o.a. QuEra met Harvard, Atom Computing met Microsoft). Atom Computing kwam in oktober 2026 in de laatste fase van DARPA's programma (zie Ga dieper). Precieze aantallen logische qubits verschillen per bericht en zijn moeilijk onafhankelijk te toetsen.
 **PsiQuantum.** Fotonen; bouwt grote faciliteiten voor een miljoen-qubit-machine (doel eerste half decennium). Nog geen openbaar bewezen logische qubits.
 **Microsoft.** Topologisch; "Majorana 1" (feb 2025) is omstreden: veel natuurkundigen vinden het bewijs onvoldoende. Werkt ook samen met Atom Computing en Quantinuum.
-**China.** Supergeleidend: USTC's Zuchongzhi 3.0 (105 qubits, 2025) en daarvan afgeleid commercieel Tianyan-287; China Telecom meldde Tianyan-504 (504 qubits, 2024, onafhankelijk niet geverifieerd); Origin Quantum lanceerde Origin Wukong-180 (180 qubits, mei 2026, Chinese staatsmedia). Het 15e vijfjarenplan (2026-2030) noemt quantum bovenaan de "toekomstindustrieën". Let op: bronnen zijn vooral staatsmedia en bedrijfsberichten; het kwalitatieve niveau is lastig onafhankelijk te toetsen. Het aantal qubits zegt weinig over kwaliteit.
+**China.** Supergeleidend: USTC's Zuchongzhi 3.0 (105 qubits, 2025) en het daarop lijkende cloudsysteem Tianyan-287 van China Telecom (let op: ondanks de naam 105 qubits); China Telecom meldde eerder Tianyan-504 (504 qubits, 2024, onafhankelijk niet geverifieerd); Origin Quantum lanceerde Origin Wukong-180 (180 qubits op één chip, mei 2026; het bedrijf meldt 99,9% nauwkeurigheid per tweequbitpoort, niet onafhankelijk getoetst; People's Daily, The Quantum Insider, mei 2026). Het 15e vijfjarenplan (2026-2030) noemt quantum bovenaan de "toekomstindustrieën". Let op: bronnen zijn vooral staatsmedia en bedrijfsberichten; het kwalitatieve niveau is lastig onafhankelijk te toetsen. Het aantal qubits zegt weinig over kwaliteit.
 **Snap je het zo?** Welke twee bedrijven werken met gevangen ionen? → IonQ en Quantinuum.
-**Ga dieper.** Overheidsgeld speelt een grote rol: de VS (DARPA's Quantum Benchmarking Initiative selecteert bedrijven die laten zien dat een nuttige machine rond 2033 haalbaar is), de EU, het VK, Japan, China. Een bedrijf in zo'n programma is een signaal, maar geen garantie.
+**Ga dieper.** Overheidsgeld speelt een grote rol: de VS, de EU, het VK, Japan, China. Een voorbeeld is DARPA's Quantum Benchmarking Initiative (QBI), dat toetst of een bedrijf rond 2033 een nuttige machine kan bouwen. Stand okt 2026 (DARPA): in de laatste fase (Stage C) zitten Microsoft, PsiQuantum, Atom Computing, Diraq, IBM en IonQ; o.a. Quantinuum, QuEra en Xanadu zaten in Stage B. Een bedrijf in zo'n programma is een signaal, geen garantie.
 
 ### Kaartje 3 — Roadmap, demo, product: drie verschillende dingen
 **Uitleg.** Drie lagen:
@@ -47,9 +47,9 @@ Na dit hoofdstuk kun je…
 
 ### Kaartje 4 — Tijdlijnen: wat zeggen experts?
 **Uitleg.** Hoe lang tot een quantumcomputer die RSA-2048 (of een elliptische curve) kan kraken ("CRQC", cryptographically relevant quantum computer)? Er is geen consensus.
-- **Overheden en standaarden** plannen vanaf 2030 (VS: federale systemen in 2030-2031 over naar quantumbestendige crypto, standaarden tot 2035; NIST IR 8547, definitief oktober 2026 volgens vakmedia). Dat is *voorzichtigheid*, geen voorspelling.
+- **Overheden en standaarden** plannen vanaf 2030. NIST IR 8547 (definitief 27 oktober 2026, NIST): quantum-kwetsbare algoritmen "verouderd" na 2030 en niet meer toegestaan na 2035; de belangrijkste Amerikaanse federale systemen moeten eind 2030 (sleutels afspreken) en eind 2031 (handtekeningen) over zijn (volgens vaksites die de tekst samenvatten). Dat is *voorzichtigheid*, geen voorspelling.
 - **Google** zet de eigen migratie op 2029 en noemt dit nadrukkelijk geen voorspelling van de CRQC-datum.
-- **Expertenpeilingen** (bijv. het jaarlijkse rapport van het Global Risk Institute) geven een brede spreiding: een deel van de experts geeft binnen 10 jaar een niet-verwaarloosbare kans (ruwweg een kwart tot de helft, afhankelijk van de editie en definitie), veel anderen zeggen 15 jaar of langer. Controleer de nieuwste editie.
+- **Expertenpeilingen.** Het jaarlijkse Quantum Threat Timeline Report (Global Risk Institute en evolutionQ) vraagt een paar dozijn experts (2025-editie: 26) naar de kans op zo'n machine. In de 2025-editie ligt de gemiddelde kans binnen 10 jaar ergens tussen ongeveer 28% en 49%, afhankelijk van hoe je de antwoorden telt; medeauteur Michele Mosca noemde ongeveer een derde kans vóór 2035. Dat is het hoogste getal tot nu toe, maar het blijft een peiling van meningen, geen meting. Een editie van 2026 vond ik op 5 dec 2026 niet.
 - **Scepsis.** Sommige onderzoekers wijzen erop dat ruis, schaal en bouwtijd groter blijven dan roadmaps zeggen.
 **Eerlijke samenvatting.** Dat het in 2030 al kan, is een staartrisico dat serieus genomen wordt (omdat de gevolgen groot zijn). Dat het nog 15-20 jaar duurt, is ook volkomen mogelijk. **Niemand weet het.** Wie een exacte jaartalvoorspelling geeft, verkoopt iets.
 **Snap je het zo?** Waarom beginnen overheden al in 2030, ook al weten we niet wanneer de machine er is? → Vervangen duurt jaren en een te late start is erger dan een te vroege.
@@ -66,7 +66,7 @@ Na dit hoofdstuk kun je…
 A: Supergeleidende circuits.
 Fout: Gevangen ionen | Fotonen | Topologische qubits.
 💡 Denk aan de extreem koude koelkast.
-U: Willow is supergeleidend. Gevangen ionen is IonQ/Quantinuum; fotonen is PsiQuantum/Xanadu; topologisch is Microsoft.
+U: Willow is supergeleidend. Gevangen ionen is IonQ/Quantinuum; fotonen is PsiQuantum/Xanadu; topologisch is Microsoft. Sinds maart 2026 werkt Google óók aan neutrale atomen, maar Willow zelf is supergeleidend.
 
 **M2** V: Welke twee bedrijven gebruiken gevangen ionen?
 A: IonQ en Quantinuum.
@@ -78,13 +78,13 @@ U: Google en IBM zijn supergeleidend; PsiQuantum fotonen; Microsoft topologisch;
 A: Zeer nauwkeurige poorten en alle qubits kunnen met elkaar praten.
 Fout: Veel sneller | Werken bij kamertemperatuur zonder vacuüm | Makkelijk te maken in een chipfabriek.
 💡 Wat is een zwakte van ionen: tempo of nauwkeurigheid?
-U: Ionen zijn nauwkeurig maar trager. Supergeleiders zijn sneller en passen in chipfabrieken.
+U: Ionen zijn nauwkeurig maar trager, dus "veel sneller" is fout. Ze hangen in een vacuüm (en de apparatuur eromheen wordt gekoeld), dus "kamertemperatuur zonder vacuüm" klopt niet. "Makkelijk in een chipfabriek" is juist een sterkte van supergeleiders.
 
 **M4** V: IonQ publiceert een plan voor 2 miljoen fysieke qubits in 2030. Wat is dit?
 A: Een roadmap: een plan van het bedrijf, geen bewezen prestatie.
 Fout: Een gemeten feit | Een onafhankelijk gecontroleerde meting | Een wettelijke verplichting.
 💡 Wie schrijft zo'n plan en wie checkt het?
-U: Roadmaps zijn beloftes. Bedrijven schuiven soms; beleggers lezen ze als marketing en als informatie.
+U: Roadmaps zijn beloftes. Niemand heeft het nog gemeten of gecontroleerd, en er is geen wet die het verplicht. Bedrijven schuiven soms met data.
 
 **M5** V: Welke vraag helpt het meest bij "1000 qubits!"-nieuws?
 A: Hoe nauwkeurig zijn ze, en zijn ze fysiek of logisch?
@@ -96,7 +96,7 @@ U: Zonder kwaliteit is het aantal betekenisloos.
 A: Een gekozen taak (vaak kunstmatig) waarvoor de quantumcomputer sneller is dan de bekende klassieke methoden, zonder direct praktisch nut.
 Fout: Een quantumcomputer die iedereen thuis gebruikt | Bewezen kraken van RSA | Een taak die elke computer sneller doet.
 💡 Wat kiest een bedrijf als taak om te winnen?
-U: De taak is zorgvuldig gekozen en vaak kunstmatig; klassieke teams kunnen het later evenaren.
+U: De taak is zorgvuldig gekozen en vaak kunstmatig; klassieke teams kunnen het later evenaren. Thuisgebruik bestaat niet, RSA is niet gekraakt, en "elke computer doet het sneller" is het omgekeerde van voordeel. IBM (juli 2026) probeerde een controleerbaarder soort taak te kiezen, maar ook daar is het oordeel aan anderen.
 
 **M7** V: "In 2030 breekt een quantumcomputer RSA-2048." Wat voor uitspraak is dit?
 A: Een voorspelling/schatting zonder consensus, geen feit.
@@ -111,8 +111,8 @@ Fout: Omdat de machine al staat | Omdat het wetenschappelijk bewezen is dat het 
 U: Het is voorzorg, niet voorspelling.
 
 **I1** (invul, woord) V: Welk soort qubit gebruikt Microsoft in "Majorana 1"? A: topologisch.
-💡 Het woord begint met "topo".
-U: Topologisch (omstreden bewijs).
+💡 Kijk naar kaartje 1: welke van de vijf technieken hoort bij Microsoft?
+U: Topologisch (omstreden bewijs). Microsoft werkt daarnaast samen met bedrijven die andere technieken gebruiken (Atom Computing, Quantinuum).
 
 **I2** (invul, getal) V: IBM wil in 2029 met Starling ongeveer hoeveel logische qubits bereiken (eigen roadmap)? A: 200.
 💡 Het is een rond getal onder 500.
@@ -127,13 +127,14 @@ U: 200 logische qubits (IBM-roadmap, 2025). Roadmap, geen feit.
 Kamp 1 (technieken): M1, M2, M3, I1. Kamp 2 (spelers): I2, M4. Kamp 3 (nieuws lezen): M5, M6. Kamp 4 (tijdlijnen): M7, M8. Naam: "De startlijn".
 
 ## Bronnen en dateringen (stand 5 dec 2026)
-- Google Quantum AI: Willow (Nature, dec 2024); Quantum Echoes (okt 2025); neutrale atomen en PQC-2029 (Google-blog, 25 maart 2026). Geen bevestigde Willow-opvolger gezien (dec 2026).
+- Google Quantum AI: Willow (Nature, dec 2024); Quantum Echoes (Nature, okt 2025); neutrale atomen (Google-blog, 24 maart 2026) en PQC-2029 (Google-blog, 25 maart 2026); magic state cultivation (Science, 15 okt 2026). Geen Willow-opvolger gevonden (5 dec 2026).
 - IBM: roadmap (Starling 2029, juni 2025); persbericht 30 juli 2026 (70 logische qubits met Univ. of Chicago).
-- Quantinuum: Helios (nov 2025, arXiv 2511.05465); maart 2026 meldingen.
+- Quantinuum: Helios (nov 2025, arXiv 2511.05465); 99,9995% logische betrouwbaarheid (HPCwire / The Quantum Insider, 19 okt 2026).
+- DARPA QBI: persbericht 7 okt 2026 (vier teams naar Stage C; met Microsoft en PsiQuantum zes); Stage B-selectie nov 2025.
 - IonQ: Oxford Ionics-overname (juni/sept 2025), eigen roadmap; kritiek op de snelheid in commentaren.
 - China: staatsmedia en vakmedia (People's Daily, Quantum Insider, mei 2026 Wukong-180); onafhankelijke verificatie ontbreekt grotendeels.
-- NIST IR 8547 (finaal okt 2026 volgens vakmedia): controleer bij NIST. Global Risk Institute "Quantum Threat Timeline Report": raadpleeg de laatste editie voor de percentages.
+- NIST IR 8547, definitief 27 okt 2026 (csrc.nist.gov/pubs/ir/8547/final). Global Risk Institute / evolutionQ, Quantum Threat Timeline Report 2025 (26 experts); percentages via postquantum.com en TelecomTV (Mosca).
 - Onzekerheid: alle roadmaps zijn plannen; qubit-aantallen en benchmarks verschillen per bedrijf en zijn lastig te vergelijken.
 
-> LACUNE: laatste editie Global Risk Institute Quantum Threat Timeline (percentages), Google Willow-opvolger, en onafhankelijke verificatie van Chinese claims (Tianyan-504, Wukong-180) opzoeken.
-> LACUNE: DARPA QBI-stand en IBM Kookaburra-status (2026) bevestigen.
+> LACUNE (review 5 dec 2026): onafhankelijke verificatie van Chinese claims (Tianyan-504, Wukong-180) ontbreekt nog; alleen bedrijfs- en staatsmedia gevonden. GRI-rapport 2026 nog niet gevonden (2025-editie verwerkt).
+> LACUNE (review 5 dec 2026): IBM Kookaburra-demonstratie in 2026 niet te bevestigen (alleen roadmap gevonden); later bij IBM nagaan. DARPA QBI en Willow-opvolger zijn verwerkt.
