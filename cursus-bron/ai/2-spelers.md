@@ -24,15 +24,17 @@ Dus: "welke AI is het beste?" is eigenlijk drie vragen: welk model, welke app, e
 ### Kaartje 2 — De vijf op een rij (stand eind 2026, grof)
 | Speler | Eigenaar / maker | Soort product | Waar bekend om |
 |---|---|---|---|
-| **Claude** | Anthropic (onafhankelijk bedrijf, grote investeerders waaronder Amazon en Google) | Chat-app, zakelijke omgeving, code-assistent (Claude Code), API | Schrijven, lange documenten, programmeren en "agent"-werk; nadruk op veiligheid in het ontwerp |
+| **Claude** | Anthropic (zelfstandig bedrijf; grote investeerders o.a. Amazon en Google, sinds nov 2025 ook Microsoft en Nvidia) | Chat-app, zakelijke omgeving, code-assistent (Claude Code), API | Schrijven, lange documenten, programmeren en "agent"-werk; nadruk op veiligheid in het ontwerp |
 | **ChatGPT** | OpenAI (grote partner/investeerder: Microsoft) | Chat-app, zakelijke varianten, API, ook beeld/spraak/video | Meest gebruikte chatbot voor consumenten; breed aanbod functies |
 | **Gemini** | Google (Alphabet) | Chat-app, ingebouwd in Google-diensten, Android, API | Sterke integratie met Google-spullen (Docs, Gmail, Zoeken), lange context, beeld en video |
 | **Grok** | xAI (Elon Musk), nauw verbonden met het platform X | Chat-app, ingebouwd in X | Directe toegang tot gesprekken op X; eigen toon; aanbieder was meerdere keren onderwerp van discussie over gedrag en inhoud (zie ook hoofdstuk 3) |
 | **Copilot** | Microsoft | Assistent ingebouwd in Windows, Edge, Microsoft 365 (Word, Outlook, Teams), en GitHub Copilot voor code | Werkt "binnen" kantoorsoftware en gebruikt modellen van meerdere aanbieders (o.a. OpenAI en ook Anthropic-modellen); stand per product verschilt |
 
-Marktaandeel (webbezoek, schatting van een analysebureau voor september 2026, via een zoekresultaat, niet onafhankelijk geverifieerd): ChatGPT ruim de helft, Gemini rond een kwart, Claude enkele procenten, Grok een paar procent. Enkele procenten klinkt klein, maar zegt weinig over zakelijk gebruik of over programmeren, waar de verhoudingen anders liggen. **Feit:** aandeel bezoek meten is lastig. **Mening:** wat "beter" is.
+Marktaandeel (bezoek aan de websites, meting van Similarweb over oktober 2026, gepubliceerd 10 nov 2026): ChatGPT ongeveer 56%, Gemini ongeveer 24%, Claude ongeveer 11-12%, Grok ongeveer 2%. Een jaar eerder (eind 2025) had ChatGPT nog rond de 70% of meer en Claude een paar procent: de verhoudingen verschuiven dus snel. Let op: dit telt alleen **websitebezoek**, niet de apps, niet Copilot in Word of Windows en niet zakelijk gebruik via de API; andere meetbureaus komen op andere getallen (StatCounter mat in dezelfde periode tussen ruim 50% en 80% voor ChatGPT, afhankelijk van wat je telt). **Feit:** aandeel meten is lastig en hangt af van de meetmethode. **Mening:** wat "beter" is.
 
-> **Ga dieper:** de aanbieders verschillen ook in **eigendomsstructuur en financiering**. Dat doet ertoe als je je afvraagt wie jouw gegevens verwerkt en onder welke regels (hoofdstuk 4) en of een bedrijf financieel gezond is (hoofdstuk 6). Anthropic en OpenAI zijn zelfstandige AI-bedrijven met grote investeerders; Google en Microsoft zijn techreuzen die AI als onderdeel van een bredere dienst aanbieden; xAI hoort bij de wereld rond X.
+> **Ga dieper:** de aanbieders verschillen ook in **eigendomsstructuur en financiering**. Dat doet ertoe als je je afvraagt wie jouw gegevens verwerkt en onder welke regels (hoofdstuk 4) en of een bedrijf financieel gezond is (hoofdstuk 6). Anthropic en OpenAI zijn zelfstandige AI-bedrijven met grote investeerders; Google en Microsoft zijn techreuzen die AI als onderdeel van een bredere dienst aanbieden; xAI hoort bij de wereld rond X. Let op de verwevenheid: Microsoft investeert in zowel OpenAI als Anthropic en gebruikt modellen van allebei in Copilot; Amazon en Google investeren in Anthropic én hebben eigen modellen.
+>
+> **Ook nog:** naast deze vijf zijn er andere spelers die je in het nieuws tegenkomt: **Meta** (Llama-modellen en Meta AI in WhatsApp/Instagram), **Mistral** (Frans, een van de bekendste Europese aanbieders; relevant als je gegevens liefst in Europa houdt), **DeepSeek** en **Qwen** (Chinees; deels "open" modellen die je zelf kunt draaien, maar de app van de aanbieder valt onder Chinese regels) en **Perplexity** (zoekmachine met AI). "Open" modellen (*open weights*) kun je op je eigen computer of server draaien, zodat je gegevens niet naar de aanbieder gaan; dat vraagt wel technische kennis en eigen rekenkracht.
 
 ### Kaartje 3 — Sterktes: wat zeggen ze, en wat kun je zelf testen
 - **Claude:** wordt veel genoemd voor schrijven in een natuurlijke toon, lange documenten, en vooral voor **programmeren en taken uitvoeren** (code-assistent, "agent"-werk). Zwakte volgens veel gebruikers: soms minder "extra's" (beeld- of videogeneratie) dan concurrenten; sneller bij gebruiksgrenzen voor betaalde plannen (limieten veranderen vaak).
@@ -107,7 +109,7 @@ Alle bronnen hebben een belang: de aanbieders (marketing), journalisten (kliks),
 
 **V7 (invul)** De "motor" in een AI-product noemen we het ______ (één woord).
 Antwoord: *model*.
-💡 *Hint:* het woord staat in de titel van hoofdstuk 1 ("taal…").
+💡 *Hint:* het is het deel dat getraind wordt; de app is alleen de verpakking eromheen.
 *Uitleg:* model; het product eromheen is de app of het "product".
 
 **V8 (invul)** Welk bedrijf maakt Grok? (naam van het bedrijf, vier letters) ______
@@ -127,4 +129,4 @@ Alle doelen één keer:
 - Doel 4: V6 + V3
 - Doel 5: V5 + *Waarom heeft ook een journalist een belang?* (kliks/advertenties/abonnees)
 
-*Bronnen / datering:* gegevens over modelnamen en marktaandeel kwamen uit meerdere, onderling niet overeenstemmende secundaire bronnen (blogs en vergelijkingssites, sept-okt 2026); controleer actuele modelnamen en prijzen op de officiële sites van Anthropic, OpenAI, Google, xAI en Microsoft. Bouwer: markeer in de pagina welke dingen "stand dec 2026" zijn en maak er een lijstje "check dit" van.
+*Bronnen / datering (review 5 dec 2026):* marktaandeel: Similarweb, "Gen AI website traffic share" over oktober 2026 (gepubliceerd 10 nov 2026), met StatCounter als tweede, afwijkende meting; investeringen in Anthropic: aankondigingen van Microsoft, Nvidia en Anthropic (nov 2025); Copilot met modellen van OpenAI én Anthropic: Microsoft (sinds sept 2025, uitgebreid in 2026). Modelnamen zijn hier bewust weggelaten omdat ze om de paar maanden veranderen; controleer actuele modelnamen en prijzen op de officiële sites van Anthropic, OpenAI, Google, xAI en Microsoft. Bouwer: markeer in de pagina welke dingen "stand dec 2026" zijn en maak er een lijstje "check dit" van.

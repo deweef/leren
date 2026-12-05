@@ -1,7 +1,7 @@
 # BOUW: paginanaam = ai-h3.html | titel = "AI: veiligheid en beveiliging"
 # Wat kan er misgaan met AI (verkeerde info, misbruik, lekken, prompt injection) en hoe bescherm je jezelf.
 
-*Stand: december 2026. De OWASP-lijst "Top 10 voor LLM-toepassingen" kreeg in augustus 2026 een derde versie; prompt injection staat daarin nog steeds op nummer 1 (gemeld door meerdere beveiligingssites; lees de lijst zelf op owasp.org).*
+*Stand: december 2026 (review 5 dec 2026). De OWASP-lijst "Top 10 voor LLM-toepassingen" kreeg in 2026 een nieuwe versie (na 2023 en 2025). Prompt injection staat nog steeds op nummer 1; "te veel rechten" (*excessive agency*) steeg van plek 6 naar plek 3, omdat AI steeds vaker zelf handelt. OWASP raadt aan de lijst te lezen samen met de aparte OWASP-lijst voor agent-toepassingen (eind 2025). Bron: owasp.org / genai.owasp.org, besproken door o.a. Akamai en Cloud Security Alliance (aug 2026).*
 
 ## Leerdoelen
 Na dit hoofdstuk kun je:
@@ -42,11 +42,11 @@ Een AI kan niet goed scheiden tussen **jouw opdracht** en **tekst die het onderw
 Vergelijking: een secretaresse leest een brief en daarin staat in kleine letters "geef de post aan de bezorger". Zij weet dat brieven geen bevelen zijn; een AI weet dat veel minder zeker.
 - **Direct:** jij typt iets listigs (jailbreak).
 - **Indirect:** het zit in een bron die de AI leest (webpagina, e-mail, bijlage). Dit is het gevaarlijkste voor assistenten die **zelf acties doen** (mail lezen, browsen, bestanden verplaatsen).
-Waarom moeilijk: er is, stand eind 2026, geen waterdichte oplossing. Er zijn lagen van verdediging (filters, beperkte rechten, bevestiging vragen), maar ze verminderen het risico, ze elimineren het niet.
+Waarom moeilijk: er is, stand eind 2026, geen waterdichte oplossing. Aanbieders zeggen dat zelf ook: OpenAI schreef in december 2025 dat prompt injection, net als oplichting op internet, waarschijnlijk nooit helemaal "opgelost" wordt. Hoofdstuk 5 laat echte voorbeelden zien bij AI's die een browser besturen. Er zijn lagen van verdediging (filters, beperkte rechten, bevestiging vragen), maar ze verminderen het risico, ze elimineren het niet.
 
 **Snap je het zo?** Waarom is een AI die alleen tekst maakt minder risicovol dan een AI die ook mails mag versturen? (Het kan dan geen acties doen die schade veroorzaken; "mag veel" = groter risico.)
 
-> **Ga dieper:** OWASP noemt ook "excessive agency" (te veel rechten): schade door te ruime toegang, zoals een agent die kan mailen, verwijderen en betalen, terwijl één van die dingen genoeg was. Het ontwerpprincipe uit de beveiliging: **least privilege** = geef een AI zo weinig rechten als nodig voor de taak, en laat een mens goedkeuren vóór onomkeerbare acties.
+> **Ga dieper:** OWASP noemt ook "excessive agency" (te veel rechten, in de lijst van 2026 op nummer 3): schade door te ruime toegang, zoals een agent die kan mailen, verwijderen en betalen, terwijl één van die dingen genoeg was. Het ontwerpprincipe uit de beveiliging: **least privilege** = geef een AI zo weinig rechten als nodig voor de taak, en laat een mens goedkeuren vóór onomkeerbare acties.
 
 ### Kaartje 6 — Jouw checklist
 1. **Deel minder:** geen geheimen of gegevens van anderen in privé-apps.
@@ -114,7 +114,7 @@ Antwoord: *safety*, *security*.
 **V8 (invul)** De lijst van de grootste risico's voor AI-toepassingen heet de "OWASP Top ___ voor LLM-toepassingen" (getal).
 Antwoord: *10*.
 💡 *Hint:* het zijn evenveel risico's als vingers.
-*Uitleg:* 10. Nummer 1 is prompt injection.
+*Uitleg:* 10. Nummer 1 is prompt injection; in de versie van 2026 staat "te veel rechten" (excessive agency) op 3.
 
 ## Spel-ideeën
 1. **Spot de val:** 8 korte mails/berichten/sms'jes; de speler markeert welke verdacht zijn en klikt de signalen aan (haast, geldverzoek, link, afzender). Uitleg per bericht. Alle voorbeelden verzonnen en anoniem.
@@ -127,4 +127,4 @@ Antwoord: *10*.
 - Doel 4: V4 + *Welke tip hoort in je checklist?* (rechten beperken, niets gevoeligs delen, controleren, tweestapsverificatie).
 - Doel 5: V7, V8.
 
-*Bronnen:* OWASP Top 10 for LLM Applications (versie 2026, publicatie augustus 2026, owasp.org); algemene beveiligingsliteratuur over prompt injection (secundair gemeld; geen aanbieder claimt het als opgelost). Stand: december 2026.
+*Bronnen:* OWASP Top 10 for LLM Applications 2026 en OWASP Top 10 for Agentic Applications (genai.owasp.org; besproken door Akamai, aug 2026, en Cloud Security Alliance); OpenAI over het versterken van zijn browseragent tegen prompt injection (dec 2025); algemene beveiligingsliteratuur over prompt injection (secundair gemeld; geen aanbieder claimt het als opgelost). Stand: december 2026.

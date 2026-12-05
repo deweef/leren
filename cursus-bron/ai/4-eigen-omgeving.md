@@ -52,6 +52,8 @@ Vier begrippen:
 4. **Verwerker en onderaannemers:** de aanbieder kan zelf weer andere bedrijven inschakelen (bijvoorbeeld een cloudbedrijf voor de computers). Die staan meestal in een lijst met **sub-verwerkers**.
 Let op: **bewaren voor jou** (de geschiedenis die jij ziet) is iets anders dan **bewaren door de aanbieder** (logs, back-ups). "Verwijderd" wil niet altijd zeggen "meteen overal weg".
 
+> **Ga dieper (gegevens buiten Europa):** veel AI-aanbieders zijn Amerikaans. Gegevens mogen onder de AVG alleen naar een land buiten de EU met passende waarborgen. Voor de VS is dat sinds 2023 meestal het *EU-US Data Privacy Framework* (een aanbieder moet zich daarvoor certificeren); het Gerecht van de EU liet dat kader in september 2025 overeind, maar er kan nog hoger beroep of een nieuwe rechtszaak volgen (de twee eerdere regelingen werden door het Hof vernietigd). Daarom bieden aanbieders voor zakelijke klanten vaak ook verwerking in een Europese regio aan. Check per aanbieder: gecertificeerd, of een andere waarborg (standaardcontractbepalingen)?
+
 > **Ga dieper:** onder de AVG heeft de organisatie die de gegevens beheert (de **verwerkingsverantwoordelijke**) plichten, ook als een aanbieder het werk doet. Je kunt niet zeggen "de aanbieder regelt dat wel": je moet kunnen aantonen dat de afspraken er zijn. Daarom bestaat de DPA.
 
 ### Kaartje 5 — Wat is een verwerkersovereenkomst (DPA)?
@@ -68,6 +70,8 @@ Daarin staat onder meer: wat de verwerker met de gegevens mag doen (alleen op in
 Zonder duidelijke afspraak kunnen gegevens ongemerkt een route nemen waar niemand toestemming voor gaf. Dat betekent niet dat het verboden is: het betekent dat je het **moet weten en vastleggen**.
 
 **Snap je het zo?** Wie is wie? Een bedrijf gebruikt een AI-aanbieder voor klantvragen. Welke is de verwerkingsverantwoordelijke en welke de verwerker? (Het bedrijf is verantwoordelijk; de AI-aanbieder is verwerker.)
+
+> **Ga dieper (de Europese AI-verordening):** naast de AVG is er de **AI Act** (EU, in werking sinds augustus 2024, gefaseerd van toepassing). Sinds 2 februari 2025 gelden een paar verboden toepassingen en regels over **AI-geletterdheid** (zorgen dat mensen die met AI werken weten wat ze doen); sinds augustus 2025 regels voor de makers van grote "algemene" modellen. De zwaarste regels (voor "hoog-risico"-toepassingen, zoals AI bij sollicitaties of kredietbeoordeling) zouden in augustus 2026 ingaan, maar zijn met het "digitale omnibus"-pakket uitgesteld: dat werd in juli 2026 wet (Verordening (EU) 2026/1744) en verschuift die regels naar december 2027 en augustus 2028. Het pakket wijzigde ook andere details; check bij twijfel de actuele tekst. Voor gewoon kantoorgebruik van een chat-assistent gaat het vooral om AVG-afspraken en verstandig, geïnformeerd gebruik.
 
 ### Kaartje 6 — Vragen voor je beheerder of aanbieder
 Neem dit lijstje mee:
@@ -152,4 +156,4 @@ Antwoord: *bewaartermijn*.
 - Doel 4: V1, V2, V3, V7
 - Doel 5: *Welke vraag stel je aan je beheerder?* (kies uit lijst van kaartje 6)
 
-*Bronnen / stand:* algemene begrippen uit de AVG/GDPR (Europese verordening); de actuele voorwaarden per aanbieder staan op hun eigen "trust"- en privacy-pagina's en wijzigen vaak. Voor dit hoofdstuk zijn bewust géén specifieke termijnen of instellingen van aanbieders genoemd: **die moet de lezer op de dag zelf opzoeken.** Dit is geen juridisch advies.
+*Bronnen / stand (review 5 dec 2026):* algemene begrippen uit de AVG/GDPR (Europese verordening); AI-verordening (EU) 2024/1689 en de wijziging via de "Digital Omnibus on AI" (Verordening (EU) 2026/1744, in werking 27 juli 2026); EU-US Data Privacy Framework (2023) en de uitspraak van het Gerecht van de EU (sept 2025); de actuele voorwaarden per aanbieder staan op hun eigen "trust"- en privacy-pagina's en wijzigen vaak. Voor dit hoofdstuk zijn bewust géén specifieke termijnen of instellingen van aanbieders genoemd: **die moet de lezer op de dag zelf opzoeken.** Dit is geen juridisch advies.
