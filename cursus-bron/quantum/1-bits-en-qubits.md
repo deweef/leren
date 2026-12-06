@@ -17,12 +17,14 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Elke computer die je kent rekent met bits. Een bit is een knopje dat aan (1) of uit (0) staat. Je foto's, je spelletjes, je bankapp: alles is een heel lange rij van die nulletjes en eentjes. Een telefoon heeft er tientallen miljarden.
 **Beeld.** Een rij van 3 lichtknopjes kan 8 standen hebben (000, 001, … 111), maar op één moment staat er maar één stand aan. Wil je alle 8 uitproberen, dan doe je dat na elkaar.
 **Snap je het zo?** Hoeveel verschillende standen heeft een rij van 4 knopjes? → 16 (2×2×2×2). Op één moment is het er altijd maar één.
+**Kies.** Goed: 16 | Fout: 8 | 4 | 32
 **Ga dieper.** Een rij van n bits heeft 2ⁿ standen. Bij 300 bits zijn dat meer standen dan er atomen in het zichtbare heelal zijn (ongeveer 10⁸⁰). Een gewone computer kan er die toch niet allemaal tegelijk "vasthouden": hij heeft per moment één stand.
 
 ### Kaartje 2 — De qubit: een munt die draait
 **Uitleg.** Een qubit ("quantumbit") is een heel klein deeltje of circuitje (een atoom, een ion, een piepklein supergeleidend lusje) dat zich gedraagt volgens de regels van de quantummechanica. Net als een bit heeft hij twee "standen" die we |0⟩ en |1⟩ noemen. Maar zolang je niet kijkt, hoeft hij niet in één van de twee te zitten.
 **Beeld.** Een munt die op tafel ligt is kop of munt. Een munt die ronddraait is nog geen van beide. Pas als je hem grijpt, krijg je kop óf munt. Een draaiende munt is een grove vergelijking, geen exact plaatje.
 **Snap je het zo?** Wat is het verschil tussen een munt op tafel en een draaiende munt? → Op tafel ligt het vast; draaiend is het nog open tot je kijkt.
+**Kies.** Goed: Op tafel ligt het vast, draaiend is het nog open | Fout: Op tafel is het open, draaiend ligt het vast | Draaiend is hij kop én munt tegelijk | Er is geen verschil tot hij stilligt
 **Ga dieper.** De toestand van een qubit is α|0⟩ + β|1⟩, met α en β "amplitudes" (getallen die ook negatief of complex mogen zijn) en |α|² + |β|² = 1. Meten geeft 0 met kans |α|² en 1 met kans |β|². Je kunt dat plaatsen op een bol (de Blochbol): de noordpool is 0, de zuidpool is 1, alles daartussen is een superpositie.
 
 ### Kaartje 3 — Superpositie: niet "alles tegelijk", maar een kansgolf
@@ -30,6 +32,7 @@ Na dit hoofdstuk kun je…
 **Wat wél kan.** Omdat de amplitudes ook negatief kunnen zijn, kunnen goede routes elkaar versterken en foute routes elkaar uitdoven (interferentie, zoals golven in een bad). Een quantumalgoritme is zo ontworpen dat aan het eind het goede antwoord een grote kans heeft. Dat is de truc, niet "alles tegelijk proberen".
 **Beeld.** Twee golven in water: valt een top op een top, dan wordt de golf hoger; valt een top op een dal, dan is er niets meer.
 **Snap je het zo?** Waarom is "een quantumcomputer probeert alle mogelijkheden tegelijk en pakt de beste" misleidend? → Bij het meten krijg je maar één uitkomst; het ontwerp moet ervoor zorgen dat de goede uitkomst de meeste kans krijgt.
+**Kies.** Goed: Je meet maar één uitkomst; het ontwerp moet de goede versterken | Fout: Hij probeert juist maar één mogelijkheid tegelijk | Hij probeert alles, maar dat kost te veel stroom | Hij kan alleen ja/nee-vragen beantwoorden
 **Ga dieper.** n qubits hebben 2ⁿ amplitudes. Dat is waarom een gewone computer quantum niet makkelijk kan nabootsen: bij ongeveer 50 tot 60 qubits kost bijhouden van alle amplitudes al een supercomputer, bij 300 is het onmogelijk. Maar uitlezen levert maar n bits op. De kunst is een algoritme waarbij interferentie de rekenkracht omzet in een bruikbaar antwoord. Dat lukt maar voor bepaalde problemen (zie hoofdstuk 2).
 
 ### Kaartje 4 — Verstrengeling: twee qubits die één verhaal vormen
@@ -38,6 +41,7 @@ Na dit hoofdstuk kun je…
 **Wat niet kan.** Je kunt er geen bericht sneller dan licht mee sturen: wat jij meet, is zelf willekeurig. Pas als je later je resultaat vergelijkt met dat van de ander (via gewone communicatie) zie je het verband.
 **Waarom het ertoe doet.** Verstrengeling is wat qubits samen méér laat doen dan losse qubits: de amplitudes van het hele stel hangen aan elkaar. Zonder verstrengeling kun je quantum goed nabootsen op een gewone computer.
 **Snap je het zo?** Kun je met verstrengelde qubits berichten sneller dan licht versturen? → Nee: elke meting is op zich willekeurig; het verband zie je pas bij vergelijken.
+**Kies.** Goed: Nee, elke meting is op zich willekeurig | Fout: Ja, de meting verandert de andere qubit direct | Ja, maar alleen over korte afstanden | Nee, want verstrengeling werkt alleen dichtbij
 **Ga dieper.** Het standaardvoorbeeld is de Bell-toestand (|00⟩ + |11⟩)/√2. Elke afzonderlijke qubit lijkt volkomen willekeurig, alleen de combinatie is gekoppeld. Een quantumcomputer krijgt zijn kracht uit het opbouwen van uitgebreide verstrengeling over veel qubits.
 
 ### Kaartje 5 — Waarom is het zo moeilijk? Ruis en decoherentie
@@ -46,6 +50,7 @@ Na dit hoofdstuk kun je…
 **Beeld.** Bouwen met een kaartenhuis tijdens een aardbeving: elke bewerking is een stapel erbij, en elke trilling kan alles laten instorten.
 **Cijfers (orde van grootte).** Goede quantumpoorten hebben nu een foutkans van ongeveer 1 op 1000 tot 1 op 10 000 per stap (bronnen: Quantinuum meldt ruim 99,9% voor twee-qubitpoorten op zijn Helios-systeem, november 2025). Een nuttig algoritme heeft miljarden stappen nodig, dus zonder correctie gaat het altijd mis.
 **Snap je het zo?** Waarom staan veel quantumcomputers in een extreem koude koelkast of in een vacuüm? → Om de qubits te beschermen tegen warmte, trillingen en botsingen die ze verstoren.
+**Kies.** Goed: Om warmte, trillingen en botsingen weg te houden | Fout: Omdat de chips anders smelten door het rekenen | Zodat de qubits sneller kunnen rekenen | Om ze af te schermen tegen hackers
 
 ### Kaartje 6 — Foutcorrectie: veel domme qubits maken één slimme
 **Uitleg.** Je kunt een qubit niet zomaar kopiëren om te controleren (dat verbiedt de quantummechanica, "no-cloning"). Maar je kunt de informatie van één **logische qubit** verstoppen in de verstrengeling van veel **fysieke qubits**, en steeds kleine controlemetingen doen die alleen zeggen óf er een fout is, niet wat er in de qubit zit. Wordt een fout gevonden, dan herstel je hem.
@@ -53,6 +58,7 @@ Na dit hoofdstuk kun je…
 **Belangrijk.** Als de fysieke qubits goed genoeg zijn, maakt een grotere groep de logische qubit steeds betrouwbaarder. Dat is de "drempel". Google liet dit eind 2024 met zijn Willow-chip zien: grotere codes gaven minder fouten (Google Quantum AI, Nature, 2024).
 **Wat het kost.** Tot nu toe 100 tot 1000 fysieke qubits (of meer) per logische qubit, afhankelijk van de techniek. Nieuwere codes (qLDPC, zie Ga dieper) willen dat flink omlaag brengen.
 **Snap je het zo?** Wat is het verschil tussen een fysieke en een logische qubit? → Fysiek = het echte, foutgevoelige onderdeel. Logisch = één betrouwbare qubit die uit veel fysieke bestaat.
+**Kies.** Goed: Logisch = één betrouwbare qubit gemaakt van veel fysieke | Fout: Fysiek = één betrouwbare qubit gemaakt van veel logische | Logisch = een qubit van licht, fysiek = van metaal | Er is geen verschil, het zijn twee namen
 **Ga dieper.** De bekendste code is de surface code (qubits op een rooster, buren controleren elkaar). Een nieuwere familie, qLDPC-codes, heeft veel minder fysieke qubits per logische nodig maar vraagt dat qubits ook met verder weg gelegen qubits kunnen verbinden. IBM bouwt hierop (de "bivariate bicycle"-code). Het uitlezen van de controles én het bepalen van de fout gebeurt in een **decoder** die razendsnel moet zijn (microseconden).
 
 ### Kaartje 7 — Hoe ver zijn we? Eerlijk lezen van "aantal qubits"
@@ -63,6 +69,7 @@ Na dit hoofdstuk kun je…
 - Google: Willow (105 fysieke qubits, 2024); in maart 2026 kondigde Google aan ook aan neutrale-atomen-quantumcomputing te gaan werken naast supergeleidende qubits (Google-blog, maart 2026).
 **Belangrijk.** Dit zijn demonstraties, geen machines die iets nuttigs doen dat een gewone computer niet kan. Een quantumcomputer die versleuteling kraakt vraagt veel meer (hoofdstuk 4).
 **Snap je het zo?** Waarom zegt "1000 qubits" op zich weinig? → Niet duidelijk of ze fysiek of logisch zijn, en niet hoe foutgevoelig; zonder foutcorrectie zijn veel qubits nog onbruikbaar voor lange berekeningen.
+**Kies.** Goed: Onduidelijk of ze fysiek of logisch zijn, en hoe foutgevoelig | Fout: 1000 qubits is te weinig voor elke berekening | Bedrijven tellen hun qubits altijd dubbel | Meer qubits maakt een computer altijd trager
 **Ga dieper.** Er zijn twee uitleggen van "voordeel": (a) een taak die een quantumcomputer sneller doet dan welke bekende klassieke methode ook (vaak daarna door theoretici met slimme klassieke trucs deels ingehaald), en (b) nuttig voordeel. Nuttig voordeel (bijv. in scheikunde of materialen) is eind 2026 nog niet overtuigend aangetoond. Wees dus kritisch bij "een supercomputer zou er 10 septiljoen jaar over doen" (Googles claim bij Willow, december 2024, op een random-circuit-benchmark: een taak zonder praktisch nut).
 
 ## Oefenvragen

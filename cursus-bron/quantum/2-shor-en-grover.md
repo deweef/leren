@@ -17,11 +17,13 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Een quantumcomputer is geen snellere versie van wat je al hebt. Hij is goed in een paar heel specifieke soorten problemen waar de quantumregels een snelle route openen. Voor je mail, je spelletjes, je foto's of het meeste rekenwerk bij bedrijven verandert er niets.
 **Beeld.** Een speciale sleutel die één soort slot heel snel opent. Voor andere sloten is hij nutteloos.
 **Snap je het zo?** Maakt een quantumcomputer je spelletjes sneller? → Nee: alleen voor bepaalde problemen is er een slim quantumrecept.
+**Kies.** Goed: Nee, alleen bepaalde problemen hebben een quantumrecept | Fout: Ja, alles gaat ongeveer duizend keer sneller | Ja, maar alleen met heel veel qubits | Nee, want hij kan geen beeld tonen
 **Ga dieper.** Er bestaat nog geen bewijs dat quantumcomputers alle "moeilijke" problemen (NP-volledig) snel oplossen; waarschijnlijk niet. De klasse problemen die quantumcomputers efficiënt kunnen oplossen heet BQP. Eind 2026 is BQP ≠ P nog niet streng bewezen; wel is voor een paar problemen een groot voordeel bewezen of sterk aannemelijk (Shor, bepaalde simulaties).
 
 ### Kaartje 2 — Factoriseren: makkelijk vermenigvuldigen, moeilijk terugdraaien
 **Uitleg.** 7 × 13 = 91 is zó gedaan. Maar vraag: "welke twee priemgetallen geven 91?" is al lastiger, en bij getallen van 600 cijfers kan geen gewone computer het in redelijke tijd. Heel veel versleuteling (RSA) leunt op precies die moeilijkheid. Een slot is makkelijk dicht te doen, het is bijna niet open te krijgen zonder de sleutel (de twee priemgetallen).
 **Snap je het zo?** Waarom is 91 → 7 × 13 moeilijker dan 7 × 13 → 91? → Terugrekenen vraagt zoeken; vermenigvuldigen is één stap.
+**Kies.** Goed: Terugrekenen vraagt zoeken, vermenigvuldigen is één stap | Fout: Ze zijn even moeilijk, het lijkt maar zo | 91 is een priemgetal, dus lastig | Vermenigvuldigen vraagt juist meer stappen
 **Ga dieper.** RSA-2048 gebruikt een getal van 2048 bits (ongeveer 617 cijfers). Het beste klassieke algoritme (number field sieve) heeft ongeveer ~2¹¹² stappen nodig. Dat is buiten bereik; er is bij RSA-factoring geen record in de buurt van 2048 bits. Het record voor factoren van een getal in de klassieke wereld is RSA-250 (829 bits, 2020).
 
 ### Kaartje 3 — Shor: een recept dat het raam niet breekt maar een golfpatroon leest
@@ -29,6 +31,7 @@ Na dit hoofdstuk kun je…
 **Beeld.** Je hoort een toon in een rumoerige ruimte. Een quantumcomputer is als een afgestemde microfoon die de ene toon eruit pikt.
 **Resultaat.** Een quantumcomputer die groot en betrouwbaar genoeg is, kan RSA én elliptische-curve-cryptografie kraken. Dat zijn de systemen die onder bijna alle beveiligde verbindingen, digitale handtekeningen en crypto-wallets zitten.
 **Snap je het zo?** Wat zoekt Shor eigenlijk? → Een herhalingspatroon (periode); daaruit volgen de priemgetallen.
+**Kies.** Goed: Een herhalingspatroon (periode) | Fout: Alle delers tegelijk, door ze te proberen | Het wachtwoord van de gebruiker | Een fout in de software
 **Ga dieper.** Shor geeft een versnelling van "bijna onmogelijk" (superpolynomiaal, ~exp(n^(1/3))) naar "praktisch haalbaar" (polynomiaal, ongeveer n³ stappen). Dezelfde techniek lost het **discrete-logaritmeprobleem** op, waaronder elliptische curves (ECDSA, gebruikt door Bitcoin en Ethereum) vallen. Belangrijk detail: voor een sleutel van vergelijkbare sterkte heeft een elliptische curve (256 bit) volgens recente schattingen minder qubits nodig dan RSA-2048 (zie hoofdstuk 4).
 
 ### Kaartje 4 — Hoeveel is "groot genoeg"? Het verschil tussen een demo en een bedreiging
@@ -42,24 +45,28 @@ Na dit hoofdstuk kun je…
 - Maart 2026: Google Quantum AI (Babbush e.a., arXiv 2603.28846) schat voor een 256-bit elliptische curve (die van Bitcoin) minder dan 1200 logische qubits en minder dan een half miljoen fysieke qubits, met een rekentijd van **minuten** in plaats van dagen. Google publiceerde de schakelingen bewust niet, alleen een zero-knowledge-bewijs ("we kunnen bewijzen dat we het hebben zonder het te laten zien"). Kanttekening: het beveiligingsbedrijf Trail of Bits liet in april 2026 zien dat het zo'n bewijs kon namaken; het bewijs alleen garandeert de getallen dus niet (Trail of Bits-blog, 17 april 2026; IEEE Spectrum).
 **Trend.** De geschatte benodigde omvang daalt snel (van een miljard naar honderdduizend in ruim tien jaar) door slimmere algoritmen en betere foutcorrectie. Dat is de echte reden dat beveiligers nu haast maken. Wat niemand weet: wanneer de hardware die omvang haalt.
 **Snap je het zo?** Waarom schrikken beveiligers van papieren schattingen, ook al bestaat de machine nog niet? → De benodigde omvang daalt steeds; vervangen kost jaren, dus je begint vóór de dreiging er is.
+**Kies.** Goed: De benodigde omvang daalt en overstappen kost jaren | Fout: Een kleine demo kraakt nu al echte sleutels | De machine staat stiekem al bij geheime diensten | Papieren schattingen zijn altijd te optimistisch
 **Ga dieper.** Het verschil tussen logische en fysieke qubits (hoofdstuk 1): "1200 logische qubits" klinkt klein maar betekent honderdduizenden fysieke bij een code met een overhead van ~100-1000. Daarnaast tellen de duur (hoe lang blijven de qubits goed?) en de snelheid van de foutcorrectie-decoder mee.
 
 ### Kaartje 5 — Grover: zoeken in een stapel zonder kopjes
 **Uitleg.** Lov Grover vond in 1996 een tweede recept. Stel je zoekt één naam in een ongeordende stapel van 1 miljoen kaartjes. Een gewone computer moet gemiddeld ~500 000 kaartjes bekijken. Grover doet het in ongeveer √1 000 000 = **1000** stappen. Een **kwadratische** versnelling.
 **Beeld.** Je zoekt in een donker bos naar een verstopt vlaggetje. Grover is als steeds iets harder "roepen" in de goede richting (interferentie versterkt het goede antwoord), tot je het vlaggetje bijna zeker vindt.
-**Snap je het zo?** Hoeveel stappen kost Grover bij 100 miljoen kaartjes? → √100 000 000 = 10 000.
+**Snap je het zo?** Hoeveel stappen kost Grover bij 100 miljoen kaartjes? → √100 000 000 = 10 000. Grover kost ongeveer de wortel van het aantal kaartjes; 50 miljoen is wat een gewone computer gemiddeld nodig heeft.
+**Kies.** Goed: 10 000 | Fout: 50 miljoen | 1000 | 100 miljoen
 **Ga dieper.** Grover is optimaal voor ongestructureerd zoeken: sneller dan √N kan niet, dat is bewezen. Het werkt ook bij heel veel problemen die als "zoek de goede oplossing" zijn te formuleren. In de praktijk is de versnelling vaak minder indrukwekkend: elke Grover-stap bevat een volledige controle van een kandidaat, die in een foutgecorrigeerde quantumcomputer veel langzamer is dan op een gewone chip (een klassieke chip heeft een kloksnelheid van gigahertz; een logische qubit-poort vaak kilohertz tot megahertz). Veel studies vinden daarom dat Grover pas bij gigantische zoekruimtes echt wint.
 
 ### Kaartje 6 — Exponentieel versus kwadratisch: het is een groot verschil
 **Uitleg.** Shor is *exponentieel* sneller: een tijd die met de grootte van het getal explodeert, wordt bescheiden. Grover is maar *kwadratisch* sneller: de wortel. Bij een zoekruimte van 2¹²⁸ (een 128-bit sleutel) heeft Grover nog 2⁶⁴ stappen nodig. Dat blijft onbereikbaar groot.
 **Praktijk voor versleuteling.** Tegen Grover helpt de simpele oplossing: de sleutel verdubbelen. AES-256 is "quantumveilig genoeg": 2²⁵⁶ → 2¹²⁸ stappen. Tegen Shor helpt verdubbelen niet; je moet een ander soort wiskunde gebruiken (hoofdstuk 5).
 **Snap je het zo?** Waarom is Grover voor AES een kleine dreiging en Shor voor RSA een grote? → Grover halveert alleen het aantal "bits" aan veiligheid (te repareren met een langere sleutel); Shor breekt het probleem zelf.
+**Kies.** Goed: Grover halveert de veiligheid, Shor breekt het probleem zelf | Fout: AES gebruikt geen wiskunde, RSA wel | Grover is ouder en daardoor beter verdedigd | Shor werkt alleen op korte sleutels
 **Ga dieper.** Hashfuncties (zoals SHA-256, die Bitcoin gebruikt voor mining) worden door Grover ook "gehalveerd" bij het terugzoeken van een invoer (2²⁵⁶ → 2¹²⁸ stappen). Voor het zoeken naar twee invoeren met dezelfde uitkomst (een "botsing") bestaat op papier een quantumalgoritme van ongeveer 2^(n/3) stappen (Brassard-Høyer-Tapp), maar dat vraagt zoveel quantumgeheugen dat het in de praktijk niet beter is dan de beste klassieke methode (analyse van o.a. Bernstein, 2009). Voor mining betekent dit dat een quantumcomputer in theorie wat voordeel kan halen, maar de overhead van foutcorrectie maakt dat eind 2026 niet concurrerend met speciale chips (ASIC's). Dat is een mening/analyse, geen bewezen feit; de meeste experts zien mining niet als het eerste probleem.
 
 ### Kaartje 7 — Waar quantum waarschijnlijk niet helpt, en waar wel
 **Uitleg.** Waarschijnlijk geen voordeel: je gewone programma's, websites, video, de meeste databanken, en het trainen van grote AI-modellen (daar is "data erin en eruit" zelf de bottleneck). Waarschijnlijk wel voordeel: het simuleren van quantumsystemen (moleculen, materialen, katalysatoren), sommige optimaliseringsproblemen (onzeker!), en dus Shor.
 **Beeld.** Een quantumcomputer is een apparaat voor een paar problemen die zelf "quantum" zijn of een verborgen herhaling hebben.
 **Snap je het zo?** Noem een taak waar quantum waarschijnlijk niet helpt. → Bijv. video afspelen, een webpagina laden, AI-model trainen op gewone data.
+**Kies.** Goed: Bijv. video afspelen of een webpagina laden | Fout: Moleculen en materialen nabootsen | Grote getallen ontbinden in priemfactoren | Quantumsystemen simuleren
 **Ga dieper.** De "dequantisering" van sommige algoritmes (bijv. aanbevelingssystemen, Tang 2018) liet zien dat een aantal beloofde quantumvoordelen met slimme klassieke algoritmes ook te halen is. Dat is een patroon: elke claim van voordeel wordt gecontroleerd door klassieke onderzoekers die proberen die te evenaren. Het eerlijke antwoord op "waar is nuttig quantumvoordeel?" is eind 2026: onzeker, behalve voor Shor en voor simulatie van quantumsystemen.
 
 ## Oefenvragen

@@ -17,13 +17,15 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Bij Bitcoin is een munt van wie de privésleutel heeft. Verlies je die (schijf weggegooid, wachtwoord vergeten, eigenaar overleden zonder erfregeling), dan blijft de munt voor altijd op zijn adres staan: **onbereikbaar** voor iedereen. Daarnaast zijn er munten die gewoon lang niet bewogen hebben ("slapende" of dormant coins): onbekend of de eigenaar nog bestaat.
 **Het cruciale punt.** Je kunt van buiten niet zien of een munt "verloren" is of "slapend". Dat een adres 12 jaar niet bewoog, bewijst niets: de eigenaar kan een langetermijnbelegger zijn, kan zijn overleden, of kan zijn sleutel kwijt zijn. Schattingen van "verloren" lopen daarom sterk uiteen; behandel ze als gissing.
 **Beeld.** Een kluis op een station die al jaren dicht zit: is de sleutel zoek of komt de eigenaar volgend jaar terug?
-**Snap je het zo?** Betekent "12 jaar niet bewogen" dat een munt verloren is? → Nee, het kan slapend zijn.
+**Snap je het zo?** Betekent "12 jaar niet bewogen" dat een munt verloren is? → Nee, het kan slapend zijn. Van buiten zie je het verschil niet: de eigenaar kan ook een belegger zijn die gewoon wacht.
+**Kies.** Goed: Nee, het kan ook slapend zijn | Fout: Ja, na 10 jaar geldt een munt als verloren | Ja, de eigenaar is dan zeker overleden | Nee, verloren munten bewegen juist vaak
 **Ga dieper.** Onderzoekers schatten dat een flink deel van de voorraad nooit meer bewogen wordt. Het aantal munten met openbare publieke sleutel (kwetsbaar voor Shor) is ruim 5 tot 7 miljoen BTC volgens verschillende bronnen (dec 2026); daarvan zijn sommige actief, andere slapend of verloren. Een deel ervan zijn de vroegste, grote voorraden (waaronder naar schatting ruim een miljoen munten die worden toegeschreven aan de anonieme bedenker van Bitcoin, "Satoshi Nakamoto"). Het zijn schattingen.
 
 ### Kaartje 2 — Waarom quantum dit probleem scherp maakt
 **Uitleg.** Zonder quantum zijn verloren munten gewoon weg. Met een voldoende grote quantumcomputer (hoofdstuk 2 en 4) kan iemand uit een openbare publieke sleutel de privésleutel afleiden en de munten verplaatsen. Dan bepaalt niet de eigenaar maar de eerste met de machine wat ermee gebeurt.
 **Gevolg.** Ineens is de vraag niet meer technisch maar moreel en economisch: **van wie zijn deze munten?**
 **Snap je het zo?** Waarom wordt het een morele vraag? → Als de eigenaar er niet meer is, bepaalt de eerste die de sleutel kan afleiden wat er gebeurt.
+**Kies.** Goed: De eerste die de sleutel afleidt, bepaalt wat er gebeurt | Fout: Quantumcomputers zijn zelf al verboden | De munten gaan dan naar de overheid | Alle munten vallen terug naar de bedenker
 
 ### Kaartje 3 — Van wie zijn ze? Drie zienswijzen
 **Uitleg.** Over van-wie-zijn-ze zijn de meningen echt verdeeld. Drie argumenten:
@@ -32,6 +34,7 @@ Na dit hoofdstuk kun je…
 3. **"Het netwerk is van iedereen."** Verloren munten die plots in handen van één quantum-bezitter komen, kunnen markt en vertrouwen ontwrichten. Dan is de vraag wat het beste is voor het hele netwerk.
 **Wat het niet is.** Het is geen juridisch advies; de rechtspositie (is een munt eigendom? van wie? wat bij erfgenamen?) verschilt per land en is onduidelijk.
 **Snap je het zo?** Wat is het tegenargument tegen "wie de sleutel heeft is eigenaar"? → Technisch kunnen is nog niet hetzelfde als mogen; de oorspronkelijke eigenaar of erfgenamen kunnen aanspraak hebben.
+**Kies.** Goed: Kunnen is niet hetzelfde als mogen | Fout: Een sleutel afleiden is wiskundig onmogelijk | Munten zonder eigenaar zijn van de staat | Wie de sleutel heeft, moet eerst belasting betalen
 
 ### Kaartje 4 — Mag je ze pakken? En waarom is er geen eerlijke route naar binnen?
 **Uitleg.** Stel iemand vindt een manier om verloren munten te "redden". Wie zou ze mogen pakken?
@@ -41,6 +44,7 @@ Na dit hoofdstuk kun je…
 - **Een veiling of vrijwillige claimprocedure:** lijkt eerlijk, maar iedereen kan zich voordoen als eigenaar; er is geen onafhankelijke manier om het eigendom te bewijzen zonder de sleutel.
 **Conclusie.** Er is geen route naar binnen waarbij niemand benadeeld wordt. Elke optie is óf diefstal (door de aanvaller), óf een regelwijziging (door de gemeenschap), óf stilzitten (en de aanvaller wint). Daarom is dit een echt dilemma, geen rekenprobleem.
 **Snap je het zo?** Waarom is een "veiling van verloren munten" niet automatisch eerlijk? → Je kunt eigendom zonder sleutel niet bewijzen, dus iedereen kan zich als eigenaar voordoen.
+**Kies.** Goed: Eigendom zonder sleutel kun je niet bewijzen | Fout: Veilingen zijn bij bitcoin verboden | De opbrengst gaat altijd naar de miners | Verloren munten zijn niets meer waard
 **Ga dieper.** Verwante vraag uit de gewone wereld: wat gebeurt er met een kluis waarvan niemand de sleutel meer heeft? In de gewone wereld bestaat er een instantie (gemeente, rechter) die dat regelt; bij gedecentraliseerde systemen ontbreekt zo'n instantie bewust. Dat is de kern van het conflict.
 
 ### Kaartje 5 — De opties die op tafel liggen (stand dec 2026)
@@ -51,6 +55,7 @@ Na dit hoofdstuk kun je…
 - **Splitsing van twee vragen.** Op de Bitcoin-ontwikkelaarsmaillijst pleitten in 2026 meerdere ontwikkelaars ervoor de technische upgrade (een quantumbestendige handtekening beschikbaar maken) los te zien van de politieke beslissing over bevriezen, zodat het een niet hoeft te wachten op het ander. BitMEX Research stelde een tussenvorm voor: pas bevriezen als er echt een quantumdiefstal te zien is (een "kanariepot" van munten als alarm).
 **Waar ethisch om te strijden valt:** is "geen verandering" ook een keuze (de aanvaller wint), is "bevriezen" ook een keuze (de gemeenschap beslist over andermans munten)? Beide hebben verliezers.
 **Snap je het zo?** Welke twee vragen worden nu los van elkaar gezien? → De technische upgrade (nieuwe handtekening) en de beslissing over bevriezen.
+**Kies.** Goed: De technische upgrade en het besluit over bevriezen | Fout: De koers en het aantal munten | De upgrade en een verbod op quantumcomputers | Wie Bitcoin bedacht en wie de munten erft
 **Ga dieper.** Een soft fork is een regelwijziging die oude software nog accepteert; een hard fork splitst het netwerk. Voor bevriezen is een soft fork genoeg (nodes weigeren simpelweg transacties van oude adressen), maar ook die vraagt brede steun van miners/nodes/gebruikers. Bitcoin heeft geen centrale baas; veranderingen vergen consensus, en de geschiedenis (de blokgroottegrens-oorlog van 2015-2017) laat zien dat dat jaren kan duren.
 
 ### Kaartje 6 — Hoe reageert een markt op quantumnieuws? (voorbeeld: week van 30 november - 4 december 2026)
@@ -68,6 +73,7 @@ Na dit hoofdstuk kun je…
 6. **Nieuws is niet automatisch een signaal.** Dit is geen advies om te kopen of te verkopen.
 **Beeld.** Een emmer water op een rand: een kleine duw kan hem laten schommelen, maar zegt niets over de hoeveelheid water.
 **Snap je het zo?** Waarom kunnen quantumaandelen stijgen en bitcoin dalen op hetzelfde bericht? → Het bericht betekent "quantum komt dichterbij": goed voor wie quantum bouwt, slecht voor wie ermee bedreigd wordt.
+**Kies.** Goed: Goed voor quantumbouwers, slecht voor wie bedreigd wordt | Fout: Een van de twee reageerde op een vals bericht | Bitcoin daalt altijd als aandelen stijgen | Beleggers ruilen hun bitcoin voor quantumaandelen
 **Ga dieper.** Vragen die je jezelf kunt stellen bij een koersdaling na een bericht: wat is er precies aangekondigd (feit/gerucht/mening)? Is dit nieuw of al bekend? Zijn er partijen met een financieel belang bij het verhaal (het bedrijf, de verkoper, een influencer)? Hoe vaak daalde dezelfde koers de maand ervoor zonder nieuws? Verwarring tussen *correlatie* en *oorzaak* is het meest voorkomende denkfout.
 
 ### Kaartje 7 — Een eerlijke bril: vijf stappen bij quantumnieuws
@@ -78,6 +84,7 @@ Na dit hoofdstuk kun je…
 4. Wie verdient eraan als jij het gelooft?
 5. Wat zou ik zien als het niet waar was?
 **Snap je het zo?** Bij een bericht "AI-lab bewijst P = BQP": welke stap gebruik je als eerste? → Wat is er gemeld en door wie (en is het bevestigd door het lab zelf)? In december 2026 ontkende het lab het binnen een dag.
+**Kies.** Goed: Wat is er gemeld, door wie, en is het bevestigd? | Fout: Meteen je bitcoin verkopen voor de zekerheid | Uitrekenen wat het betekent voor RSA | Kijken hoeveel de quantumaandelen stegen
 
 ### Kaartje 8 — Wat als het slot breekt? Drie scenario's
 **Uitleg.** Stel: er komt een quantumcomputer die de handtekeningen van bitcoin kan kraken. Gaat de koers dan naar nul? Dat hangt vooral af van één vraag: **is het netwerk op tijd overgestapt?** Eerst wat er precies breekt. Bitcoin gebruikt twee soorten wiskunde: de **handtekening** (bewijzen dat jij de eigenaar bent) is kwetsbaar voor Shor; de **hashfunctie** (mijnen, blokken aan elkaar rijgen) krijgt van Grover maar een kleine versnelling en blijft vrijwel veilig. De keten zelf breekt dus niet. Wat kan: munten **stelen** van adressen waarvan de publieke sleutel al zichtbaar is (hoofdstuk 4: ruwweg 5 tot 7 miljoen BTC).
@@ -87,6 +94,7 @@ Na dit hoofdstuk kun je…
 **En de banken?** Bij een bank is je geld een regel in de boekhouding, gekoppeld aan jouw identiteit. Lekt een sleutel uit, dan vervangt de bank sleutels, certificaten en pasjes, en kan een foute betaling worden teruggedraaid. Bij bitcoin **is** de sleutel het eigendom en is een betaling definitief. Banken lopen wel risico (vervalste handtekeningen, nu oogsten en later ontsleutelen, het verkeer tussen banken), en daarom stappen ze nu over, onder toezicht van DNB en de ECB. Dat is duur en kan storingen geven, maar je saldo verdwijnt niet als een slot breekt.
 **Beeld.** Bitcoin is een kluis waarvan de sleutel het bewijs van eigendom is: wie de sleutel heeft, is de eigenaar. Een bank is een kluis met een portier die je kent: raakt de sleutel zoek, dan laat hij je met je paspoort toch binnen en vervangt hij het slot.
 **Snap je het zo?** Waarom is een gekraakt slot voor een bitcoin-eigenaar erger dan voor een bankklant? → Bij bitcoin is de sleutel het eigendom en kan niemand een diefstal terugdraaien; bij de bank hangt je geld aan je identiteit en kan de bank sloten vervangen en betalingen terugdraaien.
+**Kies.** Goed: Bij bitcoin is de sleutel het eigendom; niets terug te draaien | Fout: Bitcoin gebruikt veel zwakkere sloten dan banken | Banken hebben al quantumcomputers ter verdediging | Bitcoin-eigenaren horen nooit iets over hacks
 **Ga dieper.** *"Crypto is lucht."* Klopt half: de waarde van bitcoin is vertrouwen, maar dat geldt voor al het geld. Een briefje van twintig euro is ook papier; de waarde zit in het vertrouwen dat anderen hem aannemen. Het verschil is **waar dat vertrouwen op rust**. Bij de euro: een centrale bank, wetten, belastingen die je in euro betaalt, en toezicht. Bij bitcoin: wiskunde, code en een gemeenschap die het eens moet blijven. Zonder baas kan niemand ingrijpen als een slot breekt, en dat is precies waarom de overstap trager gaat. Vertrouwen is zo sterk als de zwakste schakel in de keten (de woordspeling met blockchain is gratis). Ook "gewoon" geld heeft het vertrouwen wel eens verloren, denk aan hyperinflatie (Duitsland 1923, Zimbabwe 2008). Met welke wiskunde of welk systeem dan ook: vertrouwen moet steeds opnieuw verdiend worden. En zoals overal in deze cursus: dit is uitleg, geen beleggingsadvies.
 
 ## Oefenvragen

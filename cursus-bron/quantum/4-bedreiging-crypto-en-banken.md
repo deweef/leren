@@ -18,7 +18,8 @@ Na dit hoofdstuk kun je…
 - **Symmetrisch** (AES): dezelfde sleutel sluit en opent. Snel, voor de eigenlijke gegevens (je video, je bestanden, de data in een verbinding). Door Grover maar kwadratisch bedreigd: sleutel van 256 bits blijft goed.
 - **Publieke sleutel** (RSA, elliptische curves): een openbare sleutel om dicht te doen, een geheime om open te maken. Handig om met onbekenden iets af te spreken, en voor **handtekeningen** (bewijs dat iets van jou komt). Dit is wat Shor kraakt.
 **Beeld.** Symmetrisch = een huissleutel die je moet doorgeven. Publiek = een brievenbus: iedereen mag er post in doen, alleen de eigenaar kan hem openen.
-**Snap je het zo?** Welke soort wordt door Shor gekraakt? → Publieke sleutel (RSA, elliptische curves).
+**Snap je het zo?** Welke soort wordt door Shor gekraakt? → Publieke sleutel (RSA, elliptische curves). Symmetrische sloten zoals AES worden alleen door Grover wat zwakker, en dat los je op met een langere sleutel.
+**Kies.** Goed: Publieke sleutel (RSA, elliptische curves) | Fout: Symmetrisch (AES) | Allebei evenveel | Geen van beide, alleen wachtwoorden
 **Ga dieper.** In de praktijk gebruikt een verbinding (TLS) publieke-sleutelcrypto alleen om samen een geheime sleutel af te spreken (sleuteluitwisseling, ECDH) en om de website te bewijzen (certificaat met handtekening). Daarna doet AES het zware werk. Daarom ligt het "kwetsbare deel" vooral bij het afspreken van de sleutel en bij de handtekeningen.
 
 ### Kaartje 2 — Waar zit het allemaal in?
@@ -29,19 +30,22 @@ Na dit hoofdstuk kun je…
 - digitale handtekeningen (contracten, overheid, identiteit);
 - VPN's en e-mailbeveiliging;
 - crypto: de handtekening waarmee je een transactie goedkeurt (de privésleutel van je wallet).
-**Snap je het zo?** Noem drie plekken waar je publieke-sleutelcrypto tegenkomt. → Bijv. https, updates, bankapp, wallet.
+**Snap je het zo?** Noem drie plekken waar je publieke-sleutelcrypto tegenkomt. → Bijv. https, updates, bankapp, wallet. Het zit bijna overal waar iets veilig verbindt of ondertekend wordt, niet alleen bij crypto.
+**Kies.** Goed: Https, software-updates en je bankapp | Fout: Alleen in bitcoin en andere cryptomunten | Alleen in computers van leger en overheid | Alleen in wachtwoorden die je zelf typt
 
 ### Kaartje 3 — Twee soorten gevaar: meelezen en vervalsen
 **Uitleg.**
 1. **Meelezen (vertrouwelijkheid).** Iemand tapt versleuteld verkeer af en kan het later lezen (zie kaartje 4). Dat raakt de sleuteluitwisseling.
 2. **Vervalsen (echtheid).** Iemand maakt een handtekening na en doet alsof hij jou is: een nep-update, een nep-bank, een transactie "van jou". Dat raakt de digitale handtekeningen. Dit is pas een probleem **op het moment dat de machine bestaat** (je kunt een handtekening niet "met terugwerkende kracht" vervalsen op iets dat al is gecontroleerd), maar wel voor alles wat dan nog vertrouwd wordt.
 **Snap je het zo?** Welk gevaar kan al nú "voorbereid" worden en welk pas als de machine er is? → Meelezen kun je nu al voorbereiden door gegevens op te slaan; vervalsen werkt pas als de machine bestaat.
+**Kies.** Goed: Meelezen nu (gegevens opslaan), vervalsen pas later | Fout: Vervalsen nu, meelezen pas later | Allebei kan nu al | Allebei pas als de machine er is
 
 ### Kaartje 4 — "Nu oogsten, later ontcijferen"
 **Uitleg.** Iemand die verkeer afluistert en bewaart (opslagruimte is goedkoop) hoeft het nu niet te kunnen lezen. Hij wacht tot een quantumcomputer bestaat en ontcijfert dan het archief. Dit heet *harvest now, decrypt later* (HNDL). Belangrijk dus voor gegevens die nog **jaren geheim moeten blijven**: medische dossiers, staatsgeheimen, bedrijfsgeheimen, identiteiten. Voor een pizzabestelling niet.
 **Beeld.** Iemand fotografeert een kluisdeur, en wacht tot er een sleutel te maken is.
 **Rekensom (Mosca):** als *hoe lang het geheim moet blijven* + *hoe lang het duurt om over te stappen* groter is dan *hoe lang het duurt tot de quantumcomputer er is*, dan ben je te laat. De derde term is onbekend, dus begin met overstappen.
-**Snap je het zo?** Is HNDL gevaarlijker voor een foto van gisteren of voor medische gegevens die 30 jaar geheim moeten blijven? → Voor de medische gegevens.
+**Snap je het zo?** Is HNDL gevaarlijker voor een foto van gisteren of voor medische gegevens die 30 jaar geheim moeten blijven? → Voor de medische gegevens. Die moeten nog geheim zijn als er over jaren een quantumcomputer is; een foto van gisteren maakt dan niemand meer uit.
+**Kies.** Goed: Voor de medische gegevens | Fout: Voor de foto van gisteren | Voor allebei precies even gevaarlijk | Voor geen van beide, oude data is veilig
 **Ga dieper.** Mosca's ongelijkheid: X + Y > Z → risico. X = bewaartijd, Y = migratietijd, Z = tijd tot CRQC. Als X = 15 jaar en Y = 7 jaar, dan is elke Z onder 22 jaar een probleem. Veel grote organisaties hebben geen inventaris van waar ze publieke-sleutelcrypto gebruiken: dat is stap 1 ("crypto-inventaris" / CBOM).
 
 ### Kaartje 5 — Banken: waarom is dit niet zo makkelijk als een update?
@@ -53,6 +57,7 @@ Na dit hoofdstuk kun je…
 **Beeld.** Het wisselen van de kabels in een stad terwijl het verkeer doorrijdt: je kunt niet de straten afsluiten.
 **Wat meestal sneller kan:** verbindingen (https, VPN) bij grote aanbieders; browsers en veel clouddiensten zijn al deels overgestapt (hybride sleuteluitwisseling, zie hoofdstuk 5). **Wat langzaam is:** betaalpassen, embedded apparaten, hardware-vertrouwensankers (firmware-handtekeningen), oude software, afspraken in de keten.
 **Snap je het zo?** Waarom is "gewoon een update" bij een bank niet genoeg? → Veel apparaten en partijen moeten tegelijk mee, en een fout kan betalingen stilleggen.
+**Kies.** Goed: Veel partijen moeten tegelijk mee; een fout legt betalen stil | Fout: Banken mogen hun software niet zelf aanpassen | De nieuwe quantumveilige sloten bestaan nog niet | Alle klanten moeten eerst een nieuwe pas halen
 
 ### Kaartje 6 — Hoeveel ligt er "open"? Een eerlijk plaatje
 **Uitleg.** Niet alles ligt open. Dit is de globale indeling (vuistregel, geen meting):
@@ -61,6 +66,7 @@ Na dit hoofdstuk kun je…
 - **Hier moet nog iets mee:** de hele keten (certificaten, firmware, opslag van oude gegevens).
 **De "kwetsbare hoeveelheid".** Het overgrote deel van het internetverkeer gebruikt nog klassieke sleuteluitwisseling, alleen een groeiend deel (grote browsers en CDN's) gebruikt al hybride post-quantum (bijv. X25519 + ML-KEM). Het exacte percentage verandert snel: kijk bij de aanbieders. Handtekeningen en certificaten lopen achter op sleuteluitwisseling.
 **Snap je het zo?** Is "alles ligt open" waar? → Nee: AES en hashes zijn met lange sleutels goed; het gaat om de publieke-sleutelonderdelen.
+**Kies.** Goed: Nee, het gaat om de publieke-sleutelonderdelen | Fout: Ja, alle versleuteling valt tegelijk | Nee, alleen AES is in gevaar | Ja, behalve bij banken
 **Ga dieper (actueel, december 2026).** Op 2 december 2026 riep de NSA de beheerders en leveranciers van Amerikaanse nationale-veiligheidssystemen op de overstap naar quantumbestendige crypto "onmiddellijk" te versnellen (advies "Immediate Actions to Push Toward Post-Quantum"). Aanleiding volgens vakmedia (Nextgov, Quantum Computing Report): recente onderzoeksresultaten van AI-bedrijven. Twee dagen eerder (30 november) had Anthropic vier theoretische artikelen gepubliceerd waarin interne Claude-modellen een quantumaanval vonden op bepaalde rooster-problemen, de wiskundige familie onder ML-KEM en ML-DSA (hoofdstuk 5). In een gezamenlijke verklaring zeiden NSA, CISA en het Witte Huis-bureau ONCD dat deze vondsten "geen onmiddellijke en wijdverbreide dreiging" vormen. Wat je eruit leert: (1) de oude publieke-sleutelcrypto (RSA, curves) blijft het grote probleem, dus overstappen blijft nodig; (2) ook de nieuwe standaarden zijn jong, dus ontwerp systemen zo dat je ze kunt vervangen (crypto-agility, hoofdstuk 5). Let op het belang: deze cursus is gemaakt met Claude, een product van Anthropic; lees daarom ook onafhankelijke beoordelingen (zie hoofdstuk 5).
 
 ### Kaartje 7 — Crypto-munten: waarom zijn ze een speciaal geval?
@@ -70,6 +76,7 @@ Na dit hoofdstuk kun je…
 - Bij **oudere adresvormen** en bij **hergebruikte adressen** (en bij Taproot-adressen) staat de publieke sleutel al openbaar op de keten. Die munten zijn bij een voldoende grote quantumcomputer in principe aanvallen "op het gemak".
 **Schatting.** Schattingen van het aantal bitcoin met zichtbare publieke sleutels lopen uiteen: ruwweg 5 tot 7 miljoen BTC, dat is grofweg een kwart tot een derde van de maximaal 21 miljoen die er ooit komen. Het hangt af van definitie en bron (berichten in 2026 noemen 5,6 tot ~7 miljoen; CoinDesk, Decrypt). Houd dat als schatting.
 **Snap je het zo?** Wanneer ligt een publieke sleutel van een bitcoin-adres open? → Als het adres al eens is gebruikt om uit te geven (of van een oud type is).
+**Kies.** Goed: Als het adres al eens uitgaf (of van een oud type is) | Fout: Zodra er bitcoin op een nieuw adres binnenkomt | Nooit, de publieke sleutel blijft altijd geheim | Alleen als de eigenaar zijn wachtwoord deelt
 **Ga dieper.** Dit is waarom voorstellen als **BIP-360** (nieuw type adres zonder de kwetsbare route via de publieke sleutel; in februari 2026 opgenomen in de officiële lijst met voorstellen, maar dat is geen goedkeuring en het is niet geactiveerd) en **BIP-361** (concept van april 2026: stapsgewijze overgang, met na ongeveer vijf jaar een "bevriezing" van niet-verplaatste munten) bestaan. Stand 5 dec 2026: geen van beide is in gebruik op het netwerk. Ethereum en andere ketens hebben eigen plannen. In hoofdstuk 6 komt de morele discussie.
 
 ## Oefenvragen

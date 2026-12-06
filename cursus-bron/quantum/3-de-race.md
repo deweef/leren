@@ -21,7 +21,8 @@ Na dit hoofdstuk kun je…
 4. **Fotonen (licht)** (PsiQuantum, Xanadu). Sterk: werkt bij minder koude temperaturen, past op chips. Zwak: fotonen "praten" slecht met elkaar; veel verlies.
 5. **Topologisch** (Microsoft, Majorana-chip, 2025). Sterk (als het werkt): ingebouwde foutbescherming. Zwak: nog omstreden wetenschappelijk bewijs.
 **Beeld.** Autotechniek rond 1900: stoom, benzine, elektrisch. Nu weet niemand welke het wordt, en misschien worden het meerdere.
-**Snap je het zo?** Welke twee technieken gebruiken ionen of atomen als qubit? → Gevangen ionen, neutrale atomen.
+**Snap je het zo?** Welke twee technieken gebruiken ionen of atomen als qubit? → Gevangen ionen en neutrale atomen. Supergeleidende circuits zijn stroomlusjes op een chip en fotonen zijn lichtdeeltjes, dus geen atomen.
+**Kies.** Goed: Gevangen ionen en neutrale atomen | Fout: Supergeleidende circuits en fotonen | Fotonen en topologische qubits | Supergeleidende circuits en gevangen ionen
 **Ga dieper.** Qubits vergelijken: (a) fysieke foutkans per tweequbitpoort (ionen 99,9%+, supergeleiders ~99,5-99,9%); (b) kloktijd (supergeleiders ~µs per foutcorrectiecyclus, ionen/atomen ms); (c) connectiviteit (alle-met-alle vs. rooster). Een snelle, matig nauwkeurige machine en een trage, nauwkeurige kunnen even ver komen op andere manieren.
 
 ### Kaartje 2 — De grote spelers (met bronnen, stand dec 2026)
@@ -33,7 +34,8 @@ Na dit hoofdstuk kun je…
 **PsiQuantum.** Fotonen; bouwt grote faciliteiten voor een miljoen-qubit-machine (doel eerste half decennium). Nog geen openbaar bewezen logische qubits.
 **Microsoft.** Topologisch; "Majorana 1" (feb 2025) is omstreden: veel natuurkundigen vinden het bewijs onvoldoende. Werkt ook samen met Atom Computing en Quantinuum.
 **China.** Supergeleidend: USTC's Zuchongzhi 3.0 (105 qubits, 2025) en het daarop lijkende cloudsysteem Tianyan-287 van China Telecom (let op: ondanks de naam 105 qubits); China Telecom meldde eerder Tianyan-504 (504 qubits, 2024, onafhankelijk niet geverifieerd); Origin Quantum lanceerde Origin Wukong-180 (180 qubits op één chip, mei 2026; het bedrijf meldt 99,9% nauwkeurigheid per tweequbitpoort, niet onafhankelijk getoetst; People's Daily, The Quantum Insider, mei 2026). Het 15e vijfjarenplan (2026-2030) noemt quantum bovenaan de "toekomstindustrieën". Let op: bronnen zijn vooral staatsmedia en bedrijfsberichten; het kwalitatieve niveau is lastig onafhankelijk te toetsen. Het aantal qubits zegt weinig over kwaliteit.
-**Snap je het zo?** Welke twee bedrijven werken met gevangen ionen? → IonQ en Quantinuum.
+**Snap je het zo?** Welke twee bedrijven werken met gevangen ionen? → IonQ en Quantinuum. Google en IBM werken met supergeleidende circuits, QuEra en Pasqal met neutrale atomen.
+**Kies.** Goed: IonQ en Quantinuum | Fout: Google en IBM | QuEra en Pasqal | PsiQuantum en Microsoft
 **Ga dieper.** Overheidsgeld speelt een grote rol: de VS, de EU, het VK, Japan, China. Een voorbeeld is DARPA's Quantum Benchmarking Initiative (QBI), dat toetst of een bedrijf rond 2033 een nuttige machine kan bouwen. Stand okt 2026 (DARPA): in de laatste fase (Stage C) zitten Microsoft, PsiQuantum, Atom Computing, Diraq, IBM en IonQ; o.a. Quantinuum, QuEra en Xanadu zaten in Stage B. Een bedrijf in zo'n programma is een signaal, geen garantie.
 
 ### Kaartje 3 — Roadmap, demo, product: drie verschillende dingen
@@ -42,7 +44,8 @@ Na dit hoofdstuk kun je…
 2. **Demonstratie**: een experiment in een publicatie of persbericht (bewijs dat iets kan, niet dat het nuttig is).
 3. **Nuttige machine**: iets dat een echt probleem oplost, waar klanten voor betalen en dat niet efficiënt op een gewone computer kan. **Eind 2026 is dit nog niet duidelijk aangetoond.**
 **Beeld.** Een bouwtekening, een maquette en een rijdende auto zijn drie verschillende dingen.
-**Snap je het zo?** "We bouwen in 2030 een machine met 80 000 logische qubits" is een... → roadmap (plan), geen feit.
+**Snap je het zo?** "We bouwen in 2030 een machine met 80 000 logische qubits" is een... → roadmap (plan), geen feit. Het gaat over wat een bedrijf wil bouwen; er is nog niets gemeten of getoond.
+**Kies.** Goed: Een roadmap: een plan, geen feit | Fout: Een demonstratie: het is al getoond | Een nuttige machine: je kunt hem kopen | Een bewezen doorbraak uit een publicatie
 **Ga dieper.** Historisch lopen roadmaps in deep tech vaak uit. Er is ook een reëel patroon in quantum: de voortgang in foutcorrectie sinds 2023 is echt sneller gegaan dan de meeste experts verwachtten. Beide kloppen: plannen schuiven, en tegelijk komen onderdelen eerder dan gedacht.
 
 ### Kaartje 4 — Tijdlijnen: wat zeggen experts?
@@ -53,12 +56,14 @@ Na dit hoofdstuk kun je…
 - **Scepsis.** Sommige onderzoekers wijzen erop dat ruis, schaal en bouwtijd groter blijven dan roadmaps zeggen.
 **Eerlijke samenvatting.** Dat het in 2030 al kan, is een staartrisico dat serieus genomen wordt (omdat de gevolgen groot zijn). Dat het nog 15-20 jaar duurt, is ook volkomen mogelijk. **Niemand weet het.** Wie een exacte jaartalvoorspelling geeft, verkoopt iets.
 **Snap je het zo?** Waarom beginnen overheden al in 2030, ook al weten we niet wanneer de machine er is? → Vervangen duurt jaren en een te late start is erger dan een te vroege.
+**Kies.** Goed: Vervangen duurt jaren, en te laat beginnen is erger | Fout: Experts weten zeker dat de machine er in 2030 is | Pas in 2030 zijn de nieuwe standaarden klaar | In 2030 verdwijnen de oude computers vanzelf
 **Ga dieper.** Dit heet risicobeheer: kans × gevolg, en kosten van wachten. Een kleine kans met een enorm gevolg (alle versleuteling kapot) en een lange doorlooptijd van de reparatie rechtvaardigt vroeg beginnen. Daarom is "de dreiging is aannemelijk" een andere uitspraak dan "de dreiging is dichtbij".
 
 ### Kaartje 5 — Hoe lees je nieuws over "quantum-doorbraken"?
 **Uitleg.** Een vuistregel in vijf vragen: (1) Fysiek of logisch? (2) Hoe nauwkeurig? (3) Wat is er mee berekend: nuttig of kunstmatig? (4) Is het door anderen bevestigd/peer-reviewed? (5) Wie meldt het, en wat verdient die ermee (beurskoers, subsidie, werving)?
 **Let op** bij "quantumvoordeel": bedrijven kiezen een taak die klassiek lastig is (random circuit sampling), die zelf geen nut heeft; klassieke onderzoekers kunnen het soms later evenaren.
 **Snap je het zo?** Waarom is de vraag "wie verdient hieraan?" nuttig bij nieuws? → Beursgenoteerde bedrijven en onderzoeksgroepen hebben belang bij mooi nieuws; het maakt het nog niet onwaar, maar wel iets om te toetsen.
+**Kies.** Goed: Wie belang heeft bij mooi nieuws, moet je extra toetsen | Fout: Wie eraan verdient, liegt altijd | Nieuws met geld erachter mag je negeren | Alleen nieuws zonder geld erachter is waar
 
 ## Oefenvragen
 

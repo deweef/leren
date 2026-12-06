@@ -17,34 +17,40 @@ Na dit nieuwsbericht kun je…
 **Uitleg.** Op 2 december publiceerde de **NSA**, de Amerikaanse dienst die onder meer over versleuteling van overheidssystemen gaat, een advies met de titel *"Immediate Actions to Push Toward Post-Quantum"*: direct actie richting quantumveilige versleuteling. Het advies is bedoeld voor eigenaren en leveranciers van **nationale veiligheidssystemen** in de VS, maar wordt wereldwijd gelezen. De kern: wacht niet tot de deadline, begin **nu**.
 **Beeld.** De brandweer die niet zegt "er is brand", maar "controleer vandaag je rookmelders en vluchtroutes, want de verbouwing begint volgend jaar".
 **Snap je het zo?** Zegt de NSA dat er nu al een quantumcomputer is die versleuteling kraakt? → Nee. De boodschap is: de overstap duurt jaren, dus je moet nu beginnen.
+**Kies.** Goed: Nee, maar de overstap duurt jaren, dus begin nu | Fout: Ja, de NSA heeft er zelf een gebouwd | Ja, volgens de NSA heeft China er een | Nee, en overstappen hoeft pas na 2035
 
 ### Kaartje 2 — Stap 1: weet wat je hebt (de crypto-inventaris)
 **Uitleg.** Je kunt geen sloten vervangen als je niet weet waar ze zitten. De eerste stap in het advies is daarom een **crypto-inventaris**: een lijst van alle plekken waar versleuteling wordt gebruikt. Denk aan beveiligde websiteverbindingen (TLS), VPN's (IPsec), inloggen op servers op afstand (SSH), certificaten (PKI) en **ondertekende software-updates** (code signing). Daarna: nieuwe apparaten en software alleen nog kopen als ze quantumveilig kunnen (de NSA-set heet **CNSA 2.0**, met nieuwe recepten zoals ML-KEM en ML-DSA), en ook de **firmware** en het **vertrouwensanker in de hardware** quantumveilig maken.
 **Beeld.** Voordat de slotenmaker komt, loop je door het hele huis en schrijf je elke deur, elk raam en elke kluis op.
 **Snap je het zo?** Waarom begint het advies met een lijst maken, en niet meteen met nieuwe versleuteling? → Omdat je pas iets kunt vervangen als je weet waar het overal zit. Vaak zit versleuteling op plekken die niemand meer weet.
+**Kies.** Goed: Je kunt pas vervangen als je weet waar het zit | Fout: Nieuwe versleuteling bestaat nog niet | Een lijst maken is goedkoper dan iets doen | Zo kun je oude versleuteling meteen uitzetten
 **Ga dieper.** De officiële CNSA 2.0-planning: vanaf 1 januari 2027 moeten nieuwe aankopen voor deze systemen quantumveilig zijn, oude recepten moeten eind 2030 uitgefaseerd zijn en uiterlijk eind 2031 moet alles over zijn. Het nieuwe advies zegt eigenlijk: die data staan, maar wacht er niet op. ML-KEM (sleutels uitwisselen) en ML-DSA (handtekeningen) zijn de NIST-standaarden uit 2024 die je in Quantum hoofdstuk 5 tegenkwam.
 
 ### Kaartje 3 — Waarom nu al? Nu oogsten, later ontsleutelen
 **Uitleg.** Een quantumcomputer die onze huidige versleuteling kraakt, bestaat nog niet. Waarom dan haast? Omdat iemand **nu** versleutelde berichten kan opslaan en ze **later** openmaakt, zodra die computer er wel is. Dat heet **"harvest now, decrypt later"**: nu oogsten, later ontsleutelen. Voor geheimen die over tien jaar nog geheim moeten zijn (medische gegevens, staatsgeheimen, bedrijfsplannen) is het risico dus nu al echt. En een overstap van een hele organisatie duurt al snel vijf tot tien jaar.
 **Beeld.** Een dief die nu je kluis meeneemt en hem in zijn schuur zet, wachtend op een boor die over een paar jaar te koop is.
 **Snap je het zo?** Welke gegevens lopen het meeste risico door "nu oogsten, later ontsleutelen"? → Gegevens die lang geheim moeten blijven, zoals medische dossiers of staatsgeheimen. Een berichtje dat morgen niet meer uitmaakt, loopt weinig risico.
+**Kies.** Goed: Gegevens die lang geheim moeten blijven, zoals medische dossiers | Fout: Korte berichtjes die morgen niet meer uitmaken | Gegevens die al openbaar op internet staan | Wachtwoorden die je elke maand wijzigt
 
 ### Kaartje 4 — Drie dagen later: de AI-bedrijven
 **Uitleg.** Op 5 december kwamen **Anthropic** (de maker van Claude, waarmee deze cursus gemaakt is) en **OpenAI** (de maker van ChatGPT) met een gezamenlijke verklaring. Wat ze zeiden: tijdens het testen van nog niet uitgebrachte AI-modellen vonden ze, los van elkaar, **zwakke plekken in een deel van de versleuteling** die het internet beschermt. Ze meldden dat direct aan de Amerikaanse overheid. Volgens hen is het **geen directe dreiging voor het publiek**, en het raakt **niet** de nieuwe quantumveilige NIST-standaarden. Ze vervroegen wel hun eigen overstap naar quantumveilige versleuteling, naar de eerste helft van 2027.
 **Wat ze níet zeiden:** welke versleuteling het precies is, hoe het werkt en hoe snel het misbruikt zou kunnen worden. Dat houden ze bewust geheim.
 **Beeld.** Twee slotenmakers die allebei merken dat een bepaald slot te openen is met een nieuw soort gereedschap. Ze vertellen het aan de politie, maar niet aan iedereen hoe het moet.
 **Snap je het zo?** Gaat het hier om een quantumcomputer? → Nee. Het gaat om AI-modellen die zwakke plekken vonden. Wel wijst het dezelfde kant op: snel overstappen naar de nieuwe, quantumveilige recepten.
+**Kies.** Goed: Nee, om AI-modellen die zwakke plekken vonden | Fout: Ja, de AI-bedrijven bouwden een quantumcomputer | Ja, AI draait voortaan op quantumchips | Nee, om een gewoon datalek bij een bank
 
 ### Kaartje 5 — Het dilemma van verantwoord melden
 **Uitleg.** Wie een gat in de beveiliging vindt, zit met een dilemma. Vertel je alles, dan kunnen verdedigers het snel dichten, maar ook aanvallers ermee aan de slag. Zeg je niets, dan blijft iedereen kwetsbaar. De gebruikelijke middenweg heet **verantwoord melden** (responsible disclosure): eerst stil melden bij wie het kan oplossen, pas later details publiceren. Daar kwam ook kritiek op: het techblog Gizmodo noemde de verklaring vaag ("vagueposting"), omdat je zonder details niet kunt controleren hoe ernstig het is.
 **Beeld.** Een lekke dijk: je waarschuwt eerst het waterschap, en roept niet op het plein precies waar de zwakke plek zit.
 **Snap je het zo?** Waarom kun je de verklaring van de AI-bedrijven niet zelf controleren? → Omdat ze de details geheim houden. Je moet hun woord en dat van de overheid voorlopig vertrouwen, en dat is precies waar de kritiek over gaat.
+**Kies.** Goed: Ze houden de details bewust geheim | Fout: De verklaring is alleen in het Engels | De wiskunde is te moeilijk voor wie dan ook | Het staat alleen in betaalde vakbladen
 **Ga dieper.** Let op de belangen. De bedrijven laten zien hoe krachtig hun nieuwe modellen zijn, en dat is ook goede reclame. Dat maakt het nieuws niet onwaar, maar het is een reden om op onafhankelijke bevestiging te wachten. En eerlijk: deze cursus is gemaakt met Claude, van een van de twee bedrijven. Amerikaanse overheidsdiensten zeiden in dezelfde week dat er geen directe, grootschalige dreiging is.
 
 ### Kaartje 6 — Wat betekent dit voor jou?
 **Uitleg.** Thuis hoef je bijna niets te doen: houd je apparaten, browser en apps **up-to-date**, want de overstap naar nieuwe versleuteling komt via updates. Op je werk is de vraag groter: weet de organisatie (of de IT-leverancier) waar overal versleuteling zit, en staat quantumveiligheid al in de inkoopeisen? Dat zijn precies de stappen uit het NSA-advies, en ook de Cyberbeveiligingswet vraagt dat je je digitale risico's beheerst.
 **Beeld.** Nieuwe sloten komen bij jou thuis vanzelf mee met de updates. Op het werk moet iemand de lijst met deuren bijhouden.
 **Snap je het zo?** Wat is het belangrijkste dat je thuis kunt doen? → Updates installeren. Dan komen de nieuwe, quantumveilige recepten vanzelf binnen.
+**Kies.** Goed: Updates installeren | Fout: Een nieuwe telefoon kopen | Alle versleuteling uitzetten | Je wachtwoorden elke week wijzigen
 
 ## Oefenvragen
 

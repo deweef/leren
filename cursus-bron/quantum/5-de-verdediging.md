@@ -17,7 +17,8 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Let op, twee verschillende dingen:
 - **Post-quantum cryptografie (PQC)**: gewone software met nieuwe wiskunde die ook een quantumcomputer niet kan kraken. Draait op gewone computers en telefoons. Dit is de hoofdverdediging.
 - **Quantumcryptografie (QKD, quantum key distribution)**: sleutels uitwisselen met quantumdeeltjes via speciale glasvezel of satelliet. Bijzondere apparatuur, beperkt bereik, nauwelijks breed inzetbaar; veel overheden (o.a. NSA, NCSC-VK) raden het voor algemeen gebruik af en kiezen PQC.
-**Snap je het zo?** Welke van de twee draait op je gewone telefoon? → PQC.
+**Snap je het zo?** Welke van de twee draait op je gewone telefoon? → PQC. Dat is gewone software met nieuwe wiskunde; QKD heeft speciale glasvezel of een satelliet nodig.
+**Kies.** Goed: PQC (post-quantum cryptografie) | Fout: QKD (quantumcryptografie) | Allebei | Geen van beide
 
 ### Kaartje 2 — De NIST-standaarden (2024)
 **Uitleg.** Na een wedstrijd van 8 jaar (2016-2024) met honderden inzendingen, publiceerde het Amerikaanse NIST in augustus 2024 de eerste standaarden:
@@ -29,7 +30,8 @@ Na dit hoofdstuk kun je…
 - **FN-DSA** (FIPS 206, uit "Falcon"): handtekening met kleinere handtekeningen. Stand 5 dec 2026: nog geen definitieve standaard gevonden; vakmedia verwachten die eind 2026 of in 2027.
 - **NIST IR 8547** (definitief 27 oktober 2026): quantum-kwetsbare algoritmen verouderd na 2030, niet meer toegestaan na 2035.
 **Beeld.** Nieuwe sloten met nieuwe sleutelvormen: alle winkels, fabrieken en huizen moeten ze op termijn krijgen.
-**Snap je het zo?** Welke standaard is bedoeld om een sleutel af te spreken? → ML-KEM.
+**Snap je het zo?** Welke standaard is bedoeld om een sleutel af te spreken? → ML-KEM. ML-DSA, SLH-DSA en FN-DSA zijn voor handtekeningen, niet om een sleutel af te spreken.
+**Kies.** Goed: ML-KEM | Fout: ML-DSA | SLH-DSA | FN-DSA
 **Ga dieper.** De namen: ML = "module-lattice" (rooster), KEM = key-encapsulation mechanism, DSA = digital signature algorithm, SLH = "stateless hash-based". ML-KEM-768 is de meest gebruikte parameterset; publieke sleutels en cijferteksten zijn ruim 1 kB (RSA-2048: 256 bytes), ML-DSA-handtekeningen ruim 2 kB (ECDSA: 64 bytes). Groter betekent: meer bandbreedte en soms problemen bij oude apparaten of kleine chips.
 
 ### Kaartje 3 — Waarom is "rooster" moeilijk, ook voor quantum?
@@ -38,12 +40,14 @@ Na dit hoofdstuk kun je…
 **Wat is de eerlijke status?** Er is geen bewijs dat het onkraakbaar is. Het is "tientallen jaren onderzocht zonder snelle aanval, ook niet met Shor of Grover". Dat is het maximum dat de wetenschap kan zeggen (voor RSA gold hetzelfde tot Shor kwam). Sommige eerdere kandidaten (bijv. SIKE) werden in 2022 alsnog met een gewone laptop gekraakt, toen ze al ver in de NIST-selectie zaten. Dat is waarom NIST meerdere typen wiskunde kiest.
 **Nieuws (30 nov 2026).** Anthropic meldde dat interne versies van zijn AI-model Claude een nieuwe *quantum*aanval op bepaalde roosterproblemen vonden. Op papier is dat een stap, maar volgens Anthropic zelf en onafhankelijke beoordelaars is de aanval voor de echte ML-KEM- en ML-DSA-sleutels volkomen onpraktisch ("galactisch": een schatting noemt meer dan 2¹⁰⁰⁰ bewerkingen). De standaarden blijven dus staan, maar het vertrouwen op lange termijn is iets kleiner: precies waarom hybride en crypto-agility (kaartje 4 en 6) verstandig zijn. (Deze cursus is met Claude gemaakt; daarom noemen we ook de onafhankelijke beoordelingen.)
 **Snap je het zo?** Betekent "quantumbestendig" dat het bewezen onkraakbaar is? → Nee: het betekent dat geen snelle (quantum)aanval bekend is.
+**Kies.** Goed: Nee, er is alleen geen snelle aanval bekend | Fout: Ja, het is wiskundig bewezen onkraakbaar | Nee, het werkt alleen met quantumapparatuur | Ja, NIST heeft het voor altijd goedgekeurd
 **Ga dieper.** Lattice-problemen (SVP, LWE) hebben een "worst-case naar average-case"-reductie: breken van de sleutels zou betekenen dat het moeilijkste geval in het rooster ook valt. Dat geeft vertrouwen, maar het is een bewijs *relatief aan* de moeilijkheid van het rooster, niet absoluut. De Anthropic-artikelen van 30 nov 2026 (hoofdartikel: "Galactic quasi-polynomial quantum algorithms for integral and module lattices") beschrijven een quantumalgoritme dat bepaalde module-roosterproblemen, waaronder varianten van Module-LWE, in quasi-polynomiale tijd oplost. Belangrijk voor de reikwijdte (volgens samenvattingen van o.a. Tenable, F5 en een reviewgroep): (1) alleen asymptotisch, niet praktisch voor de NIST-parameters; (2) geen verbetering van *klassieke* aanvallen; (3) geen effect op ongestructureerde roosters. Anthropic adviseert de parameters niet te wijzigen, maar zegt dat het vertrouwen in gestructureerde roosters op lange termijn daalt. Eerder in 2026 verzwakte een Claude-model al HAWK, een roosterhandtekening die geen NIST-standaard was en daarna werd teruggetrokken. Een officiële NIST-reactie vond ik op 5 dec 2026 nog niet.
 
 ### Kaartje 4 — Hybride: bretels én riem
 **Uitleg.** De nieuwe algoritmen zijn jonger dan RSA/ECDH. Bij een hybride aanpak gebruik je **allebei tegelijk**: de oude (bijv. X25519) en de nieuwe (ML-KEM). De gedeelde sleutel is veilig zolang **één** van de twee standhoudt. Een quantumcomputer kraakt dan alleen het oude deel; een slimme wiskundige aanval op de nieuwe kraakt alleen het nieuwe deel.
 **In de praktijk (stand 2025-2026).** Grote browsers (Chrome, Firefox, Edge, Safari) en grote CDN's/clouddiensten gebruiken al hybride X25519+ML-KEM voor veel verbindingen; berichtdiensten hebben ook stappen gezet (Signal, Apple iMessage "PQ3"). Het precieze aandeel varieert: kijk bij de aanbieder (bijv. Cloudflare Radar).
 **Snap je het zo?** Waarom twee algoritmen tegelijk? → Zolang één standhoudt, blijft de sleutel veilig.
+**Kies.** Goed: Zolang één standhoudt, blijft de sleutel veilig | Fout: Twee keer versleutelen is twee keer zo snel | Eén is voor telefoons, één voor computers | Eén algoritme alleen is wettelijk verboden
 **Ga dieper.** Het combineert de twee geheimen met een sleutelafleidingsfunctie. Nadeel: iets meer data en rekentijd. Nadeel van wachten: harvest-now-decrypt-later. Handtekeningen zijn ingewikkelder (groter, trager; certificaatketens), daarom loopt PQC bij handtekeningen achter op sleuteluitwisseling.
 
 ### Kaartje 5 — Nu oogsten, later ontcijferen: wat nu al kan
@@ -56,15 +60,18 @@ Na dit hoofdstuk kun je…
 5. Zorg voor crypto-agility: kunnen we algoritmen wisselen zonder alles te herbouwen?
 **Wat kan jij als gewone gebruiker?** Updates installeren, een recente browser en app gebruiken, en sterke wachtwoorden en wachtwoordbeheer (daar is quantum geen probleem). Voor de rest ligt de verantwoordelijkheid bij aanbieders en beheerders.
 **Snap je het zo?** Waarom is overstappen op sleuteluitwisseling urgenter dan op handtekeningen voor HNDL? → Omdat afgeluisterd verkeer later gelezen kan worden; een handtekening biedt dat risico niet.
+**Kies.** Goed: Opgeslagen verkeer kan later ontcijferd worden | Fout: Handtekeningen zijn al quantumveilig | Sleuteluitwisseling is makkelijker te vervangen | Handtekeningen gebruiken geen publieke sleutel
 
 ### Kaartje 6 — Crypto-agility: wisselen zonder sloop
 **Uitleg.** Crypto-agility = je systeem zo bouwen dat je een algoritme kunt vervangen zonder de hele architectuur te slopen. Dat zijn instellingen, bibliotheken en protocollen die meerdere algoritmen kennen. Waarom nodig? Omdat ook de nieuwe algoritmen ooit kunnen worden aangevallen (SIKE-voorbeeld), of omdat NIST ze bijstelt.
 **Beeld.** Een stekker-met-adapter in plaats van een draad die in de muur is gesoldeerd.
 **Snap je het zo?** Wat levert crypto-agility op? → Je kunt algoritmen wisselen zonder het hele systeem te vervangen.
+**Kies.** Goed: Algoritmen wisselen zonder het hele systeem te vervangen | Fout: Eén algoritme dat nooit meer vervangen hoeft | Een systeem dat zichzelf repareert na een hack | Snellere versleuteling op oude apparaten
 
 ### Kaartje 7 — Overheden en tijdlijnen (kort)
 **Uitleg.** VS: volgens NIST IR 8547 (27 okt 2026) en het bijbehorende overheidsbeleid moeten de belangrijkste federale systemen uiterlijk eind 2030 (sleuteluitwisseling) en eind 2031 (handtekeningen) over zijn (deadlines via samenvattingen van vaksites). NSA's CNSA 2.0 (2022): nationale-veiligheidssystemen quantumbestendig uiterlijk 2035, nieuwe aankopen vanaf 2027 quantumbestendig. Op 2 dec 2026 riep de NSA op die overstap "onmiddellijk" te versnellen (hoofdstuk 4). Europa: de EU-aanbeveling (2024-2025) vraagt lidstaten een gezamenlijke roadmap, met als streefdata 2030 voor hoogrisico-gebruik en 2035 breed (controleer de actuele tekst). Google zet zijn eigen migratie op 2029 (blog, maart 2026).
-**Snap je het zo?** Noem een jaartal waarbij Amerikaanse federale overstap grotendeels klaar moet zijn. → 2030 (sleuteluitwisseling).
+**Snap je het zo?** Noem een jaartal waarbij Amerikaanse federale overstap grotendeels klaar moet zijn. → 2030 (sleuteluitwisseling). Handtekeningen volgen eind 2031; 2027 geldt alleen voor nieuwe aankopen bij de NSA, en 2024 is het jaar van de standaarden.
+**Kies.** Goed: 2030 | Fout: 2024 | 2027 | 2045
 
 ## Oefenvragen
 

@@ -18,32 +18,38 @@ Na dit nieuwsbericht kun je…
 **Beeld.** Eén onzichtbare schakel in de keten, en ineens werken honderden bekende winkelkaarten niet.
 **Tegelijk.** Een ander bedrijf, het mailplatform **Deployteq**, lag ook plat. Daardoor konden onder meer Transavia en Schiphol geen mails versturen, zoals boardingpassen en bevestigingen van een tijdslot bij de security.
 **Snap je het zo?** Waarom kon je bij HEMA geen cadeaukaart inwisselen, terwijl HEMA zelf niet gehackt was? → Omdat HEMA voor die kaarten afhankelijk is van Intersolve, en dat bedrijf lag plat.
+**Kies.** Goed: HEMA hangt voor die kaarten af van Intersolve, en dat lag plat | Fout: HEMA zette uit voorzorg zelf alle kassa's uit | De hackers hadden alle kaarten leeggehaald | De bank van HEMA blokkeerde de betalingen
 
 ### Kaartje 2 — Ketenrisico: één stekkerdoos voor de hele straat
 **Uitleg.** Bedrijven doen lang niet alles zelf. Ze huren specialisten in: voor cadeaukaarten, voor mails, voor betalen, voor de cloud. Dat is slim en goedkoop, maar het maakt ze ook afhankelijk. Valt die ene leverancier om, dan vallen al zijn klanten tegelijk om. Dat heet **ketenrisico** (of: risico in de toeleveringsketen). Hoe meer klanten één leverancier heeft, hoe aantrekkelijker hij is voor criminelen: één aanval, honderden slachtoffers.
 **Beeld.** Een hele straat die zijn stroom uit één stekkerdoos haalt. Handig, totdat iemand over het snoer struikelt.
 **Snap je het zo?** Waarom is een bedrijf als Intersolve interessant voor aanvallers, ook al kent bijna niemand het? → Omdat je met één aanval honderden merken en duizenden klanten tegelijk raakt.
+**Kies.** Goed: Eén aanval raakt honderden merken tegelijk | Fout: Kleine bedrijven hebben nooit beveiliging | Er ligt daar veel contant geld | Onbekende bedrijven mag je niet beschermen
 **Ga dieper.** Bekende eerdere voorbeelden van ketenaanvallen zijn de aanval op SolarWinds (2020), waarbij een software-update werd besmet, en de ransomware bij Kaseya (2021), waarbij via één beheerprogramma honderden bedrijven werden geraakt. Het patroon is steeds hetzelfde: zoek de schakel waar iedereen op leunt.
 
 ### Kaartje 3 — Waarom trek je zelf de stekker eruit?
 **Uitleg.** Intersolve haalde zijn eigen systeem offline. Dat lijkt gek, want daarmee leg je zelf alles stil. Maar als een aanvaller binnen is, wil je voorkomen dat hij verder komt: meer systemen besmet, meer gegevens steelt of geld wegsluist. Eerst isoleren, dan uitzoeken wat er gebeurd is, dan veilig weer opstarten. Dat opstarten duurt vaak dagen, omdat je zeker wilt weten dat de aanvaller echt weg is.
 **Beeld.** Brand in één kamer: je doet de deur dicht, ook al kun je dan even niet bij je spullen.
 **Snap je het zo?** Waarom duurt het herstel vaak dagen, terwijl je de stekker in een seconde eruit trekt? → Omdat je eerst moet uitzoeken hoe de aanvaller binnenkwam en zeker moet weten dat hij weg is, anders begint het opnieuw.
+**Kies.** Goed: Eerst uitzoeken hoe de aanvaller binnenkwam en of hij weg is | Fout: Alle computers moeten eerst nieuw gekocht worden | De wet verbiedt opstarten binnen een week | Eerst moeten alle klanten opnieuw betalen
 
 ### Kaartje 4 — Is mijn tegoed weg? Feiten en claims
 **Uitleg.** Volgens Intersolve zijn de **tegoeden veilig**: het geld op de kaarten zou niet gestolen zijn. Dat is een **claim van het bedrijf** zelf: waarschijnlijk, maar nog niet onafhankelijk gecontroleerd. Het bedrijf onderzoekt ook of er **gegevens** zijn buitgemaakt, zoals kaartcodes of persoonsgegevens. Op 6 december was dat nog niet bekend, net als wie de aanvallers zijn en of het om ransomware ging.
 **Beeld.** Twee bakjes: wat vaststaat (de storing, welke winkels geraakt zijn) en wat nog een claim of vraag is (tegoeden veilig? gegevens gestolen?).
 **Snap je het zo?** "De tegoeden zijn veilig": is dat een feit of een claim? → Een claim van het bedrijf. Het kan kloppen, maar het is (nog) niet onafhankelijk bevestigd.
+**Kies.** Goed: Een claim van het bedrijf, nog niet onafhankelijk bevestigd | Fout: Een feit, want het bedrijf zegt het zelf | Een leugen, want er is gehackt | Een feit, want het staat in de krant
 
 ### Kaartje 5 — Meeliften: de nepmail na de hack
 **Uitleg.** Na zo'n storing komen de oplichters. Iedereen wacht op een mail over zijn boardingpass of cadeaukaart, dus een nepmail valt minder op: "Uw boardingpass kon niet worden verstuurd, klik hier" of "Activeer uw cadeaukaart opnieuw". Deployteq waarschuwde daarom zelf voor phishing in zijn naam. De regel: **klik niet op de link in de mail**, maar ga zelf naar de app of de website die je al kent.
 **Beeld.** Na een stroomstoring belt er iemand aan in een nep-energiebedrijfsjasje: "Ik kom even de meter controleren."
 **Snap je het zo?** Je krijgt een mail "van Transavia" met een knop om je boardingpass op te halen. Wat doe je? → Niet op de knop klikken, maar zelf de Transavia-app of transavia.com openen en daar kijken.
+**Kies.** Goed: Niet klikken; zelf de app of website openen | Fout: Klikken, want het logo klopt | Antwoorden en vragen of de mail echt is | Klikken, maar daarna niets invullen
 
 ### Kaartje 6 — De wet: de Cyberbeveiligingswet
 **Uitleg.** Sinds **15 augustus 2026** geldt in Nederland de **Cyberbeveiligingswet** (de Nederlandse uitvoering van de Europese NIS2-richtlijn). Ruim 8.000 organisaties in belangrijke sectoren moeten daardoor hun digitale risico's beheersen (**zorgplicht**) en grote incidenten snel melden (**meldplicht**). Uitdrukkelijk hoort daar ook bij: de risico's van je **leveranciers**. Een bedrijf mag dus niet meer zeggen "dat is het probleem van mijn leverancier".
 **Beeld.** Net als voedselveiligheid: een restaurant is verantwoordelijk voor de kwaliteit, ook van wat de groothandel levert.
 **Snap je het zo?** Wat heeft de Cyberbeveiligingswet met deze hack te maken? → De wet verplicht organisaties om ook de risico's van hun leveranciers te beheersen, precies het soort risico dat hier misging.
+**Kies.** Goed: Hij verplicht ook leveranciersrisico's te beheersen | Fout: Hij geeft klanten hun tegoed automatisch terug | Hij verbiedt bedrijven om offline te gaan | Niets, hij geldt alleen voor de overheid
 **Ga dieper.** Of een cadeaukaartbedrijf zelf onder de wet valt, hangt af van de sector en de grootte. Het punt is breder: de wet maakt ketenrisico een zaak van de directie. Persoonsgegevens kwijt? Dan geldt daarnaast de meldplicht datalekken bij de Autoriteit Persoonsgegevens (AVG).
 
 ## Oefenvragen
