@@ -235,7 +235,7 @@ Antwoord: *66* (0,9⁴ = 0,6561; goed rekenen: 65 of 66).
 - C. Eigen, beperkte rechten van A
 - D. Geen, een AI kan niet inloggen
 💡 *Hint:* denk aan de sleutelbos: welke sleutels hangen eraan?
-*Uitleg:* A. De sessies zijn van jou, dus alles wat jij in die browser mag, mag de agent, ook in je mail, niet alleen in tool B. B en C: de agent krijgt geen aparte rechten, hij gebruikt de jouwe. D: hij hoeft niet in te loggen, jij bent al ingelogd.
+*Uitleg:* het zijn jouw rechten. De sessies zijn van jou, dus alles wat jij in die browser mag, mag de agent, ook in je mail, niet alleen in tool B. ‘Die van de aanbieder’ en ‘eigen, beperkte rechten’ kloppen niet: de agent krijgt geen aparte rechten, hij gebruikt de jouwe. ‘Geen’ klopt ook niet: hij hoeft niet in te loggen, jij bent al ingelogd.
 
 **V8 (meerkeuze)** Welke drie dingen samen maken een AI-agent volgens de "gevaarlijke drie-eenheid" extra riskant?
 - A. Privégegevens + onbetrouwbare tekst lezen + naar buiten kunnen communiceren ✅
@@ -251,7 +251,7 @@ Antwoord: *66* (0,9⁴ = 0,6561; goed rekenen: 65 of 66).
 - C. Het antwoord wordt alleen wat langer
 - D. Alleen B loopt risico, A niet
 💡 *Hint:* waar kwam de tekst van B oorspronkelijk vandaan?
-*Uitleg:* A. B: A weet niet welk deel van B's antwoord uit een besmette bron komt. C: lengte is geen beveiligingsprobleem. D: juist A, die kan handelen, maakt de schade.
+*Uitleg:* de instructie kan via B doorgegeven worden (prompt injection door de keten). ‘Geen risico’ klopt niet: A weet niet welk deel van B's antwoord uit een besmette bron komt. ‘Alleen wat langer’: lengte is geen beveiligingsprobleem. ‘Alleen B loopt risico’: juist A, die kan handelen, maakt de schade.
 
 **V10 (meerkeuze)** Wat zeggen de aanbieders van browseragents zelf over prompt injection (stand eind 2026)?
 - A. Het risico is kleiner te maken, maar niet tot nul ✅

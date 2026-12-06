@@ -148,6 +148,54 @@ Antwoord: *bewaartermijn*.
 💡 *Hint:* een periode in dagen of maanden.
 *Uitleg:* de bewaartermijn (retention). Die verschilt per aanbieder, abonnement en instelling.
 
+**V9 (meerkeuze)** Je verwijdert een gesprek uit je chatgeschiedenis. Wat is de zorgvuldigste conclusie?
+- A. Het is uit jouw lijst, maar de aanbieder kan het nog een tijd bewaren (logs, back-ups) ✅
+- B. Het is meteen en overal volledig verdwenen
+- C. Het is nooit opgeslagen geweest
+- D. Het wordt nu juist gebruikt om te trainen
+💡 *Hint:* kaartje 4: bewaren voor jou en bewaren door de aanbieder zijn twee dingen.
+*Uitleg:* A. "Verwijderd" wil niet altijd zeggen "meteen overal weg"; hoe lang het nog bewaard blijft verschilt per aanbieder en abonnement. B en C: dat weet je niet zonder de voorwaarden te lezen. D: verwijderen zet geen training aan.
+
+**V10 (meerkeuze)** Een AI-aanbieder huurt zijn computers bij een groot cloudbedrijf. Hoe heet dat cloudbedrijf in de afspraken?
+- A. Een sub-verwerker ✅
+- B. De verwerkingsverantwoordelijke
+- C. De beheerder
+- D. Een sub-verantwoordelijke
+💡 *Hint:* kaartje 4, begrip 4: de aanbieder schakelt zelf weer anderen in.
+*Uitleg:* A. Sub-verwerkers staan meestal in een lijst bij de aanbieder. B: dat is de organisatie die bepaalt waarvoor de gegevens worden gebruikt. C: de beheerder regelt de instellingen binnen de organisatie. D: dat begrip bestaat niet.
+
+**V11 (meerkeuze)** In een zakelijke AI-omgeving is de AI gekoppeld aan de documenten van het bedrijf. Wat hoort de AI te kunnen zien?
+- A. Alleen wat jij zelf ook al mag zien ✅
+- B. Alle documenten van het hele bedrijf
+- C. Alleen documenten die openbaar op internet staan
+- D. Niets, koppelingen bestaan niet
+💡 *Hint:* kaartje 2: binnen welke rechten werkt een koppeling?
+*Uitleg:* A. Zo hoort het te werken: de AI mag niet méér zien dan jij. B: dan kun je via de AI bij dingen waar je zelf geen toegang toe hebt. C en D kloppen niet met hoe koppelingen werken.
+
+**V12 (meerkeuze)** Waarom is "gegevenslocatie" belangrijk voor een Europese organisatie?
+- A. Voor de Europese privacyregels (AVG) maakt het uit in welk land gegevens verwerkt worden ✅
+- B. Gegevens in Europa kunnen nooit lekken
+- C. Modellen in Europa zijn altijd slimmer
+- D. Het bepaalt alleen hoe snel de AI antwoordt
+💡 *Hint:* kaartje 4, begrip 1: welke regels gelden er?
+*Uitleg:* A. Daarom bieden sommige aanbieders een Europese regio aan, vaak voor zakelijke klanten. B: lekken kan overal. C: de plek zegt niets over hoe goed het model is. D: snelheid kan meespelen, maar is niet de reden.
+
+**V13 (meerkeuze)** Bij welke code maakt het minder uit dat een code-assistent hem leest?
+- A. Openbare open-source code die al op internet staat ✅
+- B. Bedrijfscode met wachtwoorden erin
+- C. Een configuratiebestand met API-sleutels
+- D. Code van een klant onder geheimhouding
+💡 *Hint:* kaartje 3: wanneer is vertrouwelijkheid minder een zorg?
+*Uitleg:* A. Wat al openbaar is, kan niet meer uitlekken. B en C: geheimen horen sowieso niet in code. D: geheimhouding betekent dat het binnen de afspraken moet blijven.
+
+**V14 (meerkeuze)** Een collega wil weten of een nieuwe AI-tool gebruikt mag worden voor klantgegevens. Bij wie hoort welk deel van het antwoord?
+- A. Beheerder of aanbieder: de feiten; een jurist: het advies ✅
+- B. De AI-tool zelf kan dat het beste beoordelen
+- C. Iedereen beslist dat voor zichzelf
+- D. De aanbieder beslist dat, de organisatie heeft er niets over te zeggen
+💡 *Hint:* lees de laatste zin van kaartje 6 nog eens.
+*Uitleg:* A. Deze cursus geeft de woorden; de beheerder of aanbieder geeft de feiten; een jurist geeft het advies. B: een AI kent jullie afspraken niet. C: dan houdt niemand overzicht. D: de organisatie is juist verwerkingsverantwoordelijke en bepaalt.
+
 ## Spel-ideeën
 1. **Welke tool, welke data?** Sleepspel: kaartjes met soorten gegevens (publieke tekst, interne notitie, klantgegevens, wachtwoord) naar "privé-chat", "goedgekeurde zakelijke AI", "nergens in AI". Altijd met de toevoeging "afhankelijk van jullie afspraken".
 2. **Wie is wie?** Matchen: verwerkingsverantwoordelijke, verwerker, sub-verwerker, betrokkene aan korte situaties.

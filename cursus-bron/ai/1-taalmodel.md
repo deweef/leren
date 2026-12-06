@@ -128,6 +128,51 @@ Antwoord: *contextvenster*.
 💡 *Hint:* specifieke details zijn juist waar modellen vaak misgaan. Wat is de betrouwbaarste controle?
 *Uitleg:* A. B: detail ≠ waar. C: ook die bevestiging kan hallucinatie zijn. D: te stellig de andere kant op; het kán goed zijn, controle is genoeg.
 
+**V9 (meerkeuze)** Je vraagt een model hoeveel letters r er in "aardbei" zitten, en het zit ernaast. Wat is de beste verklaring?
+- A. Het model ziet tokens (stukjes woord), geen losse letters ✅
+- B. Het model probeert je expres te misleiden
+- C. Het woord "aardbei" kwam nooit voor in de trainingsdata
+- D. Het woord past niet in het contextvenster
+💡 *Hint:* waarmee "leest" een model: letters, of iets groters? Zie kaartje 2.
+*Uitleg:* A. Het model rekent met tokens; "aardbei" is voor het één of twee stukjes, de losse letters ziet het niet direct. B: het heeft geen bedoeling om te misleiden. C: zo'n gewoon woord heeft het vaak gezien. D: één woord past makkelijk in het contextvenster, dat gaat om honderdduizenden tokens.
+
+**V10 (meerkeuze)** Wat gebeurt er als je de "temperatuur" van een model heel laag zet?
+- A. Het kiest bijna altijd het meest waarschijnlijke stukje, dus antwoorden lijken meer op elkaar ✅
+- B. Het model wordt slimmer en maakt geen fouten meer
+- C. Het model gaat op internet zoeken
+- D. De antwoorden worden altijd korter
+💡 *Hint:* temperatuur gaat over toeval bij het kiezen van het volgende stukje.
+*Uitleg:* A. Lage temperatuur = weinig toeval. B: minder toeval betekent niet dat het de feiten wél weet; het kan net zo goed steeds hetzelfde foute antwoord geven. C: zoeken is een functie van de app, niet van de temperatuur. D: de lengte hangt niet van de temperatuur af.
+
+**V11 (meerkeuze)** Je praat al een tijdje met een chatbot en hij weet nog wat je in je eerste bericht schreef. Hoe kan dat?
+- A. Bij elk antwoord leest het model het hele gesprek tot nu toe opnieuw ✅
+- B. Het model heeft je eerste bericht in zijn parameters opgeslagen
+- C. Het model traint zichzelf tijdens het gesprek bij
+- D. Het model onthoudt alles wat ooit iemand typte
+💡 *Hint:* staat het model na het trainen vast, of verandert het nog? Waar zit het gesprek dan?
+*Uitleg:* A. Het gesprek zit in het contextvenster en wordt elke keer opnieuw gelezen. B en C: de parameters staan na het trainen vast; jouw gesprek verandert ze niet. D: andere gesprekken ziet het model niet. (Een app kan wel een apart "geheugen" hebben, zie hoofdstuk 4, maar dat is een extra functie.)
+
+**V12 (meerkeuze)** Bij welke taak moet je een kaal taalmodel (zonder rekenhulp of zoekfunctie) het minst vertrouwen?
+- A. Een lange som met grote getallen precies uitrekenen ✅
+- B. Een rommelige e-mail netjes herschrijven
+- C. Een lange tekst samenvatten
+- D. Iets uitleggen in gewone taal
+💡 *Hint:* kaartje 5: waar is een model goed in, en waar minder?
+*Uitleg:* A. Precies rekenen is een zwakke plek: het model "voorspelt" cijfers stukje voor stukje. Veel apps laten het daarom met een stukje code rekenen. B, C en D zijn juist taken waar taalmodellen sterk in zijn (al blijft nalezen verstandig).
+
+**V13 (meerkeuze)** Wat gebeurt er in de fase "bijschaven" (fine-tuning) na het vooraf trainen?
+- A. Mensen en software beoordelen antwoorden, zodat het model zich als behulpzame assistent gedraagt ✅
+- B. Het model leest voor het eerst teksten van internet
+- C. Het model leert van elk gesprek dat gebruikers vandaag voeren
+- D. Het aantal parameters wordt verdubbeld
+💡 *Hint:* kaartje 3, stap 2: na het gaten-invullen moet het model nog iets anders leren.
+*Uitleg:* A. B: dat gebeurt juist in de eerste fase, het vooraf trainen. C: daarna staat het model vast; het leert niet live van gesprekken. D: bijschaven verandert de waarden van de parameters, niet hoeveel het er zijn.
+
+**V14 (invul)** De datum waarop de trainingsdata van een model ophield, heet de ______ (één woord).
+Antwoord: *kennisgrens* (ook geaccepteerd: knowledge cutoff, cutoff).
+💡 *Hint:* tot die grens "weet" het model dingen; zie kaartje 3, stap 3.
+*Uitleg:* de kennisgrens. Nieuws van daarna kent het model alleen als de app het opzoekt of als jij het meegeeft.
+
 ## Spel-ideeën
 1. **Echt of verzonnen?** Toon 10 korte beweringen/bronvermeldingen (een deel echt algemeen bekend, een deel verzonnen met duidelijk nep-klinkende details); de speler kiest "kloppen / nakijken". Gaat om het *gevoel* dat overtuigend ≠ waar. Gebruik alleen onschuldige voorbeelden, geen echte personen.
 2. **Maak de zin af:** speler kiest uit drie voorspellingen die het model zou kunnen doen met percentages; leert dat het om kansen gaat.

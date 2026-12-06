@@ -120,6 +120,54 @@ Antwoord: *xAI*.
 💡 *Hint:* het bedrijf is verbonden met het platform X.
 *Uitleg:* xAI. Niet te verwarren met X zelf (het platform).
 
+**V9 (meerkeuze)** Welke van deze dingen hoort bij de "auto" (de app) en niet bij de "motor" (het model)?
+- A. Een koppeling met je agenda ✅
+- B. De parameters die tijdens het trainen zijn bijgesteld
+- C. De kennisgrens van het model
+- D. Hoe het model het volgende stukje tekst voorspelt
+💡 *Hint:* de motor is het getrainde model zelf; de auto is alles wat eromheen gebouwd is.
+*Uitleg:* A. Koppelingen, uploaden, een zoekknop en geheugen zitten in de app. B, C en D horen bij het model zelf.
+
+**V10 (meerkeuze)** Volgens een meting van websitebezoek (eind 2026) is ChatGPT de grootste. Wat zegt dat cijfer **niet**?
+- A. Welke assistent het beste is voor jouw taak ✅
+- B. Hoeveel mensen de website bezoeken in verhouding tot de andere
+- C. Dat de verhoudingen in een jaar flink zijn verschoven
+- D. Dat ChatGPT veel gebruikt wordt door consumenten
+💡 *Hint:* wat meet een bezoekersteller precies, en wat dus niet?
+*Uitleg:* A. Populair is niet hetzelfde als het beste voor jou. Bovendien telt zo'n meting alleen websitebezoek: geen apps, geen Copilot in Word en geen zakelijk gebruik. B, C en D zegt het cijfer wel.
+
+**V11 (meerkeuze)** Iemand werkt de hele dag in Gmail, Google Docs en de Google-agenda. Welke assistent past daar volgens de cursus het meest vanzelf bij?
+- A. Gemini ✅
+- B. Grok
+- C. GitHub Copilot
+- D. Dat maakt niets uit, ze zijn allemaal even goed gekoppeld
+💡 *Hint:* kijk naar de kolom "eigenaar" in de tabel van kaartje 2.
+*Uitleg:* A. Gemini is van Google en zit ingebouwd in Google-diensten. B: Grok is verbonden met X. C: GitHub Copilot is voor code. D: integratie verschilt juist sterk per aanbieder; daarom is het een van de vijf keuzevragen.
+
+**V12 (meerkeuze)** Waarom is "afhankelijkheid" een van de vijf vragen bij het kiezen van een AI-dienst?
+- A. De aanbieder kan prijzen verhogen, het product wijzigen of stoppen ✅
+- B. Omdat je na één keer gebruik niet meer kunt overstappen
+- C. Omdat AI-diensten verslavend zijn ontworpen
+- D. Omdat je per wet maar één AI-dienst mag gebruiken
+💡 *Hint:* kaartje 4, vraag 5: wat als het morgen anders is?
+*Uitleg:* A. Wie alles op één dienst bouwt, staat zwak als die verandert; daarom gebruiken sommigen er bewust twee. B: overstappen kan, het kost alleen moeite. C: daar gaat deze vraag niet over. D: zo'n wet bestaat niet.
+
+**V13 (meerkeuze)** Een AI-bedrijf meldt: "ons nieuwe model is het beste ter wereld". Wat is de beste eerste vraag?
+- A. Wie profiteert als ik dit geloof, en wat zegt een bron buiten het bedrijf? ✅
+- B. Hoe snel kan ik overstappen?
+- C. Hoeveel parameters heeft het model?
+- D. Geen vraag nodig, bedrijven moeten de waarheid vertellen
+💡 *Hint:* kaartje 5 gaat over het belang achter elke bron.
+*Uitleg:* A. Een aanbieder heeft er belang bij dat je het gelooft (marketing); zoek een onafhankelijke test of bron. B: eerst controleren, dan pas kiezen. C: het aantal parameters zegt weinig over hoe goed het past bij jouw taak, en wordt vaak niet eens bekendgemaakt. D: reclame mag overdrijven.
+
+**V14 (meerkeuze)** Wat bedoelen we met een "open" model (open weights)?
+- A. Je kunt het model downloaden en op je eigen computer of server draaien ✅
+- B. Het model is gratis te gebruiken in een app
+- C. Iedereen kan zien wat andere gebruikers vragen
+- D. Het model heeft geen kennisgrens
+💡 *Hint:* het gaat om de getallen van het model zelf (de parameters): zijn die openbaar?
+*Uitleg:* A. Bij open modellen (zoals die van Meta, Mistral of DeepSeek) zijn de parameters openbaar, dus je kunt ze zelf draaien. B: gratis in een app is iets anders; een gesloten model kan ook gratis te gebruiken zijn. C: gesprekken van anderen zijn nooit bedoeld om openbaar te zijn. D: ook een open model heeft een kennisgrens.
+
 ## Spel-ideeën
 1. **Wie is van wie?** Match vijf producten aan eigenaar én aan één "motor-of-auto"-eigenschap (sleep-en-match).
 2. **Kies de assistent:** korte scenario's ("Ik werk in Word en Teams", "Ik wil code schrijven", "Ik wil mijn Google-agenda gebruiken"); de speler kiest welke criteria belangrijk zijn (niet "de beste", maar de vragen), met uitleg dat er niet één goed antwoord is.

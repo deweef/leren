@@ -191,11 +191,26 @@ def vragen(lines, hid):
                 if not goed:
                     sys.exit(f'geen ✅ in {q["id"]}')
                 q['a'] = goed[0].replace('✅', '').strip()
+                q['u'] = letters_weg(q['u'], [o.replace('✅', '').strip() for o in opts])
                 q['f'] = [o.strip() for o in opts if '✅' not in o]
             else:
                 q['a'] = ant; q['f'] = []
         out.append(q)
     return out
+
+def letters_weg(u, opts):
+    """Opties worden gehusseld: 'A', 'B en C:' in de uitleg vervangen door (het begin van) de optie zelf."""
+    if any(re.search(r'(?<![\w’-])[A-H](?![\w’-])', o) for o in opts):
+        print('  let op, letters als namen, uitleg niet aangepast:', opts[0][:50])
+        return u
+    def kort(t):
+        w = t.split()
+        return '‘' + (' '.join(w[:6]) + '…' if len(w) > 7 else t.rstrip('.')) + '’'
+    def sub(m):
+        i = ord(m.group(1)) - 65
+        return kort(opts[i]) if i < len(opts) else m.group(0)
+    u = re.sub(r'(?<![\w‘’-])([A-H])(?![\w’-])(?=\s*(?:[:.,]|en\s+[A-H]\b|klopt|kloppen|is\b|zijn\b|maakt\b|gaat\b|zegt\b))', sub, u)
+    return re.sub(r'(?<=’ en )([A-H])(?![\w’-])|(?<=’, )([A-H])(?![\w’-])', lambda m: sub(type('M', (), {'group': lambda self, k: m.group(1) or m.group(2)})()), u)
 
 def accepteer(a):
     """Uit een invul-antwoord de geaccepteerde varianten halen."""
