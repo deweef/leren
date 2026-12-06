@@ -19,6 +19,7 @@ Na dit hoofdstuk kun je…
 **Waarom maakt het uit hoe je het bord legt?** Leg je het verkeerd, dan staan koning en dame straks op elkaars plek, en kloppen alle namen van de velden niet meer. Het hele spel (en elk boek of filmpje) gaat uit van dezelfde ligging.
 **Beeld.** Het bord is een stad met 8 straten van links naar rechts en 8 van voor naar achter. Elk kruispunt is een veld.
 **Snap je het zo?** Je zit achter de witte stukken. Welke kleur heeft het hoekveld rechts vóór je? → Wit (licht): "wit rechts".
+**Kies.** Goed: Wit (licht) | Fout: Zwart (donker) | Dat hangt af van wie begint | Dat maakt niet uit, als het maar om en om gaat
 **Ga dieper.** Op toernooien speel je met een klok: elke speler heeft een vaste bedenktijd, en wie door zijn tijd heen is verliest. Bij "blitz" heeft elke speler maar een paar minuten voor de hele partij.
 
 ### Kaartje 2 — Elk veld heeft een naam: a-h en 1-8
@@ -26,6 +27,7 @@ Na dit hoofdstuk kun je…
 **Waarom die namen?** Zo kun je elke zet opschrijven en navertellen. "Pion naar e4" begrijpt elke schaker ter wereld, in elke taal. Daardoor kun je partijen van honderd jaar geleden nog naspelen, en schaken per brief of via de computer.
 **Beeld.** Net als bij zeeslag: B-3 is raak. Of als de rij- en stoelnummers in de bioscoop.
 **Snap je het zo?** Welk veld zit op kolom e en rij 4? → e4: een van de vier middenvelden, en de populairste eerste zet van een pion.
+**Kies.** Goed: e4 | Fout: 4e | d4 | e5
 **Ga dieper.** De vier velden in het midden (d4, e4, d5, e5) heten **het centrum**. Stukken in het centrum bestrijken meer velden dan stukken aan de rand. Daarom beginnen goede spelers vaak met een pion naar e4 of d4.
 
 ### Kaartje 3 — De beginopstelling
@@ -33,6 +35,7 @@ Na dit hoofdstuk kun je…
 **Waarom zo?** De sterke stukken staan achter een muurtje van pionnen, zoals ridders achter de soldaten. En omdat de opstelling gespiegeld is, beginnen beide spelers precies gelijk: wie wint, heeft beter gespeeld.
 **Beeld.** De achterste rij is een rij huizen met de koning en koningin in het midden, hun lopers (de bisschoppen) ernaast, dan de ruiters (paarden) en aan de buitenkant de torens van de stadsmuur.
 **Snap je het zo?** De witte dame: d1 of e1? → d1, want dat is een wit veld: de dame staat op haar eigen kleur.
+**Kies.** Goed: d1 | Fout: e1 | d8 | c1
 **Ga dieper.** Schaken komt waarschijnlijk uit India (rond het jaar 600, "chaturanga") en kwam via Perzië en de Arabische wereld naar Europa. De dame was eerst een zwakke raadgever die maar één stapje schuin mocht. Rond 1475 kreeg ze in Spanje haar huidige kracht, en het spel werd veel sneller.
 
 ### Kaartje 4 — Toren en loper: rechte lijnen en schuine lijnen
@@ -40,6 +43,7 @@ Na dit hoofdstuk kun je…
 **Waarom blijft een loper altijd op dezelfde kleur?** Als je schuin loopt, kom je steeds op een veld van dezelfde kleur (kijk maar op een bord). Daarom heeft elke speler een "witte" en een "zwarte" loper, en kan één loper nooit de helft van het bord bereiken.
 **Beeld.** De toren is een kraan die over rails rijdt, de loper een biljartbal die schuin over de tafel rolt.
 **Snap je het zo?** Een loper staat op een zwart veld. Kan hij ooit op een wit veld komen? → Nee: schuin lopen houdt hem altijd op zwart.
+**Kies.** Goed: Nee, schuin lopen houdt hem altijd op zwart | Fout: Ja, als hij een stuk slaat | Ja, door over een stuk te springen | Ja, als hij maar ver genoeg loopt
 **Ga dieper.** Een toren op een leeg bord bestrijkt altijd 14 velden, waar hij ook staat. Een loper bestrijkt in het midden 13 velden, maar in een hoek maar 7. Daarom zijn lopers het sterkst op lange, open schuine lijnen.
 
 ### Kaartje 5 — Dame en koning: de sterkste en de belangrijkste
@@ -47,6 +51,7 @@ Na dit hoofdstuk kun je…
 **Waarom is de sterkste niet de belangrijkste?** Het spel draait om de koning, zoals een oorlog om de vorst. De dame is je beste vechter, maar je kunt haar verliezen en doorspelen. Je koning verliezen is het einde. Daarom moet hij voorzichtig zijn, en de dame juist actief.
 **Beeld.** De dame is een superheld die over het hele bord vliegt. De koning is een oude baas die langzaam schuifelt en zich laat beschermen.
 **Snap je het zo?** Kan een koning in één zet van e1 naar e3? → Nee: de koning zet maar één stapje (behalve bij rokeren, hoofdstuk 2).
+**Kies.** Goed: Nee, de koning zet maar één stapje | Fout: Ja, hij mag zo ver als hij wil | Ja, als er niets tussen staat | Ja, maar alleen bij zijn eerste zet
 **Ga dieper.** Twee koningen kunnen nooit naast elkaar staan: dan zou de ene de andere kunnen slaan, en een koning mag nooit naar een veld waar hij aangevallen wordt. Aan het eind van een partij, als er weinig stukken over zijn, wordt de koning juist een sterke vechter.
 
 ### Kaartje 6 — Het paard: de springer met een L
@@ -55,6 +60,7 @@ Na dit hoofdstuk kun je…
 **Wat valt op?** Een paard **wisselt bij elke zet van kleur**: staat het op wit, dan landt het op zwart, en andersom.
 **Beeld.** Een L, of: "twee stappen en een hoekje om".
 **Snap je het zo?** Een paard staat op een wit veld. Op welke kleur landt het na één zet? → Op zwart: een paard wisselt altijd van kleur.
+**Kies.** Goed: Op zwart | Fout: Op wit | Dat hangt af van de richting van de L | Op dezelfde kleur als waar het stond
 **Ga dieper.** In het midden van het bord heeft een paard 8 sprongen, in een hoek maar 2. Schakers zeggen daarom: "Een paard aan de rand is een schand(e)."
 
 ### Kaartje 7 — De pion: kleine soldaat, rare regels
@@ -63,6 +69,7 @@ Na dit hoofdstuk kun je…
 **Waarom twee stappen bij de start?** Die regel kwam er (in de late middeleeuwen) om het spel sneller te laten beginnen. Hij heeft een bijzonder gevolg: en passant slaan (hoofdstuk 2).
 **Beeld.** Een pion is een soldaat die alleen vooruit marcheert en opzij steekt.
 **Snap je het zo?** Een witte pion staat op e4, een zwarte op e5. Kan de witte pion verder? → Nee: recht vooruit staat iets in de weg, en schuin staat er niets om te slaan.
+**Kies.** Goed: Nee, hij staat vast | Fout: Ja, hij slaat de pion op e5 | Ja, hij springt over e5 heen naar e6 | Ja, schuin naar d5 of f5
 **Ga dieper.** Haalt een pion de overkant van het bord, dan wordt hij een ander stuk, meestal een dame: promotie. Daarom zei een beroemde schaker (Philidor, 18e eeuw): "De pionnen zijn de ziel van het schaakspel."
 
 ### Kaartje 8 — Wat is een stuk waard?
@@ -70,6 +77,7 @@ Na dit hoofdstuk kun je…
 **Waarom die getallen?** Ze komen ruwweg uit hoeveel velden een stuk kan bestrijken en hoe vaak het in de praktijk het verschil maakt. Een dame (toren + loper samen) is ongeveer 5 + 3 waard, plus een beetje extra. Paard en loper zijn verschillend maar gemiddeld even sterk.
 **Beeld.** Zie het als geld: met een toren van 5 euro koop je niet graag een paard van 3 euro.
 **Snap je het zo?** Jij slaat een toren (5), de tegenstander slaat daarna je loper (3). Wie wint er punten? → Jij: 5 tegen 3, je bent 2 punten voor.
+**Kies.** Goed: Jij: 5 tegen 3 | Fout: De tegenstander, want die sloeg als laatste | Niemand: één stuk tegen één stuk | De tegenstander: een loper is meer waard
 **Ga dieper.** Het zijn vuistregels, geen wetten. Een paard dat mooi in het centrum staat kan meer waard zijn dan een toren die nog opgesloten zit. En een pion die bijna aan de overkant is, kan ineens een dame waard zijn.
 
 ## Oefenvragen

@@ -19,6 +19,7 @@ Na dit hoofdstuk kun je…
 **Waarom moet het meteen?** Omdat het hele spel om de koning draait. Een koning laten slaan is niet toegestaan: het spel stopt al één stap eerder, bij mat. Daarom mag je ook nooit een zet doen waardoor je eigen koning schaak komt te staan.
 **Beeld.** Een loper op b5 kijkt schuin naar de zwarte koning op e8. Zwart kan de koning wegzetten, een stuk op d7 of c6 zetten, of de loper slaan als dat kan.
 **Snap je het zo?** Een paard geeft schaak. Kun je dan een stuk ertussen zetten? → Nee: een paard springt, er zit geen "tussen". Je moet de koning wegzetten of het paard slaan.
+**Kies.** Goed: Nee, een paard springt: wegzetten of slaan | Fout: Ja, elk stuk ertussen helpt | Ja, maar alleen met een pion | Nee, een schaak met een paard is meteen mat
 **Ga dieper.** Je hoeft geen "schaak" te zeggen; op toernooien doet niemand dat. Een schaak waarbij twee stukken tegelijk aanvallen heet **dubbelschaak**: dan helpt alleen nog de koning wegzetten.
 
 ### Kaartje 2 — Mat: de koning kan nergens heen
@@ -26,6 +27,7 @@ Na dit hoofdstuk kun je…
 **Een bekend mat: de achterste rij.** De zwarte koning staat op g8, achter zijn eigen pionnen op f7, g7 en h7. Een witte toren komt op e8. Schaak! De koning kan niet naar voren (eigen pionnen in de weg) en niet opzij (de toren bestrijkt de hele rij). Mat.
 **Waarom werkt dat?** De koning zit opgesloten door zijn **eigen** stukken. Daarom zetten goede spelers vaak één pion een stapje vooruit: een "luchtgat", zodat de koning kan ontsnappen.
 **Snap je het zo?** Wat is het verschil tussen schaak en mat? → Bij schaak is er nog een uitweg; bij mat niet, en dan is het spel voorbij.
+**Kies.** Goed: Bij schaak is er nog een uitweg, bij mat niet | Fout: Mat is een schaak door de dame | Bij mat mag de koning nog één zet doen | Schaak is gelijkspel, mat is winst
 **Ga dieper.** Je kunt ook **opgeven**: dat doen sterke spelers vaak al als ze zien dat ze verloren staan. Een koning wordt in het echt dus nooit geslagen.
 
 ### Kaartje 3 — Het herdersmat: pas op voor f7
@@ -33,6 +35,7 @@ Na dit hoofdstuk kun je…
 **Waarom is het mat?** De dame op f7 geeft schaak. De koning kan haar niet slaan, want de loper op c4 beschermt haar. Wegzetten lukt niet: d7 en d8 staan vol met eigen stukken, f8 ook, en e7 wordt door de dame bestreken.
 **Hoe voorkom je het?** Let op als de dame vroeg naar h5 komt. Zet een paard op f6 en dek f7 met de dame of zet g6 op het juiste moment. Beginners trappen er vaak één keer in, en daarna nooit meer.
 **Snap je het zo?** Waarom is f7 aan het begin zo zwak? → Alleen de koning beschermt het, dus een aanval met twee stukken (dame + loper) is genoeg.
+**Kies.** Goed: Alleen de koning beschermt het | Fout: Aan het begin staat er geen pion op f7 | Zwart mag f7 niet verdedigen | De dame van zwart staat er pal naast
 **Ga dieper.** Het nog snellere **gekkenmat** (2 zetten) is het kortste mat dat er bestaat: 1. f3 e5 2. g4 Dh4 mat. Wit heeft daar zijn eigen koning bloot gezet. Goed om te weten, en zo goed als nooit te zien.
 
 ### Kaartje 4 — Pat: niet schaak, en toch geen zet
@@ -40,6 +43,7 @@ Na dit hoofdstuk kun je…
 **Waarom is pat geen winst?** De regel is: je mag je koning nooit in schaak zetten. Als dat de enige zetten zijn, kún je niet zetten. Je hebt je koning dan niet laten vangen, dus heb je niet verloren. Afgesproken is dat het dan gelijkspel is.
 **Waarom moet je dit weten?** Omdat het de grootste beginnersfout is: je staat met een dame meer, je bent te enthousiast, en je zet de koning van de ander vast zonder schaak. Remise, terwijl je had kunnen winnen. Laat de koning altijd een veld over tot je mat kunt geven.
 **Snap je het zo?** De koning van zwart kan nergens heen, maar staat niet schaak, en zwart heeft geen andere stukken. Wat is de uitslag? → Remise (pat): gelijkspel.
+**Kies.** Goed: Remise (pat): gelijkspel | Fout: Wit wint: dit is mat | Zwart slaat een beurt over en speelt dan verder | Zwart verliest, want hij kan niet zetten
 **Ga dieper.** Andere vormen van remise: allebei afspreken; **drie keer dezelfde stelling**; **50 zetten** achter elkaar zonder dat er een pion beweegt of iets geslagen wordt; of te weinig stukken om ooit mat te geven (bijvoorbeeld alleen twee koningen).
 
 ### Kaartje 5 — Rokeren: de koning in veiligheid
@@ -47,6 +51,7 @@ Na dit hoofdstuk kun je…
 **Waarom bestaat rokeren?** In het midden staat de koning bloot zodra de pionnen in het centrum naar voren gaan. Met rokeren zet je hem in één zet in een hoekje achter zijn pionnen, en komt de toren meteen naar het midden waar hij nuttig is. Twee vliegen in één klap.
 **Voorwaarden.** Je mag alleen rokeren als: de koning en die toren **nog niet bewogen** hebben; er **niets tussen** staat; de koning **niet schaak** staat; en de koning **niet over of op een aangevallen veld** komt.
 **Snap je het zo?** Je koning heeft al één keer een stapje gezet en is teruggegaan. Mag je nog rokeren? → Nee: de koning heeft al bewogen, ook al staat hij weer op e1.
+**Kies.** Goed: Nee, de koning heeft al bewogen | Fout: Ja, hij staat toch weer op e1 | Ja, als hij nu niet schaak staat | Ja, maar alleen lang rokeren
 **Ga dieper.** Rokeren schrijf je op als **O-O** (kort) en **O-O-O** (lang). Pak bij rokeren eerst de koning: wie eerst de toren pakt, heeft volgens de strenge regel een torenzet gedaan.
 
 ### Kaartje 6 — Promotie: van pion tot dame
@@ -54,6 +59,7 @@ Na dit hoofdstuk kun je…
 **Waarom bestaat promotie?** Een pion kan niet achteruit. Zonder promotie zou hij aan de overkant voor eeuwig nutteloos stilstaan. Zo heeft ook de kleinste soldaat een droom: wie de overkant haalt, wordt een held. Daardoor worden de pionnen aan het eind van een partij heel belangrijk.
 **Waarom soms géén dame?** Heel soms geeft een paard meteen schaak of mat waar een dame dat niet doet, of zou een dame pat geven. Dat heet **minorpromotie**. Een koning of een tweede pion kiezen mag nooit.
 **Snap je het zo?** Een witte pion komt op e8. Wat gebeurt er? → Hij wordt meteen een ander stuk, bijna altijd een dame.
+**Kies.** Goed: Hij wordt meteen een ander stuk, bijna altijd een dame | Fout: Hij blijft daar staan tot het eind | Hij mag vanaf nu ook achteruit | Hij wordt een tweede koning
 **Ga dieper.** Op toernooien staat er soms geen tweede dame naast het bord. Spelers zetten dan een omgekeerde toren neer, maar dat geldt officieel als toren: stop de klok en vraag de wedstrijdleider om een dame.
 
 ### Kaartje 7 — En passant: slaan "in het voorbijgaan"
@@ -61,6 +67,7 @@ Na dit hoofdstuk kun je…
 **Waarom bestaat deze regel?** Toen pionnen twee stappen mochten zetten (kaartje 7 van hoofdstuk 1), konden ze zo stiekem langs een vijandelijke pion glippen die hen bij één stap had kunnen slaan. En passant maakt dat goed: de dubbele stap mag geen ontsnapping zijn.
 **Belangrijk.** Het mag **alleen meteen**, de zet direct na de dubbele stap. Wacht je een zet, dan is de kans voorbij. En het geldt alleen pion tegen pion.
 **Snap je het zo?** Mag je een pion en passant slaan die al een paar zetten naast je staat? → Nee: alleen direct de zet nadat hij met twee stappen naast je pion kwam.
+**Kies.** Goed: Nee, alleen direct na de dubbele stap | Fout: Ja, zolang hij naast je pion staat | Ja, maar alleen met een paard | Ja, als hij ooit twee stappen heeft gezet
 **Ga dieper.** En passant is de enige zet in het schaakspel waarbij je slaat zonder op het veld van het geslagen stuk te gaan staan. Het is ook een geliefde internetgrap ("Google en passant"): veel beginners geloven eerst niet dat de regel echt bestaat.
 
 ### Kaartje 8 — De eerste regels op een rij
@@ -68,6 +75,7 @@ Na dit hoofdstuk kun je…
 **Waarom "aanraken is zetten"?** Om valsspelen te voorkomen: anders kun je een stuk oppakken, kijken hoe de ander reageert en hem terugzetten. Thuis mag je het natuurlijk losser doen.
 **Hoe kan een partij eindigen?** Winst door **mat** (of doordat de ander opgeeft of door de tijd gaat). Remise door **pat**, afspraak, drie keer dezelfde stelling, de 50-zettenregel of te weinig stukken.
 **Snap je het zo?** Je raakt per ongeluk je loper aan, maar wilde je paard zetten. Wat zegt de regel? → Je moet met de loper zetten, als hij een geldige zet heeft.
+**Kies.** Goed: Je moet met de loper zetten, als dat kan | Fout: Je mag gewoon je paard zetten | Je moet een beurt overslaan | Je zegt achteraf j'adoube en zet je paard
 **Ga dieper.** Een goede eerste vuistregel voor je eigen partijen: **pionnen naar het centrum, paarden en lopers eruit, rokeren, en de dame niet te vroeg naar buiten.** Dan trap je ook niet in het herdersmat.
 
 ## Oefenvragen

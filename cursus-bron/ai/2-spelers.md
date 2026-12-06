@@ -20,6 +20,7 @@ Een **model** is de motor (bijvoorbeeld een Claude-, GPT-, Gemini- of Grok-model
 Dus: "welke AI is het beste?" is eigenlijk drie vragen: welk model, welke app, en welke **afspraken** (kosten, gegevens).
 
 **Snap je het zo?** Wat is een voorbeeld van iets dat bij de "auto" hoort, niet bij de "motor"? (Bijvoorbeeld: bestanden uploaden, een zoekknop, een koppeling met je agenda.)
+**Kies.** Goed: Bestanden uploaden of een zoekknop | Fout: Hoe goed het model tekst voorspelt | De training op heel veel tekst | Hoeveel tokens het model aankan
 
 ### Kaartje 2 — De vijf op een rij (stand eind 2026, grof)
 | Speler | Eigenaar / maker | Soort product | Waar bekend om |
@@ -45,6 +46,7 @@ Marktaandeel (bezoek aan de websites, meting van Similarweb over oktober 2026, g
 Let op: bovenstaande zijn **algemene beelden**, geen metingen. Benchmarks en "leaderboards" meten één ding (bijv. wiskundeopgaven of programmeertests) en kunnen worden "gehaald" door modellen speciaal erop te trainen.
 
 **Snap je het zo?** Waarom is "model X scoort 3% hoger op test Y" geen goede reden om je hele werkwijze te veranderen? (De test meet maar één taak; jouw taak kan anders zijn; het verschil kan binnen de meetfout vallen; volgende maand is het anders.)
+**Kies.** Goed: Eén test zegt weinig over jouw eigen taak | Fout: Testscores zijn altijd verzonnen | Modellen veranderen nooit meer na een test | Alleen de duurste modellen worden getest
 
 ### Kaartje 4 — Hoe kies je? Vijf vragen
 1. **Taak:** wat wil je ermee? (Schrijven, samenvatten, programmeren, zoeken, beeld.) Test dezelfde taak bij twee of drie aanbieders.
@@ -58,7 +60,8 @@ Let op: bovenstaande zijn **algemene beelden**, geen metingen. Benchmarks en "le
 ### Kaartje 5 — Het belang achter dit vergelijk
 Alle bronnen hebben een belang: de aanbieders (marketing), journalisten (kliks), bloggers (affiliate-links), en deze cursus (gemaakt met Claude). Een goede lezer vraagt: **wie profiteert als ik dit geloof?** en zoekt altijd minstens één bron buiten de aanbieder.
 
-**Snap je het zo?** Noem één reden waarom je deze cursus niet blind zou moeten geloven bij de vergelijking. (Hij is geschreven met hulp van een van de vijf aanbieders.)
+**Snap je het zo?** Noem één reden waarom je deze cursus niet blind zou moeten geloven bij de vergelijking. → Hij is geschreven met hulp van een van de vijf aanbieders.
+**Kies.** Goed: Hij is geschreven met hulp van een van de aanbieders | Fout: Hij is betaald door alle vijf de aanbieders | Hij vergelijkt alleen de prijzen | Hij noemt geen enkele aanbieder bij naam
 
 ## Oefenvragen
 

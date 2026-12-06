@@ -17,6 +17,7 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Je loopt zes blokjes van ongeveer tien minuten af, **in deze volgorde**: e-mail, bankapp, telefoon, wachtwoordmanager, back-up, familie. De volgorde is niet toevallig: je begint bij de **hoofdsleutel** (je mail) en eindigt bij de mensen om je heen. Leg pen en papier klaar voor een **noodkaartje** (kaartje 8). Lukt een stap niet in tien minuten? Schrijf hem op en ga door: een half afgemaakte check is veel beter dan geen check. Wat je nodig hebt: je telefoon, je laptop, een kop koffie, en geen haast.
 **Beeld.** Een APK-keuring voor je digitale leven: je loopt niet alles tot op de bout na, maar wel de remmen, de lampen en de banden.
 **Snap je het zo?** Waarom begin je met je e-mail en niet met je bank? → Omdat je mail de hoofdsleutel is: wie die heeft, kan via "wachtwoord vergeten" bij bijna alles, en vaak ook bij de herstelopties van je andere accounts.
+**Kies.** Goed: Je mail is de hoofdsleutel tot bijna alles | Fout: Je bank is minder belangrijk dan je mail | Mail instellen gaat het snelst | Je bank kun je alleen op werkdagen bellen
 **Ga dieper.** Zie dit als een **nulmeting**. Professionals doen precies hetzelfde in een bedrijf (hoofdstuk 6): eerst opschrijven wat er is, dan de grootste risico's aanpakken, dan een ritme afspreken om het bij te houden. Doe het samen met je partner of een tiener in huis: twee paar ogen zien meer, en je leert het elkaar meteen.
 
 ### Kaartje 2 — Blok 1: je e-mail (10 minuten)
@@ -30,6 +31,7 @@ Na dit hoofdstuk kun je…
 - ☐ Je hebt je adres gecheckt op **Have I Been Pwned** en de gelekte wachtwoorden veranderd.
 **Beeld.** Je controleert eerst het sleutelkastje van het hotel: is het op slot, wie heeft er nog een sleutel, en hangt er geen vreemde reservesleutel tussen?
 **Snap je het zo?** Waarom kijk je naar doorstuurregels? → Omdat een aanvaller die even binnen was stil een regel kan zetten die al je mail naar hem doorstuurt, ook nadat jij je wachtwoord veranderde.
+**Kies.** Goed: Een aanvaller kan stil al je mail laten doorsturen | Fout: Doorstuurregels maken je mailbox traag | Ze zorgen voor veel spam | Je mail komt anders niet aan
 **Ga dieper.** Heb je meerdere mailadressen, zoals een oud adres van je provider dat je bijna nooit gebruikt? Kijk of daar nog accounts aan hangen. Een vergeten mailbox met een oud wachtwoord is een achterdeur. Hef hem op of beveilig hem net zo goed. Let op: sommige providers heffen een adres op als je je internetabonnement opzegt, en dan kan iemand anders later dat adres krijgen.
 
 ### Kaartje 3 — Blok 2: je bankapp (10 minuten)
@@ -42,6 +44,7 @@ Na dit hoofdstuk kun je…
 - ☐ Het **fraude- of blokkeernummer** van je bank staat in je contacten én op je noodkaartje, overgenomen van je pas of uit de app (niet uit een mail of sms).
 **Beeld.** Je zet een begrenzer op de kraan en een rookmelder in de gang. Je hoopt dat je ze nooit nodig hebt, maar als het misgaat, maken ze het verschil.
 **Snap je het zo?** Waarom sla je het fraudenummer nu al op? → Omdat je dan bij paniek niet hoeft te zoeken, en zeker weet dat het het echte nummer is (en niet een nummer dat een oplichter je gaf).
+**Kies.** Goed: Bij paniek hoef je niet te zoeken naar het echte nummer | Fout: Het nummer verandert elke maand | Dan belt de bank jou sneller | De oplichter kan het nummer dan niet blokkeren
 **Ga dieper.** Heb je ouders of andere familie die minder handig zijn met de bankapp? Help ze met dezelfde zes vinkjes. Banken bieden vaak ook mogelijkheden om iemand mee te laten kijken of om te bankieren met een vertrouwenspersoon, zonder dat je je inlogcodes deelt. Inlogcodes delen, ook met familie, is bijna altijd een slecht idee, mede omdat de bank dan bij fraude minder snel vergoedt.
 
 ### Kaartje 4 — Blok 3: je telefoon (10 minuten)
@@ -55,6 +58,7 @@ Na dit hoofdstuk kun je…
 - ☐ **Simkaart-pincode** aan, als je provider dat aanbiedt (zodat een dief je sim niet in een ander toestel kan gebruiken).
 **Beeld.** Je telefoon is je portemonnee, sleutelbos en fotoalbum in één. Dan wil je er ook een goede rits op.
 **Snap je het zo?** Waarom zet je in WhatsApp de verificatie in twee stappen aan? → Zodat iemand die een sms-code van je weet te krijgen, toch niet je account kan overnemen zonder jouw eigen pincode.
+**Kies.** Goed: Een sms-code alleen is dan niet genoeg om over te nemen | Fout: Dan kan niemand je nog berichten sturen | Dan worden je chats beter versleuteld | Dan hoef je je telefoon niet meer te vergrendelen
 **Ga dieper.** Kijk ook naar de **rechten** van apps (in de instellingen onder privacy): welke apps mogen bij je locatie, microfoon, contacten en sms'jes? Een spelletje dat je sms'jes mag lezen, is verdacht. En controleer of er geen onbekend **beheerprofiel** of "apparaatbeheerder" op je telefoon staat (komt soms voor bij oplichting en bij telefoons van het werk).
 
 ### Kaartje 5 — Blok 4: je wachtwoordmanager (10 minuten)
@@ -67,6 +71,7 @@ Na dit hoofdstuk kun je…
 Heb je al een manager? Open de **wachtwoordcontrole** (gelekte, zwakke of dubbele wachtwoorden) en los de rode meldingen op. Zet passkeys aan waar een site dat aanbiedt.
 **Beeld.** Verhuizen naar een nieuw huis doe je ook niet in één middag. Je begint met de dingen die je elke dag nodig hebt, de rest volgt als je het tegenkomt.
 **Snap je het zo?** Moet je vandaag al je wachtwoorden veranderen? → Nee: begin met de top 5 en vervang de rest als je die accounts weer gebruikt.
+**Kies.** Goed: Nee: begin met de top 5 | Fout: Ja, anders is het geen zin | Ja, en daarna elke maand opnieuw | Nee, alleen als je een melding krijgt
 **Ga dieper.** Twee dingen om goed te regelen. Eén: het **hoofdwachtwoord** is een lange zin die je kunt onthouden, en staat op papier op een veilige plek thuis. Twee: denk aan **noodtoegang**. Veel managers hebben een functie waarmee een vertrouwd familielid na een wachttijd toegang krijgt als jou iets overkomt. Dat is ook een vorm van digitale nalatenschap.
 
 ### Kaartje 6 — Blok 5: je back-up (10 minuten)
@@ -78,6 +83,7 @@ Heb je al een manager? Open de **wachtwoordcontrole** (gelekte, zwakke of dubbel
 - ☐ Een externe schijf hangt **niet** permanent aan je computer.
 **Beeld.** Een brandblusser die je nooit hebt gecontroleerd, kan leeg blijken als je hem nodig hebt. Even testen kost een minuut.
 **Snap je het zo?** Waarom haal je er echt een bestand uit terug? → Omdat je pas bij een test weet of de back-up werkt. Veel mensen ontdekken pas na een ramp dat hun back-up al maanden stillag.
+**Kies.** Goed: Pas bij een test weet je of de back-up werkt | Fout: Zo maak je de back-up sneller | Anders verloopt je cloudabonnement | Zo komt er een extra kopie bij
 **Ga dieper.** Wil je een kopie van je identiteitsbewijs maken (bijvoorbeeld voor een verhuurder)? Gebruik dan de app **KopieID** van de Rijksoverheid: daarmee streep je je BSN en foto door en zet je er een tekst op als "kopie voor verhuur, datum". Een kopie die in een datalek belandt, is dan veel minder bruikbaar voor identiteitsfraude.
 
 ### Kaartje 7 — Blok 6: afspraken met je familie (10 minuten)
@@ -89,6 +95,7 @@ Heb je al een manager? Open de **wachtwoordcontrole** (gelekte, zwakke of dubbel
 5. **Geen schaamte:** wie erin trapt, meldt het meteen. Hoe sneller, hoe meer er te redden is.
 **Beeld.** Een geheime klop op de deur, zoals in kinderboeken. Wie de klop niet kent, komt er niet in, hoe goed zijn stem ook lijkt.
 **Snap je het zo?** Waarom moet het codewoord niet op sociale media staan, zoals de naam van je hond? → Omdat oplichters sociale media afzoeken; een codewoord dat daar te vinden is, beschermt niets.
+**Kies.** Goed: Oplichters zoeken sociale media af | Fout: Dan vergeet je het minder snel | Je hond kan dan niet worden gestolen | Sociale media verbieden codewoorden
 **Ga dieper.** Oefen het een keer, half als spelletje: laat een van de kinderen een "nepbericht" sturen en kijk of de afspraak werkt. Voor tieners is er een extra afspraak: nooit je bankpas of je rekening "uitlenen" voor geld (geldezel, hoofdstuk 3), en nooit inlogcodes delen, ook niet met een vriend. AI 3 legt uit waarom stemmen zo makkelijk na te maken zijn.
 
 ### Kaartje 8 — Het noodkaartje en het onderhoudsritme
@@ -100,6 +107,7 @@ Heb je al een manager? Open de **wachtwoordcontrole** (gelekte, zwakke of dubbel
 Geen wachtwoorden of pincodes op het kaartje zelf. Spreek daarna een **ritme** af: elk kwartaal een kwartiertje (updates, bankmeldingen, wachtwoordcontrole, back-uptest), en één keer per jaar het hele uur.
 **Beeld.** De rode noodknop in de trein: je hoopt dat je hem nooit gebruikt, maar je wilt wel weten waar hij zit.
 **Snap je het zo?** Waarom staat het noodkaartje op papier en niet alleen in je telefoon? → Omdat je telefoon juist het ding kan zijn dat kwijt of gestolen is.
+**Kies.** Goed: Je telefoon kan juist het ding zijn dat kwijt is | Fout: Papier kan niet worden gehackt, telefoons altijd | Op je telefoon is geen plek meer | Banken accepteren alleen papieren gegevens
 **Ga dieper.** Zet het kwartaalmoment in je agenda, bijvoorbeeld als de klok verzet wordt en bij de jaarwisseling. Tip voor de herinnering: noem het niet "beveiliging", maar iets leuks als "digitale stofzuigbeurt". Het kost een kwartier en voorkomt veel ellende.
 
 ## Oefenvragen

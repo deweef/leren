@@ -18,7 +18,8 @@ Op je telefoon stelt het toetsenbord het volgende woord voor: "Ik ben onderweg n
 - Je typt een vraag. Het model kiest een stukje antwoord. Dat stukje wordt aan de tekst vastgeplakt. Dan kiest het het volgende stukje. Zo ontstaat een heel antwoord, stuk voor stuk.
 - Het kiest niet altijd het meest waarschijnlijke stuk. Een beetje toeval (de "temperatuur") maakt antwoorden gevarieerder; daarom krijg je bij dezelfde vraag meestal niet twee keer exact dezelfde tekst.
 
-**Snap je het zo?** Waarom kun je dezelfde vraag twee keer stellen en twee verschillende antwoorden krijgen? (Antwoord: er zit toeval in het kiezen van het volgende stukje.)
+**Snap je het zo?** Waarom kun je dezelfde vraag twee keer stellen en twee verschillende antwoorden krijgen? (Antwoord: er zit toeval in het kiezen van het volgende stukje. Het model pakt niet altijd het meest waarschijnlijke stukje, dus elk antwoord loopt net anders.)
+**Kies.** Goed: Er zit toeval in het kiezen van het volgende stukje | Fout: Het model leert van jouw eerste vraag | Het model zoekt elke keer andere bronnen op | De eerste keer was het antwoord fout
 
 > **Ga dieper:** het model geeft voor elk mogelijk volgend stukje een kans (bijvoorbeeld *huis* 40%, *school* 25%, rest verspreid). Een instelling heet *temperature*: laag = bijna altijd het meest waarschijnlijke, hoog = ook de gekke opties. Bij "redeneermodellen" schrijft het model eerst een tussenstap-tekst (denkstappen) voordat het antwoordt; het mechanisme blijft hetzelfde: stuk voor stuk voorspellen.
 
@@ -28,6 +29,7 @@ Het model leest geen letters of hele woorden maar **tokens**: stukjes van gemidd
 - Een gesprek is dus geen geheugen: bij elk antwoord leest het model de hele tekst-tot-nu-toe opnieuw. (Sommige apps voegen daarnaast een apart "geheugen" toe; dat is een extra functie, zie hoofdstuk 4.)
 
 **Snap je het zo?** Je plakt een heel lang document in een gesprek en het model "vergeet" het begin. Wat is er waarschijnlijk gebeurd? (Het past niet meer helemaal in het contextvenster, of belangrijke stukken worden minder goed gebruikt.)
+**Kies.** Goed: Het past niet meer helemaal in het contextvenster | Fout: Het model slaat lange teksten expres over | Het document wordt na een paar minuten gewist | Het model kan alleen korte zinnen lezen
 
 ### Kaartje 3 — Trainen: oefenen met gaten invullen
 Hoe komt het model aan zijn "kennis"? Door **trainen**:
@@ -38,6 +40,7 @@ Hoe komt het model aan zijn "kennis"? Door **trainen**:
 Vergelijking: een student die één keer een enorme bibliotheek heeft doorgelezen, daarna het boek dichtdoet, en nu uit zijn hoofd antwoordt. Zoeken in de bibliotheek mag alleen als de app hem een "internet-opzoekknop" geeft.
 
 **Snap je het zo?** Het model werd getraind tot begin dit jaar. Kan het zonder zoekfunctie iets zeggen over nieuws van vorige week? (Nee, dan raadt het of zegt het dat het dit niet weet.)
+**Kies.** Goed: Nee: het raadt, of zegt dat het dit niet weet | Fout: Ja, het leert elke dag automatisch bij | Ja, het onthoudt wat andere gebruikers vertellen | Ja, als het nieuws maar groot genoeg was
 
 > **Ga dieper:** de techniek erachter heet een *transformer* (2017). Kern is *attention*: bij elk token bekijkt het model welke andere tokens in de tekst nu het belangrijkst zijn (in "De hond beet de man omdat hij boos was" bepaalt attention of *hij* de hond of de man is). De parameters zijn getallen in grote tabellen (matrices) die door *gradient descent* worden bijgesteld: na elke gok wordt elk getal een heel klein beetje verschoven in de richting die de fout kleiner maakt. Trainen kost enorm veel rekenkracht (gespecialiseerde chips, GPU's/TPU's, in datacenters); gebruiken ("inference") is per vraag veel goedkoper. Sinds 2024-2025 komt er een extra trainingsstap bij voor **redeneermodellen**: het model oefent op opgaven waarvan je het antwoord kunt controleren (wiskunde, code) en wordt beloond als het via tussenstappen op het goede antwoord uitkomt.
 
@@ -55,6 +58,7 @@ Stand eind 2026: nieuwere modellen hallucineren minder, vooral mét zoekfunctie 
 > **Ga dieper:** waarom gokken modellen in plaats van "weet ik niet" te zeggen? Onderzoekers van OpenAI legden het in september 2025 uit met een toets-vergelijking: bij een meerkeuzetoets zonder strafpunten voor fout is gokken slimmer dan niets invullen. Veel trainingen en ranglijsten belonen modellen net zo: een goede gok levert punten op, "weet ik niet" levert nul op. Zo leert het model dat zelfverzekerd raden loont. Hun voorstel: zekerheid belonen en een zelfverzekerd fout antwoord zwaarder bestraffen dan eerlijk twijfelen. (Bron: OpenAI, "Why language models hallucinate", sept 2025.)
 
 **Snap je het zo?** Het model geeft een bronvermelding met titel, auteur en jaartal. Is die daarmee betrouwbaar? (Nee: bronvermeldingen kunnen verzonnen zijn. Zoek de bron zelf op.)
+**Kies.** Goed: Nee: die bron kan verzonnen zijn, zoek hem zelf op | Fout: Ja, een verzonnen bron heeft nooit een jaartal | Ja, het model kopieert bronnen altijd letterlijk | Alleen als de auteur bekend klinkt
 
 ### Kaartje 5 — Wat kan een taalmodel dan wél goed?
 Goed in: samenvatten, herschrijven, vertalen, uitleggen op jouw niveau, ideeën bedenken, code schrijven en uitleggen, structuur aanbrengen in rommelige tekst.

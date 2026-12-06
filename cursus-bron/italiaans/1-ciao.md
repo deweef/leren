@@ -20,6 +20,7 @@ Na dit hoofdstuk kun je…
 **Waarom zo regelmatig?** Het Italiaans ligt dicht bij het Latijn, en de spelling is eeuwen geleden vrij logisch vastgelegd, op basis van het Florentijns (de taal van Dante). Sindsdien is er weinig aan veranderd. Het Engels en het Frans hebben veel oude spellingen bewaard die allang anders klinken.
 **Beeld.** Italiaans klinkt "zingend" omdat bijna elk woord op een klinker eindigt. Daarom is het ook de taal van de opera.
 **Snap je het zo?** Hoeveel lettergrepen heeft "gelato"? → Drie: ge-la-to. Ook de o aan het eind spreek je uit.
+**Kies.** Goed: Drie: ge-la-to | Fout: Twee: ge-lat | Twee: gel-ato | Vier: ge-la-te-o
 **Ga dieper.** De **klemtoon** ligt meestal op de **op een na laatste** lettergreep: ge-LA-to, spa-GHET-ti, piz-ze-RI-a. Valt de klemtoon op de laatste lettergreep, dan krijgt die een accent: caf**fè**, cit**tà**, per**ché**. Zo weet je altijd waar je moet drukken.
 
 ### Kaartje 2 — C en G: zacht voor e en i, hard voor de rest
@@ -28,6 +29,7 @@ Na dit hoofdstuk kun je…
 **Let op: de "i" is soms alleen een schakelaar.** In ciao, giorno en Giovanni hoor je de i bijna niet: hij staat er alleen om de c of g zacht te maken.
 **Waarom zo?** Al in het late Latijn gingen mensen de k-klank voor e en i "zachter" uitspreken (het Latijnse "Cicero" klonk eerst als Kikero). Het Italiaans heeft dat vastgelegd. Het Nederlands kent dat niet, en daarom struikelen Nederlanders hierover.
 **Snap je het zo?** Hoe spreek je "cioccolato" uit: met k of met tsj aan het begin? → Met tsj: er staat een i achter de c (tsjok-ko-la-to).
+**Kies.** Goed: Met tsj, want er staat een i achter de c | Fout: Met k, want een c is altijd een k | Met s, zoals in het Franse cent | Met k, want de i spreek je niet uit
 **Ga dieper.** De Italiaanse g is nooit de Nederlandse "keel-g" van "goed". Zeg "gatto" met de g van het Engelse "goal". Een Nederlandse g klinkt voor Italianen als iemand die zijn keel schraapt.
 
 ### Kaartje 3 — CH en GH: de h maakt hard
@@ -36,6 +38,7 @@ Na dit hoofdstuk kun je…
 **Waarom een h?** De h wordt in het Italiaans nooit uitgesproken. Hij is daarom vrij om als "stopbord" te dienen: hij houdt de e of i weg van de c en g, zodat die hard blijven. Precies het omgekeerde van het Nederlands, waar "ch" een keelklank is.
 **Beeld.** Denk aan de i uit kaartje 2 als een "zachtmaker" en de h als een "hardmaker". Ciao (zacht) tegenover chiave (sleutel, kja-ve: hard).
 **Snap je het zo?** "Bruschetta": zeg je broe-sjet-ta of broe-sket-ta? → Broe-sket-ta: de h maakt de c hard. (Sc voor e of i is sj, maar sch is sk.)
+**Kies.** Goed: Broe-sket-ta | Fout: Broe-sjet-ta | Broe-tsjet-ta | Broe-chet-ta, met een keelklank
 **Ga dieper.** **Sc** voor e of i klinkt als **sj**: **pesce** (vis) = pe-sje, **scena** = sjè-na. **Sch** is weer hard: **scherzo** = sker-tso. Dezelfde regel, maar nu met een s ervoor.
 
 ### Kaartje 4 — GL en GN: twee speciale klanken
@@ -44,6 +47,7 @@ Na dit hoofdstuk kun je…
 **Waarom zo geschreven?** In het Latijn werden "li" en "gn" in woorden als "filius" (zoon) en "signum" (teken) samen één klank, en de oude schrijfwijze bleef bestaan. Het Frans heeft hetzelfde (Cognac, Champagne), en het Spaans schrijft die klank als ñ (España).
 **Beeld.** "Lasagne" en "Bologna" ken je al van het eten: je zegt ze waarschijnlijk al goed. Gebruik ze als ezelsbrug.
 **Snap je het zo?** Hoe spreek je "gnocchi" uit? → Njok-ki: gn = nj, en ch = k.
+**Kies.** Goed: Njok-ki | Fout: Gnok-ki, met een harde g | Njok-tsji | Gnot-sji
 **Ga dieper.** Gl voor andere klinkers dan i is wel gewoon g + l: **gloria**, **inglese** (Engels). Alleen **gli** heeft de lj-klank.
 
 ### Kaartje 5 — Dubbele medeklinkers: houd ze vast
@@ -52,6 +56,7 @@ Na dit hoofdstuk kun je…
 **Waarom maakt het uit?** In het Italiaans verandert de **betekenis** als je het verkeerd doet. In het Nederlands schrijven we dubbele letters vooral om de klinker ervoor kort te houden (bakken, baken); in het Italiaans hoor je de dubbele medeklinker echt.
 **Beeld.** Zeg "in Nederland" vlot achter elkaar: de lange n tussen "in" en "Nederland" is precies het gevoel van "nonno".
 **Snap je het zo?** "Ho sete" en "ho sette": wat is het verschil? → "Ho sete" = ik heb dorst; "ho sette" (met lange t) = ik heb er zeven.
+**Kies.** Goed: Ho sete is ik heb dorst, ho sette is ik heb er zeven | Fout: Ho sete is ik heb er zeven, ho sette is ik heb dorst | Geen verschil, alleen de spelling | Ho sette is de beleefde vorm van ho sete
 **Ga dieper.** Het bekendste struikelpaar: **anno** (jaar) en **ano** (anus). "Buon anno!" (gelukkig nieuwjaar) moet je dus echt met een lange n zeggen. Italianen lachen er vriendelijk om, maar je bent gewaarschuwd.
 
 ### Kaartje 6 — Groeten op elk moment van de dag
@@ -59,7 +64,8 @@ Na dit hoofdstuk kun je…
 **Uitleg.** **Ciao** = hoi én doei, maar alleen bij vrienden, familie en leeftijdgenoten. Bij onbekenden zeg je **buongiorno** (goedendag, tot in de vroege middag) en vanaf de middag **buonasera** (goedenavond; Italianen beginnen daar soms al om 3 of 4 uur 's middags mee). **Buonanotte** (welterusten) zeg je alleen als iemand gaat slapen of als je laat op de avond weggaat. Afscheid nemen: **arrivederci** (tot ziens), of informeel **ciao** of **a dopo** (tot straks). **Salve** is een handige tussenvorm: vriendelijk, niet te stijf, voor iedereen.
 **Waarom geen "ciao" tegen de ober?** Ciao is familiair, zoals "hoi" tegen een onbekende in een duur restaurant. Het is niet onbeleefd bedoeld, maar met buongiorno of buonasera maak je meteen een betere indruk, en dat merk je aan de bediening.
 **Beeld.** Ciao is je spijkerbroek, buongiorno is je nette overhemd, salve zit ertussenin.
-**Snap je het zo?** Je loopt om 19.00 uur een restaurant in. Wat zeg je? → Buonasera.
+**Snap je het zo?** Je loopt om 19.00 uur een restaurant in. Wat zeg je? → Buonasera: vanaf de middag zeg je goedenavond, en tegen onbekenden zeg je geen ciao.
+**Kies.** Goed: Buonasera | Fout: Buongiorno | Buonanotte | Ciao
 **Ga dieper.** "Ciao" komt uit het Venetiaans: "s-ciào vostro" betekende "(ik ben) uw slaaf", een overdreven beleefde groet. Door de eeuwen heen is het juist de meest informele groet geworden.
 
 ### Kaartje 7 — Jezelf voorstellen
@@ -68,6 +74,7 @@ Na dit hoofdstuk kun je…
 **Waarom "mi chiamo" en niet "mijn naam is"?** Italiaans zegt het zoals veel talen dat doen: "ik noem mezelf". En het woord "ik" (io) laat je meestal weg, want aan het werkwoord hoor je al wie het is: **sono** betekent al "ik ben".
 **Beeld.** Kennismaken doe je in Italië met een hand. Vrienden en familie geven elkaar twee zoenen op de wang; welke kant eerst verschilt per streek, dus volg gewoon de ander.
 **Snap je het zo?** Iemand zegt "Mi chiamo Giulia". Wat zeg je terug? → Piacere! Mi chiamo … (en dan je eigen naam).
+**Kies.** Goed: Piacere! Mi chiamo … | Fout: Prego! Mi chiamo … | Arrivederci! Mi chiamo … | Buonanotte! Mi chiamo …
 **Ga dieper.** "Nederland" heet in Italië officieel **i Paesi Bassi** ("de lage landen"), maar in de spreektaal hoor je meestal **l'Olanda**. Nederlands (de taal) is **olandese** of **neerlandese**.
 
 ### Kaartje 8 — Hoe gaat het? Tu en Lei
@@ -76,6 +83,7 @@ Na dit hoofdstuk kun je…
 **Waarom "Lei" voor "u"?** "Lei" betekent eigenlijk "zij". Vroeger sprak je iemand beleefd aan via een titel als "Vostra Signoria" (Uwe Heerlijkheid), en dat woord is vrouwelijk. Daarom gebruik je voor "u" de vorm van "zij", met het werkwoord dat erbij hoort: "sta" in plaats van "stai". In geschreven taal krijgt Lei vaak een hoofdletter, net als ons "U".
 **Wanneer tu, wanneer Lei?** Tu bij vrienden, familie, kinderen en leeftijdgenoten (zeker jongeren). Lei bij onbekende volwassenen, in winkels, bij de ober of in het hotel. Zegt iemand "dammi del tu" (zeg maar jij), dan mag je overstappen.
 **Snap je het zo?** Je vraagt aan de oudere eigenaar van een hotel hoe het gaat. Come stai of come sta? → Come sta?: beleefd, met Lei.
+**Kies.** Goed: Come sta? (beleefd, met Lei) | Fout: Come stai? (informeel, met tu) | Come ti chiami? | Ciao, come stai?
 **Ga dieper.** **Stare** betekent eigenlijk "staan, zich bevinden". Italianen vragen dus "hoe sta je erbij?". Voor je eigen gezondheid of humeur zeg je ook "sto bene" (ik ben in orde).
 
 ## Oefenvragen

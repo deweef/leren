@@ -20,6 +20,7 @@ Na dit hoofdstuk kun je…
 **Waarom klinkt een korte snaar hoger?** Een korte, strakke of dunne snaar kan sneller heen en weer zwiepen dan een lange, slappe of dikke. Daarom heeft een gitaar dunne snaren voor de hoge tonen, en wordt de toon hoger als je een snaar korter maakt door hem in te drukken. Bij een contrabas zijn de snaren dik en lang: diep geluid.
 **Beeld.** Een springtouw. Draai je het langzaam, dan maakt het een trage, lage zwiep. Draai je heel snel, dan wordt het geluid hoog en zoemend.
 **Snap je het zo?** Welke toon is hoger: 220 Hz of 440 Hz? → 440 Hz: die trilt twee keer zo snel.
+**Kies.** Goed: 440 Hz: die trilt twee keer zo snel | Fout: 220 Hz: een lager getal klinkt hoger | Even hoog: alleen het volume verschilt | Dat hangt af van het instrument
 **Ga dieper.** Twee keer zo snel trillen klinkt als "dezelfde toon, maar hoger". Dat heet een **octaaf**: 220, 440 en 880 Hz zijn allemaal een A. Daarom hebben de toetsen van een piano steeds weer dezelfde namen: na 7 witte toetsen begint het rijtje opnieuw, een octaaf hoger. Mensen horen ruwweg van 20 Hz tot 20.000 Hz; met de jaren zakt die bovengrens.
 
 ### Kaartje 2 — Lang en kort: dat is ritme
@@ -28,6 +29,7 @@ Na dit hoofdstuk kun je…
 **Waarom is ritme zo belangrijk?** Ons brein zoekt patronen. Een rij geluiden met een herhalend patroon van lang en kort voelt als muziek; dezelfde geluiden zonder patroon voelen als lawaai. Ritme is ook waarom je wilt bewegen: je lichaam kan het patroon voorspellen en gaat erin mee.
 **Beeld.** Morse is puur ritme: kort-kort-kort, lang-lang-lang, kort-kort-kort is SOS. Geen hoge of lage tonen nodig.
 **Snap je het zo?** Je tikt een liedje op tafel met één vinger. Wat hoort de ander dan wel, en wat niet? → Het ritme (lang en kort) wel, de toonhoogte (hoog en laag) niet.
+**Kies.** Goed: Het ritme wel, de toonhoogte niet | Fout: De toonhoogte wel, het ritme niet | Allebei: ritme en toonhoogte | Niets: zonder zingen hoor je geen liedje
 **Ga dieper.** In muziek schrijven we lang en kort op met **notenwaarden**: een hele noot duurt lang, een kwartnoot korter, een achtste nog korter. Dat leer je in hoofdstuk 2.
 
 ### Kaartje 3 — De tel: de hartslag van muziek
@@ -36,6 +38,7 @@ Na dit hoofdstuk kun je…
 **Waarom een vaste tel?** Omdat mensen dan samen kunnen spelen, zingen en dansen. Als iedereen dezelfde tel voelt, weet de drummer wanneer hij moet slaan en weet een danser wanneer zijn voet neer moet. Zonder tel valt een band uit elkaar.
 **Beeld.** Wandelen. Je stappen zijn de tel: links, rechts, links, rechts. Wat je ondertussen fluit, mag lang en kort zijn, maar je stappen blijven gelijk.
 **Snap je het zo?** Wat is het verschil tussen de tel en het ritme? → De tel loopt gelijkmatig door (zoals een klok); het ritme is het patroon van lange en korte tonen daaroverheen.
+**Kies.** Goed: De tel loopt gelijk door, het ritme is het patroon erover | Fout: Het ritme loopt gelijk door, de tel wisselt | Geen verschil: het zijn twee woorden voor hetzelfde | De tel is hoe hoog, het ritme hoe hard
 **Ga dieper.** Muziek zonder duidelijke tel bestaat ook, bijvoorbeeld sommige filmmuziek of meditatiemuziek. Die voelt zwevend aan, juist omdat je voet niets heeft om op te tikken.
 
 ### Kaartje 4 — Maten en maatstrepen: tellen in groepjes
@@ -44,6 +47,7 @@ Na dit hoofdstuk kun je…
 **Waarom groepjes?** Om dezelfde reden waarom een telefoonnummer in stukjes wordt opgeschreven: 06-12 34 56 78 onthoud je makkelijker dan 0612345678. Muzikanten raken ook minder snel de draad kwijt: "we beginnen bij maat 9" is duidelijker dan "bij tel 33".
 **Beeld.** Een trap met overlopen. Elke tree is een tel, en na elke vier treden komt een overloop (de maatstreep): EEN-twee-drie-vier | EEN-twee-drie-vier.
 **Snap je het zo?** Waarom voelt de eerste tel van een maat zwaarder dan de andere? → Daar begint het groepje: muzikanten leggen daar de nadruk, zodat iedereen hoort waar de maat begint.
+**Kies.** Goed: Daar begint het groepje, dus daar valt de nadruk | Fout: Op de eerste tel staat altijd de hoogste noot | De eerste tel duurt langer dan de andere | Daar speelt alleen de drummer
 **Ga dieper.** De lege ruimte tussen twee maatstrepen bevat altijd evenveel tellen. Hoeveel dat er zijn, en hoe lang een tel duurt op papier, staat in de **maatsoort** aan het begin, zoals 4/4 of 3/4. Daarover gaan de volgende twee kaartjes.
 
 ### Kaartje 5 — 4/4: de maat van bijna alle popmuziek
@@ -51,7 +55,8 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Bij **4/4** (zeg: "vier-vier" of "vierkwartsmaat") heeft elke maat **4 tellen**. Het bovenste getal zegt hoeveel tellen er in een maat zitten. Het onderste getal (4) zegt dat een tel een **kwartnoot** is (dat leer je in hoofdstuk 2). Tel maar: EEN-twee-drie-vier, EEN-twee-drie-vier. Bijna alle popmuziek, rock, hiphop en dancemuziek staat in 4/4. Daarom heet het ook wel "common time" (gewone maat), en schrijven ze het soms als een grote **C**.
 **Waarom zo populair?** Vier is twee keer twee: links-rechts-links-rechts. Het past bij lopen, marcheren en dansen, en het deelt makkelijk in helften en kwarten. In veel pop valt de basdrum op tel 1 en 3 en de snaredrum (de "klap") op tel 2 en 4.
 **Beeld.** Marcheren: links-rechts-links-rechts, en bij elke "links" na een rondje is het weer tel 1.
-**Snap je het zo?** Je telt bij een liedje telkens tot 4 en begint dan opnieuw met een zware tel. Welke maatsoort is het waarschijnlijk? → 4/4.
+**Snap je het zo?** Je telt bij een liedje telkens tot 4 en begint dan opnieuw met een zware tel. Welke maatsoort is het waarschijnlijk? → 4/4: het bovenste getal is het aantal tellen per maat, en jij telt er steeds vier.
+**Kies.** Goed: 4/4 | Fout: 3/4 | 2/4 | 4 bpm
 **Ga dieper.** Dat de snaredrum op 2 en 4 valt, heet de **backbeat**. Klap maar mee op 2 en 4 bij een popnummer: dat voelt goed. Klappen op 1 en 3 voelt bij pop vaak stijf, maar bij marsmuziek en schlagers weer heel normaal.
 
 ### Kaartje 6 — 3/4: de wals
@@ -60,6 +65,7 @@ Na dit hoofdstuk kun je…
 **Waarom voelt een wals zo zwierig?** Omdat je bij drie tellen niet links-rechts kunt blijven lopen: de zware tel valt steeds op de andere voet. Daardoor ga je draaien en wiegen in plaats van marcheren. Dansers zetten op tel 1 een grote stap en op 2 en 3 kleine.
 **Beeld.** Een schommel: één grote zwaai (EEN) en dan even zweven (twee, drie) voordat je weer afzet.
 **Snap je het zo?** Je telt EEN-twee-drie, EEN-twee-drie bij een liedje. Welke dans past erbij? → Een wals: dat is 3/4.
+**Kies.** Goed: Een wals (3/4) | Fout: Een mars (4/4) | Een discodans (4/4) | Een hiphopnummer (4/4)
 **Ga dieper.** Twee maten 3/4 hebben samen 6 tellen, net als 6/8, een maatsoort die je vaak in volksliedjes en ballads hoort. Het verschil zit in hoe je groepeert: 3/4 = 1-2-3 1-2-3 (drie zware tellen per twee maten), 6/8 = 1-2-3-4-5-6 met nadruk op 1 en 4 (twee zware tellen die elk in drieën worden gedeeld). Dat is voor later.
 
 ### Kaartje 7 — Tempo en bpm: hoe snel?
@@ -68,6 +74,7 @@ Na dit hoofdstuk kun je…
 **Waarom per minuut?** Omdat het lekker vergelijkbaar is met je hartslag: rustig ligt die rond de 60 à 80 per minuut. Een langzaam liedje voelt rustig omdat het tempo dichtbij je rusthartslag ligt; dance van 125 bpm of meer voelt opwindend omdat het lijkt op een hartslag als je beweegt.
 **Beeld.** Ruwweg: onder de 80 bpm is langzaam (ballad), rond de 100 à 120 is gemiddeld (veel pop, wandeltempo), boven de 140 is snel (punk, drum-'n-bass zit rond de 170).
 **Snap je het zo?** Een liedje staat op 60 bpm. Hoeveel tellen hoor je in 10 seconden? → 10: bij 60 bpm is het één tel per seconde.
+**Kies.** Goed: 10 | Fout: 60 | 6 | 1
 **Ga dieper.** Bij reanimatie druk je 100 tot 120 keer per minuut op de borst. Daarom leren EHBO-cursussen vaak "Stayin' Alive" van de Bee Gees: dat staat rond de 103 bpm. Op oude bladmuziek staat het tempo vaak in het Italiaans: **adagio** (langzaam), **andante** (wandeltempo), **allegro** (vlot, vrolijk), **presto** (heel snel).
 
 ### Kaartje 8 — Alles samen: een liedje ontleden
@@ -76,6 +83,7 @@ Na dit hoofdstuk kun je…
 **Voorbeeld: Vader Jacob.** "Va-der Ja-cob" zijn vier gelijke tonen, één per tel: dat is één maat 4/4. De melodie gaat stapje voor stapje omhoog (do-re-mi-do). "Slaapt gij nog?" heeft twee korte tonen en een lange: "slaapt" en "gij" krijgen elk één tel en "nog" twee tellen. Samen weer 4: een maat vol. Tempo: rustig, rond de 100 bpm.
 **Waarom werkt dit?** Omdat elke muziekstijl dezelfde bouwstenen gebruikt. Of het nu Mozart is of een rapnummer: er is een tel, die tel zit in groepjes, en daaroverheen klinken hoge en lage tonen in lange en korte stukjes.
 **Snap je het zo?** Je hoort een liedje: UM-pa-pa, UM-pa-pa, vrij vlot. Wat weet je nu al? → Het is 3/4 (wals), en het tempo is eerder snel dan langzaam.
+**Kies.** Goed: 3/4 (wals), eerder snel dan langzaam | Fout: 4/4, eerder snel dan langzaam | 3/4 (wals), heel langzaam | 4/4 (mars), heel langzaam
 **Ga dieper.** Probeer het eens bij de radio: tel mee tot je de zware tel vindt, en tel dan 15 seconden lang de tellen. Keer 4 = het tempo in bpm.
 
 ## Oefenvragen

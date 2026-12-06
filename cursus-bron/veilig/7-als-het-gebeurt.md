@@ -23,6 +23,7 @@ Na dit hoofdstuk kun je…
 Is er geld weg? Dan gaat de bank voor alles: zie hoofdstuk 3, kaartje 10.
 **Beeld.** Iemand heeft een kopie van je huissleutel. Je vervangt het slot (wachtwoord), kijkt of er geen raam openstaat (doorstuurregels), en vertelt de buren dat ze niemand moeten binnenlaten die zegt dat hij jou is.
 **Snap je het zo?** Waarom waarschuw je je contacten via een ander kanaal? → Omdat de aanvaller het overgenomen account mogelijk nog gebruikt, en je contacten anders denken dat jouw waarschuwing ook nep is.
+**Kies.** Goed: De aanvaller kan het overgenomen account nog gebruiken | Fout: Een ander kanaal is gratis | Je contacten lezen dat account nooit | Zo krijg je je account sneller terug
 **Ga dieper.** Bij WhatsApp kun je je account terugnemen door het op je eigen telefoon opnieuw met je nummer te registreren: de aanvaller wordt er dan uitgezet. Had hij zelf verificatie in twee stappen ingesteld, dan moet je soms een paar dagen wachten. Daarom is het slim om die pincode zelf al ingesteld te hebben (hoofdstuk 5).
 
 ### Kaartje 2 — Thuis: iemand gebruikt mijn identiteit
@@ -34,6 +35,7 @@ Is er geld weg? Dan gaat de bank voor alles: zie hoofdstuk 3, kaartje 10.
 5. **Houd een logboek** bij van alles wat je doet en met wie je sprak.
 **Beeld.** Iemand loopt rond met een masker van jouw gezicht. Je kunt het masker niet afpakken, maar je kunt wel iedereen laten weten dat het een masker is.
 **Snap je het zo?** Waarom laat je een gestolen paspoort meteen als vermist registreren? → Zodat het document ongeldig wordt en niet meer gebruikt kan worden om in jouw naam iets af te sluiten.
+**Kies.** Goed: Dan wordt het ongeldig voor misbruik in jouw naam | Fout: Dan krijg je het meteen terug | Dan krijg je een gratis nieuw paspoort | Dan vindt de politie de dief sneller
 **Ga dieper.** Een kopie van je identiteitsbewijs die in een datalek belandt, is een veelgebruikte grondstof voor deze fraude. Vandaar de tip uit hoofdstuk 5: maak kopieën met de app KopieID (BSN en foto doorgestreept, doel en datum erop). Krijg je bericht van een organisatie dat jouw gegevens in een datalek zitten, lees dan welke gegevens het waren en wees de komende maanden extra alert op berichten die die gegevens gebruiken.
 
 ### Kaartje 3 — Op het werk: de eerste uren
@@ -45,23 +47,27 @@ Is er geld weg? Dan gaat de bank voor alles: zie hoofdstuk 3, kaartje 10.
 5. **Melden naar buiten:** binnen 24 uur bij de toezichthouder als de organisatie onder de Cyberbeveiligingswet valt (hoofdstuk 6), binnen 72 uur bij de Autoriteit Persoonsgegevens als er persoonsgegevens gelekt kunnen zijn, plus de cyberverzekeraar, de politie (aangifte) en, als het nodig is, klanten.
 **Beeld.** Bij brand trek je het alarm, ga je naar de verzamelplaats en laat je het blussen aan de brandweer. Niemand gaat zelf met een emmer de serverruimte in.
 **Snap je het zo?** Waarom zet je een besmette computer niet zomaar uit, maar haal je hem wel van het netwerk? → Van het netwerk halen stopt verspreiding; aan laten bewaart sporen in het geheugen die het onderzoek nodig heeft.
+**Kies.** Goed: Van het net halen stopt verspreiding; aan laten bewaart sporen | Fout: Meteen uitzetten, dan is het probleem weg | Uitzetten verspreidt het virus juist naar anderen | Zo werkt hij gewoon door tot IT er is
 **Ga dieper.** Dit is waar de voorbereiding uit hoofdstuk 6 zich terugbetaalt: een geoefend plan, nummers op papier, logs die ver genoeg teruggaan, en back-ups waar de aanvaller niet bij kon. Grote organisaties schakelen vaak een gespecialiseerd incidentresponsbedrijf in; regel vooraf met wie, want tijdens een crisis is iedereen druk. Besluiten over losgeld neem je niet in paniek en niet alleen: politie en OM raden betalen af.
 
 ### Kaartje 4 — Na afloop: leren zonder schuldvraag
 **Uitleg.** Na een incident is de verleiding groot om een schuldige te zoeken: "wie heeft er geklikt?" Maar wie wordt gestraft voor melden, meldt de volgende keer niet, of pas laat. Goede organisaties houden een **evaluatie zonder schuldvraag**: wat gebeurde er, waarom kon het, wat werkte, wat niet, en wat veranderen we? De vraag is niet "wie was het?" maar "waarom kon één klik zoveel schade doen?". Het antwoord ligt meestal bij ontbrekende maatregelen (geen phishingbestendige MFA, te veel rechten, geen offline back-up), niet bij de persoon die klikte.
 **Beeld.** In de luchtvaart melden piloten hun eigen bijna-ongelukken, zonder straf. Daardoor leert de hele sector ervan, en is vliegen zo veilig geworden.
 **Snap je het zo?** Waarom straf je de medewerker die op de phishinglink klikte beter niet? → Omdat anderen dan niet meer (op tijd) melden, en omdat het echte probleem is dat één klik zoveel schade kon doen.
+**Kies.** Goed: Anderen melden dan niet meer, en één klik mocht niet zoveel doen | Fout: Straffen helpt niet, want het gebeurt toch nooit meer | Het was niet zijn schuld, de link was echt | Hij krijgt anders een schadeclaim
 **Ga dieper.** Dit geldt thuis net zo. Oplichters rekenen op **schaamte**: wie zich schaamt, zwijgt, en wie zwijgt, meldt niet bij de bank. Maak er in je familie een gewoonte van om juist trots te zijn op melden ("goed dat je het vertelt"). Dat is de familieversie van een evaluatie zonder schuldvraag.
 
 ### Kaartje 5 — Trend 1: AI aan twee kanten
 **Uitleg.** AI maakt aanvallen **goedkoper, sneller en persoonlijker**: foutloze phishing in elke taal, berichten die zijn afgestemd op wat iemand online deelt, en sneller zoeken naar zwakke plekken in software. Het Cybersecuritybeeld Nederland 2026 vat het samen als: AI versnelt, verdiept en verbreedt de dreiging. Maar AI helpt ook **verdedigers**: verdachte patronen in logs opsporen, phishing herkennen, kwetsbaarheden vinden voordat aanvallers dat doen, en kleine teams meer laten doen. Wat er bij AI zelf mis kan gaan (lekken, misleiding van een AI-assistent, prompt injection) staat uitgebreid in **AI 3 tot en met 5**; dat herhalen we hier niet.
 **Beeld.** Een wapenwedloop met dezelfde winkel: aanvallers en verdedigers kopen bij dezelfde leverancier. Wie het snelst leert, heeft voorsprong.
 **Snap je het zo?** Waarom werkt de oude tip "let op taalfouten" steeds slechter? → Omdat AI foutloze, persoonlijke teksten schrijft; let daarom op het verzoek (geld, inloggen, haast), niet op de spelling.
+**Kies.** Goed: AI schrijft foutloze, persoonlijke teksten | Fout: Oplichters zijn beter geworden in spelling | Mailprogramma's verbeteren alle taalfouten | Echte bedrijven maken nu ook veel fouten
 
 ### Kaartje 6 — Trend 2: deepfakes, en bewijs verschuift naar afspraken
 **Uitleg.** Stemmen en video's nadoen wordt steeds makkelijker en beter. Het gevolg is groot: **zien en horen is geen bewijs meer.** Daarom verschuift veiligheid van "herkennen" naar **afspraken en processen**: een codewoord in de familie, terugbellen op een bekend nummer, vier ogen bij grote betalingen op het werk. Er wordt ook gewerkt aan technische hulp, zoals digitale "echtheidsstempels" in foto's en video's die laten zien waar en hoe iets gemaakt is. Die helpen, maar zijn nog lang niet overal en zijn geen garantie. Hoe deepfakes worden gemaakt, staat in AI 3.
 **Beeld.** Vroeger vertrouwde je een handtekening. Toen kon iedereen die namaken, en kwamen er pincodes. Nu gebeurt hetzelfde met stem en gezicht: er komt een extra slot bij.
 **Snap je het zo?** Waarom is een codewoord sterker dan je oor, als je "zoon" belt? → Omdat een stem kan worden nagemaakt, maar een geheim codewoord dat nergens online staat niet.
+**Kies.** Goed: Een stem is na te maken, een geheim codewoord niet | Fout: Je oor hoort een nepstem altijd | Een codewoord is korter | Je zoon belt nooit met een nieuw nummer
 **Ga dieper.** Deepfake-detectors (software die nepvideo's moet herkennen) zijn een kat-en-muisspel: zodra een detector goed werkt, worden de nepvideo's verbeterd om erlangs te komen. Vertrouw daarom liever op een proces dat ook werkt als de nepvideo perfect is.
 
 ### Kaartje 7 — Trend 3: quantum en "nu oogsten, later ontsleutelen"
@@ -69,6 +75,7 @@ Is er geld weg? Dan gaat de bank voor alles: zie hoofdstuk 3, kaartje 10.
 **Wat betekent het voor jou?** Thuis: vooral **bijwerken**. De nieuwe versleuteling komt via gewone updates van je browser, telefoon en apps. Op het werk: weten waar welke versleuteling zit, en bij leveranciers vragen naar hun plan.
 **Beeld.** Iemand fotografeert vandaag een kluis die hij nog niet open krijgt, en zet hem in zijn kelder tot hij over tien jaar het juiste gereedschap heeft.
 **Snap je het zo?** Waarom is "nu oogsten, later ontsleutelen" al vandaag een probleem, terwijl de quantumcomputer er nog niet is? → Omdat gegevens die nu worden onderschept, later alsnog geopend kunnen worden; voor wat lang geheim moet blijven telt het dus nu al.
+**Kies.** Goed: Wat nu wordt onderschept, kan later worden geopend | Fout: De quantumcomputer bestaat al in het geheim | Oude versleuteling werkt nu al niet meer | Alle data wordt na tien jaar openbaar
 
 ### Kaartje 8 — Wat over vijf jaar nog steeds werkt
 **Uitleg.** Trends komen en gaan, maar de maatregelen uit deze module blijven het meeste opleveren:
@@ -80,6 +87,7 @@ Is er geld weg? Dan gaat de bank voor alles: zie hoofdstuk 3, kaartje 10.
 Wie dit regelt, is niet onkwetsbaar, maar wel een veel lastiger doelwit dan gemiddeld. En dat is precies het doel.
 **Beeld.** Gordel om, niet te hard rijden, banden op spanning. Auto's krijgen steeds slimmere snufjes, maar die drie regels redden nog steeds de meeste levens.
 **Snap je het zo?** Welke maatregel helpt tegen bijna alle trucs tegelijk, van "hoi mam" tot de nep-bankmedewerker en de nep-directeur? → Verifiëren via een tweede kanaal: ophangen en zelf terugbellen op een nummer dat je kent.
+**Kies.** Goed: Verifiëren via een tweede kanaal dat je zelf kiest | Fout: Een goede virusscanner op je telefoon | Altijd letten op taalfouten | Het nummer op je scherm controleren
 **Ga dieper.** Wil je verder? Doe de zelfcheck van hoofdstuk 5 met iemand anders erbij (uitleggen is de beste manier om het zelf te onthouden), lees de cursus AI (hoofdstuk 3 tot en met 5) voor de risico's van AI-assistenten, en Quantum (hoofdstuk 4 en 5) voor de toekomst van versleuteling. Voor de actuele trucs: de waarschuwingen van de Fraudehelpdesk en Veiligbankieren.nl, en voor organisaties de adviezen van het NCSC.
 
 ## Oefenvragen

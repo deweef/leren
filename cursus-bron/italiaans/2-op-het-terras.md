@@ -21,13 +21,15 @@ Na dit hoofdstuk kun je…
 **Waarom is caffè een espresso?** Voor Italianen is espresso gewoon "de koffie": zo drinken ze hem al sinds het begin van de 20e eeuw, toen in Milaan en Turijn de eerste espressomachines verschenen. Het woord "espresso" gebruiken ze zelf weinig; dat zeggen vooral toeristen.
 **Beeld.** Italianen drinken hun caffè vaak **staand aan de bar**, in een paar slokken. Het is een snel pitstopje, geen half uur op een terras.
 **Snap je het zo?** Je wilt koffie met veel warme melk. Wat bestel je: un latte of un caffè latte? → Un caffè latte. "Un latte" is alleen melk.
+**Kies.** Goed: Un caffè latte | Fout: Un latte | Un caffè | Un caffè macchiato
 **Ga dieper.** Veel Italianen drinken **cappuccino alleen bij het ontbijt**: melk na de lunch of het diner vinden ze zwaar op de maag. Je mag het best bestellen, maar 's middags verraadt het dat je toerist bent. Na het eten is een gewone caffè de gewoonte.
 
 ### Kaartje 2 — Bestellen: vorrei … per favore
 > LACUNE: GELUID: Vorrei un cappuccino e una brioche, per favore. / Per me una birra, grazie.
 **Uitleg.** Het netste bestelwoord is **vorrei** = "ik zou graag willen". **Vorrei un caffè, per favore.** Korter mag ook: **Un caffè, per favore**, of aan tafel **Per me …** (voor mij …). Wil je er twee: **due caffè** (caffè blijft hetzelfde in het meervoud). Een paar handige woorden: **una birra** (een biertje), **un bicchiere di vino rosso / bianco** (een glas rode / witte wijn), **un'acqua naturale / frizzante** (water zonder / met prik), **una brioche** of **un cornetto** (croissantje).
 **Waarom "vorrei" en niet "voglio"?** "Voglio" betekent "ik wil", en dat klinkt net zo bot als in het Nederlands: "ik wil koffie!". "Vorrei" is de beleefde vorm, "ik zou willen", net als ons "ik zou graag …".
-**Snap je het zo?** Hoe bestel je beleefd een biertje? → Vorrei una birra, per favore.
+**Snap je het zo?** Hoe bestel je beleefd een biertje? → Vorrei una birra, per favore. Vorrei is beleefd (ik zou graag willen), en birra is vrouwelijk, dus una.
+**Kies.** Goed: Vorrei una birra, per favore | Fout: Voglio una birra, per favore | Vorrei una birra, prego | Vorrei un birra, grazie
 **Ga dieper.** Water uit de kraan krijg je zelden op een terras; je bestelt een fles. Op veel pleinen staan wel gratis drinkwaterfonteintjes, in Rome heten ze **nasoni** ("grote neuzen").
 
 ### Kaartje 3 — Un of una? Mannelijk en vrouwelijk
@@ -35,6 +37,7 @@ Na dit hoofdstuk kun je…
 **Waarom hoor je het aan de uitgang?** Het Italiaans heeft het uit het Latijn geërfd, waar woorden op -a meestal vrouwelijk waren en op -us/-um (wat -o werd) mannelijk. Daarom klopt de vuistregel heel vaak. Uitzonderingen bestaan (caffè eindigt op -è maar is mannelijk), maar die leer je vanzelf.
 **Beeld.** Zie "un" en "una" als twee kopjes: een blauw voor woorden op -o, een roze voor woorden op -a. Het woord bepaalt welk kopje.
 **Snap je het zo?** Is het un pizza of una pizza? → Una pizza: pizza eindigt op -a en is vrouwelijk.
+**Kies.** Goed: Una pizza: vrouwelijk, want hij eindigt op -a | Fout: Un pizza: eten is altijd mannelijk | Un' pizza: zoals un'acqua | Uno pizza: zoals uno (1)
 **Ga dieper.** Mannelijke woorden die beginnen met s + medeklinker of met z krijgen **uno**: **uno spritz**, **uno zucchero** (een suikerklontje). Dat klinkt gewoon makkelijker dan "un spritz".
 
 ### Kaartje 4 — Per favore, grazie en prego
@@ -46,6 +49,7 @@ Na dit hoofdstuk kun je…
 - als je iemand binnenlaat: **"Prego, si accomodi"** = komt u binnen, gaat u zitten.
 **Waarom betekent prego zoveel?** Letterlijk is het "ik bid, ik smeek u". Dat is een heel beleefd zinnetje dat in elke situatie past waarin je de ander voorrang geeft: "ik verzoek u (alstublieft te gaan / zeg het maar / geen dank)". Eeuwenlang gebruik heeft het overal laten passen, zoals het Nederlandse "alsjeblieft" ook vraag én aangeven kan zijn.
 **Snap je het zo?** De ober zegt "Grazie!" als je betaalt. Wat zeg je terug? → Prego! (graag gedaan; of je zegt zelf ook "grazie a Lei").
+**Kies.** Goed: Prego! | Fout: Per favore! | Piacere! | Scusi!
 **Ga dieper.** Met **per piacere** of **per cortesia** zeg je ook alsjeblieft; die klinken iets deftiger. En "scusi" (pardon, sorry) is het woord om een ober te roepen of je langs iemand te wurmen.
 
 ### Kaartje 5 — Tellen van 1 tot 10
@@ -54,6 +58,7 @@ Na dit hoofdstuk kun je…
 **Waarom lijken ze op andere talen?** Omdat ze allemaal van het Latijn komen (unus, duo, tres, quattuor…). Spaans, Frans en Portugees hebben bijna dezelfde getallen, en ook het Nederlands en Engels zijn ver familie: "drie, three, tre", "zes, six, sei", "acht, eight, otto".
 **Beeld.** Een handje Latijn: "octo" (acht) zit in oktober en octopus, "decem" (tien) in december en decimaal. Zie je otto en dieci erin?
 **Snap je het zo?** Hoe zeg je "zeven", en waar let je bij de uitspraak op? → Sette: met een lange, dubbele t (anders zeg je "sete", dorst).
+**Kies.** Goed: Sette, met een lange dubbele t | Fout: Sete, met een korte t | Sei, als zij met een s | Otto, met een dubbele t
 **Ga dieper.** "Uno" wordt "un" voor een woord: un caffè. En de getallen veranderen verder niet: due caffè, tre birre, dieci euro.
 
 ### Kaartje 6 — Tellen van 11 tot 20: let op het omslagpunt
@@ -62,6 +67,7 @@ Na dit hoofdstuk kun je…
 **Waarom draait het om bij 17?** Dat komt al uit het Latijn: tot en met 16 zeiden de Romeinen "zes-tien" (sedecim), maar 17 werd "tien-en-zeven" (septendecim werd in de volkstaal "decem et septem"). Het Italiaans heeft dat omslagpunt bewaard. In het Frans zit het op dezelfde plek: seize (16), dix-sept (17).
 **Beeld.** Tot en met 16 staat de kleine broer vooraan, vanaf 17 neemt de grote broer (dieci) het over.
 **Snap je het zo?** Hoe zeg je 18? → Diciotto (dieci + otto): vanaf 17 komt "dieci" eerst.
+**Kies.** Goed: Diciotto | Fout: Ottodici | Diciassette | Ottanta
 **Ga dieper.** Na 20 gaat het simpel verder: ventuno (21), ventidue (22), trenta (30). Prijzen hoor je vaak als "due e cinquanta" (2,50): twee euro en vijftig (cent).
 
 ### Kaartje 7 — Wat kost het? Prijzen en euro
@@ -69,7 +75,8 @@ Na dit hoofdstuk kun je…
 **Uitleg.** **Quanto costa?** = hoeveel kost het? Aan het eind, voor alles samen: **Quant'è?** (hoeveel is het?). Het antwoord: **Sono tre euro** (dat is drie euro), of **un euro e venti** (1,20). **Euro** verandert niet in het meervoud: un euro, due euro, dieci euro. De cent heet **centesimo**, maar die laten ze in gesprekken meestal weg.
 **Waarom "sono" (zij zijn) bij een prijs?** Omdat "tre euro" meervoud is: "drie euro zijn het". Alleen bij precies één euro zegt men "è un euro".
 **Beeld.** Een espresso aan de bar kost in Italië vaak tussen de 1 en 1,50 euro (stand 2026, in grote steden en op toeristische pleinen meer). Een cappuccino iets meer.
-**Snap je het zo?** De ober zegt "sono due euro e cinquanta". Hoeveel moet je betalen? → 2,50 euro.
+**Snap je het zo?** De ober zegt "sono due euro e cinquanta". Hoeveel moet je betalen? → 2,50 euro: due euro e cinquanta is twee euro en vijftig (cent).
+**Kies.** Goed: 2,50 euro | Fout: 2,15 euro | 5,20 euro | 25 euro
 **Ga dieper.** Bij veel bars betaal je eerst bij de kassa (**la cassa**), en geef je het bonnetje (**lo scontrino**) daarna aan de barista. Bewaar dat bonnetje even: winkels en bars zijn verplicht het mee te geven.
 
 ### Kaartje 8 — De rekening: il conto, per favore
@@ -77,7 +84,8 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Op een terras krijg je de rekening pas als je erom vraagt: **Il conto, per favore** (de rekening, alstublieft). Met de kaart betalen? **Posso pagare con la carta?** Contant is **in contanti**. Op de rekening zie je soms **coperto** (een vast bedrag per persoon voor brood en tafeldekking) of **servizio** (bediening). **Fooi** (la mancia) is niet verplicht; afronden of een paar euro laten liggen is een vriendelijk gebaar.
 **Waarom moet je erom vragen?** In Italië vinden ze het onbeleefd om je de rekening te brengen voordat je klaar bent: dat voelt als wegsturen. Je tafel is van jou zolang je wilt. Daarom zit je soms te wachten: steek je hand op, zeg "scusi" en vraag erom.
 **Al banco of al tavolo.** Aan de bar (**al banco**) is koffie goedkoper dan aan een tafeltje (**al tavolo**), omdat je aan tafel ook voor de bediening en de plek betaalt. Ga dus niet met je goedkope barkoffie op het terras zitten.
-**Snap je het zo?** Je bent klaar met eten en wilt betalen. Wat zeg je tegen de ober? → Scusi, il conto, per favore.
+**Snap je het zo?** Je bent klaar met eten en wilt betalen. Wat zeg je tegen de ober? → Scusi, il conto, per favore. De ober brengt de rekening pas als je erom vraagt.
+**Kies.** Goed: Scusi, il conto, per favore | Fout: Scusi, il coperto, per favore | Prego, il conto, grazie | Scusi, la mancia, per favore
 **Ga dieper.** Een heel gesprekje: "Buonasera! Un tavolo per due?" (een tafel voor twee?) – "Prego, si accomodi." – "Vorrei un'acqua frizzante e una pizza margherita, per favore." – … – "Il conto, per favore." – "Sono diciotto euro." – "Ecco. Grazie, buona serata!"
 
 ## Oefenvragen

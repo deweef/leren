@@ -21,6 +21,7 @@ Na dit hoofdstuk kun je…
 **Waarom zo?** Het is gewoon een grafiek: links naar rechts is de tijd (wat je eerst speelt en wat daarna), onder naar boven is de toonhoogte. Zo zie je in één oogopslag of een melodie stijgt of daalt, nog voordat je de namen van de noten kent.
 **Beeld.** Een trap met 9 treden: 5 lijnen en 4 ruimtes om en om. Een noot die naar boven klimt, klimt ook in toon.
 **Snap je het zo?** Waarom zijn er niet gewoon 9 lijnen, één per toon? → Dan wordt het een onleesbaar hekwerk. Met lijnen én ruimtes passen er 9 tonen op maar 5 lijnen, en het oog ziet makkelijk "op de lijn" of "ertussen".
+**Kies.** Goed: Met lijnen én ruimtes passen 9 tonen leesbaar op 5 lijnen | Fout: Er bestaan maar 5 verschillende tonen | In de ruimtes mag geen noot staan | Omdat je 5 vingers aan een hand hebt
 **Ga dieper.** Moet een noot hoger of lager dan de balk? Dan tekent men er een kort stukje extra lijn bij: een **hulplijn**. Dat zie je bij kaartje 5.
 
 ### Kaartje 2 — Do-re-mi en C-D-E: twee namen voor dezelfde tonen
@@ -30,6 +31,7 @@ Na dit hoofdstuk kun je…
 **Waarom begint het na 7 opnieuw?** Weet je nog uit hoofdstuk 1: twee keer zo snel trillen klinkt als "dezelfde toon, hoger" (het octaaf). Daarom krijgt die toon weer dezelfde naam. Op een piano zie je het: het patroon van witte en zwarte toetsen herhaalt zich steeds.
 **Beeld.** De dagen van de week: na zondag komt weer maandag, maar het is wel een nieuwe week.
 **Snap je het zo?** Welke letter hoort bij sol? → G (do = C, re = D, mi = E, fa = F, sol = G).
+**Kies.** Goed: G | Fout: F | A | S
 **Ga dieper.** Waarom beginnen we bij C en niet bij A? Historisch begon het alfabet wél bij A, maar de toonladder die het "gewoonst" klinkt (de majeurladder op alleen witte toetsen) begint bij C. In Duitsland heet de B trouwens H, en zie je soms B voor wat wij Bes noemen. Dat is voor later.
 
 ### Kaartje 3 — De sleutel: welke lijn is welke toon?
@@ -38,6 +40,7 @@ Na dit hoofdstuk kun je…
 **Waarom een sleutel?** Een balk heeft maar 9 plekken, maar een piano heeft 88 toetsen. De sleutel zegt welk stukje van alle tonen er op deze balk staat, net zoals een kaart een legenda heeft. Zangers met een hoge stem en violisten gebruiken de G-sleutel; lage instrumenten zoals de basgitaar en cello gebruiken de **F-sleutel** (bassleutel), met twee puntjes rond de **vierde lijn**: daar staat de F.
 **Beeld.** De G-sleutel is ooit begonnen als een sierlijk geschreven letter G. Kijk maar: de krul begint precies op de G-lijn.
 **Snap je het zo?** Waar draait de krul van de G-sleutel omheen, en welke toon is dat? → Om de tweede lijn van onderen: dat is de G.
+**Kies.** Goed: Om de tweede lijn van onderen: de G | Fout: Om de onderste lijn: de G | Om de middelste lijn: de C | Om de vierde lijn: de F
 **Ga dieper.** Piano speel je met twee handen, daarom staat pianomuziek op twee balken onder elkaar: de rechterhand in de G-sleutel, de linkerhand in de F-sleutel. De middelste C zit er precies tussenin.
 
 ### Kaartje 4 — De lijnen en de ruimtes: ezelsbruggetjes
@@ -46,6 +49,7 @@ Na dit hoofdstuk kun je…
 **Waarom twee rijtjes?** Omdat lijnen en ruimtes om en om gaan, slaan de lijnen telkens een toon over (E, G, B: steeds één overgeslagen), en de ruimtes vullen precies de gaten (F, A, C). Zet je ze door elkaar, dan krijg je weer het gewone rijtje: E F G A B C D E F.
 **Beeld.** Een rits: de lijnen zijn de tandjes aan de ene kant, de ruimtes aan de andere kant, en samen klikken ze tot één rij.
 **Snap je het zo?** Een noot staat in de ruimte helemaal bovenaan (tussen lijn 4 en 5). Welke noot is het? → E: de laatste letter van FACE.
+**Kies.** Goed: E | Fout: F | C | D
 **Ga dieper.** Je hoeft niet altijd vanaf onder te tellen. Muzikanten onthouden een paar "bakens" (de G op lijn 2, de middelste C, de F bovenaan) en tellen vanaf het dichtstbijzijnde baken. Net als bij een klok: je hoeft niet vanaf 12 te tellen om te zien dat het 4 uur is.
 
 ### Kaartje 5 — De middelste C en het hulplijntje
@@ -54,6 +58,7 @@ Na dit hoofdstuk kun je…
 **Waarom een hulplijntje?** Zonder streepje zou je niet kunnen zien of het bolletje nou één of twee stappen onder de balk zweeft. Het streepje is een stukje "geleende" balk, net lang genoeg voor die ene noot.
 **Beeld.** C-D-E-F-G op de balk: hulplijn, onder de balk, lijn 1, ruimte 1, lijn 2. Vijf trapjes omhoog, en je eerste vijf vingers op de piano.
 **Snap je het zo?** Waarom heeft de middelste C een streepje door zich heen en de D niet? → De D past net onder de balk (hij hangt aan lijn 1). De C staat een stap lager, en zonder streepje zie je niet hoe ver hij onder de balk zit.
+**Kies.** Goed: De D hangt net onder de balk, de C staat een stap lager | Fout: De C is belangrijker dan de D | Het streepje betekent dat je harder speelt | Het streepje betekent dat de noot korter duurt
 **Ga dieper.** Hulplijnen kunnen ook boven de balk: de A boven de bovenste F-lijn heeft er één. Bij heel hoge of lage noten stapelen ze zich op; daarom wisselen lage instrumenten liever van sleutel.
 
 ### Kaartje 6 — Notenwaarden: hoe lang duurt een noot?
@@ -66,6 +71,7 @@ Na dit hoofdstuk kun je…
 **Waarom zie je het aan de vorm?** Elke stap erbij (stok, inkleuren, vlag) halveert de lengte. Je hoeft dus geen getal bij elke noot te schrijven: het oog leest het aan de "versiering". Hoe meer versiering, hoe korter en sneller.
 **Beeld.** Hoe kaler de noot, hoe langer je erop mag "rusten": de hele noot is een leeg eitje dat lekker lang klinkt.
 **Snap je het zo?** Hoeveel tellen duurt een halve noot in 4/4? → 2 tellen: de helft van een hele noot.
+**Kies.** Goed: 2 tellen | Fout: 4 tellen | 1 tel | Een halve tel
 **Ga dieper.** De namen zeggen welk deel van een hele noot het is: half, kwart, achtste. En nu snap je ook het onderste getal van een maatsoort: bij 4/**4** is een tel een **kwart**noot, en het bovenste getal zegt dat er 4 van die kwarten in een maat passen.
 
 ### Kaartje 7 — De taart: waarom heel, half, kwart, achtste?
@@ -73,6 +79,7 @@ Na dit hoofdstuk kun je…
 **Waarom steeds door 2?** Omdat muziek vooral in tweeën werkt (twee voeten, links-rechts). Een tel in tweeën delen voelt natuurlijk: tik maar "één-en-twee-en". Daarom liggen de notenwaarden steeds een factor 2 uit elkaar.
 **Beeld.** Een pizza: hele pizza = 4 punten van een kwart. Twee halve pizza's = ook een hele.
 **Snap je het zo?** Hoeveel achtste noten duren even lang als één halve noot? → 4: een halve = 2 kwarten = 4 achtsten.
+**Kies.** Goed: 4 | Fout: 2 | 8 | 16
 **Ga dieper.** Er bestaan ook zestienden (twee vlaggetjes) en het kan nog korter. En wil je in drieën delen? Dan gebruik je een **triool**: drie noten in de tijd van twee, met een 3 erboven. Dat is voor later.
 
 ### Kaartje 8 — Rusten en een volle maat
@@ -82,6 +89,7 @@ Na dit hoofdstuk kun je…
 **Waarom moet een maat vol?** Omdat de tel doorloopt (hoofdstuk 1). Als een maat maar 3 tellen had, zou de zware eerste tel van de volgende maat te vroeg komen en loopt iedereen uit de pas. Rusten zorgen dat je weet hoe lang je moet wachten.
 **Beeld.** Een eierdoos voor 4 eieren: je moet hem precies vullen. Een halve noot neemt 2 plekken in, een kwartnoot 1, een rust houdt een plek leeg.
 **Snap je het zo?** Een maat 4/4 heeft een halve noot en één kwartnoot. Wat mist er nog? → 1 tel: nog een kwartnoot of een kwartrust.
+**Kies.** Goed: 1 tel: een kwartnoot of een kwartrust | Fout: 2 tellen: een halve noot | Niets, de maat is al vol | 3 tellen: een halve en een kwart
 **Ga dieper.** Ezelsbrug voor de hele en halve rust: de **hele** rust hangt als een zware jas aan de kapstok (lijn 4), de **halve** rust staat als een hoedje op lijn 3. Een puntje achter een noot maakt hem anderhalf keer zo lang: een halve noot met punt duurt 3 tellen, precies een hele maat 3/4.
 
 ## Oefenvragen

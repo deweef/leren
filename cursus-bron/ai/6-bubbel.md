@@ -22,7 +22,8 @@ Dus twee losse vragen:
 2. Is de **prijs** (waardering) redelijk, gegeven wat het kan gaan opleveren, en wanneer?
 Je kunt "ja" op 1 zeggen en "weet ik niet / waarschijnlijk te hoog" op 2.
 
-**Snap je het zo?** Kan een technologie nuttig zijn en toch een bubbel in de koers hebben? Leg uit. (Ja: nuttig = vraag 1; bubbel gaat over vraag 2, de prijs.)
+**Snap je het zo?** Kan een technologie nuttig zijn en toch een bubbel in de koers hebben? Leg uit. → Ja: nuttig = vraag 1; bubbel gaat over vraag 2, de prijs.
+**Kies.** Goed: Ja: nut en prijs zijn twee aparte vragen | Fout: Nee: wat nuttig is, kan nooit te duur zijn | Nee: een bubbel betekent dat de techniek nep is | Ja, maar alleen als de techniek mislukt
 
 ### Kaartje 2 — Vijf vragen voor de analytische bril
 1. **Waardering:** hoeveel is een bedrijf waard ten opzichte van wat het verdient of omzet maakt (koers-omzetverhouding, koerswinstverhouding)? Hoe verhoudt dat zich tot gewone bedrijven en tot de geschiedenis? Vraag erbij: *welke groei is al ingeprijsd?*
@@ -48,6 +49,7 @@ Dit speelde ook rond 2000: leveranciers van netwerkapparatuur financierden klant
 > Samen leveren zulke afspraken "toezeggingen" op van honderden miljarden, ver boven wat het afnemende bedrijf op dat moment aan omzet had. Dat bewijst niet dat het misgaat, maar het is precies het soort cirkel waar vraag 3 over gaat. (Bronnen: Fortune, 28 sept 2025; Bloomberg, 7 okt 2025; The Register, 4 nov 2025; NBC News, okt 2025.)
 
 **Snap je het zo?** Waarom kan kringfinanciering twee bedrijven er sterker laten uitzien dan ze zijn? (Een deel van de omzet komt uit hun eigen geld; het zegt dan weinig over wat eindklanten echt willen betalen.)
+**Kies.** Goed: Een deel van hun omzet is hun eigen geld | Fout: Ze delen hun winst met de overheid | Ze lenen geld van hun eindklanten | Ze verbergen hun echte winst
 
 ### Kaartje 4 — Vergelijken met rond 2000: zelfde en anders
 **Overeenkomsten:**
@@ -69,6 +71,7 @@ Voor quantum (deel A van de cursus) geldt dezelfde bril, maar met een verschil: 
 **Quantum × AI:** de twee versterken elkaars verhaal (AI helpt quantum-algoritmes en foutcorrectie ontwerpen; quantum zou ooit AI-berekeningen kunnen versnellen). Let op: zo'n "dubbele belofte" is aantrekkelijk voor een verhaal over de toekomst, maar is **geen bewijs**; vraag steeds: wat kan het *nu*, en wie betaalt ervoor?
 
 **Snap je het zo?** Een quantumbedrijf kondigt een samenwerking met een AI-bedrijf aan en de koers springt 20% omhoog. Welke vraag stel je als eerste? (Wat verandert er concreet aan wat het bedrijf kan leveren of verdient? Is het een aankondiging of een betaald contract?)
+**Kies.** Goed: Wat verandert er concreet: aankondiging of betaald contract? | Fout: Hoe hoog kan de koers nog stijgen? | Welk AI-bedrijf is het bekendst? | Moet ik snel kopen voordat het te laat is?
 
 ### Kaartje 6 — Nieuws plaatsen: een stappenplan
 Een koersdaling na een bericht? Doorloop:

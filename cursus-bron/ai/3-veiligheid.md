@@ -18,7 +18,8 @@ Na dit hoofdstuk kun je:
 - **Beveiliging (security):** kan iemand de AI of jouw gegevens misbruiken, bijvoorbeeld stelen of manipuleren?
 In het Engels twee woorden, in het Nederlands vaak één. Het helpt om ze te scheiden: een heel "veilig" model kan slecht beveiligd zijn aangesloten, en andersom.
 
-**Snap je het zo?** Een AI geeft een gevaarlijk medisch advies: safety of security? (Safety.) Iemand steelt je inlog uit een chatprogramma: (Security.)
+**Snap je het zo?** Een AI geeft een gevaarlijk medisch advies, en iemand steelt je inlog uit een chatprogramma: safety of security? → Het advies is safety (de AI doet zelf iets schadelijks); de gestolen inlog is security (iemand misbruikt de AI of jouw gegevens).
+**Kies.** Goed: Advies: safety. Gestolen inlog: security | Fout: Advies: security. Gestolen inlog: safety | Allebei safety: het gaat om schade | Allebei security: het is misbruik
 
 ### Kaartje 2 — Risico 1: verkeerde informatie
 Zie hoofdstuk 1: hallucinaties. Extra gevaar: **overtuigende** toon en **eenzijdige** antwoorden (het model past zich aan jouw vraag aan, "ja-knikken", ook wel sycophancy genoemd). Voor gezondheid, geld, recht en veiligheid: gebruik AI als eerste uitleg, nooit als enige bron. Bij twijfel: vraag een mens (arts, adviseur).
@@ -30,6 +31,7 @@ Zie hoofdstuk 1: hallucinaties. Extra gevaar: **overtuigende** toon en **eenzijd
 Als **bedrijf** of jij als gebruiker zijn de maatregelen gelijk: verifieer via een tweede kanaal.
 
 **Snap je het zo?** Je krijgt een foutloos mailtje van je "bank" met de vraag in te loggen via een link. Wat doe je? (Niet klikken; zelf naar de officiële site/app gaan; bij twijfel de bank bellen via het nummer op je pas.)
+**Kies.** Goed: Niet klikken; zelf naar de officiële site of app | Fout: Inloggen, want het mailtje is foutloos | Op de mail antwoorden en het navragen | Klikken, en daarna je wachtwoord wijzigen
 
 ### Kaartje 4 — Risico 3: lekken van gegevens
 Alles wat je in een AI-app typt of uploadt, gaat naar de computers van de aanbieder. Wat daarna gebeurt, hangt af van het type account en de instellingen (zie hoofdstuk 4). Vuistregel: **typ niets in een privé-AI-account wat je niet aan een buitenstaander zou geven**: wachtwoorden, burgerservicenummer, medische gegevens, bedrijfsgeheimen, gegevens van anderen.
@@ -45,6 +47,7 @@ Vergelijking: een secretaresse leest een brief en daarin staat in kleine letters
 Waarom moeilijk: er is, stand eind 2026, geen waterdichte oplossing. Aanbieders zeggen dat zelf ook: OpenAI schreef in december 2025 dat prompt injection, net als oplichting op internet, waarschijnlijk nooit helemaal "opgelost" wordt. Hoofdstuk 5 laat echte voorbeelden zien bij AI's die een browser besturen. Er zijn lagen van verdediging (filters, beperkte rechten, bevestiging vragen), maar ze verminderen het risico, ze elimineren het niet.
 
 **Snap je het zo?** Waarom is een AI die alleen tekst maakt minder risicovol dan een AI die ook mails mag versturen? (Het kan dan geen acties doen die schade veroorzaken; "mag veel" = groter risico.)
+**Kies.** Goed: Hij kan dan geen schadelijke acties doen | Fout: Tekst-AI's maken nooit fouten | Tekst-AI's kunnen niet misleid worden | Mail-AI's zijn slechter getraind
 
 > **Ga dieper:** OWASP noemt ook "excessive agency" (te veel rechten, in de lijst van 2026 op nummer 3): schade door te ruime toegang, zoals een agent die kan mailen, verwijderen en betalen, terwijl één van die dingen genoeg was. Het ontwerpprincipe uit de beveiliging: **least privilege** = geef een AI zo weinig rechten als nodig voor de taak, en laat een mens goedkeuren vóór onomkeerbare acties.
 

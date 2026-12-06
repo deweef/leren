@@ -20,6 +20,7 @@ Dezelfde chatbot bestaat vaak in meerdere varianten:
 Het gevaar van "even snel in mijn privé-account" is dat je werkgegevens buiten de afspraken van je organisatie brengt.
 
 **Snap je het zo?** Waarom is "even iets uit mijn werk in mijn privé-chatbot plakken" een risico? (Het valt buiten de zakelijke afspraken; de organisatie weet er niets van; de privé-voorwaarden kunnen anders zijn.)
+**Kies.** Goed: Het valt buiten de zakelijke afspraken | Fout: Privé-chatbots zijn trager dan zakelijke | Werkteksten zijn te lang voor een chatbot | Het is alleen verboden voor programmeurs
 
 ### Kaartje 2 — Wat kan er in een zakelijke AI-omgeving?
 Typisch (afhankelijk van aanbieder én inrichting):
@@ -43,6 +44,7 @@ Punten om te weten:
 Goede gewoonte: **geheimen niet in code**, een apart geheimenbeheer gebruiken, en de assistent geen bredere rechten geven dan de taak vraagt.
 
 **Snap je het zo?** Waarom hoort een wachtwoord niet in een codebestand als je een code-assistent gebruikt? (Het bestand wordt gelezen en verwerkt; het kan zo bij de aanbieder terechtkomen of worden getoond.)
+**Kies.** Goed: Het bestand kan bij de aanbieder terechtkomen | Fout: Het wachtwoord maakt de code trager | Code-assistenten slaan wachtwoorden altijd over | Het wachtwoord verandert dan vanzelf
 
 ### Kaartje 4 — Waar staan gegevens, en hoe lang?
 Vier begrippen:
@@ -70,6 +72,7 @@ Daarin staat onder meer: wat de verwerker met de gegevens mag doen (alleen op in
 Zonder duidelijke afspraak kunnen gegevens ongemerkt een route nemen waar niemand toestemming voor gaf. Dat betekent niet dat het verboden is: het betekent dat je het **moet weten en vastleggen**.
 
 **Snap je het zo?** Wie is wie? Een bedrijf gebruikt een AI-aanbieder voor klantvragen. Welke is de verwerkingsverantwoordelijke en welke de verwerker? (Het bedrijf is verantwoordelijk; de AI-aanbieder is verwerker.)
+**Kies.** Goed: Bedrijf: verantwoordelijke. AI-aanbieder: verwerker | Fout: AI-aanbieder: verantwoordelijke. Bedrijf: verwerker | Allebei verwerker, niemand verantwoordelijk | De klant is verwerker, het bedrijf niet
 
 > **Ga dieper (de Europese AI-verordening):** naast de AVG is er de **AI Act** (EU, in werking sinds augustus 2024, gefaseerd van toepassing). Sinds 2 februari 2025 gelden een paar verboden toepassingen en regels over **AI-geletterdheid** (zorgen dat mensen die met AI werken weten wat ze doen); sinds augustus 2025 regels voor de makers van grote "algemene" modellen. De zwaarste regels (voor "hoog-risico"-toepassingen, zoals AI bij sollicitaties of kredietbeoordeling) zouden in augustus 2026 ingaan, maar zijn met het "digitale omnibus"-pakket uitgesteld: dat werd in juli 2026 wet (Verordening (EU) 2026/1744) en verschuift die regels naar december 2027 en augustus 2028. Het pakket wijzigde ook andere details; check bij twijfel de actuele tekst. Voor gewoon kantoorgebruik van een chat-assistent gaat het vooral om AVG-afspraken en verstandig, geïnformeerd gebruik.
 

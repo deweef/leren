@@ -17,12 +17,14 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Alle software heeft fouten, en sommige fouten zijn **gaten** waardoor een aanvaller binnen kan komen. Zodra een maker zo'n gat ontdekt, maakt hij een **update** (ook: patch). Op dat moment weten aanvallers óók dat het gat bestaat, want ze kunnen de update uitpluizen. Wie niet bijwerkt, laat dus een deur openstaan die inmiddels op de kaart staat. Zet daarom **automatische updates** aan op je telefoon, computer, browser en apps, en herstart als je apparaat erom vraagt.
 **Beeld.** Een fabrikant roept auto's terug omdat de remmen een fout hebben. Wie niet naar de garage gaat, rijdt rond met een bekend probleem, en iedereen weet het.
 **Snap je het zo?** Waarom is een update van vandaag urgenter dan je zou denken? → Omdat aanvallers het gat nu kennen (uit de update zelf) en meteen gaan zoeken naar wie nog niet heeft bijgewerkt.
+**Kies.** Goed: Aanvallers kennen het gat nu en zoeken wie niet bijwerkte | Fout: Updates werken alleen op de dag dat ze uitkomen | Je telefoon wordt anders vanzelf trager | De oude versie stopt morgen met werken
 **Ga dieper.** Een **zero-day** is een gat dat aanvallers al gebruiken voordat de maker ervan weet: er is dan nog geen update. Daartegen helpt bijwerken niet, maar dat is zeldzaam en vooral gericht op belangrijke doelwitten. Het overgrote deel van de aanvallen gebruikt **oude, bekende** gaten waar allang een update voor bestaat. Bijwerken haalt je dus uit de grote groep makkelijke doelwitten.
 
 ### Kaartje 2 — Einde ondersteuning: als de updates stoppen
 **Uitleg.** Elk apparaat krijgt maar een bepaalde tijd updates. Daarna is het **einde ondersteuning** (end of life): het werkt nog prima, maar nieuwe gaten worden niet meer gedicht. Een oude telefoon die al jaren geen updates krijgt, gebruik je beter niet meer voor je bankapp. Kijk bij het kopen van een telefoon ook hoe lang de maker updates belooft: dat verschilt van een paar jaar tot zeven jaar of meer.
 **Beeld.** Een huis waarvan de verhuurder heeft gezegd: "Kapotte sloten repareer ik niet meer." Je kunt er nog wonen, maar elk kapot slot blijft kapot.
 **Snap je het zo?** Je oude tablet werkt nog, maar krijgt al drie jaar geen updates. Mag je er nog op bankieren? → Liever niet: bekende gaten blijven open. Gebruik hem voor filmpjes of recepten, en bankier op een apparaat dat nog wel updates krijgt.
+**Kies.** Goed: Liever niet: bekende gaten blijven open | Fout: Ja, zolang hij nog goed werkt | Ja, als je een virusscanner installeert | Ja, als je alleen thuis via wifi bankiert
 **Ga dieper.** Sinds juni 2025 moeten nieuwe telefoons en tablets die in de EU verkocht worden een minimum aantal jaren updates krijgen (Europese ecodesignregels), en de Europese Cyber Resilience Act verplicht makers van "slimme" producten stap voor stap tot beveiligingsupdates, met de belangrijkste plichten vanaf eind 2027. Voor apparaten die je al hebt, geldt dat niet altijd.
 
 ### Kaartje 3 — Je telefoon: de kluis in je broekzak
@@ -33,12 +35,14 @@ Na dit hoofdstuk kun je…
 4. **Meldingen op het vergrendelscherm** zonder inhoud tonen, zodat niemand je inlogcodes kan meelezen.
 **Beeld.** Een kluis met een cijferslot van vier cijfers, waarvan de code op een briefje ernaast hangt, is geen kluis. De code is het slot.
 **Snap je het zo?** Een "helpdesk" vraagt je een app te installeren "zodat ik kan meekijken". Wat doe je? → Weigeren en ophangen: met zo'n app kan de oplichter alles zien en soms bedienen, ook je bankapp.
+**Kies.** Goed: Weigeren en ophangen | Fout: Installeren, maar je bankapp eerst sluiten | Installeren als hij van een bekend merk is | Installeren en goed opletten wat hij doet
 **Ga dieper.** Op Android kun je apps ook buiten de officiële winkel installeren (sideloaden). Oplichters sturen soms een link naar zo'n app ("installeer onze beveiligingsapp"). Die apps kunnen sms'jes lezen en je scherm overnemen. Google en Apple bouwen extra controles in, maar de simpelste regel blijft: installeer nooit een app via een link die je krijgt.
 
 ### Kaartje 4 — Je computer: saai is veilig
 **Uitleg.** Voor een thuiscomputer geldt: houd hem **bijgewerkt**, gebruik de **ingebouwde virusscanner** (die is tegenwoordig prima; een extra betaald pakket is meestal niet nodig), en wees zuinig met **browserextensies**: elke extensie kan meelezen op de sites die je bezoekt. Gebruik voor je dagelijkse werk liefst een gewoon account zonder beheerrechten. En: download programma's alleen van de officiële site van de maker.
 **Beeld.** Je huis is veiliger met goede sloten (updates) dan met tien verschillende alarmsystemen die elkaar in de weg zitten.
 **Snap je het zo?** Waarom kan een gratis browserextensie die "kortingscodes zoekt" gevaarlijk zijn? → Omdat een extensie vaak alles mag lezen op de sites die je bezoekt, ook je bank en je mail.
+**Kies.** Goed: Een extensie mag vaak alles lezen, ook je bank | Fout: Extensies maken je computer trager | Kortingscodes zijn vaak verlopen | Gratis extensies kosten later toch geld
 **Ga dieper.** Pop-ups als "Uw computer is besmet! Bel nu dit nummer" zijn bijna altijd nep (tech-supportfraude). Het nummer leidt naar een oplichter die je een meekijk-app laat installeren. Sluit het tabblad (of de hele browser) en bel niemand. Microsoft, Apple en je provider bellen jou nooit uit zichzelf over een virus.
 
 ### Kaartje 5 — Je router en wifi: de voordeur van je huis
@@ -50,6 +54,7 @@ Na dit hoofdstuk kun je…
 5. **Gastnetwerk** voor bezoek en voor slimme apparaten (volgend kaartje).
 **Beeld.** De voordeur met een goed slot, en een aparte zijdeur naar het tuinhuisje voor bezoek: dan lopen ze niet door je woonkamer.
 **Snap je het zo?** Waarom is het beheerwachtwoord van je router belangrijk, ook al heb je een sterk wifi-wachtwoord? → Wie in de instellingen komt, kan alles veranderen, bijvoorbeeld je verkeer omleiden of de beveiliging uitzetten.
+**Kies.** Goed: Wie in de instellingen komt, kan alles veranderen | Fout: Het beheerwachtwoord is hetzelfde als het wifi-wachtwoord | Zonder beheerwachtwoord werkt je wifi trager | Het beheerwachtwoord is alleen voor de provider
 **Ga dieper.** En openbare wifi, in de trein of het café? Vroeger was dat riskant, maar tegenwoordig gaat bijna al het verkeer naar banken en mail versleuteld (het slotje, https). Een gewone gebruiker loopt op openbare wifi daardoor minder risico dan vroeger. Pas wel op voor nep-inlogpagina's ("log in met je mailaccount voor gratis wifi") en gebruik voor bankzaken liever je mobiele data. Een VPN-dienst verbergt je verkeer voor de wifi-eigenaar, maar is geen toverschild: tegen phishing of een zwak wachtwoord helpt hij niets.
 
 ### Kaartje 6 — Slimme apparaten: de deurbel die meekijkt
@@ -60,6 +65,7 @@ Na dit hoofdstuk kun je…
 4. Vraag je af: moet dit apparaat echt aan internet? Een lamp die je alleen thuis bedient, hoeft niet in de cloud.
 **Beeld.** Je geeft de schoonmaker een sleutel van de bijkeuken, niet van je hele huis. Het slimme apparaat krijgt ook alleen de bijkeuken: het gastnetwerk.
 **Snap je het zo?** Waarom zet je een goedkope wifi-camera op het gastnetwerk? → Zodat iemand die via die slecht beveiligde camera binnenkomt, niet bij je laptop en telefoon kan.
+**Kies.** Goed: Wie via de camera binnenkomt, kan niet bij je laptop | Fout: Op het gastnetwerk is het beeld scherper | Dan kunnen gasten ook meekijken | Het gastnetwerk is sneller voor video
 **Ga dieper.** Slecht beveiligde slimme apparaten worden vaak ongemerkt onderdeel van een **botnet**: duizenden gekaapte apparaten die samen websites platleggen of spam versturen. De eigenaar merkt er niets van. Sinds augustus 2025 moeten nieuwe draadloze apparaten in de EU basisbeveiliging hebben (bijvoorbeeld geen standaardwachtwoord meer dat voor alle exemplaren gelijk is).
 
 ### Kaartje 7 — Back-ups: de 3-2-1-regel
@@ -70,12 +76,14 @@ Na dit hoofdstuk kun je…
 En: **test** af en toe of je een bestand echt terug kunt halen.
 **Beeld.** Je huissleutel, een reservesleutel in de la, en een derde bij de buren. Ben je je sleutelbos kwijt én brandt de la af, dan heb je nog die bij de buren.
 **Snap je het zo?** Je foto's staan op je laptop en op een externe schijf die ernaast ligt. Wat ontbreekt er volgens 3-2-1? → Een kopie op een andere plek (cloud of elders): bij brand of inbraak ben je nu alles kwijt.
+**Kies.** Goed: Een kopie op een andere plek | Fout: Een derde kopie op dezelfde laptop | Een tweede externe schijf ernaast | Niets: twee kopieën is genoeg
 **Ga dieper.** Professionals voegen er soms nog cijfers aan toe (3-2-1-1-0): **1** kopie die **offline** of onveranderbaar is, zodat ransomware er niet bij kan, en **0** fouten bij het terugzetten-testen. Voor thuis betekent dat: haal de externe schijf na de back-up weer los van de computer.
 
 ### Kaartje 8 — Synchroniseren is geen back-up
 **Uitleg.** Veel mensen denken: mijn foto's staan in de cloud, dus ik heb een back-up. Maar de meeste clouddiensten **synchroniseren**: wat je op je telefoon verwijdert, verdwijnt ook in de cloud, en bestanden die ransomware op slot zet, worden netjes "op slot" gesynchroniseerd. Een echte back-up bewaart **oude versies** en staat los van het origineel. Kijk of je clouddienst een prullenbak en versiegeschiedenis heeft (vaak 30 dagen of langer), en maak daarnaast af en toe een losse kopie.
 **Beeld.** Synchroniseren is een spiegel: alles wat jij doet, doet de spiegel na, ook als je per ongeluk je foto's weggooit. Een back-up is een foto van gisteren: die verandert niet mee.
 **Snap je het zo?** Je wist per ongeluk een map op je laptop, en die map wordt gesynchroniseerd met de cloud. Wat gebeurt er met de kopie in de cloud? → Die wordt ook gewist (al kun je hem vaak nog een tijdje uit de prullenbak van de cloud halen).
+**Kies.** Goed: Die wordt ook gewist | Fout: Die blijft altijd veilig bewaard | Die wordt vanzelf teruggezet op je laptop | Die wordt alleen verborgen, niet gewist
 **Ga dieper.** Denk ook aan wat er niet automatisch meegaat: chatgeschiedenis (WhatsApp heeft een eigen back-upinstelling), wachtwoorden en passkeys (die zitten in je wachtwoordmanager of je Apple/Google-account), en de codes van je authenticator-app (veel apps hebben een export- of synchronisatiefunctie; zonder die functie ben je bij een nieuwe telefoon alles kwijt).
 
 ### Kaartje 9 — Telefoon kwijt of gestolen: het stappenplan
@@ -88,6 +96,7 @@ En: **test** af en toe of je een bestand echt terug kunt halen.
 Daarna zet je een nieuwe telefoon op met je back-up. Tip: zet nu alvast de **diefstalbescherming** aan (bij iPhone en Android onder iets als "bescherming gestolen apparaat"): dan heeft een dief die je pincode afkeek, toch je gezicht of vingerafdruk nodig voor belangrijke instellingen.
 **Beeld.** Je portemonnee kwijt: eerst je passen blokkeren, dan pas de hele stad afzoeken.
 **Snap je het zo?** Waarom bel je bij diefstal ook je provider, en niet alleen je bank? → Om je simkaart te blokkeren, zodat de dief geen sms-codes of oproepen op jouw nummer krijgt.
+**Kies.** Goed: Om je simkaart te blokkeren tegen sms-codes | Fout: Om je telefoon te laten opsporen | Om een gratis nieuwe telefoon te krijgen | Omdat de provider je bank waarschuwt
 **Ga dieper.** Een bekende truc in uitgaansgebieden: een dief kijkt over je schouder mee terwijl je je pincode intypt en steelt daarna je telefoon. Met die pincode kon hij vroeger je Apple- of Google-wachtwoord veranderen en je buitensluiten. Diefstalbescherming maakt dat veel moeilijker. Typ je pincode in het openbaar daarom afgeschermd, en gebruik waar het kan je vingerafdruk of gezicht.
 
 ## Oefenvragen

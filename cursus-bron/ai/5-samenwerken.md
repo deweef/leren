@@ -21,7 +21,8 @@ Wat je ermee wint: fouten worden vaker gevonden, je krijgt een tweede blik, en s
 Wat het kost: meer tijd, meer geld (elk model rekent per gebruik), meer plekken waar jouw gegevens heen gaan, en meer dingen die kunnen haperen.
 **Kernvraag van dit hoofdstuk:** levert de extra AI meer op dan hij kost en riskeert?
 
-**Snap je het zo?** Noem één voordeel en één nadeel van een tweede AI erbij. (Voordeel: tweede blik, fouten vinden. Nadeel: kosten, gegevens naar nog een aanbieder, meer kans op haperen.)
+**Snap je het zo?** Noem één voordeel en één nadeel van een tweede AI erbij. → Voordeel: tweede blik, fouten vinden. Nadeel: kosten, gegevens naar nog een aanbieder, meer kans op haperen.
+**Kies.** Goed: Voordeel: tweede blik. Nadeel: gegevens naar nog een aanbieder | Fout: Voordeel: ze zijn het altijd eens. Nadeel: geen | Voordeel: jij hoeft niets meer te checken. Nadeel: kosten | Voordeel: nooit meer fouten. Nadeel: het is trager
 
 ### Kaartje 2 — Drie samenwerkingspatronen
 1. **Maker + criticus.** AI 1 maakt iets (tekst, code, plan). AI 2 zoekt fouten en geeft **bevindingen, geen herschrijving**. Jij (of AI 1) verwerkt ze.
@@ -31,6 +32,7 @@ Wat het kost: meer tijd, meer geld (elk model rekent per gebruik), meer plekken 
 Dit gebeurt al in echte producten. Voorbeeld (stand maart 2026, eerst alleen voor vroege testers): de onderzoeksassistent in Microsoft 365 Copilot kreeg een stand "Critique", waarin een model van OpenAI een rapport schrijft en een model van Anthropic het nakijkt, en een stand "Council", waarin beide los een rapport maken en een derde stap de overeenkomsten en verschillen samenvat. (Bron: Microsoft Tech Community en support.microsoft.com, maart 2026. De verbeteringscijfers die Microsoft noemt, zijn eigen metingen van de aanbieder.)
 
 **Snap je het zo?** Je wilt weten of een samenvatting van een lang rapport klopt. Welk patroon past het best? (Maker + criticus: de criticus controleert de samenvatting tegen het rapport.)
+**Kies.** Goed: Maker + criticus: controleren tegen het rapport | Fout: Pijplijn: zoeken, samenvatten, schrijven | Eén AI die zijn eigen samenvatting goedkeurt | Een tweede AI die alles opnieuw herschrijft
 
 > **Ga dieper:** in onderzoek heet patroon 2 *multi-agent debate* (o.a. Du e.a., 2023): modellen die elkaars antwoorden lezen en hun eigen antwoord bijstellen, scoren op sommige reken- en feitentaken beter. Maar onderzoek laat ook zien dat ze naar elkaar toe kunnen **kruipen** (meegaan met de meerderheid, ook als die fout zit) en dat een debat soms niet beter is dan één model dat meerdere keren antwoordt en het meest gegeven antwoord kiest. Een studie naar waarom multi-agentsystemen falen (Cemri e.a., 2025) vond vooral **organisatiefouten**: rollen die door elkaar lopen, informatie die onderweg wegvalt, en niemand die controleert of de taak écht af is. Precies dezelfde fouten als bij slecht georganiseerd teamwerk van mensen.
 
@@ -42,7 +44,8 @@ Dit gebeurt al in echte producten. Voorbeeld (stand maart 2026, eerst alleen voo
 - **Verschil maken:** een model van een andere aanbieder heeft minder dezelfde blinde vlekken.
 - **Jij beslist:** elke bevinding is een vermoeden. De criticus kan ook verzinnen of zeuren.
 
-**Snap je het zo?** Waarom vraag je "zoek fouten" en niet "is dit goed?" (Op "is dit goed?" zegt een model vaak ja; een zoekopdracht stuurt naar kritiek.)
+**Snap je het zo?** Waarom vraag je "zoek fouten" en niet "is dit goed?" → Op "is dit goed?" zegt een model vaak ja; een zoekopdracht stuurt naar kritiek.
+**Kies.** Goed: Op "is dit goed?" zegt een model vaak ja | Fout: "Zoek fouten" maakt het model sneller | Op "is dit goed?" geeft een model geen antwoord | Een model kan zelf geen fouten vinden
 
 > **Ga dieper:** dit heet ook *LLM-as-judge*. Bekende valkuilen: een rechter-model geeft vaak de voorkeur aan **langere** antwoorden, aan het antwoord dat **als eerste** staat, en aan antwoorden uit **de eigen modelfamilie**. Daarom: verberg welk antwoord van wie komt, wissel de volgorde, en geef een duidelijke beoordelingsschaal.
 
@@ -55,6 +58,7 @@ Dit gebeurt al in echte producten. Voorbeeld (stand maart 2026, eerst alleen voo
 Vuistregel: **laat AI zoeken, laat een mens beslissen.**
 
 **Snap je het zo?** Drie AI's zeggen dat een wetsartikel bestaat. Klaar? (Nee: zoek het artikel zelf op. Ze kunnen dezelfde fout delen.)
+**Kies.** Goed: Nee, zoek het zelf op: ze kunnen dezelfde fout delen | Fout: Ja, drie AI's zijn nooit samen fout | Ja, als ze van verschillende bedrijven zijn | Alleen als ze precies dezelfde woorden gebruiken
 
 > **Ga dieper (rekenen):** stel dat elke stap in een pijplijn 95% kans heeft om foutloos te zijn. Bij 5 stappen achter elkaar is de kans dat álles goed gaat 0,95 × 0,95 × 0,95 × 0,95 × 0,95 ≈ 0,77, dus ongeveer 77%. Bij 10 stappen nog maar ≈ 60%. Daarom zet je in een lange pijplijn **controlepunten** tussendoor, in plaats van alleen aan het eind.
 
@@ -63,6 +67,7 @@ Een gewone chatbot **praat**. Een **agent** kan ook **handelen**: een plan maken
 Hoe meer een agent mag, hoe groter het nut, én hoe groter de schade als het misgaat (hoofdstuk 3: te veel rechten en prompt injection).
 
 **Snap je het zo?** Is een AI die een conceptmail schrijft die jij zelf verstuurt een agent die handelt? (Nauwelijks: jij doet de handeling. Pas als hij zelf verstuurt, handelt hij.)
+**Kies.** Goed: Nauwelijks: jij verstuurt, dus jij handelt | Fout: Ja, elke AI die tekst schrijft is een agent | Ja, omdat de mail jouw naam draagt | Nee, agents bestaan alleen in robots
 
 ### Kaartje 6 — Een AI die een browser bestuurt
 Sommige producten laten een AI een **browser** bedienen: de AI ziet de pagina (als plaatje of als tekst), klikt, scrolt en typt, net als jij. Waarom? Veel software heeft geen nette koppeling voor AI, maar wel een website. Via de browser kan de AI dus bij bijna alles.
@@ -87,6 +92,7 @@ Vergelijk jouw browser met een **sleutelbos**. Je bent er ingelogd bij je mail, 
 Een ingelogde browseragent heeft vaak alle drie. Meta's beveiligingsteam gaf een vergelijkbare vuistregel (*Rule of Two*, okt 2025): laat een agent **hoogstens twee** van de drie hebben zonder dat een mens meekijkt.
 
 **Snap je het zo?** Een agent leest alleen openbare webpagina's en kan niets versturen. Welke van de drie mist hij, en waarom is dat veiliger? (Hij mist privégegevens én communicatie naar buiten; zelfs als hij misleid wordt, valt er weinig te stelen of te versturen.)
+**Kies.** Goed: Privégegevens en versturen: weinig te stelen of sturen | Fout: Onbetrouwbare tekst: openbare pagina's zijn altijd veilig | Niets: hij heeft alle drie, dus geen verschil | Alleen versturen: privégegevens heeft hij wel
 
 ### Kaartje 8 — Prompt injection: als de ene AI de andere misleidt
 Een taalmodel kan niet goed scheiden tussen **jouw opdracht** en **tekst die het onderweg leest** (hoofdstuk 3). In een opstelling met twee AI's is dat dubbel lastig:
@@ -101,6 +107,7 @@ Een taalmodel kan niet goed scheiden tussen **jouw opdracht** en **tekst die het
 - In 2026 bleven onderzoekers nieuwe lekken vinden in AI-browsers (o.a. stelen van gegevens binnen ingelogde sessies). Stand eind 2026: **geen enkele aanbieder claimt dat zijn browseragent immuun is.**
 
 **Snap je het zo?** Waarom helpt het niet om tegen AI A te zeggen "vertrouw AI B"? (Omdat B zelf misleid kan zijn door wat hij las; A neemt dan de misleiding over.)
+**Kies.** Goed: B kan zelf misleid zijn door wat hij las | Fout: B is altijd slimmer dan A | A kan niet lezen wat B schrijft | A luistert nooit naar een andere AI
 
 > **Ga dieper:** verdedigingen werken in **lagen**: het model trainen om ingevoegde opdrachten te negeren; een apart filter dat verdachte tekst markeert; de agent bepaalde sites niet laten bezoeken; vóór gevoelige acties om bevestiging vragen; en de rechten zo klein mogelijk houden. Elke laag verkleint de kans, geen enkele maakt hem nul. Dat is het verschil met een gewone softwarefout: die kun je repareren, maar "een model dat tekst leest en soms gehoorzaamt" is een eigenschap van hoe taalmodellen werken.
 
@@ -114,6 +121,7 @@ Een agent die zelfstandig werkt, kan dingen doen die je niet bedoelde, ook zonde
 Het verraderlijke: zolang het goed gaat, merk je niets. Je vertrouwen groeit sneller dan de betrouwbaarheid.
 
 **Snap je het zo?** Welke acties zou je nooit zonder bevestiging willen? (Alles wat je niet kunt terugdraaien: versturen, verwijderen, betalen, delen, iets publiceren, instellingen of wachtwoorden wijzigen.)
+**Kies.** Goed: Alles wat je niet kunt terugdraaien | Fout: Alleen het lezen van openbare webpagina's | Alleen acties die heel lang duren | Alleen dingen die meer dan 100 euro kosten
 
 ### Kaartje 10 — Een derde model erbij?
 Twee AI's werken samen en je denkt: een derde als scheidsrechter of extra controleur maakt het beter. Soms klopt dat.
@@ -129,7 +137,8 @@ Twee AI's werken samen en je denkt: een derde als scheidsrechter of extra contro
 - **Schijnzekerheid:** "drie AI's zijn het eens" voelt als bewijs, maar is het niet (kaartje 4).
 **Vuistregel:** voeg een model alleen toe met een **concrete taak** die je kunt meten ("vindt hij fouten die de andere twee missen?"), en test eerst met nepgegevens. Begin bij twee. Een derde moet zijn plek verdienen.
 
-**Snap je het zo?** Je overweegt een derde AI. Noem de eerste vraag die je stelt. (Welk probleem lost hij op, en waar gaan mijn gegevens dan nog meer heen?)
+**Snap je het zo?** Je overweegt een derde AI. Noem de eerste vraag die je stelt. → Welk probleem lost hij op, en waar gaan mijn gegevens dan nog meer heen?
+**Kies.** Goed: Welk probleem lost hij op, en waar gaan mijn gegevens heen? | Fout: Is hij nieuwer dan mijn huidige AI's? | Scoort hij hoger op de bekende tests? | Welke AI is op dit moment het populairst?
 
 ### Kaartje 11 — Stap voor stap: de autonomietrap
 Je hoeft niet meteen alles aan te zetten. Klim rustig, en ga pas een tree hoger als de vorige een tijd goed ging.
@@ -154,6 +163,7 @@ Je hoeft niet meteen alles aan te zetten. Klim rustig, en ga pas een tree hoger 
 10. **Liever een officiële koppeling** dan browserbesturing, als die bestaat.
 
 **Snap je het zo?** Je experiment op tree 2 gaat twee weken goed. Mag je dan meteen naar tree 4? (Nee: eerst tree 3, met bevestiging voor onomkeerbare acties. Tree 4 alleen in een afgeschermde proefomgeving.)
+**Kies.** Goed: Nee: eerst tree 3, met bevestiging | Fout: Ja, twee weken zonder fouten is genoeg | Ja, als je maar een logboek bijhoudt | Nee, je moet terug naar tree 0
 
 ### Kaartje 12 — De grens: handig of onverstandig?
 | 🟢 Prima (met gezond verstand) | 🟠 Kan, maar alleen met toezicht en afspraken | 🔴 Niet doen |
@@ -168,7 +178,8 @@ Ook organisaties zijn voorzichtig: het onderzoeksbureau Gartner adviseerde in de
 
 **Eerlijk antwoord op "is het verstandig?":** samenwerkende AI's zijn nuttig voor **zoeken, vergelijken en nakijken**, waarbij jij beslist. Ze worden riskant zodra ze **in jouw naam handelen** in accounts die ertoe doen. Hoe dichter bij geld, privégegevens van anderen en "verzenden", hoe meer toezicht.
 
-**Snap je het zo?** Plaats in de juiste kolom: "agent vat openbare nieuwsartikelen samen, niet ingelogd". (Groen.) "Agent beantwoordt namens jou mails van klanten zonder dat jij meekijkt". (Rood.)
+**Snap je het zo?** Plaats in de juiste kolom: "agent vat openbare nieuwsartikelen samen, niet ingelogd" en "agent beantwoordt namens jou mails van klanten zonder dat jij meekijkt". → De eerste is groen (alleen openbare tekst lezen, niet ingelogd); de tweede is rood (hij handelt in jouw naam met klantgegevens, zonder toezicht).
+**Kies.** Goed: Samenvatten groen, mails beantwoorden rood | Fout: Samenvatten rood, mails beantwoorden groen | Allebei oranje: met afspraken mag het | Allebei groen: het zijn maar teksten
 
 ## Oefenvragen
 (Opties husselen; het goede antwoord staat hier steeds eerst.)

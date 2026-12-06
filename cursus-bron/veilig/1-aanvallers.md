@@ -17,12 +17,14 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Veel mensen denken: wie wil er nou mij hacken? Maar de meeste aanvallers kiezen niet één persoon uit. Ze gooien een **groot net** uit: duizenden sms'jes, mails of telefoontjes tegelijk. Wie toevallig hapt, is het doelwit. Jij hoeft dus niet interessant te zijn, je hoeft alleen **bereikbaar** te zijn. En iedereen met een bankrekening, een e-mailadres of een WhatsApp-account is bereikbaar.
 **Beeld.** Een visser met een sleepnet vraagt zich niet af welke vis hij wil. Hij trekt het net door de zee en kijkt wat er in zit.
 **Snap je het zo?** Waarom krijg jij een nep-sms "uw pakket ligt klaar", terwijl de oplichter jou niet kent? → Omdat hij die sms naar duizenden nummers tegelijk stuurt: wie toevallig een pakket verwacht, trapt erin.
+**Kies.** Goed: Hij stuurt dezelfde sms naar duizenden nummers tegelijk | Fout: Hij heeft je bestelling bij de webwinkel ingezien | Je telefoon is gehackt en verraadt je pakketten | Hij heeft je nummer van de pakketbezorger gekocht
 **Ga dieper.** Naast het sleepnet bestaat ook de **harpoen**: een aanval op één uitgekozen persoon (spear phishing). Die komt vaker voor bij bedrijven en bij mensen met veel geld of een belangrijke functie. De aanvaller zoekt dan eerst informatie op via sociale media, LinkedIn of gelekte gegevens. Met AI kost die voorbereiding steeds minder tijd, waardoor de harpoen goedkoper wordt (zie ook AI 3).
 
 ### Kaartje 2 — Geld gaat via jóu, niet via een hack
 **Uitleg.** In films typt een hacker in een donkere kamer en "kraakt" de bank. In het echt zijn bankapps behoorlijk goed beveiligd. Daarom kiezen criminelen de makkelijkste weg: **jij**. Ze laten jou zelf geld overmaken, een betaling goedkeuren, een code doorgeven of je pas meegeven. Voor de bank ziet dat er dan uit als een gewone handeling van de klant. In 2025 kwamen bij de Fraudehelpdesk de meeste meldingen binnen over **helpdeskfraude** (iemand doet zich voor als bank of andere helpdesk): ruim 17.000 meldingen.
 **Beeld.** Een inbreker kan het slot van je voordeur forceren, met lawaai en kans op betrapt worden. Of hij belt aan als "monteur van het energiebedrijf" en jij doet zelf de deur open. Raad eens wat het vaakst gebeurt.
 **Snap je het zo?** Waarom is "mijn bankapp is goed beveiligd" geen volledige bescherming? → Omdat de oplichter jou laat handelen: jij logt in, jij keurt goed, en voor de app ben jij gewoon de klant.
+**Kies.** Goed: Jij logt zelf in en keurt goed: de app ziet de klant | Fout: Bankapps worden heel vaak door hackers gekraakt | Een virus haalt stilletjes geld van je rekening | De app beveiligt alleen bedragen onder de limiet
 **Ga dieper.** Beveiligers noemen de mens soms "de zwakste schakel". Eerlijker is: de mens is het **doelwit dat overblijft** als de techniek op orde is. Oplichters zijn professionals met belscripts, callcenters en een taakverdeling. Erin trappen zegt niets over hoe slim je bent; het zegt iets over hoe goed hun script is en hoe moe of gehaast je op dat moment was.
 
 ### Kaartje 3 — Social engineering: hacken met praatjes
@@ -34,7 +36,8 @@ Na dit hoofdstuk kun je…
 - **Behulpzaamheid en liefde:** "Hoi mam, mijn telefoon is kapot, kun je even betalen?"
 Zodra twee of meer van die knoppen tegelijk worden ingedrukt, moet er bij jou een alarmlampje gaan branden.
 **Beeld.** Een goochelaar laat je naar zijn linkerhand kijken terwijl de rechterhand het werk doet. Haast en angst zijn de linkerhand: ze zorgen dat je niet nadenkt.
-**Snap je het zo?** "Meneer, er staan nu verdachte betalingen klaar, we moeten snel uw geld veiligstellen." Welke knoppen worden ingedrukt? → Haast, angst en gezag (de "bank").
+**Snap je het zo?** "Meneer, er staan nu verdachte betalingen klaar, we moeten snel uw geld veiligstellen." Welke knoppen worden ingedrukt? → Haast, angst en gezag (de "bank"): "nu" en "snel" geven haast, "verdachte betalingen" maakt bang, en een bank klinkt als gezag.
+**Kies.** Goed: Haast, angst en gezag | Fout: Hebberigheid en nieuwsgierigheid | Liefde, behulpzaamheid en hebberigheid | Alleen nieuwsgierigheid
 **Ga dieper.** Psychologen noemen dit het verschil tussen snel en langzaam denken. Onder stress schakelt je brein over op de snelle, automatische stand. Oplichters houden je bewust aan de lijn, praten door en geven je geen tijd. De beste verdediging is dus geen kennis maar **tijd**: ophangen haalt je uit de snelle stand.
 
 ### Kaartje 4 — Het script van een oplichter
@@ -45,13 +48,15 @@ Zodra twee of meer van die knoppen tegelijk worden ingedrukt, moet er bij jou ee
 4. **Actie:** klik, log in, maak over, keur goed, installeer, geef je pas mee.
 Als je het script kent, herken je het in elke verpakking.
 **Beeld.** Een toneelstuk met steeds andere kostuums (bank, pakketdienst, kind, belegger), maar elke avond dezelfde tekst.
-**Snap je het zo?** In welke stap kun je de aanval het makkelijkst stoppen? → Bij stap 4: wat er ook gezegd wordt, je doet de actie niet en belt zelf terug.
+**Snap je het zo?** In welke stap kun je de aanval het makkelijkst stoppen? → Bij stap 4: wat er ook gezegd wordt, je doet de actie niet en belt zelf terug. Contact, vertrouwen en probleem regelt de oplichter, maar de actie moet jij zelf doen.
+**Kies.** Goed: Stap 4: de actie niet doen en zelf terugbellen | Fout: Stap 1: elk onbekend nummer blokkeren | Stap 2: vragen naar zijn personeelsnummer | Stap 3: uitzoeken of het probleem echt bestaat
 **Ga dieper.** De informatie uit stap 2 komt vaak uit **datalekken** (naam, adres, geboortedatum, bank) die op internet te koop zijn. Daarom bewijst "hij wist mijn naam en bank" helemaal niets. In hoofdstuk 2 zie je hoe je checkt of jouw gegevens gelekt zijn.
 
 ### Kaartje 5 — Kans en impact: twee vragen, niet één
 **Uitleg.** Een **risico** heeft twee kanten: hoe groot is de **kans** dat het gebeurt, en hoe erg is het **als** het gebeurt (de **impact**)? Een gelekt wachtwoord van een oud forum: kans redelijk groot, impact klein. Iemand die bij je e-mail komt: kans kleiner, impact enorm (want via je mail kun je overal wachtwoorden resetten). Je besteedt je energie het best aan wat **allebei** flink scoort.
 **Beeld.** Een steen door je ruit en een brand in je huis. Een ruit gaat vaker kapot, maar tegen brand neem je een rookmelder én een verzekering, omdat de gevolgen zoveel groter zijn.
 **Snap je het zo?** Je spaarrekening leeg of je account bij een webwinkel overgenomen: waar zit de grootste impact? → Je spaarrekening: dat geld ben je mogelijk kwijt, een webwinkelaccount is vervelend maar meestal te herstellen.
+**Kies.** Goed: Je spaarrekening: dat geld ben je mogelijk kwijt | Fout: Het webwinkelaccount: daar staan je adresgegevens | Allebei even groot: het zijn allebei accounts | Het webwinkelaccount: dat wordt vaker overgenomen
 **Ga dieper.** Professionals zetten dit in een tabel: kans op de ene as (klein, middel, groot) en impact op de andere. Wat rechtsboven staat, pak je eerst aan. Die tabel zie je terug in hoofdstuk 6. Let op: je kunt een risico op twee manieren kleiner maken. Je verlaagt de kans (tweestapsverificatie) of je verkleint de impact (een dagelijkse limiet op je rekening).
 
 ### Kaartje 6 — Wat is jouw "kroonjuweel"?
@@ -64,17 +69,20 @@ Als je het script kent, herken je het in elke verpakking.
 Die vijf komen in de rest van deze module steeds terug.
 **Beeld.** Een kasteel heeft een buitenmuur, maar de kroonjuwelen liggen in de kluis in de toren. Daar zet je de meeste wachters neer.
 **Snap je het zo?** Waarom staat je e-mail bovenaan, boven je bank? → Omdat je met toegang tot iemands mail vaak bij al zijn andere accounts kunt (via "wachtwoord vergeten").
+**Kies.** Goed: Via je mail kom je met 'wachtwoord vergeten' overal bij | Fout: In je mailbox staat altijd je saldo | Mail is nooit te beveiligen, je bank wel | Je bank is beter beveiligd, dus minder belangrijk
 
 ### Kaartje 7 — De gouden regel: ophangen en zelf terugbellen
 **Uitleg.** Eén gewoonte stopt het grootste deel van alle oplichting: **ga nooit verder in een gesprek of bericht dat jou benadert.** Hang op, sluit de chat, klik niet. Zoek dan **zelf** het nummer op (achterop je pas, in de officiële app, op de site die je zelf intypt) en neem contact op. Een echte bank, een echt familielid of een echte collega vindt dat prima. Een oplichter wordt boos, dringt aan of verdwijnt.
 **Beeld.** Iemand belt aan en zegt dat hij van de gemeente is. Je laat hem buiten staan, belt zelf het nummer van de gemeente en vraagt of die meneer echt bestaat.
 **Snap je het zo?** Waarom moet je bij het terugbellen niet het nummer gebruiken dat de beller je net gaf? → Omdat dat nummer van de oplichter zelf kan zijn; alleen een nummer dat je zelf opzoekt is betrouwbaar.
+**Kies.** Goed: Dat nummer kan van de oplichter zelf zijn | Fout: Zo'n nummer is meestal van een callcenter in het buitenland | Het kost je extra belgeld | Het nummer werkt vaak alleen op werkdagen
 **Ga dieper.** Hang je op en bel je meteen terug, gebruik dan liefst een ander toestel of wacht even. Bij vaste lijnen kon een oplichter vroeger de lijn openhouden. Bij mobiel speelt dat niet, maar even wachten helpt je ook om uit de stressstand te komen.
 
 ### Kaartje 8 — Je hoeft niet perfect te zijn
 **Uitleg.** Volledige veiligheid bestaat niet. Het doel is: **niet het makkelijkste doelwit zijn**, en de schade klein houden als het toch misgaat. Een paar dingen goed regelen (tweestapsverificatie op je mail, limieten op je bank, een back-up, een afspraak met familie) haalt je al uit de groep die het makkelijkst te pakken is. En als het misgaat: snel melden is belangrijker dan je schamen.
 **Beeld.** Twee mensen worden door een beer achternagezeten. De een zegt: "We kunnen nooit sneller rennen dan een beer." De ander: "Ik hoef alleen sneller te rennen dan jij." Een flauwe grap, maar oplichters werken echt zo: ze gaan naar wie het makkelijkst is.
 **Snap je het zo?** Wat is belangrijker als je toch op een nepsite je gegevens hebt ingevuld: het geheimhouden of het meteen melden bij je bank? → Meteen melden: hoe sneller, hoe meer de bank nog kan tegenhouden.
+**Kies.** Goed: Meteen melden bij je bank | Fout: Eerst afwachten of er echt geld verdwijnt | Geheimhouden, want het is je eigen schuld | Eerst de oplichter mailen dat je het doorhebt
 
 ## Oefenvragen
 
