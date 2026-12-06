@@ -1810,6 +1810,14 @@ GTOP.forEach(t=>ROUTE.push(['gr'+t.id,'gr',t.title,t.sub,3,'gram',t.id]));
 ROUTE.push(['toets','af','Proeftoets: haal een 7','30 vragen zoals op de toets: woordjes en grammatica door elkaar. Je ziet pas aan het eind wat goed was.',9,'toets']);
 ROUTE.push(['hard','af','Lastige woorden','Woorden die veel leerlingen lastig vinden.',4,'hard']);
 ROUTE.push(['samen','af','Samenvatting: ochtend voor de toets','Alles nog één keer doorlezen, zonder vragen. Ongeveer 10 minuten.',0,'samen',null,1]);
+/* ruime tijdsinschatting per soort stap (minuten; liever te ruim dan te krap, Marcel) en een dagplanning tot de toets */
+const RMIN={learn:20,game:10,klim:10,gram:20,toets:25,hard:10,samen:10},TOETSDAG=new Date(2026,11,9);
+const uMin=m=>m>=60?Math.floor(m/60)+' uur'+(m%60?' en '+m%60+' min':''):m+' min';
+function planTekst(){const rest=ROUTE.filter(r=>!rDone(r)).reduce((a,r)=>a+(RMIN[r[5]]||10),0);if(!rest)return '';
+ const nu=new Date();nu.setHours(0,0,0,0);const dagen=Math.round((TOETSDAG-nu)/864e5);if(dagen<0)return '';
+ let t='⏱️ Nog te doen: ruim '+uMin(Math.ceil(rest/5)*5);
+ if(dagen>=1)t+='. Tot de toets nog '+dagen+(dagen===1?' dag':' dagen')+': plan ± '+uMin(Math.ceil(rest/dagen/5)*5)+' per dag';
+ return t+'. Ben je sneller klaar? Mooi meegenomen.'}
 const RDEEL={u4:'Unit 4 · Eat, drink and be healthy',u5:'Unit 5 · Planet Earth',gr:'Grammatica',af:'Afronden'};
 const SPELNAAM={vlucht:'Vliegroute',schiet:'Schiettent',stroom:'Stroomdraad',blitz:'Blitz 60'};
 
@@ -1881,18 +1889,19 @@ function routeScreen(){const before=RT.before;RT={on:false,before:null};show('pl
  const pct=rPct(),nxt=ROUTE.find(r=>!rDone(r));const fresh=before?ROUTE.filter(r=>rDone(r)&&!before.has(r[0])):[];if(fresh.length)confetti();
  const gek=WORDS.filter(w=>((S.w[w.en]||{}).l||0)>=3).length;
  let deel='';const rows=ROUTE.map((r,i)=>{const d=rDone(r),cur=r===nxt;let h='';if(r[1]!==deel){deel=r[1];h=`<h3 class="rt-deel">${RDEEL[deel]}</h3>`}
-  return h+`<button class="rt-step${d?' done':''}${cur?' cur':''}" data-r="${i}"><span class="rt-ic">${d?'✓':cur?'▶':i+1}</span><span class="rt-tx"><b>${esc(r[2])}</b><span>${cur?esc(r[3])+'<br>':''}${rProg(r)}</span></span><span class="rt-w">${r[4]?(d?'':'+')+r[4]+'%':''}</span></button>`}).join('');
+  return h+`<button class="rt-step${d?' done':''}${cur?' cur':''}" data-r="${i}"><span class="rt-ic">${d?'✓':cur?'▶':i+1}</span><span class="rt-tx"><b>${esc(r[2])}</b><span>${cur?esc(r[3])+'<br>':''}${rProg(r)}${d?'':(rProg(r)?' · ':'')+'± '+(RMIN[r[5]]||10)+' min'}</span></span><span class="rt-w">${r[4]?(d?'':'+')+r[4]+'%':''}</span></button>`}).join('');
  P.innerHTML=`<div class="playbar"><button class="btn small ghost" id="quit">Naar start</button><span class="bar"><i style="width:${pct}%"></i></span><span class="count">${pct}%</span></div>
  <div class="pass">${headHtml('Woordjespad','Engels Unit 4 & 5')}<div class="pass-body">
   ${fresh.length?`<div class="fb good"><div class="t">Gehaald: ${fresh.map(r=>esc(r[2])).join(', ')}</div><div class="tip">+${fresh.reduce((a,r)=>a+r[4],0)}% · je staat nu op ${pct}%</div></div>`:''}
   <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline"><div><div class="q">Hoe ver ben je?</div><div class="big">${pct}%</div></div><div class="count">${gek} van ${WORDS.length} woorden gekend</div></div>
+  ${planTekst()?`<p style="margin:0">${planTekst()}</p>`:''}
   ${nxt?`<div class="nextbox"><h3>Volgende stap: ${esc(nxt[2])}</h3><p style="margin:4px 0 10px">${esc(nxt[3])}</p><button class="btn primary" id="rtgo">Start ↵</button></div>`:'<div class="fb good"><div class="t">Alles gehaald!</div><div class="tip">Houd het warm met een spelletje.</div></div>'}
   <p class="src" style="margin:0">Zo werkt het: per stuk van de woordenlijst eerst inprenten, dan spelen tot je de woorden echt kent, en als eindcheck het kamp op de Woordenberg. Daarna de grammatica, een proeftoets en de lastige woorden. Een stap telt als je het doel haalt, dan komen de procenten erbij. Je mag stappen overslaan of herhalen: tik er gewoon op.</p>
   <div class="rt-list">${rows}</div>
  </div></div>`;
  $('#quit').onclick=goHome;P.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rGo(ROUTE[+b.dataset.r]));const g=$('#rtgo');if(g){g.onclick=()=>rGo(nxt);g.focus()}}
 function routeBox(){setTimeout(markeer,0);const sb=$('#samen');if(sb)sb.onclick=samenvatting;const el=$('#lpbox');if(!el)return;const pct=rPct(),nxt=ROUTE.find(r=>!rDone(r));
- el.innerHTML=`<button class="mode main" id="rtbox"><span class="tag" style="text-transform:none">${pct}% van het woordjespad</span><h3>${nxt?(pct?'Ga verder':'Begin hier'):'Woordjespad klaar'}</h3><p>${nxt?esc(nxt[2])+'. '+esc(nxt[3]):'Alle stappen gehaald. Herhalen?'}</p><span class="bar" style="margin-top:6px;background:rgba(255,255,255,.2)"><i style="width:${pct}%;background:var(--accent)"></i></span></button>`;
+ el.innerHTML=`<button class="mode main" id="rtbox"><span class="tag" style="text-transform:none">${pct}% van het woordjespad</span><h3>${nxt?(pct?'Ga verder':'Begin hier'):'Woordjespad klaar'}</h3><p>${nxt?esc(nxt[2])+'. '+esc(nxt[3]):'Alle stappen gehaald. Herhalen?'}</p>${planTekst()?`<p style="margin-top:6px">${planTekst()}</p>`:''}<span class="bar" style="margin-top:6px;background:rgba(255,255,255,.2)"><i style="width:${pct}%;background:var(--accent)"></i></span></button>`;
  $('#rtbox').onclick=routeScreen;
  const t=klimTotal(),kt=$('#klimTag');if(kt)kt.textContent=Math.round(t.p*KTOP).toLocaleString('nl-NL')+' m · '+Math.round(t.p*100)+'%'}
 $('#klim').onclick=klimHome;$('#ptoets').onclick=toets;
