@@ -117,7 +117,7 @@ def onder(x, y, s, sub=None):
 def _():
     s = bord(licht=['h1'], x0=34, y0=26, sq=28)
     s = T(150, 16, '64 velden, wit rechts', 13, b=True) + s
-    s += T(150, 280, '↑ rechtsonder (bij wit) altijd een licht veld', 11, op=.8)
+    s += T(250, 280, 'bij wit rechtsonder altijd een licht veld ↑', 11, a='end', op=.8)
     return s
 
 @fig('s1-2', 300, 286, 'Schaakbord met letters a tot h en cijfers 1 tot 8; het veld e4 is gemarkeerd')
