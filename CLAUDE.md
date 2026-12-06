@@ -313,6 +313,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
 - **Beginnetjes** (Voor iedereen, elk 2 hoofdstukken, `cursus-bron/<map>/`): `muziek.html` (m1-m2, plaatjes via `bouw/maakfig_muziek.py`), `schaak.html` (s1-s2,
   `bouw/maakfig_schaak.py` met `bord({'e1':'K'}, pijlen, stippen, ...)`; stukken met U+FE0E zodat iOS er geen emoji van maakt), `italiaans.html` (i1-i2, geen
   plaatjes). Geluidswensen staan als `> LACUNE: GELUID: …` in de bron (komen bij de bronnen); geluid zelf later, met `js/muziek.js` uit de spelletjes-repo.
+- **Procenten naar rato** (dec, Bens wens): in het sjabloon (alle cursussen), de biologie-engine-pagina's, nlt, bsm, spreadsheet en nederlands telt een halve stap mee via `rDeel(r)` (oefenronde S.b/doel, spel, blitz/15, examen/0,7, open/0,6, proeftoets (cijfer−1)/6, kamp klimPct; leerpad/podcast alleen heel); `pct()` afgerond, 100 pas als alles gehaald. Routescherm: ‘Gehaald! +x%’ alleen als er een stap bij kwam (`RT.d0`), anders ‘Goed bezig: +x%’. Oude pagina's met afgelopen toetsen (biologie, engels U3, frans-5, geschiedenis, natuurkunde, scheikunde H1/H2, wiskunde H2) tellen nog per hele stap.
 - Stoppen halverwege een ronde (sjabloon, `quiz`): eerst `confirm` ‘Je bent bij i van de n … Toch stoppen?’ (Marcel stopte per ongeluk bij 7 en verloor zijn vinkje).
 - `typOk` (sjabloon): extra woorden in een typantwoord tellen alleen als **hele woorden** uit de vraag (eerst gaf 'come stai' goed bij 'come sta').
 

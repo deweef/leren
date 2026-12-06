@@ -356,12 +356,14 @@ ROUTE.push(['fout','F','🔁 Foutenlijst leeg','Alles wat je fout had nog één 
  ['toets','F','🎯 Proeftoets: een 7','20 gemengde vragen. Haal je een 7, dan ben je klaar voor de toets.',10,'toets'],['spiek','F','📄 Alle regels nog eens lezen','De avond of ochtend voor de toets.',0,'spiek']);
 const DEELNAAM={F:'Eindsprint'};DELEN.forEach(([d,n])=>DEELNAAM[d]=n);
 const rDone=r=>r[5]==='ond'?gehaald(r[6]):r[5]==='blitz'?S.blitz>=15:r[5]==='toets'?S.toets>=7:r[5]==='fout'?Object.keys(S.b).length>0&&!Object.keys(S.mis).length:!!S.spiek;
-const pct=()=>ROUTE.reduce((a,r)=>a+(rDone(r)?r[4]:0),0);
+const rDeel=r=>{if(rDone(r))return 1;const t=r[5],v=t==='ond'?(S.b[r[6]]||0)/.8:t==='blitz'?(S.blitz||0)/15:t==='toets'?Math.max(0,(S.toets||0)-1)/6:0;return Math.min(.99,v||0)};
+/* halve stappen tellen naar rato mee (Bens wens, dec); 100 pas als alles gehaald */
+const pct=()=>{const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*rDeel(r),0));return ROUTE.every(rDone)?100:Math.min(99,p)};
 const RT={on:false,p0:0};
-function rGo(r){RT.on=true;RT.p0=pct();if(r[5]==='ond')regel(r[6]);else if(r[5]==='blitz')blitz();else if(r[5]==='toets')toets();else if(r[5]==='fout')foutRonde();else spiek()}
+function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;if(r[5]==='ond')regel(r[6]);else if(r[5]==='blitz')blitz();else if(r[5]==='toets')toets();else if(r[5]==='fout')foutRonde();else spiek()}
 function routeScreen(){show('play');const p=pct(),nxt=ROUTE.find(r=>!rDone(r)),win=RT.on&&p>RT.p0?p-RT.p0:0;RT.on=false;let deel='';
  P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">Leerroute</span><span class="teller ok">${p}%</span></div>
- ${win?`<div class="kaart" style="border-color:var(--good);background:var(--good-bg)"><b class="goed-t">Gehaald! +${win}%</b></div>`:''}
+ ${win?`<div class="kaart" style="border-color:var(--good);background:var(--good-bg)"><b class="goed-t">${ROUTE.filter(rDone).length>(RT.d0||0)?'Gehaald!':'Goed bezig:'} +${win}%</b></div>`:''}
  <div class="kaart"><div class="balk"><i style="width:${p}%"></i></div><p class="sub" style="margin:4px 0 0">Doe de stappen van boven naar beneden. Een stap is pas groen als het doel gehaald is.</p>
  ${nxt?`<div class="acts"><button class="btn" id="rtgo">Ga verder: ${nxt[2]} →</button></div>`:'<p><b>Alles gehaald. Je bent klaar voor de toets! 🎉</b></p>'}</div>
  ${ROUTE.map((r,i)=>{const kop=r[1]!==deel?(deel=r[1],`<h2>${r[1]==='F'?'':'Deel '+r[1]+': '}${DEELNAAM[r[1]]}</h2>`):'';const ok=rDone(r);
