@@ -198,11 +198,12 @@ const SPEL={feit:{t:'🧐 Feit, mythe of half waar?',doel:.75}};
 const SECN={};H.forEach(h=>SECN[h.id]=h);
 
 /* ---------- leerroute ---------- */
+const rN=id=>Math.min(10,(MCQ[id]||[]).length),rDoel=n=>Math.ceil(.8*n-1e-9);
 const ROUTE=[];
 H.forEach(h=>{const id=h.id,w=D.gw[id];
  if(POD[id]&&w[3])POD[id].forEach((p,i)=>ROUTE.push([`pod${id}-${i}`,id,`🎧 Podcast deel ${i+1}: ${p.t}`,i?'Het gesprek gaat verder, daarna een paar checkvragen.':'Eva en Daan vertellen het in gewone taal. Luisteren of lezen, daarna een paar checkvragen.',w[3],'pod',[id,i]]));
  ROUTE.push([`lp${id}`,id,`📖 Leerpad: ${h.t}`,'Korte kaartjes met steeds een “snap je het zo?”. Wil je meer: klap “Ga dieper” open.',w[0],'lp',id]);
- ROUTE.push([`pr${id}`,id,`✅ Oefenronde: ${h.t}`,'10 vragen, haal er 8 in één keer goed. Met 💡 tips.',w[1],'pr',id]);
+ ROUTE.push([`pr${id}`,id,`✅ Oefenronde: ${h.t}`,(()=>{const n=rN(id);return n+' vragen, haal er '+rDoel(n)+' in één keer goed. Met 💡 tips.'})(),w[1],'pr',id]);
  ROUTE.push([`kamp${id}`,id,`🎹 Kamp: ${KCAMPS.find(c=>c[0]===id)[1]}`,'Alle vragen van dit hoofdstuk één keer goed.',w[2],'kamp',id])});
 ROUTE.push(['feit','eind',SPEL.feit.t,'8 uitspraken door elkaar uit alle hoofdstukken: haal er 6.',D.eind[0],'sp','feit'],['blitz','eind','⚡ Begrippenblitz: 15 punten','60 seconden: welk begrip hoort bij de uitleg?',D.eind[1],'blitz'],['toets','eind','📝 Proeftoets: haal een 7','20 vragen uit alle hoofdstukken, zonder tips. Je krijgt een cijfer.',D.eind[2],'toets'],['samen','eind','📄 Alles nog eens lezen','Alle kaartjes onder elkaar.',0,'samen']);
 const HNAAM={eind:'Eindsprint'};H.forEach(h=>HNAAM[h.id]=`${h.ic} ${h.t}`);
@@ -225,7 +226,7 @@ function routeScreen(){stilte();show('play');const p=pct(),nxt=ROUTE.find(r=>!rD
 function renderHome(){const nx=ROUTE.find(r=>!rDone(r));
  $('#stand').innerHTML=`<button class="mode main" id="rtbox" style="width:100%"><h3>${nx?(pct()?'Ga verder: ':'Begin: ')+nx[2]:'Leerroute klaar. Herhalen?'}</h3><p>🧭 Leerroute · ${pct()}%${S.toets?` · beste proeftoets ${nf(S.toets)}`:''}</p><div class="balk" style="background:rgba(127,127,127,.35)"><i style="width:${pct()}%"></i></div></button>`;
  $('#rtbox').onclick=routeScreen;
- $('#hst').innerHTML=H.map(h=>{const np=POD[h.id]?POD[h.id].length:0,pd=[...Array(np).keys()].filter(i=>S.pod[h.id+':'+i]).length;return `<div class="kaart hk"><h3>${h.ic} ${h.t}</h3><p class="sub" style="margin:2px 0 0">${h.kort}</p><div class="acts" style="margin-top:8px">${np?`<button class="btn klein${pd===np?' ok':' licht'}" data-pod="${h.id}">🎧 Podcast ${pd}/${np}</button>`:''}<button class="btn klein${S.lp[h.id]?' ok':' licht'}" data-lp="${h.id}">📖 Leerpad${S.lp[h.id]?' ✓':''}</button><button class="btn klein${(S.b[h.id]||0)>=.8?' ok':' licht'}" data-pr="${h.id}">✅ Oefenen${S.b[h.id]!=null?' '+Math.round(S.b[h.id]*10)+'/10':''}</button>${(FEIT[h.id]||[]).length?`<button class="btn klein licht" data-feit="${h.id}">🧐 Feit of mythe</button>`:''}</div></div>`}).join('');
+ $('#hst').innerHTML=H.map(h=>{const np=POD[h.id]?POD[h.id].length:0,pd=[...Array(np).keys()].filter(i=>S.pod[h.id+':'+i]).length;return `<div class="kaart hk"><h3>${h.ic} ${h.t}</h3><p class="sub" style="margin:2px 0 0">${h.kort}</p><div class="acts" style="margin-top:8px">${np?`<button class="btn klein${pd===np?' ok':' licht'}" data-pod="${h.id}">🎧 Podcast ${pd}/${np}</button>`:''}<button class="btn klein${S.lp[h.id]?' ok':' licht'}" data-lp="${h.id}">📖 Leerpad${S.lp[h.id]?' ✓':''}</button><button class="btn klein${(S.b[h.id]||0)>=.8?' ok':' licht'}" data-pr="${h.id}">✅ Oefenen${S.b[h.id]!=null?' '+Math.round(S.b[h.id]*rN(h.id))+'/'+rN(h.id):''}</button>${(FEIT[h.id]||[]).length?`<button class="btn klein licht" data-feit="${h.id}">🧐 Feit of mythe</button>`:''}</div></div>`}).join('');
  $('#palles').hidden=!Object.keys(POD).length;$('#psamenplan').hidden=!D.samen.length;
  const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};Object.keys(SPEL).forEach(k=>g('p'+k,(S.sp[k]||0)>=SPEL[k].doel));g('pblitz',S.blitz>=15);g('pexam',S.ex>=.7);g('popen',(OS().best||0)>=.6);g('ptoets',S.toets>=7);g('psamen',!!S.samen);g('pberg',klimTot()>=1);g('palles',H.every(h=>!POD[h.id]||POD[h.id].every((p,i)=>S.pod[h.id+':'+i])));
  const fm=Object.keys(S.mis).length;$('#fouten').hidden=!fm;$('#fouten p').textContent=`${fm} vraag${fm===1?'':'en'} die je eerder fout had.`;P.innerHTML=''}
@@ -357,7 +358,7 @@ function quiz(qs,o){let i=0,goed=0,opnieuw=[];const n=qs.length;
  show('play');volgende()}
 function ronde(id){stilte();const qs=shuffle(MCQ[id]).slice(0,10).map(v=>mcItem(v,id));
  quiz(qs,{titel:'Oefenronde: '+SECN[id].t,klaar:(goed,n)=>{const f=goed/n;if(f>(S.b[id]||0))S.b[id]=f;save();
-  return `<p>${f>=.8?'Gehaald! 🎉':'Nog niet: 8 van de 10 in één keer goed is het doel.'}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een ronde</button><button class="btn licht" id="lp">Leerpad nalezen</button>${terugKnop()}</div>`},
+  return `<p>${f>=.8?'Gehaald! 🎉':'Nog niet: '+rDoel(n)+' van de '+n+' in één keer goed is het doel.'}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een ronde</button><button class="btn licht" id="lp">Leerpad nalezen</button>${terugKnop()}</div>`},
   na:()=>{$('#opn').onclick=()=>ronde(id);$('#lp').onclick=()=>leerpad(id);$('#hm').onclick=goHome}})}
 const exItem=v=>({q:v[1],a:v[2],opts:[v[2],...v[3].split('|')],w:v[4],hint:v[5],sec:v[0],id:'ex|'+v[1].slice(0,60)});
 function examen(){stilte();quiz(shuffle(EXAM).slice(0,12).map(exItem),{titel:'Toetsvragen',geenHer:1,geenMis:1,klaar:(goed,n)=>{const f=goed/n;if(f>S.ex)S.ex=f;save();
