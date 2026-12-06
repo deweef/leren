@@ -289,6 +289,9 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   (ook geaccepteerd: y)`), `EXTRA` in bouw.py voor lastige invul-antwoorden. Typvragen (`v[5]` = goede antwoorden, `typOk`: hoofdletters/lidwoorden tellen niet, getallen
   met kleine afronding, woorden uit de vraag mogen erbij: ‘least privilege’). Eerste kaartje = leerdoelen, bronnen + LACUNE-regels onder ‘Alles nog eens lezen’. Route per
   hoofdstuk leerpad/oefenronde/kamp (5/5/2 resp. 6/6/2), Feit-spel 8, blitz 8. Bergen: De koude koelkast (A), De servertoren (B), kampnaam uit de eindcheck van de bron.
+  **Proeffilmpje** `film-qubit.html` (los, met de hand gemaakt, `film-qubit-v1`): "Wat is een qubit?", 7 scènes / 21 zinnen (±86 s) uit q1 kaartjes 1-4, geanimeerde
+  SVG + ondertitels + voorlezer via speechSynthesis (stemkeuze als geschiedenis, `leren-stem`; volgende zin pas na de stem, zonder stem vaste tijd per zin; "qubit" →
+  "kjoebit" voor de stem), knoppen ▶/⏸ ⏮ ⏭ tempo 🔊, 2 checkvragen, terug naar quantum.html. Scène = `{naam, zinnen, teken(z, t)}`: bij meer filmpjes de speler naar een gedeelde film.js.
 
 ## Leerlogboek en scores (gedeeld met deweef/spelletjes)
 - `leerlog.js` staat in de `<head>` van elke vakpagina (vóór de andere scripts). Per bezoek stuurt het stil één

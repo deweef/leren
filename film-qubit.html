@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>Wat is een qubit?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+*{touch-action:manipulation}
+:root{--bg:#F5F2EC;--surface:#fff;--ink:#1E2230;--muted:#5D6375;--line:#DDD6CB;--chip:#EEE8DE;--accent:#2E7D5B;--good:#1E8E5A;--good-bg:#E3F4EA;--bad:#C0392B;--bad-bg:#FBE9E7;
+ --stage:#FFFDF8;--grid:#ECE6DA;--coin:#E2A72E;--coin-edge:#A8741A;--coin-ink:#5A3B05;--lamp:#FFC83D;--lamp-off:#D9D3C7;--w1:#2F6FD6;--w2:#D6457A;--sum:#2E7D5B;--off:#B9B2A5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#5FC596;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;
+ --stage:#191C25;--grid:#262A35;--coin:#E8B84A;--coin-edge:#9C7420;--coin-ink:#3B2700;--lamp:#FFD45E;--lamp-off:#3A3E4A;--w1:#6EA2FF;--w2:#FF7AA8;--sum:#5FC596;--off:#545A68;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#5FC596;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;
+ --stage:#191C25;--grid:#262A35;--coin:#E8B84A;--coin-edge:#9C7420;--coin-ink:#3B2700;--lamp:#FFD45E;--lamp-off:#3A3E4A;--w1:#6EA2FF;--w2:#FF7AA8;--sum:#5FC596;--off:#545A68;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+#film{max-width:960px;margin:0 auto;padding:10px 16px 18px;min-height:100%;display:flex;flex-direction:column;gap:10px}
+.kop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.terug{color:inherit;opacity:.75;text-decoration:none;font:700 14px system-ui,sans-serif;white-space:nowrap}
+.titel{font:800 18px/1.1 Archivo,system-ui,sans-serif;font-stretch:90%;margin:0;text-align:right}
+.scherm{position:relative;background:var(--stage);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+#svg{display:block;width:100%;height:auto;max-height:62vh}
+#svg text{font-family:Archivo,system-ui,sans-serif}
+.scnaam{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 -4px}
+#start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--stage) 70%,transparent);border:0;color:var(--ink);font:inherit;cursor:pointer;width:100%}
+#start b{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:34px;padding-left:6px}
+#start span{font:800 20px Archivo,system-ui,sans-serif}
+#start small{color:var(--muted)}
+.ondertitel{min-height:3.2em;display:flex;align-items:center;justify-content:center;text-align:center;font:700 clamp(17px,2.6vw,22px)/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;padding:8px 12px;background:var(--ink);color:var(--bg);border-radius:12px}
+.balk{height:8px;background:var(--chip);border-radius:6px;overflow:hidden;position:relative}
+.balk i{display:block;height:100%;width:0;background:var(--accent)}
+.knoppen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.knop{font:700 16px system-ui,sans-serif;min-width:48px;height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.knop.hoofd{background:var(--ink);color:var(--bg);min-width:64px}
+.stem{font-size:13px;color:var(--muted);text-align:center;margin:0}
+/* eindscherm */
+#eind{display:none}
+#eind.aan{display:block}
+.kaart{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.kaart h2{font:800 20px/1.2 Archivo,system-ui,sans-serif;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt.goed{background:var(--good-bg);border-color:var(--good)}
+.opt.fout{background:var(--bad-bg);border-color:var(--bad)}
+.uitleg{margin:6px 0 0;color:var(--muted)}
+.rij{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{font:700 16px system-ui,sans-serif;padding:11px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.licht{background:none;color:var(--ink)}
+/* telefoon liggend: beeld links, tekst en knoppen rechts */
+@media (orientation:landscape) and (max-height:560px){
+ #film{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto;column-gap:14px;row-gap:8px;padding-top:6px;padding-bottom:6px}
+ .kop{grid-column:1/-1}
+ .scherm{grid-column:1;grid-row:2/6;align-self:start}
+ #svg{max-height:calc(100vh - 60px)}
+ .ondertitel{grid-column:2;grid-row:2;align-self:stretch;font-size:17px}
+ .scnaam{display:none}
+ .balk{grid-column:2;grid-row:3}
+ .knoppen{grid-column:2;grid-row:4}
+ .stem{grid-column:2;grid-row:5}
+ #eind{grid-column:1/-1}
+ .knop{height:42px;min-width:44px;padding:0 10px}
+}
+</style>
+</head>
+<body>
+<div id="film">
+ <div class="kop"><a class="terug" href="quantum.html">‹ Terug naar de cursus</a><h1 class="titel">Wat is een qubit?</h1></div>
+ <div class="scherm">
+  <svg id="svg" viewBox="0 0 800 450" role="img" aria-label="Animatie bij de uitleg"></svg>
+  <button id="start" aria-label="Filmpje afspelen"><b>▶</b><span>Bekijk het filmpje</span><small>ongeveer 1,5 minuut · met voorlezer</small></button>
+ </div>
+ <div class="ondertitel" id="sub" aria-live="polite">Wat is een qubit?</div>
+ <div class="scnaam" id="scnaam"></div>
+ <div class="balk"><i id="voortgang"></i></div>
+ <div class="knoppen">
+  <button class="knop" id="bTerug" title="Scène terug" aria-label="Scène terug">⏮</button>
+  <button class="knop hoofd" id="bPlay" title="Afspelen of pauze" aria-label="Afspelen">▶</button>
+  <button class="knop" id="bVerder" title="Scène verder" aria-label="Scène verder">⏭</button>
+  <button class="knop" id="bTempo" title="Tempo">normaal</button>
+  <button class="knop" id="bGeluid" title="Geluid aan of uit" aria-label="Geluid">🔊</button>
+ </div>
+ <p class="stem" id="stemnaam"></p>
+ <div id="eind"></div>
+</div>
+<script>
+/* ============ Het script: scènes met zinnen en een tekenfunctie ============
+   Een scène = {naam, zinnen:[...], teken(z, t)}: z = welke zin (0, 1, ...), t = seconden sinds die zin begon
+   (bij tempo 1). teken() geeft de inhoud van de SVG (viewBox 800×450) terug. Een volgend filmpje = nieuwe SCENES. */
+const W=800,H=450;
+const kl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const zacht=x=>{x=kl(x);return x*x*(3-2*x)};
+const vaag=(t,van=0,duur=.5)=>zacht((t-van)/duur);
+const tekst=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||28}" font-weight="${o.fw||800}" fill="var(${o.c||'--ink'})" opacity="${o.op??1}"${o.extra||''}>${s}</text>`;
+
+/* lichtknopje met lampje erboven */
+function knopje(x,y,aan,s=1){const k=aan?'--lamp':'--lamp-off';
+ return `<g transform="translate(${x},${y}) scale(${s})">
+ ${aan?`<circle cx="0" cy="-78" r="40" fill="var(--lamp)" opacity=".25"/>`:''}
+ <circle cx="0" cy="-78" r="24" fill="var(${k})" stroke="var(--ink)" stroke-width="3"/>
+ <rect x="-8" y="-56" width="16" height="12" rx="3" fill="var(--off)"/>
+ <rect x="-28" y="-30" width="56" height="88" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+ <rect x="-14" y="${aan?-20:12}" width="28" height="36" rx="8" fill="var(${aan?'--ink':'--off'})"/>
+ <text x="0" y="96" text-anchor="middle" font-size="34" font-weight="800" fill="var(--ink)" font-family="JetBrains Mono,monospace">${aan?1:0}</text></g>`}
+
+/* munt: hoek a (0 = kant '0' naar je toe, π = kant '1'); draaien = scaleX met cos(a) */
+function munt(cx,cy,r,a){const c=Math.cos(a),sx=Math.max(.04,Math.abs(c)),kant=c>=0?'0':'1';
+ const rand=Math.min(8,r*.12)*Math.sqrt(1-c*c)+2;
+ return `<g transform="translate(${cx},${cy})">
+ <ellipse cx="${c>=0?-rand*.6:rand*.6}" cy="0" rx="${r*sx+rand}" ry="${r}" fill="var(--coin-edge)"/>
+ <ellipse cx="0" cy="0" rx="${r*sx}" ry="${r}" fill="var(--coin)" stroke="var(--coin-edge)" stroke-width="3"/>
+ <g transform="scale(${sx},1)"><circle r="${r*.78}" fill="none" stroke="var(--coin-edge)" stroke-width="2" opacity=".6"/>
+ <text x="0" y="${r*.36}" text-anchor="middle" font-size="${r}" font-weight="900" fill="var(--coin-ink)" font-family="JetBrains Mono,monospace">${kant}</text></g></g>`}
+/* landen: van draaien (snelheid w) naar stilstand op kant 0 of 1, binnen 'duur' seconden na tL */
+function muntHoek(t,w,tL,duur,uitkomst){if(t<tL)return w*t;
+ const aL=w*tL,doel0=aL+w*duur/2,k=Math.round((doel0-(uitkomst?Math.PI:0))/(2*Math.PI)),doel=k*2*Math.PI+(uitkomst?Math.PI:0);
+ const p=kl((t-tL)/duur);return aL+(doel-aL)*(1-(1-p)*(1-p))}
+function oog(x,y,s=1,op=1){return `<g transform="translate(${x},${y}) scale(${s})" opacity="${op}"><path d="M-34 0 Q0 -26 34 0 Q0 26 -34 0Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><circle r="11" fill="var(--ink)"/><circle cx="-4" cy="-4" r="3.5" fill="var(--surface)"/></g>`}
+function golf(x0,y0,br,A,k,fase,kleur,dik=4,op=1){let d='';for(let x=0;x<=br;x+=6){const y=y0-A*Math.sin(k*x+fase);d+=(x?'L':'M')+(x0+x).toFixed(1)+' '+y.toFixed(1)}
+ return `<path d="${d}" fill="none" stroke="var(${kleur})" stroke-width="${dik}" stroke-linecap="round" opacity="${op}"/>`}
+function staaf(x,yb,b,h,kleur,label,waarde){return `<rect x="${x}" y="${yb-h}" width="${b}" height="${Math.max(0,h)}" rx="6" fill="var(${kleur})"/>
+ ${tekst(x+b/2,yb+34,label,{fs:28,extra:' font-family="JetBrains Mono,monospace"'})}${waarde?tekst(x+b/2,yb-h-10,waarde,{fs:20,fw:700,c:'--muted'}):''}`}
+function bord(s,x=400,y=420){return tekst(x,y,s,{fs:27,fw:700,c:'--muted'})}
+
+const SCENES=[
+{naam:'Wat is een qubit?',zinnen:[
+ 'Wat is een qubit? Eerst kijken we naar een gewone computer.'],
+ teken(z,t){let s='';const op=z?1:vaag(t,0,.8);
+  for(let i=0;i<14;i++){const x=(i*61+t*(20+i%5*9))%860-30,y=60+(i*97)%330,b=i%2?'1':'0';s+=tekst(x,y,b,{fs:22+i%3*8,c:'--grid',extra:' font-family="JetBrains Mono,monospace"'})}
+  s+=`<g opacity="${op}">`+tekst(400,150,'Wat is een',{fs:44})+tekst(400,230,'qubit?',{fs:92,fw:900,c:'--accent'})+`</g>`;
+  s+=munt(400,330,46,t*5);
+  if(t>1.6)s+=`<g opacity="${vaag(t,1.6)}">`+bord('eerst: de gewone computer',400,418)+`</g>`;
+  return s}},
+{naam:'De gewone bit',zinnen:[
+ 'Een computer rekent met bits. Een bit is een lichtknopje: aan is 1, uit is 0.',
+ "Foto's, spelletjes, je bankapp: alles is een lange rij nulletjes en eentjes.",
+ 'Drie knopjes hebben acht standen, maar er staat er altijd maar één aan.'],
+ teken(z,t){let s='';
+  if(z===0){const aan=Math.floor(t/1.1)%2===0;s+=knopje(400,230,aan,1.25)+bord('1 bit = aan (1) of uit (0)')}
+  if(z===1){const rij='0110100111010010110100101101001110100101100101101';
+   const lijnen=[["foto",'--w1'],["spel",'--w2'],["bankapp",'--sum']];
+   lijnen.forEach(([n,kc],i)=>{const y=110+i*95,o=vaag(t,i*.7);s+=`<g opacity="${o}">`+tekst(60,y+10,n,{a:'start',fs:30,c:kc});
+    let r='';for(let j=0;j<22;j++)r+=rij[(j+i*7+Math.floor(t*6))%rij.length];
+    s+=tekst(220,y+10,r,{a:'start',fs:30,fw:700,extra:' font-family="JetBrains Mono,monospace" letter-spacing="2"'})+'</g>'});
+   s+=bord('alles = nulletjes en eentjes',400,430)}
+  if(z===2){const n=Math.floor(t/.5)%8,b=[4,2,1].map(v=>(n&v)?1:0);
+   b.forEach((v,i)=>s+=knopje(250+i*150,200,v===1,1));
+   s+=tekst(400,370,`stand ${n+1} van 8: ${b.join('')}`,{fs:30,extra:' font-family="JetBrains Mono,monospace"'});
+   s+=bord('op één moment: altijd maar één stand',400,420)}
+  return s}},
+{naam:'De qubit',zinnen:[
+ 'Een qubit is een quantumbit: een piepklein deeltje, zoals een atoom.',
+ 'Denk aan een munt. Op tafel ligt hij vast: kop of munt.',
+ 'Een draaiende munt is nog geen van beide.',
+ 'Pas als je kijkt, krijg je kop óf munt.'],
+ teken(z,t){let s='';const tafel=`<rect x="120" y="330" width="560" height="14" rx="7" fill="var(--grid)"/>`;
+  if(z===0){s+=`<circle cx="400" cy="210" r="22" fill="var(--accent)"/>`;
+   [0,1,2].forEach(i=>{const a=t*2.2+i*2.1,rx=150,ry=55,rot=i*60;
+    s+=`<g transform="translate(400,210) rotate(${rot})"><ellipse rx="${rx}" ry="${ry}" fill="none" stroke="var(--off)" stroke-width="3"/><circle cx="${rx*Math.cos(a)}" cy="${ry*Math.sin(a)}" r="9" fill="var(--w1)"/></g>`});
+   s+=tekst(400,385,'qubit = quantumbit',{fs:38})+bord('een atoom, een ion of een piepklein circuitje',400,428)}
+  if(z===1){s+=tafel+`<g opacity="${vaag(t)}">`+munt(290,260,62,0)+tekst(290,380,'kop = 0',{fs:30})+`</g>`+`<g opacity="${vaag(t,.8)}">`+munt(510,260,62,Math.PI)+tekst(510,380,'munt = 1',{fs:30})+`</g>`;
+   s+=bord('op tafel: het ligt vast',400,428)}
+  if(z===2){s+=tafel+munt(400,240,80,t*7)+tekst(400,390,'draait: nog open',{fs:30})+bord('nog geen kop en nog geen munt',400,428)}
+  if(z===3){const a=muntHoek(t,7,.9,1.4,1);s+=tafel+munt(400,240,80,a)+oog(400,70,1.2,vaag(t,0,.4));
+   if(t>2.3)s+=`<g opacity="${vaag(t,2.3)}">`+tekst(400,390,'gekeken: munt (1)',{fs:30,c:'--accent'})+`</g>`;
+   s+=bord('let op: een vergelijking, geen exact plaatje',400,428)}
+  return s}},
+{naam:'Superpositie',zinnen:[
+ 'Je hoort vaak: een qubit is tegelijk 0 en 1. Dat is maar half waar.',
+ 'Hij heeft een kans op 0 en een kans op 1. Maar meten geeft altijd één antwoord.'],
+ teken(z,t){let s='';
+  if(z===0){s+=munt(250,210,80,t*7)+tekst(560,190,'tegelijk 0 én 1?',{fs:36});
+   const o=vaag(t,1.6,.4),sch=1.4-.4*o;s+=`<g opacity="${o}" transform="translate(560,270) rotate(-8) scale(${sch})"><rect x="-120" y="-36" width="240" height="66" rx="10" fill="none" stroke="var(--bad)" stroke-width="5"/>${tekst(0,12,'HALF WAAR',{fs:34,fw:900,c:'--bad'})}</g>`}
+  if(z===1){const gem=t>3.2,p=vaag(t,3.2,.6),M=250;const h0=gem?M*.6*(1-p):M*.6*vaag(t,0,.8),h1=gem?M*.4+M*.6*p:M*.4*vaag(t,.4,.8);
+   s+=tekst(240,50,'kans vóór het meten',{fs:26,fw:700,c:'--muted'});
+   s+=staaf(130,340,90,h0,'--w1','0',gem?'':'60%')+staaf(260,340,90,h1,'--w2','1',gem?'':'40%');
+   s+=`<line x1="440" y1="70" x2="440" y2="360" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 8"/>`;
+   if(t>2.4)s+=oog(600,110,1,vaag(t,2.4,.4));
+   if(gem)s+=`<g opacity="${p}">`+tekst(600,260,'1',{fs:120,fw:900,c:'--accent',extra:' font-family="JetBrains Mono,monospace"'})+tekst(600,320,'één antwoord',{fs:28})+`</g>`;
+   s+=bord('meten geeft altijd één uitkomst: 0 óf 1',400,425)}
+  return s}},
+{naam:'Interferentie',zinnen:[
+ 'De echte truc? Golven, zoals in bad.',
+ 'Top op top: de golf wordt hoger.',
+ 'Top op dal: er blijft niets over.',
+ 'Een quantumprogramma laat foute routes uitdoven en de goede versterken. Zo krijgt het goede antwoord de grootste kans.'],
+ teken(z,t){let s='';const k=2*Math.PI/150,v=-t*3;
+  if(z===0){s+=golf(100,200,600,50,k,v,'--w1',5)+golf(100,300,600,30,k,v+1,'--w1',3,.4)+bord('interferentie: golven tellen op',400,420)}
+  if(z===1||z===2){const sh=z===2?Math.PI*vaag(t,.3,1.2):0;
+   s+=tekst(80,95,'A',{fs:24,c:'--w1'})+golf(110,90,580,32,k,v,'--w1',4);
+   s+=tekst(80,185,'B',{fs:24,c:'--w2'})+golf(110,180,580,32,k,v+sh,'--w2',4);
+   s+=tekst(80,315,'=',{fs:30,c:'--sum'});
+   let d='';for(let x=0;x<=580;x+=6){const y=310-32*(Math.sin(k*x+v)+Math.sin(k*x+v+sh));d+=(x?'L':'M')+(110+x)+' '+y.toFixed(1)}
+   s+=`<path d="${d}" fill="none" stroke="var(--sum)" stroke-width="6" stroke-linecap="round"/>`;
+   s+=bord(z===1?'top + top = hoger':'top + dal = niets',400,425)}
+  if(z===3){const p=vaag(t,.6,2.4);const L=[['A',0],['B',1],['C',0],['D',0]];
+   L.forEach(([n,g],i)=>{const h=g?60+180*p:60-50*p;s+=staaf(190+i*120,330,70,h,g?'--sum':'--off',n,'')});
+   s+=tekst(400,50,'kans op elk antwoord',{fs:26,fw:700,c:'--muted'});
+   if(t>2.8)s+=`<g opacity="${vaag(t,2.8)}">`+tekst(345,330-240-12,'goed ✓',{fs:26,c:'--sum'})+`</g>`;
+   s+=bord('fout dooft uit, goed wordt versterkt',400,425)}
+  return s}},
+{naam:'Verstrengeling',zinnen:[
+ 'Twee verstrengelde qubits vormen samen één geheel.',
+ 'Meet je bij de ene 0, dan is de andere meteen ook 0, hoe ver ze ook uit elkaar zijn.',
+ 'Vóór het meten lag er nog niets vast, alleen hun verband.',
+ 'Sneller dan licht seinen? Nee. Wat je meet is willekeurig; het verband zie je pas als je vergelijkt.'],
+ teken(z,t){let s='';
+  const band=(x1,x2,y,op=1)=>{let d='';for(let x=x1;x<=x2;x+=6){d+=(x===x1?'M':'L')+x+' '+(y+8*Math.sin((x-x1)/18-t*6)).toFixed(1)}return `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" opacity="${op}"/>`};
+  if(z===0){s+=band(330,470,220)+munt(270,220,62,t*7)+munt(530,220,62,t*7)+bord('twee qubits, één geheel',400,400)}
+  if(z===1){const d=vaag(t,0,1.4),x1=270-150*d,x2=530+150*d;const aL=muntHoek(t,7,1.8,1.1,0),aR=t<2.9?7*t:0;
+   s+=band(x1+60,x2-60,220,t<2.9?1:.35)+munt(x1,220,58,aL)+munt(x2,220,58,aR)+oog(x1,90,1,vaag(t,1.4,.4));
+   if(t>2.9)s+=`<g opacity="${vaag(t,2.9,.3)}">`+tekst(Math.min(x2,640),330,'meteen ook 0',{fs:30,c:'--accent'})+`</g>`;
+   s+=bord('hoe ver ze ook uit elkaar zijn',400,400)+tekst(400,438,'(bij een bepaald soort verstrengeling)',{fs:20,fw:400,c:'--muted'})}
+  if(z===2){s+=band(180,620,200)+munt(120,200,52,t*7)+munt(680,200,52,t*7);
+   s+=tekst(400,150,'?',{fs:60,c:'--muted'})+bord('vooraf: geen vaste waarde, wel een verband',400,400)}
+  if(z===3){const r=[0,1,1,0,1,0],n=Math.min(6,Math.floor(t/.35));
+   s+=tekst(200,85,'jij meet',{fs:28,c:'--w1'})+tekst(600,85,'de ander meet',{fs:28,c:'--w2'});
+   for(let i=0;i<n;i++){s+=tekst(110+i*36,150,r[i],{fs:32,a:'start',extra:' font-family="JetBrains Mono,monospace"'})+tekst(510+i*36,150,r[i],{fs:32,a:'start',extra:' font-family="JetBrains Mono,monospace"'})}
+   if(t>2.2)s+=`<g opacity="${vaag(t,2.2)}">`+tekst(200,205,'willekeurig',{fs:26,fw:700,c:'--muted'})+tekst(600,205,'willekeurig',{fs:26,fw:700,c:'--muted'})+`</g>`;
+   if(t>3.6)s+=`<g opacity="${vaag(t,3.6)}"><path d="M260 230 Q400 290 540 230" fill="none" stroke="var(--accent)" stroke-width="4"/>`+tekst(400,320,'pas bij vergelijken: hetzelfde ✓',{fs:30,c:'--accent'})+`</g>`;
+   s+=`<g opacity="${vaag(t,.5)}">`+tekst(400,400,'sneller dan licht seinen',{fs:28,fw:700,c:'--bad'})+`<line x1="230" y1="391" x2="570" y2="391" stroke="var(--bad)" stroke-width="4"/></g>`}
+  return s}},
+{naam:'Samengevat',zinnen:[
+ 'Samengevat: een bit is 0 of 1.',
+ 'Een qubit is een draaiende munt: open tot je meet.',
+ 'Interferentie maakt het goede antwoord waarschijnlijk, verstrengeling koppelt qubits.'],
+ teken(z,t){let s='',T=[0,0,0];T[z]=t;for(let i=0;i<z;i++)T[i]=9;
+  const blok=(x,o,inh,lab)=>`<g opacity="${o}">${inh}${tekst(x,370,lab,{fs:27})}</g>`;
+  s+=blok(150,vaag(T[0]),knopje(150,230,Math.floor((z?9:t)/1.1)%2===0,.85),'bit: 0 of 1');
+  s+=blok(400,z>=1?vaag(T[1]):0,munt(400,220,62,(z>=1?T[1]+t:0)*7),'qubit: open');
+  s+=blok(650,z>=2?vaag(T[2]):0,golf(570,170,160,22,2*Math.PI/80,-t*3,'--sum',4)+munt(610,250,32,t*7)+munt(690,250,32,t*7),'golven + koppels');
+  return s}}
+];
+
+/* ============ Speler ============ */
+const $=s=>document.querySelector(s);
+const TEMPO=[['langzaam',.8],['normaal',1],['snel',1.2],['sneller',1.45]];
+const KEY='film-qubit-v1';
+let I={tempo:1,geluid:true};try{Object.assign(I,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const bewaar=()=>{try{localStorage.setItem(KEY,JSON.stringify(I))}catch(e){}};
+const kanPraten='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+/* stemkeuze zoals in geschiedenis.html: verbeterde/premium stemmen gaan voor, eigen keuze in leren-stem */
+const stemKw=v=>{const t=(v.voiceURI||'')+' '+v.name;return /premium/i.test(t)?3:/enhanced|verbeterd|neural|natural|online/i.test(t)?2:/compact/i.test(t)?0:1};
+const stemLabel=v=>`${v.name.replace(/\s*\((verbeterd|enhanced|premium)\)/i,'')}${stemKw(v)>=2?' (verbeterd)':''}${/BE/i.test(v.lang)?' · Vlaams':''}`;
+function nlStemmen(){try{return kanPraten?speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang)):[]}catch(e){return []}}
+function eigenKeuze(){try{return JSON.parse(localStorage.getItem('leren-stem')||'{}')}catch(e){return {}}}
+function stem(){const nl=nlStemmen();if(!nl.length)return null;const k=eigenKeuze(),zoek=u=>nl.find(v=>v.voiceURI===u);
+ return zoek(k.een)||zoek(k.E)||[...nl].sort((a,b)=>(stemKw(b)+(/nl-NL/i.test(b.lang)?.5:0))-(stemKw(a)+(/nl-NL/i.test(a.lang)?.5:0)))[0]}
+const heeftStemmen=()=>{try{return kanPraten&&speechSynthesis.getVoices().length>0}catch(e){return false}};
+const spraakTekst=s=>s.replace(/qubits/gi,'kjoebits').replace(/qubit/gi,'kjoebit').replace(/quantum/gi,'kwantum');
+/* vaste tijd per zin als er geen stem is (of geluid uit), bij tempo 1 */
+const duur=s=>.29*s.split(/\s+/).length+.7;
+const ZIN=[];SCENES.forEach((sc,i)=>sc.zinnen.forEach((z,j)=>ZIN.push({sc:i,z:j,d:duur(z)})));
+const TOTAAL=ZIN.reduce((a,b)=>a+b.d,0);
+
+const P={sc:0,z:0,t:0,speelt:false,klaar:false,stemModus:false,wacht:false,tok:0};
+const rate=()=>TEMPO[I.tempo][1];
+const zinNr=()=>ZIN.findIndex(x=>x.sc===P.sc&&x.z===P.z);
+
+function teken(){const sc=SCENES[P.sc];let s='';
+ for(let y=30;y<H;y+=40)s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--grid)" stroke-width="1" opacity=".5"/>`;
+ s+=sc.teken(P.z,P.t*rate());$('#svg').innerHTML=s;
+ $('#svg').style.opacity=P.z===0?kl(.25+P.t*rate()/.4,0,1):1;
+ const zin=sc.zinnen[P.z];if($('#sub').textContent!==zin)$('#sub').textContent=zin;
+ const sn=`${P.sc+1}/${SCENES.length} · ${sc.naam}`;if($('#scnaam').textContent!==sn)$('#scnaam').textContent=sn;
+ const nr=zinNr(),voor=ZIN.slice(0,nr).reduce((a,b)=>a+b.d,0),deel=Math.min(1,P.t*rate()/ZIN[nr].d);
+ $('#voortgang').style.width=(P.klaar?100:(voor+deel*ZIN[nr].d)/TOTAAL*100).toFixed(1)+'%'}
+
+function stilte(){P.tok++;if(kanPraten){try{speechSynthesis.cancel()}catch(e){}}}
+/* begin de huidige zin: met stem (klaar = onend) of op de klok */
+function beginZin(){stilte();P.t=0;P.wacht=false;const tok=P.tok;
+ P.stemModus=I.geluid&&heeftStemmen();
+ if(P.stemModus){const u=new SpeechSynthesisUtterance(spraakTekst(SCENES[P.sc].zinnen[P.z]));u.lang='nl-NL';const v=stem();if(v){try{u.voice=v}catch(e){}}u.rate=rate();
+  let klaar=false;const af=()=>{if(klaar||tok!==P.tok)return;klaar=true;P.wacht=true;setTimeout(()=>{if(tok===P.tok&&P.speelt)volgende()},350)};
+  u.onend=af;u.onerror=e=>{if(tok!==P.tok)return;if(e&&e.error==='interrupted'||e&&e.error==='canceled')return;P.stemModus=false};
+  /* vangnet: blijft onend uit (gebeurt soms), dan toch door */
+  setTimeout(af,(duur(SCENES[P.sc].zinnen[P.z])*2.2+3)*1000/rate());
+  try{speechSynthesis.speak(u)}catch(e){P.stemModus=false}}
+ toonStem()}
+function volgende(){if(P.z<SCENES[P.sc].zinnen.length-1)P.z++;else if(P.sc<SCENES.length-1){P.sc++;P.z=0}else return einde();beginZin()}
+function naarScene(i){P.sc=kl(i,0,SCENES.length-1);P.z=0;P.t=0;P.klaar=false;$('#eind').classList.remove('aan');if(P.speelt)beginZin();else stilte();teken()}
+function einde(){P.speelt=false;P.klaar=true;P.t=Math.max(P.t,9);stilte();knopStand();teken();toonEind()}
+
+let vorige=null;
+function lus(ts){if(vorige!==null&&P.speelt&&!P.wacht){const dt=Math.min(.1,(ts-vorige)/1000);P.t+=dt;
+  if(!P.stemModus&&P.t*rate()>=ZIN[zinNr()].d)volgende()}
+ vorige=ts;if(P.speelt)teken();requestAnimationFrame(lus)}
+
+function speel(){if(P.klaar){P.sc=0;P.z=0;P.klaar=false;$('#eind').classList.remove('aan')}
+ $('#start').style.display='none';P.speelt=true;
+ /* hervat midden in een zin: met stem opnieuw vanaf het begin van die zin, op de klok gewoon verder */
+ if(I.geluid&&heeftStemmen())beginZin();else{P.stemModus=false;toonStem()}
+ knopStand()}
+function pauze(){P.speelt=false;stilte();knopStand();teken()}
+function knopStand(){const b=$('#bPlay');b.textContent=P.speelt?'⏸':'▶';b.setAttribute('aria-label',P.speelt?'Pauze':'Afspelen');
+ $('#bTempo').textContent=TEMPO[I.tempo][0];$('#bGeluid').textContent=I.geluid?'🔊':'🔇';$('#bGeluid').setAttribute('aria-label',I.geluid?'Geluid uitzetten':'Geluid aanzetten')}
+function toonStem(){const n=$('#stemnaam');if(!I.geluid){n.textContent='Geluid uit: het filmpje loopt op een vaste tijd per zin.';return}
+ if(!kanPraten||!heeftStemmen()){n.textContent='Geen voorleesstem op dit apparaat: het filmpje loopt op een vaste tijd per zin.';return}
+ const v=stem();n.textContent=v?`Voorlezer: ${stemLabel(v)}`:'Geen Nederlandse stem gevonden: de standaardstem leest voor.'}
+
+$('#start').onclick=speel;
+$('#bPlay').onclick=()=>P.speelt?pauze():speel();
+$('#bTerug').onclick=()=>{const begin=P.z===0&&P.t*rate()<2;naarScene(begin?P.sc-1:P.sc)};
+$('#bVerder').onclick=()=>{if(P.sc<SCENES.length-1)naarScene(P.sc+1);else{P.z=SCENES[P.sc].zinnen.length-1;einde()}};
+$('#bTempo').onclick=()=>{I.tempo=(I.tempo+1)%TEMPO.length;bewaar();knopStand();if(P.speelt&&P.stemModus)beginZin()};
+$('#bGeluid').onclick=()=>{const t=P.t;I.geluid=!I.geluid;bewaar();knopStand();if(P.speelt){beginZin();if(!P.stemModus)P.t=t}else toonStem()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&P.speelt)pauze()});
+addEventListener('pagehide',stilte);
+if(kanPraten){try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',toonStem)}catch(e){}}
+
+/* ============ Eind: twee checkvragen ============ */
+const VRAGEN=[
+ ['Je meet een qubit. Wat krijg je?','Eén antwoord: 0 of 1',['Allebei: 0 én 1 tegelijk','Een kommagetal tussen 0 en 1'],
+  'Vóór het meten heeft een qubit een kans op 0 en een kans op 1, maar een meting geeft altijd één uitkomst. "Allebei tegelijk uitlezen" kan dus niet, en een kommagetal krijg je ook niet: alleen de kans zit ertussenin.'],
+ ['Kun je met verstrengelde qubits een bericht sneller dan licht sturen?','Nee: wat je meet is willekeurig, het verband zie je pas bij vergelijken',['Ja, de andere qubit verandert meteen, dus je kunt seinen','Ja, maar alleen als ze dicht bij elkaar zijn'],
+  'Wat jij meet is zelf willekeurig: de ander ziet alleen toevallige nullen en enen. Pas als jullie je resultaten via gewone communicatie vergelijken, zie je dat ze bij elkaar horen. Afstand maakt voor het verband niet uit.']];
+const hussel=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toonEind(){const E=$('#eind');let h='';
+ VRAGEN.forEach((v,i)=>{h+=`<div class="kaart" data-v="${i}"><h2>Check ${i+1}: ${v[0]}</h2>${hussel([v[1],...v[2]]).map(o=>`<button class="opt" data-goed="${o===v[1]?1:0}">${o}</button>`).join('')}<p class="uitleg" hidden>${v[3]}</p></div>`});
+ h+=`<div class="rij"><a class="btn" href="quantum.html">‹ Terug naar de cursus</a><button class="btn licht" id="nogEens">↺ Nog eens kijken</button></div>`;
+ E.innerHTML=h;E.classList.add('aan');
+ E.querySelectorAll('.kaart').forEach(k=>k.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(k.dataset.af)return;k.dataset.af=1;
+  k.querySelectorAll('.opt').forEach(x=>{if(x.dataset.goed==='1')x.classList.add('goed')});if(b.dataset.goed!=='1')b.classList.add('fout');
+  const u=k.querySelector('.uitleg');u.hidden=false;u.insertAdjacentHTML('afterbegin',b.dataset.goed==='1'?'<b>Goed!</b> ':'<b>Net niet.</b> ')}));
+ $('#nogEens').onclick=()=>{naarScene(0);speel();scrollTo({top:0,behavior:'smooth'})};
+ setTimeout(()=>E.scrollIntoView({behavior:'smooth',block:'start'}),300)}
+
+/* voor de proefopname: zet de film stil op seconde x (klok-modus, tempo 1) */
+window.__film={totaal:TOTAAL,seek(x){P.speelt=false;stilte();let a=0;for(const z of ZIN){if(x<a+z.d){P.sc=z.sc;P.z=z.z;P.t=(x-a)/rate();$('#start').style.display='none';teken();return true}a+=z.d}return false},einde};
+/* telefoon staand: zijkanten iets bijsnijden, dan wordt alles groter */
+const staand=matchMedia('(orientation:portrait)');const zetVB=()=>$('#svg').setAttribute('viewBox',staand.matches?'40 0 720 450':'0 0 800 450');
+try{staand.addEventListener('change',zetVB)}catch(e){}zetVB();
+knopStand();toonStem();teken();requestAnimationFrame(lus);
+</script>
+</body>
+</html>
