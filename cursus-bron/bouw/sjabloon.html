@@ -128,6 +128,7 @@ dl.begr{margin:0}.begr dt{font-weight:700;margin-top:8px}.begr dd{margin:0 0 0 1
   <h2>Oefenen en spellen</h2>
   <div class="modes">
 {{EXTRA}}
+    <button class="mode" id="psamenplan"><h3>🔀 Naast elkaar: quantum én AI</h3><p>Eén volgorde door beide delen, met steeds wat ze met elkaar te maken hebben.</p></button>
     <button class="mode" id="palles"><h3>🎧 Alle podcasts</h3><p>Eva en Daan vertellen alle hoofdstukken achter elkaar: luisteren of lezen.</p></button>
     <button class="mode" id="pfeit"><h3>🧐 Feit, mythe of half waar?</h3><p>Uitspraken die je overal hoort: klopt het?</p></button>
     <button class="mode" id="pblitz"><h3>⚡ Begrippenblitz</h3><p>60 seconden: welk begrip hoort bij de uitleg?</p></button>
@@ -218,10 +219,24 @@ function renderHome(){const nx=ROUTE.find(r=>!rDone(r));
  $('#palles').hidden=!Object.keys(POD).length;
  const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};Object.keys(SPEL).forEach(k=>g('p'+k,(S.sp[k]||0)>=SPEL[k].doel));g('pblitz',S.blitz>=15);g('pexam',S.ex>=.7);g('popen',(OS().best||0)>=.6);g('ptoets',S.toets>=7);g('psamen',!!S.samen);g('pberg',klimTot()>=1);g('palles',H.every(h=>!POD[h.id]||POD[h.id].every((p,i)=>S.pod[h.id+':'+i])));
  const fm=Object.keys(S.mis).length;$('#fouten').hidden=!fm;$('#fouten p').textContent=`${fm} vraag${fm===1?'':'en'} die je eerder fout had.`;P.innerHTML=''}
-function goHome(){stilte();clearInterval(window.__klok);if(RT.on)return routeScreen();show('home');renderHome()}
+function goHome(){stilte();clearInterval(window.__klok);if(RT.on)return routeScreen();if(SAMENON)return samenScreen();show('home');renderHome()}
 document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-lp],[data-pr],[data-feit],[data-pod]');if(!b)return;const d=b.dataset;if(d.pod)podMenu(d.pod);else if(d.lp)leerpad(d.lp);else if(d.pr)ronde(d.pr);else feitSpel(d.feit)});
-$('#pfeit').onclick=()=>feitSpel();$('#ptoets').onclick=()=>toets();$('#pblitz').onclick=()=>blitz();$('#psamen').onclick=()=>samen();$('#fouten').onclick=()=>foutRonde();$('#pberg').onclick=()=>klimHome();$('#palles').onclick=()=>podAlles(H.filter(h=>POD[h.id]).flatMap(h=>POD[h.id].map((p,i)=>[h.id,i])),'Alle podcasts');
+$('#pfeit').onclick=()=>feitSpel();$('#psamenplan').onclick=samenScreen;$('#ptoets').onclick=()=>toets();$('#pblitz').onclick=()=>blitz();$('#psamen').onclick=()=>samen();$('#fouten').onclick=()=>foutRonde();$('#pberg').onclick=()=>klimHome();$('#palles').onclick=()=>podAlles(H.filter(h=>POD[h.id]).flatMap(h=>POD[h.id].map((p,i)=>[h.id,i])),'Alle podcasts');
 $('#wis').onclick=()=>{if(confirm('Al je voortgang bij {{TITEL}} wissen?')){S=leeg();save();renderHome()}};
+
+/* ---------- naast elkaar leren: D.samen = [hid, waarom, titel, ic, pagina, KEY]; klaar = leerpad + oefenronde 8/10 ---------- */
+function andereS(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return {}}}
+function samenKlaar(r){const s=r[4]===D.naam?S:andereS(r[5]);return !!(s.lp&&s.lp[r[0]])&&((s.b&&s.b[r[0]])||0)>=.8}
+let SAMENON=false;
+function samenGo(r){if(r[4]!==D.naam){location.href=r[4]+'.html#h='+r[0];return}SAMENON=true;const st=ROUTE.find(x=>x[1]===r[0]&&!rDone(x))||ROUTE.find(x=>x[1]===r[0]);rGo(st);RT.on=false;SAMENON=true}
+function samenScreen(){stilte();SAMENON=false;show('play');const n=D.samen.filter(samenKlaar).length,nx=D.samen.find(r=>!samenKlaar(r));
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">Naast elkaar</span><span class="teller ok">${n}/${D.samen.length}</span></div>
+ <div class="kaart"><p style="margin:0">Twee onderwerpen, maar ze raken elkaar: allebei draaien om <b>kansen</b>, dezelfde grote bedrijven doen mee, en bij allebei gaat het om <b>veiligheid</b> en <b>hype</b>. Deze volgorde wisselt ze af, zodat je steeds het verband ziet.</p>
+ <p class="sub" style="margin:8px 0 0">Een stap is groen als je het leerpad hebt gelezen en de oefenronde gehaald (8 van 10). Je voortgang telt gewoon mee in de leerroute van dat deel.</p>
+ <div class="balk" style="margin-top:8px"><i style="width:${Math.round(100*n/D.samen.length)}%"></i></div>
+ ${nx?`<div class="acts"><button class="btn" id="sgo">Ga verder: ${nx[3]} ${nx[4]==='quantum'?'Quantum':'AI'} ${nx[2]} →</button></div>`:'<p><b>Allebei klaar! 🎉</b></p>'}</div>
+ ${D.samen.map((r,i)=>`<button class="mode${samenKlaar(r)?' gehaald':''}" data-s="${i}" style="width:100%;margin:8px 0"><h3>${i+1}. ${r[3]} ${r[4]==='quantum'?'Quantum':'AI'} ${r[2]}</h3><p>${r[1]}${r[4]!==D.naam?' <b>(opent het andere deel)</b>':''}</p></button>`).join('')}`;
+ $('#terug').onclick=goHome;P.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>samenGo(D.samen[+b.dataset.s]));const g=$('#sgo');if(g)g.onclick=()=>samenGo(nx)}
 
 /* ---------- podcast: luisteren of lezen ---------- */
 const SPK={E:'Eva',D:'Daan'};
@@ -435,6 +450,7 @@ function samen(){stilte();S.samen=1;save();show('play');
  <div class="acts"><button class="btn licht" id="terug2">‹ Terug</button></div>`;$('#terug').onclick=goHome;$('#terug2').onclick=goHome}
 
 renderHome();
+{const m=location.hash.match(/^#h=(\w+)$/);if(m&&SECN[m[1]]){history.replaceState(null,'',location.pathname);const r=D.samen.find(x=>x[0]===m[1]);if(r)samenGo(r)}}
 </script>
 </body>
 </html>

@@ -306,6 +306,24 @@ DELEN = {
         kleur=[None, '#D2B4DE', '#BB8FCE', '#A569BD', '#8E44AD', '#7D3C98', '#6C3483']),
 }
 
+# naast elkaar leren: één volgorde door beide delen, met steeds de link tussen de twee (op beide pagina's hetzelfde)
+SAMEN = [
+    ['q0', 'Begin hier: bits en kansen. Die heb je bij allebei nodig.'],
+    ['a1', 'Een taalmodel kiest het volgende woord met kansen: precies wat je net in de voorkennis zag.'],
+    ['q1', 'Van gewone kansen naar pijltjes: hoe een qubit met kansen rekent.'],
+    ['a2', 'Wie bouwt AI? Een paar van dezelfde grote bedrijven bouwen ook quantumcomputers.'],
+    ['q2', 'Wat kan een quantumcomputer straks wel en niet: de twee recepten.'],
+    ['q3', 'Wie ligt voor in de race, en hoe lees je de claims (net als bij AI-ranglijsten)?'],
+    ['a3', 'Veiligheid bij AI. Zet het straks naast de quantumdreiging voor versleuteling.'],
+    ['q4', 'Wat ligt er open bij crypto en banken als quantum doorbreekt?'],
+    ['q5', 'Hoe we ons verdedigen: nieuwe sloten, op tijd beginnen.'],
+    ['a4', 'Wat jij zelf regelt: je eigen AI-omgeving en gegevens, net als nieuwe sloten.'],
+    ['a5', 'AI’s die samenwerken (agents) en waarom ingelogde accounts gevoelig zijn.'],
+    ['q6', 'Geld en moraal: wat doe je met munten waarvan de eigenaar weg is?'],
+    ['a6', 'Hype en geld: is AI een bubbel? Hier komt ook quantum weer langs.'],
+    ['q7', 'De afsluiter: waar quantum en AI elkaar raken.'],
+]
+
 def bouw(naam):
     c = DELEN[naam]
     files = sorted((BRON / c['map']).glob('*.md'), key=lambda p: int(p.name.split('-')[0]))
@@ -324,7 +342,14 @@ def bouw(naam):
     GW = {h['id']: c['gw'].get(h['id'], c['gw']['*']) for h in H}
     tot = sum(w[0] + w[1] + w[2] + w[3] * len(POD.get(hid, [])) for hid, w in GW.items()) + sum(c['eind'])
     assert tot == 100, (naam, tot)
-    D = dict(kcamps=KC, intro=c['intro'], gw=GW, eind=c['eind'])
+    T = {}
+    for nm, cc in DELEN.items():   # titels van beide delen (voor het samen-plan)
+        for f in sorted((BRON / cc['map']).glob('*.md'), key=lambda p: int(p.name.split('-')[0])):
+            n = int(f.name.split('-')[0]); t = f.read_text().split('\n')[0]
+            t = t.split('titel = "')[1].rstrip('"'); t = t.split(':', 1)[-1].strip()
+            T[f'{cc["pre"]}{n}'] = [f'{n} · {t[0].upper() + t[1:]}', cc['ics'][n], nm, cc['key']]
+    D = dict(kcamps=KC, intro=c['intro'], gw=GW, eind=c['eind'], naam=naam,
+             samen=[[h, w] + T[h] for h, w in SAMEN])
     data = ('const D=' + json.dumps(D, ensure_ascii=False) + ';\n'
             'const H=' + json.dumps(H, ensure_ascii=False) + ';\n'
             'const MCQ=' + json.dumps(MCQ, ensure_ascii=False) + ';\n'
