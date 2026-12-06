@@ -1810,14 +1810,15 @@ GTOP.forEach(t=>ROUTE.push(['gr'+t.id,'gr',t.title,t.sub,3,'gram',t.id]));
 ROUTE.push(['toets','af','Proeftoets: haal een 7','30 vragen zoals op de toets: woordjes en grammatica door elkaar. Je ziet pas aan het eind wat goed was.',9,'toets']);
 ROUTE.push(['hard','af','Lastige woorden','Woorden die veel leerlingen lastig vinden.',4,'hard']);
 ROUTE.push(['samen','af','Samenvatting: ochtend voor de toets','Alles nog één keer doorlezen, zonder vragen. Ongeveer 10 minuten.',0,'samen',null,1]);
-/* ruime tijdsinschatting per soort stap (minuten; liever te ruim dan te krap, Marcel) en een dagplanning tot de toets */
-const RMIN={learn:20,game:10,klim:10,gram:20,toets:25,hard:10,samen:10},TOETSDAG=new Date(2026,11,9);
+/* ruime tijdsinschatting per soort stap (minuten; liever te ruim dan te krap, Marcel); getoond per stuk, nooit als totaal */
+const RMIN={learn:20,game:10,klim:10,gram:20,toets:25,hard:10,samen:10};
 const uMin=m=>m>=60?Math.floor(m/60)+' uur'+(m%60?' en '+m%60+' min':''):m+' min';
-function planTekst(){const rest=ROUTE.filter(r=>!rDone(r)).reduce((a,r)=>a+(RMIN[r[5]]||10),0);if(!rest)return '';
- const nu=new Date();nu.setHours(0,0,0,0);const dagen=Math.round((TOETSDAG-nu)/864e5);if(dagen<0)return '';
- let t='⏱️ Nog te doen: ruim '+uMin(Math.ceil(rest/5)*5);
- if(dagen>=1)t+='. Tot de toets nog '+dagen+(dagen===1?' dag':' dagen')+': plan ± '+uMin(Math.ceil(rest/dagen/5)*5)+' per dag';
- return t+'. Ben je sneller klaar? Mooi meegenomen.'}
+function planTekst(){const nxt=ROUTE.find(r=>!rDone(r));if(!nxt)return '';
+ /* geen totaal of dagplanning (Marcel: dat demotiveert), alleen de tijd voor het stuk waar je nu bent */
+ let stuk=[nxt],naam=nxt[2];
+ if(['learn','game','klim'].includes(nxt[5])){stuk=ROUTE.filter(r=>['learn','game','klim'].includes(r[5])&&r[6]===nxt[6]&&!rDone(r));naam=BLOKKEN[nxt[6]].n}
+ const m=stuk.reduce((a,r)=>a+(RMIN[r[5]]||10),0);
+ return '⏱️ Nu: '+esc(naam)+', ruim '+uMin(m)+'. Ben je sneller klaar? Mooi meegenomen.'}
 const RDEEL={u4:'Unit 4 · Eat, drink and be healthy',u5:'Unit 5 · Planet Earth',gr:'Grammatica',af:'Afronden'};
 const SPELNAAM={vlucht:'Vliegroute',schiet:'Schiettent',stroom:'Stroomdraad',blitz:'Blitz 60'};
 
