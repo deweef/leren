@@ -59,7 +59,7 @@ Na dit hoofdstuk kun je…
 
 ### Kaartje 7 — De formule ontcijferd: α|0⟩ + β|1⟩
 **Uitleg.** In hoofdstuk 1 staat: "De toestand van een qubit is α|0⟩ + β|1⟩". Woord voor woord: **|0⟩** is gewoon een etiket voor "de uitkomst 0" (de rare haakjes zijn een afspraak van natuurkundigen, meer niet). **|1⟩** is het etiket voor "de uitkomst 1". **α** (alfa) en **β** (bèta) zijn de twee pijltjes: α hoort bij 0, β hoort bij 1. Het plusteken betekent hier "en": de qubit heeft een pijltje bij 0 én een pijltje bij 1.
-**Beeld.** Lees het als een boodschappenlijstje: "pijltje α bij uitkomst 0, en pijltje β bij uitkomst 1". Voorbeeld: α = 0,6 en β = 0,8. Meet je de qubit, dan krijg je 0 met kans 0,36 en 1 met kans 0,64.
+**Beeld.** Lees het als een boodschappenlijstje: "pijltje α bij uitkomst 0, en pijltje β bij uitkomst 1". Voorbeeld: α = 0,6 en β = 0,8. Meet je de qubit, dan krijg je 0 met kans 0,36 en 1 met kans 0,64. Het plusteken is dus geen som: zoals "2 appels + 3 peren" op een boodschappenlijstje ook niet 5 appelperen betekent, maar gewoon "2 appels en 3 peren".
 **Snap je het zo?** Wat betekent "|α|² + |β|² = 1"? → De twee kansen samen zijn 1: je krijgt bij het meten altijd óf 0 óf 1. (|α|² betekent: de lengte van α, in het kwadraat.)
 **Kies.** Goed: De twee kansen samen zijn 1 | Fout: α en β zijn allebei 1 | De qubit staat altijd op 1 | Alfa plus bèta is 2
 **Ga dieper.** De verticale streepjes |α| betekenen "de lengte van het pijltje α", zonder te letten op de richting. Daarom maakt het voor de kans niet uit of α naar links, rechts of schuin wijst.

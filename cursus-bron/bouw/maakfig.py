@@ -645,6 +645,22 @@ def _():
     o += [C(cx, cy, 3, CC, 1, 0), T(cx, 210, 'lengte + richting, alle kanten op', 12)]
     return o
 
+@fig('q0-7', 360, 232, 'De formule alfa keer ket 0 plus beta keer ket 1 ontleed: alfa is het pijltje bij uitkomst 0, beta het pijltje bij uitkomst 1, het plusteken betekent en')
+def _():
+    o = [T(80, 36, 'α|0⟩', 24, b=True, col=BL), T(180, 36, '+', 24, b=True, op=.7), T(280, 36, 'β|1⟩', 24, b=True, col=PU),
+         A(80, 44, 80, 60, BL, 1.6, size=7), A(180, 44, 180, 60, CC, 1.6, size=7), A(280, 44, 280, 60, PU, 1.6, size=7)]
+    for cx, col, g, u, l in [(73, BL, 'α', '0', .6), (287, PU, 'β', '1', .8)]:
+        o += [R(cx - 65, 64, 130, 92, col, .1, 8, 1.4, stroke=col),
+              T(cx, 84, f'{g} = pijltje bij {u}', 12, b=True, col=col),
+              T(cx, 102, f'|{u}⟩ = uitkomst {u}', 12),
+              T(cx, 122, f'bijv. {g} = {str(l).replace(".", ",")}', 12, op=.85),
+              T(cx, 143, f'kans {str(round(l*l,2)).replace(".", ",")}', 13, b=True, col=col)]
+    o += [T(180, 92, '+ = én', 13, b=True), T(180, 110, '(niet', 11, op=.8), T(180, 124, 'optellen)', 11, op=.8)]
+    o += [T(180, 182, 'Zoals een lijstje: 2 appels + 3 peren.', 12),
+          T(180, 199, 'Dat zijn geen 5 appelperen!', 12, op=.85),
+          T(180, 222, 'Alleen de kansen tellen op: 0,36 + 0,64 = 1', 12, b=True, col=GR)]
+    return o
+
 @fig('q0-8', 360, 230, 'Twee gewone bits staan in één van vier standen; twee qubits hebben bij alle vier standen tegelijk een pijltje')
 def _():
     import math as m
