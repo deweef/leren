@@ -677,6 +677,44 @@ def _():
     o += [T(90, 212, 'één stand tegelijk', 12), T(270, 212, 'bij elke stand een pijltje', 12)]
     return o
 
+@fig('q0-9', 360, 282, 'De proef met twee spleten: met één spleet komen er stipjes op plek X, met twee spleten ontstaan strepen en komt er op X niets meer')
+def _():
+    import math as m
+    o = []
+    def rij(cy, gaten, patroon, titel, xlab, xcol, xoff=18):
+        r = [T(8, cy - 44, titel, 12.5, a='start', b=True),
+             C(28, cy, 7, GO, .5, 1.5, stroke=GO), T(28, cy + 22, 'elektronen', 10, op=.75)]
+        y0 = cy - 40
+        for g in sorted(gaten) + [cy + 40]:
+            if g - 5 > y0: r.append(L(130, y0, 130, g - 5 if g != cy + 40 else g, CC, 3))
+            y0 = g + 5
+        r.append(L(250, cy - 40, 250, cy + 40, CC, 1.5, op=.6))
+        for k in range(-39, 40, 3):
+            ln = patroon(k)
+            if ln > .5: r.append(L(252, cy + k, round(252 + ln, 1), cy + k, BL, 2.2, op=.75, cap='butt'))
+        r += [T(342, cy + xoff + 4, 'X', 12, b=True, col=xcol), L(252, cy + xoff, 334, cy + xoff, xcol, 1, '2 3', .9),
+              T(250, cy + 54, xlab, 11, b=True, col=xcol)]
+        return r
+    o += rij(78, [78], lambda k: 62 * m.exp(-(k / 20) ** 2), '1 spleet open', 'X: wel stipjes', GR)
+    o += rij(196, [184, 208], lambda k: 66 * m.exp(-(k / 34) ** 2) * m.cos(k * m.pi / 36) ** 2, '2 spleten open', 'X: niets meer!', RD)
+    o += [P('M35 196 L130 184 L250 214', BL, 1.6, dash='4 3'), P('M35 196 L130 208 L250 214', PU, 1.6, dash='4 3'),
+          T(190, 192, '+', 14, b=True, col=BL), T(190, 232, '−', 16, b=True, col=PU)]
+    o += [T(180, 274, 'Extra route maar minder stipjes: + en − doven uit', 11.5, b=True)]
+    return o
+
+@fig('q0-10', 360, 220, 'Een dimmer op de helft geeft half licht. Een qubit op de helft geeft bij het kijken helemaal aan of helemaal uit, elk met kans 0,5')
+def _():
+    def lamp(cx, cy, op):
+        return [C(cx, cy, 20, GO, op, 1.8, stroke=GO), R(cx - 8, cy + 20, 16, 10, GY, .5, 2, 1)]
+    o = [T(90, 22, 'Dimmer op de helft', 13, b=True), T(270, 22, 'Qubit op de helft', 13, b=True),
+         L(180, 36, 180, 206, CC, 1, '3 4', .35)]
+    o += lamp(90, 80, .45) + [T(90, 140, 'half licht', 13, b=True), T(90, 158, 'en dat zie je ook', 12, op=.8)]
+    o += [T(270, 56, 'kijken (meten)', 11, op=.8), A(256, 64, 228, 84, CC, 1.6, size=7), A(284, 64, 312, 84, CC, 1.6, size=7)]
+    o += lamp(225, 110, .95) + lamp(315, 110, 0) + [T(225, 158, 'helemaal aan', 11.5, b=True), T(315, 158, 'helemaal uit', 11.5, b=True),
+          T(225, 174, 'kans 0,5', 11, col=GR, b=True), T(315, 174, 'kans 0,5', 11, col=GR, b=True)]
+    o += [T(270, 196, 'nooit half', 12, b=True, col=RD), T(90, 196, 'klopt maar half', 12, op=.8)]
+    return o
+
 for name, (w, h, label, f) in FIGS.items():
     body = ''.join(x for x in f() if x)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}" '

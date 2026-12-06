@@ -10,7 +10,8 @@ Na dit hoofdstuk kun je…
 3. uitleggen wat een amplitude is: een pijltje waarvan de lengte in het kwadraat de kans geeft;
 4. uitleggen waarom het handig is dat amplitudes negatief mogen zijn (uitdoven), iets wat kansen niet kunnen;
 5. in gewone taal zeggen wat een "complex getal" is: een pijltje dat alle kanten op mag wijzen;
-6. de formule α|0⟩ + β|1⟩ woord voor woord voorlezen, en snappen waarom n qubits 2ⁿ amplitudes hebben.
+6. de formule α|0⟩ + β|1⟩ woord voor woord voorlezen, en snappen waarom n qubits 2ⁿ amplitudes hebben;
+7. twee echte proeven noemen die laten zien dat de natuur zo werkt (twee spleten, zilveratomen), en in drie zinnen uitleggen wat een qubit anders maakt dan een bit.
 
 ## Leerpad (kaartjes)
 
@@ -70,6 +71,20 @@ Na dit hoofdstuk kun je…
 **Snap je het zo?** Hoeveel amplitudes hebben 3 qubits? → 8 (2 × 2 × 2), één voor elke stand van 000 tot 111.
 **Kies.** Goed: 8 | Fout: 3 | 6 | 9
 **Maar let op.** Meet je de qubits, dan krijg je toch maar **één** stand te zien, met de kansen uit de pijltjes. Je kunt die 2ⁿ pijltjes dus niet uitlezen. De kunst is om met interferentie (kaartje 5) te zorgen dat het goede antwoord een lang pijltje heeft. Dat leer je verder in hoofdstuk 1 en 2.
+
+### Kaartje 9 — Hoe weten we dit? Twee echte proeven
+**Uitleg.** "De natuur werkt zo" is geen smoes: het is gemeten. **Proef 1, de twee spleten.** Je schiet losse elektronen één voor één op een plaat met twee smalle spleetjes. Achter de plaat legt een scherm elk elektron vast als één stipje. Met **één** spleet open komen er ook stipjes op een plek X. Met **twee** spleten open ontstaat een patroon van strepen, en op X komt **niets** meer. Een extra weg, en toch kom je er minder vaak: met gewone kansen kan dat niet, want een extra route geeft altijd extra kans. Het kan alleen met pijltjes: op X komen een + en een − pijltje samen en doven uit (kaartje 5). Gedaan met losse elektronen (Japan, 1989) en zelfs met hele moleculen van 60 koolstofatomen (Wenen, 1999). **Proef 2, zilveratomen (Duitsland, 1922).** Zilveratomen door een magneet geven geen uitgesmeerde streep maar precies twee vlekken: omhoog of omlaag, nooit ertussen. Meten geeft altijd een hele uitkomst (kaartje 7).
+**Beeld.** Kijk naar het plaatje: links één spleet, één vlek. Rechts twee spleten, strepen. De donkere strepen zijn de plekken waar de pijltjes van de twee routes elkaar opheffen.
+**Snap je het zo?** Waarom bewijst de proef met twee spleten dat er pijltjes zijn en niet alleen kansen? → Omdat plek X met een extra route mínder stipjes krijgt; kansen kunnen alleen optellen, pijltjes kunnen uitdoven.
+**Kies.** Goed: Plek X krijgt met een extra route minder stipjes, en dat kan alleen als routes elkaar uitdoven | Fout: De elektronen botsen in het midden tegen elkaar | De tweede spleet houdt elektronen tegen | Er komen meer stipjes, dus de kans wordt groter
+**Ga dieper.** De elektronen gaan er één voor één doorheen, dus ze kunnen niet tegen elkaar botsen. Elk elektron "voelt" allebei de routes. Waarom de natuur zo werkt weet niemand, net zoals niemand weet waarom massa elkaar aantrekt. Dát het zo werkt is honderd jaar lang gemeten, en de chips in je telefoon, lasers, ledlampen en de MRI-scanner zijn met deze regels ontworpen.
+
+### Kaartje 10 — Je snapt het als… (samenvatting)
+**Uitleg.** Je kunt dit hoofdstuk in drie zinnen navertellen. **1.** Een gewone bit is óf 0 óf 1, en je kunt hem gewoon aflezen. **2.** Een qubit heeft een pijltje bij 0 en een pijltje bij 1. Kijk je, dan is hij altijd **helemaal** 0 of 1; het pijltje bepaalt alleen de kans (lengte in het kwadraat). **3.** Komen twee routes bij dezelfde uitkomst, dan tellen de pijltjes op: dezelfde kant versterkt, tegengesteld doet uitdoven (kans 0). Met gewone kansen kan dat niet, en de proef met twee spleten laat zien dat de natuur het echt doet.
+**Beeld.** Een dimmer lijkt op een qubit, maar klopt maar half. **Wat klopt:** een dimmer heeft standen tussen uit en aan, zoals een pijltje tussen 0 en 1. **Wat niet klopt:** een dimmer op de helft geeft half licht, en dat zie je. Een qubit zie je nooit half: de lamp springt bij het kijken helemaal aan of uit, met een kans die van de knop afhangt. En twee dimmers kunnen elkaar nooit donker maken; twee pijltjes wel.
+**Snap je het zo?** Een qubit staat "op de helft". Wat zie je als je meet? → Óf 0 óf 1, elk met kans 0,5. Nooit "half".
+**Kies.** Goed: Óf 0 óf 1, elk met kans 0,5 | Fout: Een half lichtje: 0,5 | Allebei tegelijk | Niets, want hij staat tussenin
+**Ga dieper.** Vind je het ingewikkeld? Dat is logisch: het gaat tegen alles in wat je dagelijks ziet. Natuurkundigen vonden het honderd jaar geleden ook absurd. Het helpt om het niet te "zien", maar de drie regels te onthouden: pijltjes, kijken = 0 of 1, pijltjes kunnen uitdoven.
 
 ## Oefenvragen
 
@@ -151,6 +166,24 @@ Fout: Ja, dat is precies waarom quantumcomputers zo snel zijn | Ja, als je maar 
 💡 Wat krijg je te zien als je meet: alle pijltjes, of één uitkomst?
 U: Je ziet bij elke meting één stand van 300 bits. "Alles uitlezen" is de grote misvatting. Wel kun je iets uitlezen: één uitkomst per keer, en interferentie maakt het goede antwoord waarschijnlijk.
 
+**M14** V: In de proef met twee spleten komt op plek X niets meer als beide spleten open zijn. Wat bewijst dat?
+A: Dat de routes pijltjes meebrengen die elkaar kunnen uitdoven.
+Fout: Dat de elektronen tegen elkaar botsen | Dat de tweede spleet de elektronen tegenhoudt | Dat de kansen van de twee routes optellen.
+💡 Met één spleet kwamen er wél stipjes op X. Kan een extra route met gewone kansen de kans kleiner maken?
+U: Kansen kunnen alleen optellen: een extra route zou meer stipjes geven. Minder kan alleen als een + en een − pijltje elkaar opheffen. Botsen kan niet: de elektronen gaan er één voor één doorheen.
+
+**M15** V: Zilveratomen door een magneet gaven precies twee vlekken, nooit iets ertussen. Wat laat dat zien?
+A: Meten geeft altijd een hele uitkomst (zoals 0 of 1), nooit iets halfs.
+Fout: Dat zilver magnetisch is en verder niets | Dat atomen altijd omhoog gaan | Dat de kans altijd 0,5 is.
+💡 Denk aan kaartje 10: wat zie je als je een qubit meet die "op de helft" staat?
+U: Je verwachtte een uitgesmeerde streep (elk atoom een beetje anders), maar er kwamen maar twee standen uit. Zo werkt meten bij een qubit ook: altijd 0 of 1.
+
+**M16** V: Waarin gaat de vergelijking "een qubit is een dimmer" mank?
+A: Een dimmer op de helft geeft half licht; een qubit geeft bij het kijken altijd helemaal 0 of 1.
+Fout: Een dimmer heeft geen tussenstanden | Een qubit heeft geen tussenstanden | Er is geen verschil: een qubit is gewoon een dimmer.
+💡 Wat zie je bij een dimmer op de helft, en wat zie je bij een qubit op de helft?
+U: De tussenstand bij een qubit zie je nooit: hij bepaalt alleen de kans. Daarnaast kunnen twee dimmers elkaar niet uitdoven, twee pijltjes wel.
+
 **I1** (invul, getal) V: Hoeveel standen heeft een rij van 4 knopjes? A: 16.
 💡 2 × 2 × 2 × 2.
 U: Elk knopje verdubbelt: 2, 4, 8, 16.
@@ -168,4 +201,5 @@ Alle vragen één keer goed. Aanbevolen bergnaam: "Het basiskamp".
 
 ## Bronnen en dateringen (stand 6 dec 2026)
 - Geen nieuws, alleen basiskennis: binair tellen, kansrekening, en de standaarduitleg van amplitudes en interferentie zoals in elke inleiding in de quantummechanica (bijvoorbeeld Feynman, *QED*, en de cursussen van IBM Quantum Learning).
+- Proeven: dubbele spleet met losse elektronen (Tonomura e.a., Hitachi, 1989), met C60-moleculen (Arndt, Zeilinger e.a., Wenen, 1999); Stern-Gerlach-proef met zilveratomen (Frankfurt, 1922).
 - Dit hoofdstuk is toegevoegd op verzoek van een cursist die bleef hangen bij "amplitude", "2ⁿ" en "complex getal" in hoofdstuk 1.
