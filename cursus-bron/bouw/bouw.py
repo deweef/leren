@@ -314,6 +314,37 @@ DELEN = {
               'Sluit aan op Quantum & AI. Stand: 6 december 2026.',
         berg='De nieuwstoren', bergic='📰', top='de krant van morgen',
         kleur=[None, '#FAD7A0', '#F5B041']),
+    'veilig': dict(
+        titel='Veilig online', key='veilig-online-v1', map='veilig', pre='v',
+        ics=[None, '🕵️', '🔑', '🏦', '📱', '✅', '🏢', '🚨'],
+        sub='Hoe denken oplichters, hoe bescherm je je wachtwoorden, je bankrekening en je apparaten, wat doe je op je werk, en wat als het toch misgaat?',
+        intro='<b>Veilig online.</b> Zeven hoofdstukken voor thuis en werk: aanvallers begrijpen, sleutels (wachtwoorden, 2FA, passkeys), bankfraude, '
+              'apparaten en back-ups, een zelfcheck in blokjes van 10 minuten, veilig werken en een draaiboek voor als het gebeurt. '
+              'Sluit aan op AI hoofdstuk 3-5 en Quantum hoofdstuk 4-5. Stand: december 2026.',
+        berg='De vesting', bergic='🏰', top='de wachttoren',
+        kleur=[None, '#F9E79F', '#F7DC6F', '#F4D03F', '#F1C40F', '#D4AC0D', '#B7950B', '#9A7D0A']),
+    'muziek': dict(
+        titel='Muziek · Beginnetje', key='muziek-begin-v1', map='muziek', pre='m',
+        ics=[None, '🥁', '🎼'],
+        sub='Hoog en laag, ritme en maat meetellen, en noten lezen zonder paniek. Geen instrument nodig.',
+        intro='<b>Muziek: een beginnetje.</b> Twee hoofdstukken voor wie nooit les had: wat een toon, een tel en een maat zijn, '
+              'en hoe je de notenbalk leest. Geluid komt later; de plaatjes laten nu zien wat je zou horen.',
+        berg='De toonladder', bergic='🎹', top='het slotakkoord',
+        kleur=[None, '#A3E4D7', '#48C9B0']),
+    'schaak': dict(
+        titel='Schaken · Beginnetje', key='schaak-begin-v1', map='schaak', pre='s',
+        ics=[None, '♟️', '👑'],
+        sub='Het bord, hoe elk stuk loopt, en wat schaak, mat en pat betekenen. Plus rokeren, promotie en en passant.',
+        intro='<b>Schaken: een beginnetje.</b> Twee hoofdstukken: eerst het bord en de stukken, dan de regels om een partij te kunnen spelen en winnen.',
+        berg='De toren', bergic='♜', top='schaakmat',
+        kleur=[None, '#D5DBDB', '#99A3A4']),
+    'italiaans': dict(
+        titel='Italiaans · Beginnetje', key='italiaans-begin-v1', map='italiaans', pre='i',
+        ics=[None, '👋', '☕'],
+        sub='Uitspraak, groeten en jezelf voorstellen, en op het terras bestellen, tellen en afrekenen.',
+        intro='<b>Italiaans: een beginnetje.</b> Twee hoofdstukken voor de vakantie: ciao zeggen zonder blunder, en koffie bestellen en betalen op het terras.',
+        berg='De Spaanse Trappen', bergic='🏛️', top='de top van de trappen',
+        kleur=[None, '#ABEBC6', '#F1948A']),
 }
 
 # naast elkaar leren: één volgorde door beide delen, met steeds de link tussen de twee (op beide pagina's hetzelfde)

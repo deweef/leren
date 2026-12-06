@@ -191,7 +191,8 @@ const mcItem=(v,sec)=>v[5]?{q:v[0],a:v[1],txt:1,acc:v[5],w:v[3],hint:v[4],sec,id
 const tnorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(de|het|een|the|a|an)\b/g,' ').replace(/[^a-z0-9]/g,'');
 const tnum=s=>{const t=String(s).replace(/\s/g,'').replace('%','').replace(',','.');return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):null};
 /* ook goed: het antwoord mét de woorden die al in de vraag staan (least privilege, soft fork) */
-const typOk=(v,acc,vraag='')=>{const n=tnum(v),tv=tnorm(v),qn=tnorm(String(vraag).replace(/<[^>]+>/g,' '));return acc.some(a=>{const m=tnum(a);if(n!=null&&m!=null)return Math.abs(n-m)<=Math.max(.051,Math.abs(m)*.006);const ta=tnorm(a);if(!ta)return false;if(ta===tv)return true;const i=tv.indexOf(ta);if(i<0)return false;const voor=tv.slice(0,i),na=tv.slice(i+ta.length);return (!voor||qn.includes(voor))&&(!na||qn.includes(na))})};
+const twrd=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/<[^>]+>/g,' ').replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w&&!['de','het','een','the','a','an'].includes(w));
+const typOk=(v,acc,vraag='')=>{const n=tnum(v),tv=tnorm(v),vw=twrd(v),qw=new Set(twrd(vraag));return acc.some(a=>{const m=tnum(a);if(n!=null&&m!=null)return Math.abs(n-m)<=Math.max(.051,Math.abs(m)*.006);const ta=tnorm(a);if(!ta)return false;if(ta===tv)return true;const aw=twrd(a);for(let k=0;k+aw.length<=vw.length;k++){if(aw.every((w,x)=>vw[k+x]===w)&&vw.filter((w,x)=>x<k||x>=k+aw.length).every(w=>qw.has(w)))return true}return false})};
 const SPEL={feit:{t:'🧐 Feit, mythe of half waar?',doel:.75}};
 const SECN={};H.forEach(h=>SECN[h.id]=h);
 

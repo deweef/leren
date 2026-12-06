@@ -1,0 +1,510 @@
+{
+ "feit": {
+  "v1": [
+   [
+    "Oplichters kiezen hun slachtoffers meestal één voor één zorgvuldig uit.",
+    "mythe",
+    "Meestal gooien ze een groot net uit: duizenden berichten tegelijk. Wie hapt, is het doelwit. Gerichte aanvallen (spear phishing) bestaan ook, vooral bij bedrijven."
+   ],
+   [
+    "De meeste mensen die geld kwijtraken aan fraude, maakten het zelf over of keurden het zelf goed.",
+    "feit",
+    "Bankapps zijn goed beveiligd, dus criminelen laten jou het werk doen. Helpdeskfraude was in 2025 de meest gemelde fraudevorm bij de Fraudehelpdesk."
+   ],
+   [
+    "Alleen naïeve of ouderwetse mensen trappen in oplichting.",
+    "mythe",
+    "Oplichters werken met ingestudeerde scripts en spelen op haast en angst. Iedereen kan op een moe of gehaast moment erin trappen, ook digitaal handige mensen."
+   ],
+   [
+    "Als een beller je naam en je bank weet, is hij waarschijnlijk echt.",
+    "mythe",
+    "Naam, adres en bank staan vaak in datalekken die te koop zijn. Het bewijst niets."
+   ],
+   [
+    "Risico is een combinatie van kans en impact.",
+    "feit",
+    "Hoe vaak gebeurt het, en hoe erg is het als het gebeurt? Je hebt beide nodig om te weten wat je eerst aanpakt."
+   ],
+   [
+    "Een daglimiet op je bankrekening voorkomt dat oplichters je bellen.",
+    "mythe",
+    "Een limiet verkleint de schade (de impact), niet de kans op een telefoontje. Daarom is hij wel nuttig."
+   ],
+   [
+    "Ophangen en zelf terugbellen via een nummer dat je zelf opzoekt, stopt het grootste deel van de telefonische oplichting.",
+    "feit",
+    "Het haalt je uit het script en uit de stress, en een nagemaakt nummer kan niet worden teruggebeld: dan krijg je de echte organisatie."
+   ],
+   [
+    "Een goede beveiliging maakt je volledig onkwetsbaar.",
+    "mythe",
+    "Volledige veiligheid bestaat niet. Het doel is een lastig doelwit zijn en de schade klein houden als het misgaat."
+   ]
+  ],
+  "v2": [
+   [
+    "Een lang wachtwoord van vier willekeurige woorden is sterker dan een kort wachtwoord met vreemde tekens.",
+    "feit",
+    "Lengte vermenigvuldigt het aantal mogelijkheden; P@ssw0rd-achtige trucjes kennen aanvallers allang."
+   ],
+   [
+    "Je moet je wachtwoorden elke drie maanden veranderen.",
+    "mythe",
+    "De Amerikaanse NIST raadt verplicht wisselen af: het leidt tot voorspelbare wachtwoorden. Verander een wachtwoord als het gelekt is."
+   ],
+   [
+    "Een wachtwoordmanager is gevaarlijk, want dan liggen al je wachtwoorden op één plek.",
+    "half waar",
+    "Er is één plek, maar goed versleuteld en met een sterk hoofdwachtwoord plus tweestap. Dat is veel veiliger dan overal hetzelfde wachtwoord."
+   ],
+   [
+    "Tweestapsverificatie via sms is beter dan geen tweestapsverificatie.",
+    "feit",
+    "Sms is de zwakste vorm (simswap, voorlezen, doorsturen via nepsites), maar nog altijd beter dan alleen een wachtwoord."
+   ],
+   [
+    "Met tweestapsverificatie kun je nooit meer gehackt worden.",
+    "mythe",
+    "Een oplichter kan je overhalen een code te geven, of een nepsite kan een code doorsturen. Passkeys zijn het sterkst."
+   ],
+   [
+    "Een passkey werkt niet op een nepsite, hoe echt die er ook uitziet.",
+    "feit",
+    "Een passkey is gekoppeld aan het echte webadres. Op een ander adres is er gewoon geen passkey."
+   ],
+   [
+    "Bij een passkey gaat je vingerafdruk naar de website.",
+    "mythe",
+    "Je vingerafdruk of gezicht ontgrendelt alleen je eigen toestel. De site krijgt een antwoord dat met de geheime sleutel is gemaakt."
+   ],
+   [
+    "Als Have I Been Pwned niets vindt, zijn je gegevens nooit gelekt.",
+    "mythe",
+    "De dienst kent alleen bekende en verwerkte lekken. Geen melding is fijn, maar geen garantie."
+   ]
+  ],
+  "v3": [
+   [
+    "Een bank vraagt je soms om geld naar een veilige rekening over te maken.",
+    "mythe",
+    "Een veilige rekening bestaat niet. Wie dat vraagt, is altijd een oplichter."
+   ],
+   [
+    "Als het nummer van je bank op je scherm staat, belt de bank echt.",
+    "mythe",
+    "Met spoofing kan een oplichter elk nummer laten verschijnen. Hang op en bel zelf."
+   ],
+   [
+    "Een echte bank kan je wel een melding sturen over verdachte activiteit.",
+    "feit",
+    "Ja, maar ze vraagt dan nooit om codes, overboekingen, goedkeuringen of een meekijk-app."
+   ],
+   [
+    "Om geld te ontvangen via een tweedehandssite moet je soms inloggen via een link.",
+    "mythe",
+    "Om geld te ontvangen is je naam en rekeningnummer genoeg. Inloggen via een link is phishing."
+   ],
+   [
+    "Bij beleggingsfraude zie je vaak eerst je winst stijgen.",
+    "feit",
+    "Het dashboard is van de oplichter en de winst is verzonnen. Opnemen lukt nooit zonder eerst 'kosten' te betalen."
+   ],
+   [
+    "De bank vergoedt altijd je schade als je bent opgelicht.",
+    "half waar",
+    "Bij betalingen zonder jouw toestemming in principe wel (behalve bij grove nalatigheid). Deed je de betaling zelf, dan is de bank niet verplicht, al vergoedt ze soms een deel."
+   ],
+   [
+    "Je bankpas uitlenen aan een onbekende voor geld is strafbaar.",
+    "feit",
+    "Je wordt dan een geldezel en werkt mee aan witwassen, ook als je niet wist waar het geld vandaan kwam."
+   ],
+   [
+    "Bij veel banken kan spaargeld alleen naar je eigen tegenrekening.",
+    "half waar",
+    "Bij veel banken klopt dat, maar een oplichter kan je overhalen het geld eerst zelf naar je betaalrekening te zetten. Check hoe het bij jouw bank zit."
+   ]
+  ],
+  "v4": [
+   [
+    "De meeste aanvallen gebruiken gaten waarvoor al lang een update bestaat.",
+    "feit",
+    "Zero-days zijn zeldzaam. Bijwerken haalt je uit de grote groep makkelijke doelwitten."
+   ],
+   [
+    "Een apparaat dat geen updates meer krijgt, is gewoon veilig zolang het werkt.",
+    "mythe",
+    "Nieuwe gaten blijven open. Gebruik zo'n apparaat niet meer voor je bank of mail."
+   ],
+   [
+    "Een thuiscomputer heeft een duur, extra virusprogramma nodig.",
+    "half waar",
+    "De ingebouwde virusscanner is voor de meeste mensen genoeg. Updates en voorzichtigheid helpen meer dan een extra pakket."
+   ],
+   [
+    "Een pop-up die zegt dat je computer besmet is en je een nummer laat bellen, is meestal nep.",
+    "feit",
+    "Dat is tech-supportfraude. Sluit het tabblad en bel niemand."
+   ],
+   [
+    "Met een VPN ben je beschermd tegen phishing.",
+    "mythe",
+    "Een VPN verbergt je verkeer voor de wifi-eigenaar, maar houdt je niet tegen als je op een nepsite je gegevens invult."
+   ],
+   [
+    "Slimme apparaten zet je het best op een apart gastnetwerk.",
+    "feit",
+    "Dan kan een aanvaller via een slecht beveiligde camera of lamp niet bij je laptop en telefoon."
+   ],
+   [
+    "Als je foto's in de cloud staan, heb je een back-up.",
+    "half waar",
+    "Synchroniseren is geen echte back-up: wissen of versleutelen gaat ook in de cloud mee. Kijk naar versiegeschiedenis en maak een losse kopie."
+   ],
+   [
+    "Een externe back-upschijf kun je het best altijd aangesloten laten.",
+    "mythe",
+    "Dan kan ransomware ook de schijf op slot zetten. Haal hem los na de back-up."
+   ]
+  ],
+  "v5": [
+   [
+    "Bij de zelfcheck begin je het best met je e-mail.",
+    "feit",
+    "Je mail is de hoofdsleutel: wie die heeft, kan via 'wachtwoord vergeten' bij bijna alles."
+   ],
+   [
+    "Je moet in één keer al je wachtwoorden veranderen, anders heeft het geen zin.",
+    "mythe",
+    "Begin met de top 5 (mail, Apple/Google/Microsoft, bank, webwinkel, sociale media). De rest volgt."
+   ],
+   [
+    "Het fraudenummer van je bank haal je het best uit een recente sms van je bank.",
+    "mythe",
+    "Sms'jes kunnen nagemaakt zijn. Neem het nummer over van je pas of uit de officiële app."
+   ],
+   [
+    "Een back-up werkt pas zeker als je er een keer iets uit hebt teruggehaald.",
+    "feit",
+    "Veel mensen ontdekken pas na een ramp dat hun back-up al maanden stillag. Een test kost een minuut."
+   ],
+   [
+    "De naam van je hond is een goed familiecodewoord.",
+    "mythe",
+    "Die staat vaak op sociale media. Een codewoord moet nergens online te vinden zijn."
+   ],
+   [
+    "Een noodkaartje op papier is handig, omdat je telefoon juist kwijt kan zijn.",
+    "feit",
+    "Zet er nummers op (bank, provider, politie, Fraudehelpdesk), maar geen wachtwoorden of pincodes."
+   ],
+   [
+    "Inlogcodes delen met familie is prima, als je elkaar vertrouwt.",
+    "mythe",
+    "Het maakt misbruik makkelijker en de bank vergoedt bij fraude minder snel. Gebruik liever de meekijk- of machtigingsopties van je bank."
+   ],
+   [
+    "Eén keer per jaar een uur, en elk kwartaal een kwartier, is een redelijk onderhoudsritme.",
+    "feit",
+    "Zo blijf je bij met nieuwe apps, lekken en updates, zonder dat het een last wordt."
+   ]
+  ],
+  "v6": [
+   [
+    "De meeste inbraken bij organisaties beginnen met een geavanceerde, onbekende aanvalstechniek.",
+    "mythe",
+    "Meestal is het een gestolen inlog, een onbijgewerkt systeem aan internet of een leverancier."
+   ],
+   [
+    "Een code per sms of app beschermt niet tegen elke phishingaanval.",
+    "feit",
+    "Nepsites die als tussenpersoon werken sturen wachtwoord én code door. Passkeys en fysieke sleutels werken alleen op het echte adres."
+   ],
+   [
+    "Least privilege betekent dat iedereen alleen krijgt wat hij voor zijn werk nodig heeft.",
+    "feit",
+    "Dan kan een overgenomen account weinig schade doen."
+   ],
+   [
+    "Een back-up op dezelfde server als de rest is genoeg tegen ransomware.",
+    "mythe",
+    "Aanvallers wissen eerst de bereikbare back-ups. Je hebt een offline of onveranderbare kopie nodig."
+   ],
+   [
+    "Een organisatie kan via een leverancier gehackt worden.",
+    "feit",
+    "Een ketenaanval: de aanvaller gebruikt de toegang van een leverancier, zoals een IT-dienstverlener met beheertoegang."
+   ],
+   [
+    "Schaduw-IT los je op door alles te verbieden.",
+    "half waar",
+    "Een verbod alleen werkt slecht: mensen doen het dan stiekem. Goedgekeurde alternatieven met duidelijke afspraken werken beter."
+   ],
+   [
+    "De Cyberbeveiligingswet geldt sinds 15 augustus 2026.",
+    "feit",
+    "Het is de Nederlandse uitwerking van NIS2 en geldt voor ruim 8.000 organisaties."
+   ],
+   [
+    "Onder de Cyberbeveiligingswet zijn alleen de IT-medewerkers verantwoordelijk.",
+    "mythe",
+    "Bestuurders moeten de maatregelen goedkeuren, toezicht houden, zich laten scholen, en kunnen persoonlijk aansprakelijk zijn."
+   ]
+  ],
+  "v7": [
+   [
+    "Een besmette computer op het werk zet je meteen uit.",
+    "half waar",
+    "Van het netwerk halen is goed (stopt verspreiding), maar uitzetten kan sporen in het geheugen wissen. Meld het en volg het incidentteam."
+   ],
+   [
+    "Een datalek met persoonsgegevens meld je binnen 72 uur bij de Autoriteit Persoonsgegevens.",
+    "feit",
+    "Dat staat in de AVG, als het lek risico's voor mensen kan opleveren."
+   ],
+   [
+    "Wie op een phishinglink klikte, moet je straffen, dan doet niemand het meer.",
+    "mythe",
+    "Dan meldt niemand meer (op tijd). Een evaluatie zonder schuldvraag zoekt waarom één klik zoveel schade kon doen."
+   ],
+   [
+    "Losgeld betalen garandeert dat je gegevens gewist worden.",
+    "mythe",
+    "Er is geen garantie. Politie en OM raden betalen af."
+   ],
+   [
+    "AI helpt zowel aanvallers als verdedigers.",
+    "feit",
+    "Aanvallers maken er foutloze phishing mee, verdedigers sporen er patronen en zwakke plekken mee op."
+   ],
+   [
+    "Deepfake-detectors herkennen elke nepvideo.",
+    "mythe",
+    "Het is een kat-en-muisspel. Vertrouw liever op een proces: codewoord, terugbellen, vier ogen."
+   ],
+   [
+    "Quantumcomputers kunnen vandaag al je bankapp kraken.",
+    "mythe",
+    "Zo'n grote quantumcomputer bestaat nog niet. Wel speelt 'nu oogsten, later ontsleutelen' voor lang geheime gegevens. Zie Quantum 4 en 5."
+   ],
+   [
+    "Unieke wachtwoorden, updates en terugbellen via een tweede kanaal blijven over vijf jaar nog steeds nuttig.",
+    "feit",
+    "Trends veranderen, maar deze basis helpt tegen bijna alle trucs."
+   ]
+  ]
+ },
+ "begr": {
+  "v1": [
+   [
+    "social engineering",
+    "Mensen bespelen zodat ze iets doen wat ze anders niet zouden doen"
+   ],
+   [
+    "phishing",
+    "Nepbericht dat je naar een nepsite lokt om gegevens of geld te stelen"
+   ],
+   [
+    "spear phishing",
+    "Gerichte phishing op één uitgekozen persoon"
+   ],
+   [
+    "kans",
+    "Hoe waarschijnlijk het is dat iets gebeurt"
+   ],
+   [
+    "impact",
+    "Hoe erg de gevolgen zijn als het gebeurt"
+   ],
+   [
+    "datalek",
+    "Gegevens die bij een organisatie zijn uitgelekt of gestolen"
+   ],
+   [
+    "kroonjuweel",
+    "Wat voor jou het meest waard is om te beschermen, zoals je e-mail en spaargeld"
+   ]
+  ],
+  "v2": [
+   [
+    "credential stuffing",
+    "Gelekte combinaties van mailadres en wachtwoord automatisch uitproberen op veel sites"
+   ],
+   [
+    "wachtwoordmanager",
+    "App die voor elk account een uniek wachtwoord maakt en onthoudt"
+   ],
+   [
+    "tweestapsverificatie",
+    "Inloggen met wachtwoord plus iets wat je hebt of bent (ook: 2FA, MFA)"
+   ],
+   [
+    "simswap",
+    "Truc waarbij een oplichter jouw nummer op zijn simkaart laat zetten"
+   ],
+   [
+    "passkey",
+    "Inloggen met een geheime sleutel op je apparaat die alleen op de echte site werkt"
+   ],
+   [
+    "herstelcodes",
+    "Reservecodes om in te loggen als je telefoon of tweede stap kwijt is"
+   ],
+   [
+    "Have I Been Pwned",
+    "Gratis dienst die laat zien in welke bekende datalekken je e-mailadres zit"
+   ]
+  ],
+  "v3": [
+   [
+    "bankhelpdeskfraude",
+    "Oplichter doet zich voor als medewerker van je bank"
+   ],
+   [
+    "spoofing",
+    "Een vals telefoonnummer of valse afzender laten zien"
+   ],
+   [
+    "veilige rekening",
+    "Verzinsel van oplichters: in werkelijkheid hun eigen rekening"
+   ],
+   [
+    "vriend-in-noodfraude",
+    "Oplichter doet zich via WhatsApp voor als familielid of vriend die geld nodig heeft"
+   ],
+   [
+    "beleggingsfraude",
+    "Nepplatform dat winst belooft, maar je inleg houdt"
+   ],
+   [
+    "geldezel",
+    "Iemand die zijn rekening laat gebruiken om geld van criminelen door te sluizen"
+   ],
+   [
+    "Fraudehelpdesk",
+    "Landelijk meldpunt en vraagbaak voor fraude"
+   ]
+  ],
+  "v4": [
+   [
+    "update",
+    "Nieuwe versie van software die onder andere beveiligingsgaten dicht (ook: patch)"
+   ],
+   [
+    "zero-day",
+    "Gat dat aanvallers al gebruiken voordat er een update voor is"
+   ],
+   [
+    "einde ondersteuning",
+    "Moment waarna een apparaat geen beveiligingsupdates meer krijgt"
+   ],
+   [
+    "router",
+    "Kastje dat je thuisnetwerk met internet verbindt"
+   ],
+   [
+    "gastnetwerk",
+    "Apart wifi-netwerk voor bezoek en slimme apparaten"
+   ],
+   [
+    "3-2-1-regel",
+    "3 kopieën, op 2 soorten opslag, waarvan 1 op een andere plek"
+   ],
+   [
+    "ransomware",
+    "Virus dat bestanden op slot zet en losgeld vraagt"
+   ]
+  ],
+  "v5": [
+   [
+    "zelfcheck",
+    "Een uur waarin je e-mail, bank, telefoon, wachtwoorden, back-up en familieafspraken naloopt"
+   ],
+   [
+    "doorstuurregel",
+    "Instelling die mail automatisch naar een ander adres stuurt; aanvallers misbruiken die"
+   ],
+   [
+    "hersteltest",
+    "Een bestand echt terughalen uit je back-up om te zien of hij werkt"
+   ],
+   [
+    "codewoord",
+    "Geheim woord met je familie tegen stemklonen en nepberichten"
+   ],
+   [
+    "terugbelregel",
+    "Afspraak: nooit geld overmaken zonder de persoon zelf te bellen op een bekend nummer"
+   ],
+   [
+    "noodkaartje",
+    "Papiertje met de nummers die je nodig hebt als het misgaat"
+   ],
+   [
+    "KopieID",
+    "App van de Rijksoverheid om een veilige kopie van je identiteitsbewijs te maken"
+   ]
+  ],
+  "v6": [
+   [
+    "MFA",
+    "Meerstapsverificatie: inloggen met meer dan alleen een wachtwoord"
+   ],
+   [
+    "least privilege",
+    "Iedereen alleen de rechten geven die nodig zijn"
+   ],
+   [
+    "patch",
+    "Update die een beveiligingsgat dicht"
+   ],
+   [
+    "dubbele afpersing",
+    "Ransomware die systemen op slot zet én dreigt gestolen gegevens te publiceren"
+   ],
+   [
+    "ketenaanval",
+    "Inbraak via een leverancier of softwarepakket dat toegang heeft"
+   ],
+   [
+    "schaduw-IT",
+    "Diensten en apps die medewerkers gebruiken buiten het zicht van IT"
+   ],
+   [
+    "Cyberbeveiligingswet",
+    "Nederlandse uitwerking van NIS2, sinds 15 augustus 2026"
+   ]
+  ],
+  "v7": [
+   [
+    "identiteitsfraude",
+    "Iemand gebruikt jouw gegevens om in jouw naam iets af te sluiten"
+   ],
+   [
+    "incidentresponsplan",
+    "Afspraken over wie wat doet als er een beveiligingsincident is"
+   ],
+   [
+    "tafeloefening",
+    "Een incident nadoen aan tafel om het plan te oefenen"
+   ],
+   [
+    "evaluatie zonder schuldvraag",
+    "Terugkijken op een incident om te leren, niet om een schuldige te zoeken"
+   ],
+   [
+    "deepfake",
+    "Met AI nagemaakte stem of video van een echt persoon"
+   ],
+   [
+    "nu oogsten, later ontsleutelen",
+    "Versleutelde gegevens nu bewaren om ze later met een quantumcomputer te openen"
+   ],
+   [
+    "Centraal Meldpunt Identiteitsfraude",
+    "Meldpunt van de Rijksoverheid dat slachtoffers van identiteitsfraude helpt"
+   ]
+  ]
+ }
+}

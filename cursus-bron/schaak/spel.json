@@ -1,0 +1,150 @@
+{
+ "feit": {
+  "s1": [
+   [
+    "Een schaakbord heeft 64 velden.",
+    "feit",
+    "8 bij 8 = 64."
+   ],
+   [
+    "Je legt het bord met een zwart veld rechtsonder.",
+    "mythe",
+    "Wit rechts: rechtsonder ligt een licht veld."
+   ],
+   [
+    "De dame staat in de beginopstelling op haar eigen kleur.",
+    "feit",
+    "De witte dame op het witte veld d1, de zwarte op het zwarte veld d8."
+   ],
+   [
+    "Het paard is het enige stuk dat over andere stukken heen mag springen.",
+    "feit",
+    "Alle andere stukken worden tegengehouden door wat ertussen staat."
+   ],
+   [
+    "Een loper kan in de loop van de partij van kleur wisselen.",
+    "mythe",
+    "Een loper loopt schuin en blijft daardoor altijd op dezelfde kleur."
+   ],
+   [
+    "Een pion slaat recht vooruit.",
+    "mythe",
+    "Een pion loopt recht vooruit maar slaat schuin."
+   ],
+   [
+    "De koning is het sterkste stuk.",
+    "mythe",
+    "De koning is het belangrijkste stuk, maar de dame is het sterkste."
+   ],
+   [
+    "Een toren is altijd meer waard dan een paard.",
+    "half waar",
+    "Volgens de vuistregel wel (5 tegen 3), maar een paard in het centrum kan sterker zijn dan een opgesloten toren."
+   ]
+  ],
+  "s2": [
+   [
+    "Bij mat is de partij meteen voorbij.",
+    "feit",
+    "Mat = schaak zonder uitweg. Wie mat geeft, wint."
+   ],
+   [
+    "Bij pat heeft de speler die geen zet kan doen verloren.",
+    "mythe",
+    "Pat (geen zet, niet schaak) is remise: gelijkspel."
+   ],
+   [
+    "Je mag een zet doen waardoor je eigen koning schaak staat, als je daarmee iets wint.",
+    "mythe",
+    "Dat mag nooit: je eigen koning mag na jouw zet nooit aangevallen zijn."
+   ],
+   [
+    "Bij rokeren verzet je in één beurt de koning en een toren.",
+    "feit",
+    "De koning gaat twee velden opzij en de toren springt eroverheen."
+   ],
+   [
+    "Je mag rokeren als je koning al bewogen heeft maar weer op zijn plek staat.",
+    "mythe",
+    "Heeft de koning ooit bewogen, dan is rokeren voorgoed voorbij."
+   ],
+   [
+    "Een pion die de overkant haalt, mag ook een tweede dame worden.",
+    "feit",
+    "Je mag meerdere dames hebben. Alleen een koning of pion kiezen mag niet."
+   ],
+   [
+    "En passant mag je op elk moment doen als twee pionnen naast elkaar staan.",
+    "mythe",
+    "Alleen direct de zet nadat de pion met een dubbele stap naast de jouwe kwam."
+   ],
+   [
+    "Een koning wordt bij mat van het bord geslagen.",
+    "mythe",
+    "Het spel stopt een stap eerder: een koning wordt nooit echt geslagen."
+   ]
+  ]
+ },
+ "begr": {
+  "s1": [
+   [
+    "veld",
+    "Een van de 64 vakjes op het bord, met een naam als e4"
+   ],
+   [
+    "centrum",
+    "De vier middelste velden d4, e4, d5 en e5"
+   ],
+   [
+    "toren",
+    "Stuk dat recht loopt, zo ver het wil; 5 punten"
+   ],
+   [
+    "loper",
+    "Stuk dat schuin loopt en altijd op dezelfde kleur blijft; 3 punten"
+   ],
+   [
+    "paard",
+    "Stuk dat in een L springt; 3 punten"
+   ],
+   [
+    "dame",
+    "Sterkste stuk: recht en schuin, zo ver ze wil; 9 punten"
+   ],
+   [
+    "pion",
+    "Kleinste stuk: loopt recht vooruit en slaat schuin; 1 punt"
+   ]
+  ],
+  "s2": [
+   [
+    "schaak",
+    "De koning wordt aangevallen"
+   ],
+   [
+    "mat",
+    "Schaak zonder uitweg: de partij is voorbij"
+   ],
+   [
+    "pat",
+    "Geen geldige zet, maar niet schaak: gelijkspel"
+   ],
+   [
+    "remise",
+    "Gelijkspel"
+   ],
+   [
+    "rokeren",
+    "Koning twee velden opzij, toren springt eroverheen"
+   ],
+   [
+    "promotie",
+    "Pion op de laatste rij wordt een dame, toren, loper of paard"
+   ],
+   [
+    "en passant",
+    "Een pion slaan die net met twee stappen naast de jouwe kwam"
+   ]
+  ]
+ }
+}

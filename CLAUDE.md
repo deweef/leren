@@ -304,6 +304,14 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   Regels: **feiten en claims apart** ("volgens het bedrijf"), alleen wat via meerdere bronnen bevestigd is, onbevestigde berichten weglaten of als LACUNE noemen,
   bronnen met datum onderaan. Nieuw bericht = nieuw genummerd md-bestand (of een oud weghalen), titel/sub in DELEN bijwerken (weeknummer) en opnieuw bouwen.
 
+- **Veilig online** (`veilig.html`, `veilig-online-v1`, Voor iedereen): 7 hoofdstukken v1-v7 (aanvallers, sleutels/2FA/passkeys, bankfraude, apparaten/back-up,
+  zelfcheck in blokjes van 10 min, werk, draaiboek als het gebeurt), bron `cursus-bron/veilig/`. Privé + werk **generiek**: geen werkgever, bank of echte gegevens
+  (openbare repo); bedragen zijn verzonnen voorbeelden. Verwijst naar AI 3-5 en Quantum 4-5 in plaats van te herhalen. Berg De vesting.
+- **Beginnetjes** (Voor iedereen, elk 2 hoofdstukken, `cursus-bron/<map>/`): `muziek.html` (m1-m2, plaatjes via `bouw/maakfig_muziek.py`), `schaak.html` (s1-s2,
+  `bouw/maakfig_schaak.py` met `bord({'e1':'K'}, pijlen, stippen, ...)`; stukken met U+FE0E zodat iOS er geen emoji van maakt), `italiaans.html` (i1-i2, geen
+  plaatjes). Geluidswensen staan als `> LACUNE: GELUID: …` in de bron (komen bij de bronnen); geluid zelf later, met `js/muziek.js` uit de spelletjes-repo.
+- `typOk` (sjabloon): extra woorden in een typantwoord tellen alleen als **hele woorden** uit de vraag (eerst gaf 'come stai' goed bij 'come sta').
+
 ## Leerlogboek en scores (gedeeld met deweef/spelletjes)
 - `leerlog.js` staat in de `<head>` van elke vakpagina (vóór de andere scripts). Per bezoek stuurt het stil één
   regel (wie, vak, actieve minuten, wat erbij kwam, stand) met `sendBeacon` naar het Apps Script van het

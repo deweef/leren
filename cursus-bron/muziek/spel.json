@@ -1,0 +1,150 @@
+{
+ "feit": {
+  "m1": [
+   [
+    "Een hoge toon trilt sneller dan een lage toon.",
+    "feit",
+    "Toonhoogte is het aantal trillingen per seconde (hertz): sneller trillen klinkt hoger."
+   ],
+   [
+    "Een harde toon is altijd ook een hoge toon.",
+    "mythe",
+    "Hard of zacht is het volume. Een harde basdrum blijft laag, een zacht fluitje blijft hoog."
+   ],
+   [
+    "220 Hz en 440 Hz zijn dezelfde toon, alleen een octaaf uit elkaar.",
+    "feit",
+    "Twee keer zo snel trillen klinkt als dezelfde toon, hoger. Allebei een A."
+   ],
+   [
+    "Bijna alle popmuziek staat in 4/4.",
+    "feit",
+    "Het overgrote deel van pop, rock, hiphop en dance heeft vier tellen per maat."
+   ],
+   [
+    "Een wals heeft vier tellen per maat.",
+    "mythe",
+    "Een wals staat in 3/4: drie tellen, UM-pa-pa."
+   ],
+   [
+    "120 bpm betekent 120 tellen per seconde.",
+    "mythe",
+    "Bpm = beats per minute: 120 tellen per minuut, dus twee per seconde."
+   ],
+   [
+    "Je kunt een liedje soms herkennen aan alleen het ritme.",
+    "feit",
+    "Tik een bekend liedje op tafel en mensen raden het vaak, zonder één toon te horen."
+   ],
+   [
+    "Alle muziek heeft een duidelijke, vaste tel.",
+    "half waar",
+    "Bijna alle muziek wel, maar sommige filmmuziek en meditatiemuziek zweeft juist zonder duidelijke tel."
+   ]
+  ],
+  "m2": [
+   [
+    "Een notenbalk heeft vijf lijnen.",
+    "feit",
+    "Vijf lijnen en vier ruimtes ertussen."
+   ],
+   [
+    "Hoe hoger een noot op de balk staat, hoe harder je hem speelt.",
+    "mythe",
+    "Hoger op de balk betekent een hogere toon, niet harder. Volume staat er apart bij."
+   ],
+   [
+    "Do-re-mi en C-D-E zijn twee namen voor dezelfde tonen.",
+    "feit",
+    "Do = C, re = D, mi = E, enzovoort."
+   ],
+   [
+    "De G-sleutel heet zo omdat het liedje alleen G's bevat.",
+    "mythe",
+    "De krul draait om de tweede lijn en zegt: hier staat de G. Van daaruit vind je de andere noten."
+   ],
+   [
+    "Een hele noot duurt in 4/4 vier tellen.",
+    "feit",
+    "Een hele noot vult een hele maat 4/4."
+   ],
+   [
+    "Een kwartnoot is langer dan een halve noot.",
+    "mythe",
+    "Een kwartnoot duurt 1 tel, een halve noot 2 tellen."
+   ],
+   [
+    "Een maat 4/4 moet altijd uit vier kwartnoten bestaan.",
+    "mythe",
+    "Het moeten samen 4 tellen zijn, maar dat mag ook een halve en twee kwarten zijn, of rusten."
+   ],
+   [
+    "Bij elke extra versiering (stok, inkleuren, vlag) wordt een noot korter.",
+    "half waar",
+    "Van hele naar halve (stok), kwart (inkleuren) en achtste (vlag) halveert het steeds. Maar een puntje achter een noot maakt hem juist langer."
+   ]
+  ]
+ },
+ "begr": {
+  "m1": [
+   [
+    "frequentie",
+    "Aantal trillingen per seconde, gemeten in hertz; bepaalt hoe hoog een toon klinkt"
+   ],
+   [
+    "octaaf",
+    "Afstand tussen een toon en dezelfde toon die twee keer zo snel trilt"
+   ],
+   [
+    "ritme",
+    "Patroon van lange en korte tonen"
+   ],
+   [
+    "tel",
+    "Gelijkmatige tik onder de muziek waarop je voet meetikt"
+   ],
+   [
+    "maat",
+    "Groepje tellen, met een zware eerste tel, tussen twee maatstrepen"
+   ],
+   [
+    "wals",
+    "Dans in 3/4: UM-pa-pa"
+   ],
+   [
+    "bpm",
+    "Tellen per minuut: hoe snel de muziek gaat"
+   ]
+  ],
+  "m2": [
+   [
+    "notenbalk",
+    "Vijf lijnen waarop je toonhoogte als een grafiek opschrijft"
+   ],
+   [
+    "G-sleutel",
+    "Teken links op de balk dat de tweede lijn van onderen de G maakt"
+   ],
+   [
+    "hulplijn",
+    "Kort extra streepje voor een noot boven of onder de balk"
+   ],
+   [
+    "middelste C",
+    "De C in het midden van de piano, met een hulplijntje onder de balk"
+   ],
+   [
+    "hele noot",
+    "Open bolletje zonder stok, vier tellen lang"
+   ],
+   [
+    "kwartnoot",
+    "Zwart bolletje met stok, één tel lang"
+   ],
+   [
+    "rust",
+    "Teken voor stilte, even lang als een notenwaarde"
+   ]
+  ]
+ }
+}

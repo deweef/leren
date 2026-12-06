@@ -1,0 +1,150 @@
+{
+ "feit": {
+  "i1": [
+   [
+    "In het Italiaans spreek je ook de klinker aan het eind van een woord uit.",
+    "feit",
+    "Pizza is pit-tsa, grazie is gra-tsie-e."
+   ],
+   [
+    "De c in 'ciao' klinkt als een k.",
+    "mythe",
+    "Voor een i of e klinkt de c als tsj: tsjau."
+   ],
+   [
+    "De h in 'chiesa' spreek je uit als een keelklank.",
+    "mythe",
+    "De h is stom en maakt de c juist hard: kjè-za."
+   ],
+   [
+    "'Gnocchi' spreek je uit als njok-ki.",
+    "feit",
+    "Gn = nj, en ch = k."
+   ],
+   [
+    "Nonno en nono klinken hetzelfde.",
+    "mythe",
+    "Nonno (opa) heeft een lange dubbele n, nono (negende) een korte."
+   ],
+   [
+    "Ciao kun je zowel bij aankomst als bij afscheid zeggen.",
+    "feit",
+    "Ciao = hoi én doei, maar alleen informeel."
+   ],
+   [
+    "Buonanotte zeg je zodra het donker wordt, als begroeting.",
+    "mythe",
+    "Buonanotte is welterusten. Als begroeting 's avonds zeg je buonasera."
+   ],
+   [
+    "Met 'Lei' spreek je alleen vrouwen beleefd aan.",
+    "mythe",
+    "Lei betekent letterlijk 'zij', maar je gebruikt het als 'u' voor iedereen."
+   ]
+  ],
+  "i2": [
+   [
+    "Bestel je 'un caffè', dan krijg je een espresso.",
+    "feit",
+    "Voor Italianen is espresso gewoon 'de koffie'."
+   ],
+   [
+    "Bestel je 'un latte', dan krijg je een koffie verkeerd.",
+    "mythe",
+    "Latte = melk. Je krijgt een glas melk; bestel een caffè latte."
+   ],
+   [
+    "Italianen drinken cappuccino het liefst na het avondeten.",
+    "mythe",
+    "Veel Italianen drinken cappuccino alleen bij het ontbijt; na het eten een gewone caffè."
+   ],
+   [
+    "Prego kan zowel 'graag gedaan' als 'gaat uw gang' betekenen.",
+    "feit",
+    "Letterlijk 'ik verzoek u', en dat past in veel situaties."
+   ],
+   [
+    "Bij 17 draait de volgorde om: eerst 'dieci', dan het getal.",
+    "feit",
+    "Sedici (16) maar diciassette (17)."
+   ],
+   [
+    "Euro wordt in het meervoud euri.",
+    "mythe",
+    "Euro verandert niet: un euro, due euro."
+   ],
+   [
+    "Koffie aan een tafeltje kost hetzelfde als aan de bar.",
+    "mythe",
+    "Al tavolo betaal je voor de plek en de bediening, al banco is goedkoper."
+   ],
+   [
+    "Fooi is in Italië verplicht.",
+    "mythe",
+    "Niet verplicht; afronden of een paar euro laten liggen is een vriendelijk gebaar. Soms staat 'servizio' al op de rekening."
+   ]
+  ]
+ },
+ "begr": {
+  "i1": [
+   [
+    "ciao",
+    "Hoi én doei, informeel"
+   ],
+   [
+    "buongiorno",
+    "Goedendag, tot in de vroege middag"
+   ],
+   [
+    "buonasera",
+    "Goedenavond, vanaf de middag"
+   ],
+   [
+    "buonanotte",
+    "Welterusten"
+   ],
+   [
+    "arrivederci",
+    "Tot ziens"
+   ],
+   [
+    "mi chiamo",
+    "Ik heet"
+   ],
+   [
+    "piacere",
+    "Aangenaam"
+   ]
+  ],
+  "i2": [
+   [
+    "un caffè",
+    "Een espresso"
+   ],
+   [
+    "latte",
+    "Melk"
+   ],
+   [
+    "vorrei",
+    "Ik zou graag willen"
+   ],
+   [
+    "per favore",
+    "Alsjeblieft, als je iets vraagt"
+   ],
+   [
+    "prego",
+    "Graag gedaan, gaat uw gang, zegt u het maar"
+   ],
+   [
+    "il conto",
+    "De rekening"
+   ],
+   [
+    "coperto",
+    "Vast bedrag per persoon voor brood en tafeldekking"
+   ]
+  ]
+ }
+}
