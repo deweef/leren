@@ -268,7 +268,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
 
 - **Maatschappijleer introductie** (`maatschappijleer.html`, Dana, `msl-intro-v1`; geen boek, algemene kennis van het vak, neutraal, geen partijnamen): biologie-engine,
   delen intro, rs (rechtsstaat), pd (parlementaire democratie), vs (verzorgingsstaat), ps (pluriforme samenleving); per deel 2 podcastdelen (Eva/Daan), uitleg,
-  oefenronde, stop van de berg **Op weg naar het Binnenhof**. Spel **Eens of oneens?** (`STELLING` [stelling, voor, tegen, thema], `stelSpel`, 6 per ronde, toont
+  oefenronde, stop van de berg **Op weg naar het Binnenhof**. Podcastdelen tellen overal via `POD[sec].length` (stond eerst vast op 3: ‘Alle podcasts’ en ‘Deel 3’ crashten). Spel **Eens of oneens?** (`STELLING` [stelling, voor, tegen, thema], `stelSpel`, 6 per ronde, toont
   argumenten van beide kanten). Geen proeftoets/open vragen (`OPEN`=`EXAM`=[]). Route: per deel pod 2×2 + lp 6 + pr 6 + kamp 2; stel 6; blitz 4.
 
 - **Wiskunde H3 en H4** (Ben, Getal & Ruimte 4 havo wiskunde A; scans OneDrive `Leren/Wiskunde` 'Wiskunde H3/H4 deel 1-2'): twee aparte pagina's op de biologie-engine

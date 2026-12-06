@@ -845,7 +845,7 @@ function renderHome(){const nx=ROUTE.find(r=>!rDone(r));
  const fm=Object.keys(S.mis).length;$('#fouten').hidden=!fm;$('#fouten p').textContent=`${fm} vraag${fm===1?'':'en'} die je eerder fout had.`;P.innerHTML=''}
 function goHome(){stilte();clearInterval(window.__klok);if(RT.on)return routeScreen();show('home');renderHome()}
 document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-lp],[data-pr],[data-pod],[data-os]');if(!b)return;const d=b.dataset;if(d.lp)leerpad(d.lp);else if(d.pr)ronde(d.pr);else if(d.pod)podMenu(d.pod);else openSet(OPEN.filter(q=>q[0]===d.os),'Open vragen '+d.os,d.os)});
-Object.keys(SPEL).forEach(k=>$('#p'+k).onclick=()=>spel(k));$('#pblitz').onclick=()=>blitz();$('#psamen').onclick=()=>samen();$('#fouten').onclick=()=>foutRonde();$('#palles').onclick=()=>podAlles(H.filter(h=>POD[h.id]).flatMap(h=>[0,1,2].map(i=>[h.id,i])),'Alle podcasts');$('#pberg').onclick=()=>klimHome();
+Object.keys(SPEL).forEach(k=>$('#p'+k).onclick=()=>spel(k));$('#pblitz').onclick=()=>blitz();$('#psamen').onclick=()=>samen();$('#fouten').onclick=()=>foutRonde();$('#palles').onclick=()=>podAlles(H.filter(h=>POD[h.id]).flatMap(h=>POD[h.id].map((x,i)=>[h.id,i])),'Alle podcasts');$('#pberg').onclick=()=>klimHome();
 $('#wis').onclick=()=>{if(confirm('Al je voortgang bij maatschappijleer wissen?')){S=leeg();save();renderHome()}};
 
 /* ---------- podcast: luisteren of lezen ---------- */
@@ -861,14 +861,14 @@ function stemmen(){if(!kanPraten)return null;const nl=nlStemmen(),k0=eigenKeuze(
  if(k0.een){const v=nl.find(x=>x.voiceURI===k0.een)||beste(nl);return {E:{v,p:1},D:{v,p:1},een:v,tekst:`één voorlezer: ${stemLabel(v)}`}}
  const vr=/claire|ellen|fenna|colette|lotte|femke|anna|female|vrouw|google nederlands/i,mn=/xander|maarten|frank|arnaud|male|\bman\b/i;
  const zoek=u=>nl.find(v=>v.voiceURI===u);let e=zoek(k0.E)||beste(nl.filter(v=>vr.test(v.name))),d=zoek(k0.D)||beste(nl.filter(v=>mn.test(v.name)&&!vr.test(v.name)));
- if(e&&d&&e!==d)return {E:{v:e,p:1},D:{v:d,p:1},tekst:`Lotte = ${stemLabel(e)}, Sem = ${stemLabel(d)}`};
+ if(e&&d&&e!==d)return {E:{v:e,p:1},D:{v:d,p:1},tekst:`Eva = ${stemLabel(e)}, Daan = ${stemLabel(d)}`};
  const een=e||d||beste(nl);return {E:{v:een,p:1.18},D:{v:een,p:.8},tekst:`één stem (${stemLabel(een)}) op twee toonhoogtes`}}
 function stemKiezer(){const nl=nlStemmen(),st=stemmen()||{},een=!!eigenKeuze().een;
  const wissel=`<div class="podmode" style="margin:6px 0"><button class="btn klein ${een?'licht':''}" id="kTwee">👥 Twee stemmen</button><button class="btn klein ${een?'':'licht'}" id="kEen">👤 Eén voorlezer</button></div>`;
  if(!nl.length)return wissel+'<p class="src">Op dit apparaat zijn geen Nederlandse stemmen gevonden.</p>';
  const opt=w=>nl.map(v=>`<option value="${esc(v.voiceURI)}"${st[w]&&st[w].v===v?' selected':''}>${esc(stemLabel(v))}</option>`).join('');
  if(een)return wissel+`<div class="stemkies"><label><b>Voorlezer</b><select id="kN">${nl.map(v=>`<option value="${esc(v.voiceURI)}"${st.een===v?' selected':''}>${esc(stemLabel(v))}</option>`).join('')}</select></label><button class="btn klein licht" data-test="E">▶ test</button></div>`;
- return wissel+`<div class="stemkies"><label><b class="wie E">Lotte</b><select id="kE">${opt('E')}</select></label><button class="btn klein licht" data-test="E">▶ test</button><label><b class="wie D">Sem</b><select id="kD">${opt('D')}</select></label><button class="btn klein licht" data-test="D">▶ test</button></div><p class="src" style="margin:4px 0 0">Staat je gedownloade stem er niet bij? Sluit Safari helemaal af en open de pagina opnieuw.</p>`}
+ return wissel+`<div class="stemkies"><label><b class="wie E">Eva</b><select id="kE">${opt('E')}</select></label><button class="btn klein licht" data-test="E">▶ test</button><label><b class="wie D">Daan</b><select id="kD">${opt('D')}</select></label><button class="btn klein licht" data-test="D">▶ test</button></div><p class="src" style="margin:4px 0 0">Staat je gedownloade stem er niet bij? Sluit Safari helemaal af en open de pagina opnieuw.</p>`}
 function stemKiezerKoppel(){const k=eigenKeuze(),bew=()=>{try{localStorage.setItem('leren-stem',JSON.stringify(k))}catch(e){}podDraw()};
  const t2=document.getElementById('kTwee');if(t2){t2.onclick=()=>{delete k.een;bew()};document.getElementById('kEen').onclick=()=>{const st=stemmen()||{};k.een=(st.E&&st.E.v&&st.E.v.voiceURI)||'auto';bew()}}
  const sn=document.getElementById('kN');if(sn)sn.onchange=()=>{k.een=sn.value;bew()};['E','D'].forEach(w=>{const s=document.getElementById('k'+w);if(s)s.onchange=()=>{k[w]=s.value;bew()}});
@@ -878,10 +878,10 @@ function stilte(){if(G&&G.m==='pod'){G.playing=false;G.token=(G.token||0)+1}if(k
 function zinnen(t){return t.match(/[^.!?]+[.!?]+["”']?\s*|[^.!?]+$/g)||[t]}
 function podMenu(sec){stilte();show('play');const h=SECN[sec];
  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Terug</button><span class="stap">Podcast · ${h.t}</span><span></span></div>
- <div class="kaart"><p style="margin:0">Lotte en Sem vertellen basisstof ${sec} in drie stukjes van een paar minuten. Luister of lees, en beantwoord daarna een paar checkvragen.</p>
+ <div class="kaart"><p style="margin:0">Eva en Daan vertellen dit deel in ${POD[sec].length} stukjes van een paar minuten. Luister of lees, en beantwoord daarna een paar checkvragen.</p>
  <div class="acts"><button class="btn" id="palle">🎧 Alle drie achter elkaar</button></div></div>
  ${POD[sec].map((p,i)=>`<button class="mode${S.pod[sec+':'+i]?' gehaald':''}" data-pi="${i}" style="width:100%;margin:8px 0"><h3>Deel ${i+1}: ${p.t}</h3><p>${p.s.length} beurten · ${p.q.length} checkvragen</p></button>`).join('')}`;
- $('#stop').onclick=goHome;P.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>podStart(sec,+b.dataset.pi));$('#palle').onclick=()=>podAlles([0,1,2].map(i=>[sec,i]),'Basisstof '+sec+' helemaal')}
+ $('#stop').onclick=goHome;P.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>podStart(sec,+b.dataset.pi));$('#palle').onclick=()=>podAlles(POD[sec].map((x,i)=>[sec,i]),SECN[sec].t+' helemaal')}
 function podStart(sec,i){stilte();const p=POD[sec][i];const items=[];p.s.forEach(([w,t],li)=>zinnen(t).forEach(z=>items.push({w,t:z.trim(),li})));
  G={m:'pod',sec,i,items,idx:0,playing:false,token:0,mode:kanPraten?(S.podMode||'luister'):'lees',klaar:false};show('play');podDraw()}
 function podAlles(parts,titel){stilte();const items=[];parts.forEach(([sec,i],pi)=>{const p=POD[sec][i];p.s.forEach(([w,t],li)=>zinnen(t).forEach((z,zi)=>items.push({w,t:z.trim(),li:pi*1000+li,pi,kop:li===0&&zi===0?`${sec} · deel ${i+1}: ${p.t}`:''})))});
@@ -910,8 +910,8 @@ function spreek(){if(!G||G.m!=='pod'||!G.playing)return;if(G.idx>=G.items.length
  const door=()=>{if(!G||G.m!=='pod'||tok!==G.token||!G.playing)return;G.idx++;spreek()};u.onend=door;u.onerror=door;markZin();try{speechSynthesis.speak(u)}catch(e){G.playing=false;podDraw()}}
 function podVragen(){const {sec,i}=G;const p=POD[sec][i];G=null;
  quiz(p.q.map(v=>mcItem(v,null)),{titel:`Checkvragen ${sec} · deel ${i+1}`,klaar:(goed,n)=>{S.pod[sec+':'+i]=1;save();
-  return `<p>Deel ${i+1} gehaald ✓</p><div class="acts" style="justify-content:center">${i<2?`<button class="btn" id="opn">Deel ${i+2}: ${POD[sec][i+1].t} →</button>`:`<button class="btn" id="opn">📖 Leerpad ${sec}</button>`}${terugKnop()}</div>`},
-  na:()=>{$('#opn').onclick=()=>i<2?podStart(sec,i+1):leerpad(sec);$('#hm').onclick=goHome}})}
+  return `<p>Deel ${i+1} gehaald ✓</p><div class="acts" style="justify-content:center">${i<POD[sec].length-1?`<button class="btn" id="opn">Deel ${i+2}: ${POD[sec][i+1].t} →</button>`:`<button class="btn" id="opn">📖 Leerpad ${sec}</button>`}${terugKnop()}</div>`},
+  na:()=>{$('#opn').onclick=()=>i<POD[sec].length-1?podStart(sec,i+1):leerpad(sec);$('#hm').onclick=goHome}})}
 
 /* ---------- leerpad ---------- */
 function leerpad(id){stilte();const h=SECN[id];let i=0;show('play');
