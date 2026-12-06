@@ -180,6 +180,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const nf=(x,d=1)=>String(Math.round(x*10**d)/10**d).replace('.',',');
 const P=$('#play');let G=null;
 function show(id){$('#home').hidden=id!=='home';P.hidden=id!=='play';scrollTo(0,0)}
+new MutationObserver(()=>{if(!P.querySelector('.vl'))scrollTo(0,0)}).observe(P,{childList:true});   // elk nieuw scherm (volgende kaartje/vraag) begint bovenaan (niet in de podcastspeler: die tekent opnieuw bij tikken op een zin)
 const mcItem=(v,sec)=>v[5]?{q:v[0],a:v[1],txt:1,acc:v[5],w:v[3],hint:v[4],sec,id:v[0]}:{q:v[0],a:v[1],opts:[v[1],...v[2].split('|')],w:v[3],hint:v[4],sec,id:v[0]};
 /* typvraag: hoofdletters, leestekens en lidwoorden tellen niet; getallen mogen met komma of punt en een klein beetje afronden */
 const tnorm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(de|het|een|the|a|an)\b/g,' ').replace(/[^a-z0-9]/g,'');
