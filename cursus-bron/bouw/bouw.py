@@ -329,17 +329,25 @@ def bouw(naam):
     c = DELEN[naam]
     files = sorted((BRON / c['map']).glob('*.md'), key=lambda p: int(p.name.split('-')[0]))
     H, MCQ, KC, FEIT, BEGR, POD = [], {}, [], {}, [], {}
+    _eig = BRON / c['map'] / 'spel.json'   # nieuwe cursussen hebben een eigen spel.json in hun map
+    sp = json.loads(_eig.read_text()) if _eig.exists() else SPEL
     for f in files:
         n = int(f.name.split('-')[0])
         hid = f'{c["pre"]}{n}'
         h, mcq, kamp = hoofdstuk(f, hid, c['ics'][n])
         H.append(h); MCQ[hid] = mcq
         KC.append([hid, kamp, c['kleur'][n]])
-        FEIT[hid] = SPEL['feit'].get(hid, [])
-        BEGR += [[b[0], b[1], hid] for b in SPEL['begr'].get(hid, [])]
+        FEIT[hid] = sp['feit'].get(hid, [])
+        BEGR += [[b[0], b[1], hid] for b in sp['begr'].get(hid, [])]
         pp = BRON / 'podcast' / f'{hid}.json'   # podcast: [{"t": titel, "s": [["E"|"D", tekst], ...], "q": [...]}]
         if pp.exists():
             POD[hid] = json.loads(pp.read_text())
+    if 'gw' not in c:   # automatisch: eind [feit 6, blitz 6, proeftoets 8 + rest], per hoofdstuk lp/pr/kamp 2 + podcast 1 per deel
+        nh = len(H); per = 80 // nh
+        c = dict(c, gw={'*': [0, 0, 2, 0]}, eind=[6, 6, 8 + 80 - per * nh])
+        for h in H:
+            np_ = len(POD.get(h['id'], [])); r = per - 2 - np_
+            c['gw'][h['id']] = [r - r // 2, r // 2, 2, 1 if np_ else 0]
     GW = {h['id']: c['gw'].get(h['id'], c['gw']['*']) for h in H}
     tot = sum(w[0] + w[1] + w[2] + w[3] * len(POD.get(hid, [])) for hid, w in GW.items()) + sum(c['eind'])
     assert tot == 100, (naam, tot)
@@ -350,7 +358,7 @@ def bouw(naam):
             t = t.split('titel = "')[1].rstrip('"'); t = t.split(':', 1)[-1].strip()
             T[f'{cc["pre"]}{n}'] = [f'{n} · {t[0].upper() + t[1:]}', cc['ics'][n], nm, cc['key']]
     D = dict(kcamps=KC, intro=c['intro'], gw=GW, eind=c['eind'], naam=naam,
-             samen=[[h, w] + T[h] for h, w in SAMEN])
+             samen=[[h, w] + T[h] for h, w in SAMEN] if naam in ('quantum', 'ai') else [])
     data = ('const D=' + json.dumps(D, ensure_ascii=False) + ';\n'
             'const H=' + json.dumps(H, ensure_ascii=False) + ';\n'
             'const MCQ=' + json.dumps(MCQ, ensure_ascii=False) + ';\n'
