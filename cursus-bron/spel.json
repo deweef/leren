@@ -1,5 +1,47 @@
 {
  "feit": {
+  "q0": [
+   [
+    "Met elk extra knopje komen er 2 standen bij.",
+    "mythe",
+    "Het aantal standen verdubbelt: van 4 naar 8 naar 16. Er komen er dus steeds meer bij, niet 2."
+   ],
+   [
+    "Een kans kan negatief zijn.",
+    "mythe",
+    "Een kans ligt altijd tussen 0 en 1. Een amplitude mag wel negatief zijn: de kans komt pas na het kwadrateren."
+   ],
+   [
+    "Een amplitude is gewoon een ander woord voor kans.",
+    "mythe",
+    "Een amplitude is een pijltje; de lengte in het kwadraat is de kans. Een amplitude kan negatief zijn, een kans niet."
+   ],
+   [
+    "Pijltjes (amplitudes) kunnen elkaar opheffen.",
+    "feit",
+    "Wijzen ze tegengesteld, zoals +0,5 en −0,5, dan blijft er niets over. Dat heet interferentie."
+   ],
+   [
+    "Een complex getal is een heel ingewikkeld getal.",
+    "mythe",
+    "“Complex” betekent hier samengesteld: een pijltje met een lengte en een richting, zoals een kompasnaald."
+   ],
+   [
+    "3 qubits hebben 8 amplitudes.",
+    "feit",
+    "Eén pijltje per stand: 000 t/m 111, dat zijn er 2 × 2 × 2 = 8."
+   ],
+   [
+    "Met 300 qubits kun je meer getallen tegelijk uitlezen dan er atomen in het heelal zijn.",
+    "half waar",
+    "Er zijn wel zoveel amplitudes, maar meten geeft maar één stand van 300 bits."
+   ],
+   [
+    "Waarom de kans het kwadraat van de amplitude is, weet niemand precies.",
+    "feit",
+    "Het is honderd jaar lang gemeten en het klopt altijd. Waarom de natuur zo werkt, is een open vraag."
+   ]
+  ],
   "q1": [
    [
     "Een qubit is tegelijk 0 en 1.",
@@ -548,6 +590,36 @@
   ]
  },
  "begr": {
+  "q0": [
+   [
+    "byte",
+    "Rijtje van 8 bits, genoeg voor één letter"
+   ],
+   [
+    "2ⁿ",
+    "Aantal standen van n knopjes: elk knopje verdubbelt"
+   ],
+   [
+    "kans",
+    "Getal tussen 0 en 1; alle mogelijkheden samen zijn 1"
+   ],
+   [
+    "amplitude",
+    "Pijltje bij een uitkomst; lengte in het kwadraat = kans"
+   ],
+   [
+    "interferentie",
+    "Pijltjes die elkaar versterken of uitdoven"
+   ],
+   [
+    "complex getal",
+    "Pijltje met lengte en richting, dat alle kanten op mag wijzen"
+   ],
+   [
+    "|0⟩",
+    "Etiket voor “de uitkomst 0”"
+   ]
+  ],
   "q1": [
    [
     "bit",

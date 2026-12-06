@@ -1,0 +1,63 @@
+[
+{"t":"Echt nuttig en toch te duur","s":[
+["D","Eva, iedereen roept dat AI een bubbel is. Werkt AI dan niet?"],
+["E","Dat is precies de verwarring. Een bubbel betekent niet dat de techniek niet werkt. Een bubbel betekent: de prijs loopt voor op wat de techniek aan geld kan opleveren."],
+["D","Kan dat dan allebei tegelijk? Nuttig én een bubbel?"],
+["E","Ja. Kijk naar de internetzeepbel rond 2000. Het internet veranderde de wereld echt. En toch daalden veel beurskoersen zeventig tot tachtig procent, of gingen bedrijven failliet. Tegelijk overleefden en groeiden bedrijven die we nu allemaal kennen."],
+["D","Dus er zijn eigenlijk twee vragen."],
+["E","Precies. Eén: is de technologie echt nuttig? Bij AI is dat voor veel taken duidelijk ja. Twee: is de prijs redelijk, gegeven wat het kan gaan opleveren, en wanneer? Je kunt ja zeggen op één, en ‘weet ik niet’ of ‘waarschijnlijk te hoog’ op twee."],
+["D","Hoe kijk je daar analytisch naar?"],
+["E","Vijf vragen. Eén: de waardering. Hoeveel is een bedrijf waard ten opzichte van wat het verdient of aan omzet maakt? En welke groei zit al in de prijs?"],
+["D","Daar hoort de koerswinstverhouding bij, toch?"],
+["E","Ja: de koers gedeeld door de winst per aandeel. Een koerswinstverhouding van vijfentwintig betekent grofweg dat de beurs vijfentwintig jaar winst vooruitbetaalt. Hoog is niet vanzelf fout, maar dan zit er al veel groei in de prijs, en tegenvallers worden hard afgestraft."],
+["D","Twee?"],
+["E","Uitgaven tegenover omzet. De vier grootste cloudbedrijven, Amazon, Microsoft, Google en Meta, gaven volgens hun eigen verwachtingen in 2026 samen ruim zevenhonderd miljard dollar uit aan investeringen, grotendeels voor AI-datacenters."],
+["D","Zevenhonderd miljard. Dat getal past niet in mijn hoofd."],
+["E","Het is ongeveer zo groot als alles wat een land als België in een jaar verdient. De omzet van AI-diensten groeit snel, maar is nog een stuk kleiner dan die uitgaven. En let op: omzet is geen winst."],
+["D","Drie?"],
+["E","Kringfinanciering. Daar gaat het volgende deel over. Vier: echt gebruik. Hoeveel mensen en bedrijven betalen, en blijven betalen? Gaan proefprojecten over in dagelijks gebruik? En hoe lang gaan chips en datacenters mee?"],
+["D","En vijf?"],
+["E","Concurrentie en kosten. Als meerdere aanbieders ongeveer hetzelfde kunnen, daalt de prijs en daarmee de winst. Denk aan vliegtuigmaatschappijen: heel veel nut, weinig winst. En de kosten per gebruikt token dalen snel. Goed voor gebruikers, niet automatisch voor de winst van aanbieders."],
+["D","Dus een goedkopere AI is fijn voor mij, maar misschien minder fijn voor de bedrijven."],
+["E","Precies. En daarom reageert een koers soms heftig op nieuws. Het gaat om verwachtingen, niet om het nieuws zelf."],
+["D","En nogmaals voor de duidelijkheid: dit is geen beleggingsadvies."],
+["E","Nee, dit is een bril om mee te kijken. Volgende keer: geld dat in een cirkel rondloopt."]
+],"q":[
+["Kan een technologie nuttig zijn en toch een bubbel in de koers hebben?","Ja: nuttig gaat over de techniek, een bubbel over de prijs die voorloopt op wat het kan opleveren","Nee, een bubbel betekent altijd dat de techniek niet werkt|Nee, nuttige techniek wordt nooit te duur|Ja, maar alleen bij quantum","Het internet rond 2000 is het voorbeeld: echt nuttig, en toch daalden veel koersen hard. De bubbelvraag gaat over de prijs, niet over of het werkt, en geldt niet alleen voor quantum."],
+["Wat betekent een koerswinstverhouding (K/W) van 25 grofweg?","De beurs betaalt ongeveer 25 jaar winst vooruit","Het bedrijf maakt 25% winst|Het aandeel kost 25 euro|Het bedrijf bestaat 25 jaar","K/W = koers gedeeld door winst per aandeel. Een hoge K/W betekent dat er al veel groei in de prijs zit. Het zegt niets over het winstpercentage, de prijs in euro’s of de leeftijd van het bedrijf."],
+["Waarom zijn dalende kosten per token niet automatisch goed voor de winst van AI-aanbieders?","Als meerdere aanbieders hetzelfde kunnen, daalt de prijs en daarmee de winst","Omdat tokens dan verboden worden|Omdat goedkoper altijd verlies betekent|Omdat gebruikers dan minder AI gebruiken","Concurrentie drukt de prijs, zoals bij vliegtuigmaatschappijen. Goedkoper betekent niet altijd verlies, en er staat nergens dat gebruikers minder gaan gebruiken of dat tokens verboden worden."]
+]},
+{"t":"Geld dat in een cirkel rondloopt","s":[
+["E","Daan, stel: ik leen jou tien euro, en jij koopt daarmee mijn zelfgebakken koekjes."],
+["D","Dan heb jij tien euro omzet. Gefeliciteerd, je bent een koekjesimperium."],
+["E","En jij hebt koekjes. Maar waar komt dat geld vandaan?"],
+["D","Van jou zelf. Het draait gewoon rond."],
+["E","Dat is kringfinanciering, heel vereenvoudigd. Bedrijf A, een chipmaker, investeert in bedrijf B, een AI-bedrijf. B koopt met dat geld chips van A. Bij A staat dan omzet, B groeit, en allebei worden ze meer waard. Maar een deel van het geld draait rond, in plaats van dat het van een eindklant komt."],
+["D","Is dat verboden?"],
+["E","Nee. Leveranciers financieren vaker hun klanten. Het wordt een aandachtspunt als veel omzet van A afhangt van klanten die A zelf financiert. Als eindklanten maar een deel van de keten betalen. Of als toezeggingen voor jaren vooruit in de cijfers terechtkomen alsof het al omzet is."],
+["D","Zijn er echte voorbeelden?"],
+["E","In het najaar van 2025 kwam het breed in het nieuws. Nvidia zou tot honderd miljard dollar in OpenAI investeren, en OpenAI zou datacenters vol Nvidia-chips bouwen. Maar dat was een niet-bindende intentie, en later meldden media dat het haperde en kleiner werd."],
+["D","Aankondiging is niet hetzelfde als een getekend contract."],
+["E","Precies. Bij AMD kocht OpenAI veel chips en kreeg het recht om tot ongeveer tien procent van de aandelen van AMD te kopen. De leverancier betaalt de klant dus deels in eigen aandelen. En Oracle sloot met OpenAI een rekenkrachtcontract van naar verluidt rond de driehonderd miljard dollar over vijf jaar, en moest daarvoor zelf weer chips kopen bij Nvidia."],
+["D","Dat bewijst toch dat het misgaat?"],
+["E","Nee. Het is precies het soort cirkel waar je naar moet kijken, maar het bewijst niet dat het misgaat. Media en analisten beoordelen het verschillend, en bedrijven zelf vinden het vaak te klein om uit te maken."],
+["D","Lijkt het nu op 2000?"],
+["E","In sommige opzichten wel. Een echt nieuwe technologie, grote verwachtingen, enorm veel investering in infrastructuur voordat de inkomsten er zijn. Toen glasvezel, nu datacenters."],
+["D","En de verschillen?"],
+["E","Veel grote spelers hebben nu al winstgevende kernbedrijven, zoals zoeken, cloud en software, die de AI-uitgaven deels betalen. Rond 2000 hadden veel internetbedrijven geen omzet. Maar een deel van de financiering is nu schuld, en gebeurt buiten de beurs, wat lastiger te overzien is. En chips verouderen snel, terwijl glasvezel uit 2000 decennia bruikbaar bleef."],
+["D","Dus ‘dit is precies 2000’ en ‘dit is helemaal anders’ zijn allebei te simpel."],
+["E","Ja. Je weet vaak pas achteraf of je in een bubbel zat. En voor quantum geldt dezelfde bril, met één verschil: daar is de technologie nog niet zo ver als de verwachting. Dan bepalen vooral verhalen en nieuwsberichten de koers."],
+["D","Zoals die week in december met de quantumaandelen."],
+["E","Precies. En als quantum en AI samen in een kop staan, is dat een dubbele belofte. Aantrekkelijk, maar geen bewijs. Vraag steeds: wat kan het nú, en wie betaalt ervoor?"],
+["D","Stel dat een koers daalt na een bericht. Wat doe ik?"],
+["E","Stappenplan. Wat is er gebeurd, en wat is de bron? Wat verandert het aan de feiten, of alleen aan de verwachting? Was het al verwacht? Zakt één bedrijf of de hele sector? Wat is mening en wat is feit? En wat betekent het voor jou?"],
+["D","En die laatste?"],
+["E","Beslis niet op één dag op basis van een krantenkop, en zoek eventueel een onafhankelijke adviseur. Deze cursus geeft geen advies. Hij geeft je een bril."],
+["D","Dan zet ik hem op. En mijn koekjesimperium stop ik ermee."],
+["E","Verstandig. Bedankt voor het luisteren!"]
+],"q":[
+["Waarom kan kringfinanciering twee bedrijven er sterker laten uitzien dan ze zijn?","Een deel van de omzet komt uit hun eigen geld; het zegt dan weinig over wat eindklanten echt willen betalen","Omdat kringfinanciering altijd fraude is|Omdat de bedrijven dan geen belasting betalen|Omdat eindklanten dubbel betalen","Als A geld geeft aan B en B daarmee bij A koopt, staat er omzet zonder dat een eindklant betaalde. Dat is niet per se fraude of verboden, en het gaat niet over belasting of dubbel betalen."],
+["Wat is een verschil tussen nu en de internetzeepbel rond 2000?","Veel grote spelers hebben nu al winstgevende kernbedrijven die de AI-uitgaven deels betalen","Er wordt nu helemaal niet in infrastructuur geïnvesteerd|Nu is er geen enkele verwachting|Chips gaan langer mee dan glasvezel","De winstgevende kernbedrijven zijn een verschil. Maar er wordt nu juist enorm geïnvesteerd en de verwachtingen zijn hoog (overeenkomsten), en chips verouderen sneller dan glasvezel, niet langzamer."],
+["Een quantumbedrijf kondigt een samenwerking met een AI-bedrijf aan en de koers springt 20% omhoog. Welke vraag stel je als eerste?","Wat verandert er concreet aan wat het bedrijf kan leveren of verdient: aankondiging of betaald contract?","Hoe snel kan ik nog instappen?|Welke kleur heeft het logo?|Hoeveel volgers heeft het bedrijf op sociale media?","Een dubbele belofte is geen bewijs: vraag wat het nu kan en wie ervoor betaalt. ‘Instappen’ is beleggen op een kop (geen advies hier), en logo of volgers zeggen niets over de feiten."]
+]}
+]

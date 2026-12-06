@@ -116,6 +116,7 @@ dl.begr{margin:0}.begr dt{font-weight:700;margin-top:8px}.begr dd{margin:0 0 0 1
 .doelen li{margin:4px 0}.kaart table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:8px 0}.kaart td,.kaart th{border:1px solid rgba(127,127,127,.35);padding:5px 7px;font-size:14.5px;vertical-align:top;overflow-wrap:normal;min-width:130px}.kaart th{background:rgba(127,127,127,.12);text-align:left}
 .lpfig{margin:6px 0 12px;text-align:center}.lpfig svg{max-width:100%;height:auto}
 .bron{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.tsrij{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(127,127,127,.2)}.tsrij.zwak b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -126,8 +127,11 @@ dl.begr{margin:0}.begr dt{font-weight:700;margin-top:8px}.begr dd{margin:0 0 0 1
   <div id="stand"></div>
   <h2>Oefenen en spellen</h2>
   <div class="modes">
+{{EXTRA}}
+    <button class="mode" id="palles"><h3>🎧 Alle podcasts</h3><p>Eva en Daan vertellen alle hoofdstukken achter elkaar: luisteren of lezen.</p></button>
     <button class="mode" id="pfeit"><h3>🧐 Feit, mythe of half waar?</h3><p>Uitspraken die je overal hoort: klopt het?</p></button>
     <button class="mode" id="pblitz"><h3>⚡ Begrippenblitz</h3><p>60 seconden: welk begrip hoort bij de uitleg?</p></button>
+    <button class="mode" id="ptoets"><h3>📝 Proeftoets</h3><p>20 vragen uit alle hoofdstukken, zonder tips. Je krijgt een cijfer: haal een 7.</p></button>
     <button class="mode" id="pberg"><h3>{{BERGIC}} {{BERG}}</h3><p>De eindcheck: alle vragen, één kamp per hoofdstuk.</p></button>
     <button class="mode" id="fouten" hidden><h3>🔁 Mijn fouten</h3><p></p></button>
     <button class="mode" id="psamen"><h3>📄 Alles nog eens lezen</h3><p>Alle kaartjes, begrippen en bronnen onder elkaar.</p></button>
@@ -186,11 +190,12 @@ const SECN={};H.forEach(h=>SECN[h.id]=h);
 
 /* ---------- leerroute ---------- */
 const ROUTE=[];
-H.forEach(h=>{const id=h.id,w=D.gewicht;
+H.forEach(h=>{const id=h.id,w=D.gw[id];
+ if(POD[id]&&w[3])POD[id].forEach((p,i)=>ROUTE.push([`pod${id}-${i}`,id,`🎧 Podcast deel ${i+1}: ${p.t}`,i?'Het gesprek gaat verder, daarna een paar checkvragen.':'Eva en Daan vertellen het in gewone taal. Luisteren of lezen, daarna een paar checkvragen.',w[3],'pod',[id,i]]));
  ROUTE.push([`lp${id}`,id,`📖 Leerpad: ${h.t}`,'Korte kaartjes met steeds een “snap je het zo?”. Wil je meer: klap “Ga dieper” open.',w[0],'lp',id]);
  ROUTE.push([`pr${id}`,id,`✅ Oefenronde: ${h.t}`,'10 vragen, haal er 8 in één keer goed. Met 💡 tips.',w[1],'pr',id]);
  ROUTE.push([`kamp${id}`,id,`{{BERGIC}} Kamp: ${KCAMPS.find(c=>c[0]===id)[1]}`,'Alle vragen van dit hoofdstuk één keer goed.',w[2],'kamp',id])});
-ROUTE.push(['feit','eind',SPEL.feit.t,'8 uitspraken door elkaar uit alle hoofdstukken: haal er 6.',D.gewicht[3],'sp','feit'],['blitz','eind','⚡ Begrippenblitz: 15 punten','60 seconden: welk begrip hoort bij de uitleg?',D.gewicht[4],'blitz'],['samen','eind','📄 Alles nog eens lezen','Alle kaartjes onder elkaar.',0,'samen']);
+ROUTE.push(['feit','eind',SPEL.feit.t,'8 uitspraken door elkaar uit alle hoofdstukken: haal er 6.',D.eind[0],'sp','feit'],['blitz','eind','⚡ Begrippenblitz: 15 punten','60 seconden: welk begrip hoort bij de uitleg?',D.eind[1],'blitz'],['toets','eind','📝 Proeftoets: haal een 7','20 vragen uit alle hoofdstukken, zonder tips. Je krijgt een cijfer.',D.eind[2],'toets'],['samen','eind','📄 Alles nog eens lezen','Alle kaartjes onder elkaar.',0,'samen']);
 const HNAAM={eind:'Eindsprint'};H.forEach(h=>HNAAM[h.id]=`${h.ic} ${h.t}`);
 const OS=()=>S.open||(S.open={a:{},best:0,per:{}});
 const rDone=r=>{const t=r[5];return t==='kamp'?klimPct(r[6])>=1:t==='pod'?!!S.pod[r[6].join(':')]:t==='lp'?!!S.lp[r[6]]:t==='pr'?(S.b[r[6]]||0)>=.8:t==='sp'?(S.sp[r[6]]||0)>=SPEL[r[6]].doel:t==='blitz'?S.blitz>=15:t==='exam'?S.ex>=.7:t==='open'?(OS().best||0)>=.6:t==='toets'?S.toets>=7:!!S.samen};
@@ -200,7 +205,7 @@ function rGo(r){RT.on=true;RT.p0=pct();const t=r[5];if(t==='kamp')klimPlay(r[6])
 function routeScreen(){stilte();show('play');const p=pct(),nxt=ROUTE.find(r=>!rDone(r)),win=RT.on&&p>RT.p0?p-RT.p0:0;RT.on=false;let deel='';
  P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">Leerroute</span><span class="teller ok">${p}%</span></div>
  ${win?`<div class="kaart" style="border-color:var(--good);background:var(--good-bg)"><b class="goed-t">Gehaald! +${win}%</b></div>`:''}
- <div class="kaart"><div class="balk"><i style="width:${p}%"></i></div><p class="sub" style="margin:4px 0 0">Per hoofdstuk: eerst het leerpad, dan oefenen, dan het kamp van de berg. Een stap is pas groen als het doel gehaald is.</p>
+ <div class="kaart"><div class="balk"><i style="width:${p}%"></i></div><p class="sub" style="margin:4px 0 0">Per hoofdstuk: eerst de podcast, dan het leerpad, dan oefenen, dan het kamp van de berg. Een stap is pas groen als het doel gehaald is.</p>
  ${nxt?`<div class="acts"><button class="btn" id="rtgo">Ga verder: ${nxt[2]} →</button></div>`:'<p><b>Alles gehaald! 🎉</b></p>'}</div>
  ${ROUTE.map((r,i)=>{const kop=r[1]!==deel?(deel=r[1],`<h2>${HNAAM[r[1]]}</h2>`):'';return kop+`<button class="mode${rDone(r)?' gehaald':''}" data-r="${i}" style="width:100%;margin:8px 0"><h3>${r[2]}</h3><p>${r[3]}${r[4]?` · ${r[4]}%`:' · telt niet mee'}</p></button>`}).join('')}`;
  $('#terug').onclick=()=>{RT.on=false;goHome()};P.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rGo(ROUTE[+b.dataset.r]));const g=$('#rtgo');if(g){g.onclick=()=>rGo(nxt);g.focus()}}
@@ -209,15 +214,83 @@ function routeScreen(){stilte();show('play');const p=pct(),nxt=ROUTE.find(r=>!rD
 function renderHome(){const nx=ROUTE.find(r=>!rDone(r));
  $('#stand').innerHTML=`<button class="mode main" id="rtbox" style="width:100%"><h3>${nx?(pct()?'Ga verder: ':'Begin: ')+nx[2]:'Leerroute klaar. Herhalen?'}</h3><p>🧭 Leerroute · ${pct()}%${S.toets?` · beste proeftoets ${nf(S.toets)}`:''}</p><div class="balk" style="background:rgba(127,127,127,.35)"><i style="width:${pct()}%"></i></div></button>`;
  $('#rtbox').onclick=routeScreen;
- $('#hst').innerHTML=H.map(h=>`<div class="kaart hk"><h3>${h.ic} ${h.t}</h3><p class="sub" style="margin:2px 0 0">${h.kort}</p><div class="acts" style="margin-top:8px"><button class="btn klein${S.lp[h.id]?' ok':' licht'}" data-lp="${h.id}">📖 Leerpad${S.lp[h.id]?' ✓':''}</button><button class="btn klein${(S.b[h.id]||0)>=.8?' ok':' licht'}" data-pr="${h.id}">✅ Oefenen${S.b[h.id]!=null?' '+Math.round(S.b[h.id]*10)+'/10':''}</button><button class="btn klein licht" data-feit="${h.id}">🧐 Feit of mythe</button></div></div>`).join('');
- const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};Object.keys(SPEL).forEach(k=>g('p'+k,(S.sp[k]||0)>=SPEL[k].doel));g('pblitz',S.blitz>=15);g('pexam',S.ex>=.7);g('popen',(OS().best||0)>=.6);g('ptoets',S.toets>=7);g('psamen',!!S.samen);g('pberg',klimTot()>=1);
+ $('#hst').innerHTML=H.map(h=>{const np=POD[h.id]?POD[h.id].length:0,pd=[...Array(np).keys()].filter(i=>S.pod[h.id+':'+i]).length;return `<div class="kaart hk"><h3>${h.ic} ${h.t}</h3><p class="sub" style="margin:2px 0 0">${h.kort}</p><div class="acts" style="margin-top:8px">${np?`<button class="btn klein${pd===np?' ok':' licht'}" data-pod="${h.id}">🎧 Podcast ${pd}/${np}</button>`:''}<button class="btn klein${S.lp[h.id]?' ok':' licht'}" data-lp="${h.id}">📖 Leerpad${S.lp[h.id]?' ✓':''}</button><button class="btn klein${(S.b[h.id]||0)>=.8?' ok':' licht'}" data-pr="${h.id}">✅ Oefenen${S.b[h.id]!=null?' '+Math.round(S.b[h.id]*10)+'/10':''}</button>${(FEIT[h.id]||[]).length?`<button class="btn klein licht" data-feit="${h.id}">🧐 Feit of mythe</button>`:''}</div></div>`}).join('');
+ $('#palles').hidden=!Object.keys(POD).length;
+ const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};Object.keys(SPEL).forEach(k=>g('p'+k,(S.sp[k]||0)>=SPEL[k].doel));g('pblitz',S.blitz>=15);g('pexam',S.ex>=.7);g('popen',(OS().best||0)>=.6);g('ptoets',S.toets>=7);g('psamen',!!S.samen);g('pberg',klimTot()>=1);g('palles',H.every(h=>!POD[h.id]||POD[h.id].every((p,i)=>S.pod[h.id+':'+i])));
  const fm=Object.keys(S.mis).length;$('#fouten').hidden=!fm;$('#fouten p').textContent=`${fm} vraag${fm===1?'':'en'} die je eerder fout had.`;P.innerHTML=''}
 function goHome(){stilte();clearInterval(window.__klok);if(RT.on)return routeScreen();show('home');renderHome()}
-document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-lp],[data-pr],[data-feit]');if(!b)return;const d=b.dataset;if(d.lp)leerpad(d.lp);else if(d.pr)ronde(d.pr);else feitSpel(d.feit)});
-$('#pfeit').onclick=()=>feitSpel();$('#pblitz').onclick=()=>blitz();$('#psamen').onclick=()=>samen();$('#fouten').onclick=()=>foutRonde();$('#pberg').onclick=()=>klimHome();
+document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-lp],[data-pr],[data-feit],[data-pod]');if(!b)return;const d=b.dataset;if(d.pod)podMenu(d.pod);else if(d.lp)leerpad(d.lp);else if(d.pr)ronde(d.pr);else feitSpel(d.feit)});
+$('#pfeit').onclick=()=>feitSpel();$('#ptoets').onclick=()=>toets();$('#pblitz').onclick=()=>blitz();$('#psamen').onclick=()=>samen();$('#fouten').onclick=()=>foutRonde();$('#pberg').onclick=()=>klimHome();$('#palles').onclick=()=>podAlles(H.filter(h=>POD[h.id]).flatMap(h=>POD[h.id].map((p,i)=>[h.id,i])),'Alle podcasts');
 $('#wis').onclick=()=>{if(confirm('Al je voortgang bij {{TITEL}} wissen?')){S=leeg();save();renderHome()}};
 
-function stilte(){}
+/* ---------- podcast: luisteren of lezen ---------- */
+const SPK={E:'Eva',D:'Daan'};
+const TEMPO=[['langzaam',.8],['normaal',1],['snel',1.2],['sneller',1.45]];
+const kanPraten='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+const stemKw=v=>{const t=(v.voiceURI||'')+' '+v.name;return /premium/i.test(t)?3:/enhanced|verbeterd|neural|natural|online/i.test(t)?2:/compact/i.test(t)?0:1};
+const stemLabel=v=>`${v.name.replace(/\s*\((verbeterd|enhanced|premium)\)/i,'')}${stemKw(v)>=2?' (verbeterd)':''}${/BE/i.test(v.lang)?' · Vlaams':''}`;
+function nlStemmen(){return kanPraten?speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang)):[]}
+function eigenKeuze(){try{return JSON.parse(localStorage.getItem('leren-stem')||'{}')}catch(e){return {}}}
+function stemmen(){if(!kanPraten)return null;const nl=nlStemmen(),k0=eigenKeuze();if(!nl.length)return k0.een?{E:{v:null,p:1},D:{v:null,p:1},tekst:'één voorlezer (standaardstem)'}:{E:{v:null,p:1.15},D:{v:null,p:.82},tekst:'geen Nederlandse stem gevonden, de standaardstem leest voor'};
+ const beste=l=>[...l].sort((a,b)=>(stemKw(b)+(/nl-NL/i.test(b.lang)?.5:0))-(stemKw(a)+(/nl-NL/i.test(a.lang)?.5:0)))[0];
+ if(k0.een){const v=nl.find(x=>x.voiceURI===k0.een)||beste(nl);return {E:{v,p:1},D:{v,p:1},een:v,tekst:`één voorlezer: ${stemLabel(v)}`}}
+ const vr=/claire|ellen|fenna|colette|lotte|femke|anna|female|vrouw|google nederlands/i,mn=/xander|maarten|frank|arnaud|male|\bman\b/i;
+ const zoek=u=>nl.find(v=>v.voiceURI===u);let e=zoek(k0.E)||beste(nl.filter(v=>vr.test(v.name))),d=zoek(k0.D)||beste(nl.filter(v=>mn.test(v.name)&&!vr.test(v.name)));
+ if(e&&d&&e!==d)return {E:{v:e,p:1},D:{v:d,p:1},tekst:`${SPK.E} = ${stemLabel(e)}, ${SPK.D} = ${stemLabel(d)}`};
+ const een=e||d||beste(nl);return {E:{v:een,p:1.18},D:{v:een,p:.8},tekst:`één stem (${stemLabel(een)}) op twee toonhoogtes`}}
+function stemKiezer(){const nl=nlStemmen(),st=stemmen()||{},een=!!eigenKeuze().een;
+ const wissel=`<div class="podmode" style="margin:6px 0"><button class="btn klein ${een?'licht':''}" id="kTwee">👥 Twee stemmen</button><button class="btn klein ${een?'':'licht'}" id="kEen">👤 Eén voorlezer</button></div>`;
+ if(!nl.length)return wissel+'<p class="src">Op dit apparaat zijn geen Nederlandse stemmen gevonden.</p>';
+ const opt=w=>nl.map(v=>`<option value="${esc(v.voiceURI)}"${st[w]&&st[w].v===v?' selected':''}>${esc(stemLabel(v))}</option>`).join('');
+ if(een)return wissel+`<div class="stemkies"><label><b>Voorlezer</b><select id="kN">${nl.map(v=>`<option value="${esc(v.voiceURI)}"${st.een===v?' selected':''}>${esc(stemLabel(v))}</option>`).join('')}</select></label><button class="btn klein licht" data-test="E">▶ test</button></div>`;
+ return wissel+`<div class="stemkies"><label><b class="wie E">${SPK.E}</b><select id="kE">${opt('E')}</select></label><button class="btn klein licht" data-test="E">▶ test</button><label><b class="wie D">${SPK.D}</b><select id="kD">${opt('D')}</select></label><button class="btn klein licht" data-test="D">▶ test</button></div><p class="src" style="margin:4px 0 0">Staat je gedownloade stem er niet bij? Sluit Safari helemaal af en open de pagina opnieuw.</p>`}
+function stemKiezerKoppel(){const k=eigenKeuze(),bew=()=>{try{localStorage.setItem('leren-stem',JSON.stringify(k))}catch(e){}podDraw()};
+ const t2=document.getElementById('kTwee');if(t2){t2.onclick=()=>{delete k.een;bew()};document.getElementById('kEen').onclick=()=>{const st=stemmen()||{};k.een=(st.E&&st.E.v&&st.E.v.voiceURI)||'auto';bew()}}
+ const sn=document.getElementById('kN');if(sn)sn.onchange=()=>{k.een=sn.value;bew()};['E','D'].forEach(w=>{const s=document.getElementById('k'+w);if(s)s.onchange=()=>{k[w]=s.value;bew()}});
+ P.querySelectorAll('[data-test]').forEach(b=>b.onclick=()=>{stilte();const w=b.dataset.test,sv=(stemmen()||{})[w]||{};const u=new SpeechSynthesisUtterance(eigenKeuze().een?'Hoi, ik lees het voor.':w==='E'?`Hoi, ik ben ${SPK.E}.`:`En ik ben ${SPK.D}.`);u.lang='nl-NL';if(sv.v)u.voice=sv.v;u.pitch=sv.p||1;u.rate=TEMPO[S.tempo??1][1];speechSynthesis.speak(u)})}
+if(kanPraten){try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{const n=document.getElementById('stemnaam');const s=stemmen();if(n&&s)n.textContent=s.tekst})}catch(e){}}
+function stilte(){if(G&&G.m==='pod'){G.playing=false;G.token=(G.token||0)+1}if(kanPraten)try{speechSynthesis.cancel()}catch(e){}}
+/* alleen voor de stem: woorden die een Nederlandse stem anders vreemd uitspreekt (de tekst op het scherm blijft gelijk) */
+const uitspraak=t=>t.replace(/qubit/gi,'kjoebit');
+function zinnen(t){return t.match(/[^.!?]+[.!?]+["”']?\s*|[^.!?]+$/g)||[t]}
+function podMenu(sec){stilte();show('play');const h=SECN[sec];
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Terug</button><span class="stap">Podcast · ${h.t}</span><span></span></div>
+ <div class="kaart"><p style="margin:0">${SPK.E} en ${SPK.D} vertellen dit hoofdstuk in ${POD[sec].length} stukjes van een paar minuten, in gewone taal. Luister of lees, en beantwoord daarna een paar checkvragen.</p>
+ <div class="acts"><button class="btn" id="palle">🎧 Alles achter elkaar</button></div></div>
+ ${POD[sec].map((p,i)=>`<button class="mode${S.pod[sec+':'+i]?' gehaald':''}" data-pi="${i}" style="width:100%;margin:8px 0"><h3>Deel ${i+1}: ${p.t}</h3><p>${p.s.length} beurten · ${p.q.length} checkvragen</p></button>`).join('')}`;
+ $('#stop').onclick=goHome;P.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>podStart(sec,+b.dataset.pi));$('#palle').onclick=()=>podAlles(POD[sec].map((p,i)=>[sec,i]),'Podcast '+h.t)}
+function podStart(sec,i){stilte();const p=POD[sec][i];const items=[];p.s.forEach(([w,t],li)=>zinnen(t).forEach(z=>items.push({w,t:z.trim(),li})));
+ G={m:'pod',sec,i,items,idx:0,playing:false,token:0,mode:kanPraten?(S.podMode||'luister'):'lees',klaar:false};show('play');podDraw()}
+function podAlles(parts,titel){stilte();const items=[];parts.forEach(([sec,i],pi)=>{const p=POD[sec][i];p.s.forEach(([w,t],li)=>zinnen(t).forEach((z,zi)=>items.push({w,t:z.trim(),li:pi*1000+li,pi,kop:li===0&&zi===0?`${SECN[sec].ic} ${SECN[sec].t} · deel ${i+1}: ${p.t}`:''})))});
+ G={m:'pod',alles:{parts,titel},items,idx:0,playing:false,token:0,mode:kanPraten?(S.podMode||'luister'):'lees',klaar:false};show('play');podDraw()}
+function podDraw(){const A=G.alles,p=A?null:POD[G.sec][G.i],st=stemmen(),tempo=S.tempo??1;let li=-1,html='';
+ G.items.forEach((it,k)=>{if(it.li!==li){if(li>=0)html+='</p>';li=it.li;if(it.kop)html+=`<h3 class="vkop">${it.kop}</h3>`;html+=`<p class="vl"><b class="wie ${it.w}">${SPK[it.w]}</b> `}html+=`<span class="z" data-k="${k}">${esc(it.t)} </span>`});html+='</p>';
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">${A?A.titel:`Podcast ${SECN[G.sec].t.split(' · ')[0]} · deel ${G.i+1}`}</span><span class="teller" id="cnt"></span></div>
+ <div class="kaart">${A?'':`<h2 style="margin-top:0">${p.t}</h2>`}
+  ${kanPraten?`<div class="podmode"><button class="btn klein ${G.mode==='luister'?'':'licht'}" id="mLuis">🎧 Luisteren</button><button class="btn klein ${G.mode==='lees'?'':'licht'}" id="mLees">📖 Lezen</button></div>`:''}
+  ${G.mode==='luister'?`<div class="speler"><button class="btn" id="pPlay">${G.playing?'⏸ Pauze':(G.idx>0&&G.idx<G.items.length?'▶ Verder':'▶ Afspelen')}</button><button class="btn licht klein" id="pTerug" aria-label="Een zin terug">⏮</button>
+   <div class="tempo">${TEMPO.map(([n],k)=>`<button class="btn klein ${tempo===k?'':'licht'}" data-t="${k}">${n}</button>`).join('')}</div></div>
+   <details class="stemdet"${G.stemOpen?' open':''}><summary>🔊 Stemmen: <span id="stemnaam">${st?st.tekst:''}</span> <u>wijzigen</u></summary>${stemKiezer()}</details>
+   <p class="src" style="margin:6px 0 0">Tik op een zin om daar verder te luisteren.</p>`:''}
+  <div class="transcript${G.mode==='luister'?' luis':''}">${html}</div>
+  <div class="acts"><button class="btn ${G.klaar||G.mode==='lees'?'':'licht'}" id="pVraag">${A?'Klaar ✓':'Klaar, naar de checkvragen →'}</button></div></div>`;
+ $('#stop').onclick=()=>{stilte();goHome()};
+ const ml=$('#mLuis');if(ml){ml.onclick=()=>{S.podMode='luister';save();G.mode='luister';podDraw()};$('#mLees').onclick=()=>{stilte();S.podMode='lees';save();G.mode='lees';podDraw()}}
+ const pp=$('#pPlay');if(pp){pp.onclick=()=>{if(G.playing){stilte();podDraw()}else{if(G.idx>=G.items.length)G.idx=0;G.playing=true;podDraw();spreek()}};
+  $('#pTerug').onclick=()=>{G.idx=Math.max(0,G.idx-1);if(G.playing){stilte();G.playing=true;spreek()}else markZin()};
+  P.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tempo=+b.dataset.t;save();const sp=G.playing;stilte();G.playing=sp;podDraw();if(sp)spreek()})}
+ if(G.mode==='luister')P.querySelectorAll('.z').forEach(z=>z.onclick=()=>{G.idx=+z.dataset.k;stilte();G.playing=true;podDraw();spreek()});
+ $('#pVraag').onclick=()=>{stilte();if(A)goHome();else podVragen()};const sd=P.querySelector('.stemdet');if(sd){sd.ontoggle=()=>{G.stemOpen=sd.open};stemKiezerKoppel()}markZin()}
+function markZin(){P.querySelectorAll('.z.nu').forEach(z=>z.classList.remove('nu'));const c=$('#cnt');if(c)c.textContent=`${Math.min(G.idx+1,G.items.length)}/${G.items.length}`;if(G.mode!=='luister')return;const z=P.querySelector(`.z[data-k="${G.idx}"]`);if(z&&(G.playing||G.idx>0)){z.classList.add('nu');if(G.playing)z.scrollIntoView({block:'center',behavior:'smooth'})}}
+function spreek(){if(!G||G.m!=='pod'||!G.playing)return;if(G.idx>=G.items.length){G.playing=false;G.klaar=true;podDraw();const b=$('#pVraag');if(b)b.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const it=G.items[G.idx],st=stemmen()||{},sv=st[it.w]||{},tok=++G.token;const u=new SpeechSynthesisUtterance(uitspraak(it.t));u.lang='nl-NL';if(sv.v)u.voice=sv.v;u.pitch=sv.p||1;u.rate=TEMPO[S.tempo??1][1];
+ const door=()=>{if(!G||G.m!=='pod'||tok!==G.token||!G.playing)return;G.idx++;spreek()};u.onend=door;u.onerror=door;markZin();try{speechSynthesis.speak(u)}catch(e){G.playing=false;podDraw()}}
+function podVragen(){const {sec,i}=G;const p=POD[sec][i];G=null;
+ quiz(p.q.map(v=>mcItem(v,null)),{titel:`Checkvragen ${SECN[sec].t.split(' · ')[0]} · deel ${i+1}`,klaar:(goed,n)=>{S.pod[sec+':'+i]=1;save();
+  return `<p>Deel ${i+1} gehaald ✓</p><div class="acts" style="justify-content:center">${i<POD[sec].length-1?`<button class="btn" id="opn">Deel ${i+2}: ${POD[sec][i+1].t} →</button>`:`<button class="btn" id="opn">📖 Leerpad ${SECN[sec].t}</button>`}${terugKnop()}</div>`},
+  na:()=>{$('#opn').onclick=()=>i<POD[sec].length-1?podStart(sec,i+1):leerpad(sec);$('#hm').onclick=goHome}})}
+
+
 function leerpad(id){stilte();const h=SECN[id];let i=0;show('play');
  const teken=()=>{const c=h.lp[i];const opts=c[2]?shuffle([c[2][1],...c[2][2].split('|')]):[];
   P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">Leerpad ${h.t}</span><span class="teller">${i+1}/${h.lp.length}</span></div>
@@ -281,10 +354,10 @@ function volg(){const set=shuffle(VOLG).slice(0,5);let i=0,goed=0;show('play');
     $('#fb').innerHTML=`<div class="uitleg"><b class="${ok?'goed-t':'fout-t'}">${ok?'Goed!':'Niet goed.'}</b>${ok?'':` De goede volgorde:<ol>${juist.map(t=>`<li>${t}</li>`).join('')}</ol>`}</div><div class="acts"><button class="btn" id="vd">Verder ↵</button></div>`;$('#vd').onclick=()=>{i++;teken()};$('#vd').focus()})};
   bouw()};
  teken()}
-function toets(){stilte();const mc=shuffle(H.flatMap(h=>shuffle(MCQ[h.id]).slice(0,2).map(v=>mcItem(v,h.id))));const ex=shuffle(EXAM).slice(0,6).map(exItem);
- const qs=shuffle([...mc.slice(0,12),...ex,]);
- quiz(qs,{titel:'Proeftoets',geenHer:1,geenMis:1,klaar:(goed,n)=>{const c=Math.round((1+9*goed/n)*10)/10;if(c>S.toets)S.toets=c;save();
-  return `<p>Cijfer: <b style="font-size:22px">${nf(c)}</b>${c>=7?' 🎉':''}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een proeftoets</button>${terugKnop()}</div>`},na:()=>{$('#opn').onclick=toets;$('#hm').onclick=goHome}})}
+function toets(){stilte();const per=Math.ceil(20/H.length),qs=shuffle(H.flatMap(h=>shuffle(MCQ[h.id]).slice(0,per).map(v=>mcItem(v,h.id)))).slice(0,20);
+ const ok={};quiz(qs,{titel:'Proeftoets',geenHer:1,geenMis:1,opGoed:q=>{ok[q.sec]=(ok[q.sec]||0)+1},klaar:(goed,n)=>{const c=Math.round((1+9*goed/n)*10)/10;if(c>S.toets)S.toets=c;save();
+  const mis=H.map(h=>[h,qs.filter(q=>q.sec===h.id)]).filter(([h,l])=>l.length);
+  return `<p>Cijfer: <b style="font-size:22px">${nf(c)}</b>${c>=7?' 🎉':' · doel: een 7'}</p>${S.toets>c?`<p class="sub">Je beste cijfer tot nu toe: ${nf(S.toets)}</p>`:''}<div class="kaart" style="text-align:left;margin-top:10px"><b>Per hoofdstuk</b>${mis.map(([h,l])=>`<div class="tsrij${(ok[h.id]||0)<l.length*.7?' zwak':''}"><span>${h.ic} ${h.t}</span><b>${ok[h.id]||0}/${l.length}</b></div>`).join('')}<p class="sub" style="margin:6px 0 0">Oranje = minder dan 70% goed: lees dat leerpad nog eens en doe er een oefenronde.</p></div><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een proeftoets</button>${terugKnop()}</div>`},na:()=>{$('#opn').onclick=toets;$('#hm').onclick=goHome}})}
 function foutRonde(){const lijst=Object.entries(S.mis).map(([id,sec])=>{const v=(MCQ[sec]||[]).find(v=>v[0]===id);return v?mcItem(v,sec):null}).filter(Boolean);
  if(!lijst.length){S.mis={};save();return goHome()}quiz(shuffle(lijst).slice(0,15),{titel:'Mijn fouten',klaar:()=>`<p>${Object.keys(S.mis).length?`Nog ${Object.keys(S.mis).length} in je foutenlijst.`:'Foutenlijst leeg. Top!'}</p><div class="acts" style="justify-content:center">${terugKnop()}</div>`,na:()=>{$('#hm').onclick=goHome}})}
 

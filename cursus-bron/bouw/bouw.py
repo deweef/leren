@@ -283,31 +283,36 @@ def hoofdstuk(pad, hid, ic):
 DELEN = {
     'quantum': dict(
         titel='Quantum & AI · Deel A Quantum', key='quantum-ai-a-v1', map='quantum', pre='q',
-        ics=['🪙', '🧪', '🏁', '🔓', '🛡️', '⚖️', '🤝'],
+        ics=['🧮', '🪙', '🧪', '🏁', '🔓', '🛡️', '⚖️', '🤝'],  # index = nummer van het bestand (0-voorkennis.md = q0)
         sub='Wat is een quantumcomputer, wat kan hij (nog) niet, en wat betekent dat voor versleuteling, crypto en banken? '
             'Voor iedereen zonder voorkennis: gewone taal, en “Ga dieper” als je meer wilt. Geen beleggingsadvies.',
         intro='<b>Deel A: Quantum.</b> Van bits en qubits, via de twee recepten (Shor en Grover) en de race om de eerste bruikbare machine, '
               'naar wat er openligt bij crypto en banken, hoe we ons verdedigen, de morele vragen rond verloren munten en de wisselwerking met AI. '
               'Stand van zaken: begin december 2026.',
         berg='De koude koelkast', bergic='🧊', top='een bruikbare quantumcomputer',
-        kleur=['#AED6F1', '#85C1E9', '#5DADE2', '#3498DB', '#2E86C1', '#2471A3', '#1B4F72']),
+        # gewicht per hoofdstuk [leerpad, oefenronde, kamp, podcast per deel] en eind [feit, blitz, proeftoets]; alles samen 100
+        gw={'q0': [4, 4, 2, 0], '*': [4, 3, 2, 1]}, eind=[5, 4, 4],
+        extra='<a class="mode" href="film-qubit.html" style="text-decoration:none;color:inherit"><h3>🎬 Filmpje: wat is een qubit?</h3><p>Anderhalve minuut met plaatjes en een voorlezer (proefversie).</p></a>',
+        kleur=['#D6EAF8', '#AED6F1', '#85C1E9', '#5DADE2', '#3498DB', '#2E86C1', '#2471A3', '#1B4F72']),
     'ai': dict(
         titel='Quantum & AI · Deel B AI', key='quantum-ai-b-v1', map='ai', pre='a',
-        ics=['🧠', '🏟️', '🔐', '🏢', '🤖', '🫧'],
+        ics=[None, '🧠', '🏟️', '🔐', '🏢', '🤖', '🫧'],
         sub='Hoe werkt een taalmodel, wie zijn de spelers, wat kan er misgaan en hoe laat je AI’s veilig samenwerken? '
             'Plus: is het een bubbel? Voor iedereen zonder voorkennis, met “Ga dieper” als je meer wilt. Geen beleggingsadvies.',
         intro='<b>Deel B: AI.</b> Wat een taalmodel is, de spelers eerlijk vergeleken (deze cursus is met Claude gemaakt: daar staat een eerlijk kaartje over), '
               'veiligheid, jouw eigen werkomgeving en gegevens, meerdere AI’s laten samenwerken en de vraag of het een bubbel is. Stand van zaken: begin december 2026.',
         berg='De servertoren', bergic='🗼', top='de wolk',
-        kleur=['#D2B4DE', '#BB8FCE', '#A569BD', '#8E44AD', '#7D3C98', '#6C3483']),
+        gw={'*': [5, 4, 2, 1]}, eind=[8, 7, 7],
+        kleur=[None, '#D2B4DE', '#BB8FCE', '#A569BD', '#8E44AD', '#7D3C98', '#6C3483']),
 }
 
 def bouw(naam):
     c = DELEN[naam]
     files = sorted((BRON / c['map']).glob('*.md'), key=lambda p: int(p.name.split('-')[0]))
     H, MCQ, KC, FEIT, BEGR, POD = [], {}, [], {}, [], {}
-    for n, f in enumerate(files):
-        hid = f'{c["pre"]}{n + 1}'
+    for f in files:
+        n = int(f.name.split('-')[0])
+        hid = f'{c["pre"]}{n}'
         h, mcq, kamp = hoofdstuk(f, hid, c['ics'][n])
         H.append(h); MCQ[hid] = mcq
         KC.append([hid, kamp, c['kleur'][n]])
@@ -316,11 +321,10 @@ def bouw(naam):
         pp = BRON / 'podcast' / f'{hid}.json'   # podcast: [{"t": titel, "s": [["E"|"D", tekst], ...], "q": [...]}]
         if pp.exists():
             POD[hid] = json.loads(pp.read_text())
-    nh = len(H); per = 84 // nh; rest = 84 - per * nh
-    lpw = (per - 2) // 2
-    gewicht = [lpw, per - 2 - lpw, 2, 8 + rest // 2 + rest % 2, 8 + rest // 2]
-    assert nh * per + rest == 84 and sum(gewicht[:3]) * nh + gewicht[3] + gewicht[4] == 100, gewicht
-    D = dict(kcamps=KC, intro=c['intro'], gewicht=gewicht)
+    GW = {h['id']: c['gw'].get(h['id'], c['gw']['*']) for h in H}
+    tot = sum(w[0] + w[1] + w[2] + w[3] * len(POD.get(hid, [])) for hid, w in GW.items()) + sum(c['eind'])
+    assert tot == 100, (naam, tot)
+    D = dict(kcamps=KC, intro=c['intro'], gw=GW, eind=c['eind'])
     data = ('const D=' + json.dumps(D, ensure_ascii=False) + ';\n'
             'const H=' + json.dumps(H, ensure_ascii=False) + ';\n'
             'const MCQ=' + json.dumps(MCQ, ensure_ascii=False) + ';\n'
@@ -329,12 +333,12 @@ def bouw(naam):
             'const POD=' + json.dumps(POD, ensure_ascii=False) + ';\n')
     out = SJAB.replace('/*DATA*/', data.replace('</', '<\\/'))
     for k, v in {'TITEL': c['titel'], 'SUB': c['sub'], 'KEY': c['key'], 'BERG': c['berg'], 'BERGIC': c['bergic'],
-                 'TOP': c['top'], 'STAND': 'Stand van zaken: begin december 2026. Bij elk hoofdstuk staan de bronnen onder “Alles nog eens lezen”.'}.items():
+                 'TOP': c['top'], 'EXTRA': c.get('extra', ''), 'STAND': 'Stand van zaken: begin december 2026. Bij elk hoofdstuk staan de bronnen onder “Alles nog eens lezen”.'}.items():
         out = out.replace('{{' + k + '}}', v)
     assert '{{' not in out
     (ROOT / f'{naam}.html').write_text(out)
     nq = sum(len(v) for v in MCQ.values())
-    print(f'{naam}.html: {nh} hoofdstukken, {sum(len(h["lp"]) for h in H)} kaartjes, {nq} vragen, gewicht {gewicht}')
+    print(f'{naam}.html: {len(H)} hoofdstukken, {sum(len(h["lp"]) for h in H)} kaartjes, {nq} vragen, gewicht {GW} {c["eind"]}')
 
 if __name__ == '__main__':
     for n in (sys.argv[1:] or DELEN):
