@@ -445,7 +445,7 @@ function blitz(){stilte();let punten=0,eind=Date.now()+60000;show('play');
 function samen(){stilte();S.samen=1;save();show('play');
  P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Terug</button><span class="stap">Alles nog eens lezen</span><span></span></div>
  <div class="kaart"><p style="margin:0">${D.intro}</p></div>
- ${H.map(h=>`<h2>${h.ic} ${h.t}</h2>${h.lp.map(c=>`<div class="kaart"><h3>${c[0]}</h3>${c[1]}</div>`).join('')}`).join('')}
+ ${H.map(h=>`<h2>${h.ic} ${h.t}</h2>${h.lp.map(c=>`<div class="kaart"><h3>${c[0]}</h3>${c[1]}${c[2]?`<div class="snap"><div class="label">🤔 Snap je het zo?</div><p style="margin:4px 0 0">${c[2][0]}</p><details><summary>Bekijk het antwoord</summary><p><b>${esc(c[2][1])}.</b> ${c[2][3]}</p></details></div>`:''}</div>`).join('')}`).join('')}
  <h2>Begrippen</h2><div class="kaart"><dl class="begr">${BEGR.map(b=>`<dt>${b[0]}</dt><dd>${b[1]}</dd>`).join('')}</dl></div>
  <h2>Bronnen en stand van zaken</h2>${H.map(h=>`<div class="kaart bron"><h3>${h.ic} ${h.t}</h3>${h.bron}</div>`).join('')}
  <div class="acts"><button class="btn licht" id="terug2">‹ Terug</button></div>`;$('#terug').onclick=goHome;$('#terug2').onclick=goHome}

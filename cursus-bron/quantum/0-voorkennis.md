@@ -18,36 +18,42 @@ Na dit hoofdstuk kun je…
 **Uitleg.** Een computer onthoudt alles met knopjes die aan of uit staan. Eén knopje heet een **bit**: uit = 0, aan = 1. Acht bits naast elkaar heten een **byte**. Met één byte kun je bijvoorbeeld één letter opslaan: de A is 01000001. Een foto van je telefoon is een paar miljoen bytes (megabytes).
 **Beeld.** Denk aan een rij lichtschakelaars in een gang. Elke schakelaar is een bit. De hele rij samen vormt één "stand", zoals aan-uit-uit-aan.
 **Snap je het zo?** Hoeveel bits zitten er in 1 byte? → 8.
+**Kies.** Goed: 8 | Fout: 2 | 10 | 256
 **Ga dieper.** Kilo, mega, giga: 1 kilobyte is ongeveer duizend bytes, 1 megabyte ongeveer een miljoen, 1 gigabyte ongeveer een miljard. Je telefoon met 128 GB heeft dus ruim een biljoen bits.
 
 ### Kaartje 2 — Waarom 2ⁿ? Elk knopje verdubbelt
 **Uitleg.** Hoeveel verschillende standen heeft een rij knopjes? Eén knopje: 2 (0 of 1). Twee knopjes: 4 (00, 01, 10, 11). Drie: 8. **Waarom verdubbelt het steeds?** Neem alle standen die je al had. Zet er een nieuw knopje naast. Dat knopje kan uit staan (alle oude standen met een 0 ervoor) of aan (alle oude standen met een 1 ervoor). Je hebt dus twee keer zoveel. Met n knopjes is dat 2 × 2 × … × 2, n keer: dat schrijven we als **2ⁿ** ("2 tot de macht n").
 **Beeld.** 1 knopje: 2 standen. 2 knopjes: 4. 3: 8. 4: 16. 8 (een byte): 256. 10: 1024. 20: ruim een miljoen. 300: meer dan er atomen in het heelal zijn. Verdubbelen gaat heel snel.
 **Snap je het zo?** Hoeveel standen heeft een rij van 5 knopjes? → 32 (2 × 2 × 2 × 2 × 2).
+**Kies.** Goed: 32 | Fout: 10 | 25 | 16
 **Ga dieper.** Het is net als het verhaal van het schaakbord en de rijstkorrels: 1 korrel op het eerste vakje, 2 op het tweede, 4 op het derde… Op het laatste vakje liggen er 2⁶³, meer dan alle rijst op aarde.
 
 ### Kaartje 3 — Kansen: een getal tussen 0 en 1
 **Uitleg.** Een kans zeggen we vaak in procenten, maar wiskundigen schrijven hem als getal tussen 0 en 1. Kans 0 = gebeurt nooit, kans 1 = gebeurt zeker, kans 0,5 = de helft van de keren (50%). **Alle mogelijkheden samen hebben altijd kans 1**, want er gebeurt altijd wel iets.
 **Beeld.** Een eerlijke munt: kop 0,5 en munt 0,5. Samen 1. Een dobbelsteen: elke kant 1/6, zes kanten samen 6/6 = 1.
 **Snap je het zo?** Een oneerlijke munt valt in 70% van de keren op kop. Wat is de kans op munt? → 0,3 (30%), want samen moet het 1 zijn.
+**Kies.** Goed: 0,3 (30%) | Fout: 0,7 (70%) | 0,5 (50%) | Dat kun je niet weten
 **Ga dieper.** Kansen zijn altijd 0 of groter. Een negatieve kans bestaat niet: "−20% kans op regen" betekent niets. Onthoud dit, want bij het volgende kaartje komt daar een verrassing.
 
 ### Kaartje 4 — Wat is een amplitude? Een pijltje
 **Uitleg.** Bij een qubit rekent de natuur niet direct met kansen, maar met **amplitudes**. Zie een amplitude als een **pijltje**. Elke mogelijke uitkomst (0 of 1) krijgt een eigen pijltje. De kans op die uitkomst is: **de lengte van het pijltje, keer zichzelf** (in het kwadraat). Een pijltje van lengte 0,6 geeft kans 0,6 × 0,6 = 0,36. Een pijltje van 0,8 geeft 0,64. Samen 0,36 + 0,64 = 1. Klopt.
 **Beeld.** Denk aan de volumeknop op een oude radio, maar dan met een wijzer. Hoe verder de wijzer uitslaat (de lengte), hoe groter de kans dat je die uitkomst krijgt als je meet.
 **Snap je het zo?** Een pijltje heeft lengte 0,5. Wat is de kans? → 0,25 (0,5 × 0,5), dus 25%.
+**Kies.** Goed: 0,25 (25%) | Fout: 0,5 (50%) | 1 (100%) | 0,05 (5%)
 **Waarom in het kwadraat?** Eerlijk antwoord: **omdat de natuur zo werkt.** Natuurkundigen hebben het honderd jaar lang gemeten en het klopt elke keer. Waarom de natuur het zo doet, weet niemand precies. Een handig gevolg: een pijltje dat de andere kant op wijst (een negatief getal) geeft toch een gewone, positieve kans, want −0,6 × −0,6 = 0,36.
 
 ### Kaartje 5 — Waarom mogen amplitudes negatief zijn? Uitdoven
 **Uitleg.** Hier zit de hele truc van quantumcomputers. Kansen kun je alleen optellen: 0,25 + 0,25 is altijd meer. Maar **pijltjes kunnen elkaar opheffen.** Komen twee "routes" bij dezelfde uitkomst uit, dan worden hun pijltjes opgeteld. Wijzen ze dezelfde kant op, dan wordt het pijltje langer (versterken). Wijzen ze tegengesteld (+0,5 en −0,5), dan blijft er niets over: die uitkomst krijg je **nooit** (uitdoven).
 **Beeld.** Golven in een badkuip. Komen twee golftoppen samen, dan krijg je een hoge golf. Komt een top samen met een dal, dan is het water daar vlak. Koptelefoons met ruisonderdrukking doen precies dit met geluid: ze maken een tegengolf, en het lawaai dooft uit.
 **Snap je het zo?** Twee routes naar dezelfde foute uitkomst hebben pijltjes +0,5 en −0,5. Hoe groot is de kans op die foute uitkomst? → 0: de pijltjes heffen elkaar op.
+**Kies.** Goed: 0: ze heffen elkaar op | Fout: 0,5: dat is gewoon één route | 1: de kansen tellen op | 0,25: elk pijltje in het kwadraat
 **Ga dieper.** Een quantumalgoritme is zo bedacht dat de routes naar foute antwoorden elkaar uitdoven en de routes naar het goede antwoord elkaar versterken. Dat noemen we **interferentie**. Met gewone kansen kan dat niet, want die kunnen niet negatief zijn. Daarom kan een gewone computer dit niet nadoen.
 
 ### Kaartje 6 — Een "complex getal": een pijltje dat alle kanten op mag
 **Uitleg.** Gewone getallen liggen op een lijn: de negatieve links, de positieve rechts. Een pijltje op die lijn kan dus maar twee kanten op wijzen: links of rechts. Een **complex getal** is een pijltje dat in **elke richting** mag wijzen, als de wijzer van een klok of een kompasnaald. Het heeft een **lengte** en een **richting**. Meer hoef je er niet van te weten.
 **Beeld.** Een kompasnaald. Noord, oost, zuid, west, of alles daartussen. Bij een qubit geldt: de lengte van de naald bepaalt de kans (zie kaartje 4), en de richting bepaalt of twee pijltjes elkaar versterken (zelfde kant), uitdoven (tegengestelde kant), of een beetje van allebei (schuin).
 **Snap je het zo?** Wat bepaalt bij een amplitude de kans: de lengte of de richting van het pijltje? → De lengte. De richting telt pas als pijltjes bij elkaar komen.
+**Kies.** Goed: De lengte | Fout: De richting | Allebei evenveel | Geen van beide: dat is toeval
 **Waarom heet het "complex"?** Gewoon een ongelukkige naam van een paar honderd jaar oud. Het betekent hier niet "ingewikkeld", maar "samengesteld": een getal dat uit twee stukjes bestaat (een stukje oost-west en een stukje noord-zuid). Je hoeft er voor deze cursus nooit mee te rekenen.
 **Ga dieper.** Wiskundigen schrijven zo'n getal als a + b·i, waarbij i "een kwartslag draaien" betekent. Twee keer een kwartslag is een halve slag, en dat is "de andere kant op", dus i × i = −1. Daarom zeggen ze dat i "de wortel uit −1" is. Klinkt raar, maar als draaiing is het logisch.
 
@@ -55,12 +61,14 @@ Na dit hoofdstuk kun je…
 **Uitleg.** In hoofdstuk 1 staat: "De toestand van een qubit is α|0⟩ + β|1⟩". Woord voor woord: **|0⟩** is gewoon een etiket voor "de uitkomst 0" (de rare haakjes zijn een afspraak van natuurkundigen, meer niet). **|1⟩** is het etiket voor "de uitkomst 1". **α** (alfa) en **β** (bèta) zijn de twee pijltjes: α hoort bij 0, β hoort bij 1. Het plusteken betekent hier "en": de qubit heeft een pijltje bij 0 én een pijltje bij 1.
 **Beeld.** Lees het als een boodschappenlijstje: "pijltje α bij uitkomst 0, en pijltje β bij uitkomst 1". Voorbeeld: α = 0,6 en β = 0,8. Meet je de qubit, dan krijg je 0 met kans 0,36 en 1 met kans 0,64.
 **Snap je het zo?** Wat betekent "|α|² + |β|² = 1"? → De twee kansen samen zijn 1: je krijgt bij het meten altijd óf 0 óf 1. (|α|² betekent: de lengte van α, in het kwadraat.)
+**Kies.** Goed: De twee kansen samen zijn 1 | Fout: α en β zijn allebei 1 | De qubit staat altijd op 1 | Alfa plus bèta is 2
 **Ga dieper.** De verticale streepjes |α| betekenen "de lengte van het pijltje α", zonder te letten op de richting. Daarom maakt het voor de kans niet uit of α naar links, rechts of schuin wijst.
 
 ### Kaartje 8 — Waarom hebben n qubits 2ⁿ amplitudes?
 **Uitleg.** Terug naar kaartje 2. Twee gewone bits hebben 4 mogelijke standen (00, 01, 10, 11), maar staan op elk moment in **één** daarvan. Twee qubits hebben voor **elk** van die 4 standen een eigen pijltje, allemaal tegelijk. Drie qubits: 8 standen, dus 8 pijltjes. Met n qubits zijn er 2ⁿ standen, en dus 2ⁿ pijltjes (amplitudes). **Daarom 2ⁿ:** het is gewoon het aantal mogelijke standen uit kaartje 2.
 **Beeld.** Gewone bits: een lichtbord waarop één patroon tegelijk brandt. Qubits: hetzelfde bord, maar elk patroon heeft een eigen wijzertje, en alle wijzertjes staan tegelijk ergens. Bij 300 qubits zijn dat meer wijzertjes dan er atomen in het heelal zijn. Geen gewone computer kan die allemaal bijhouden.
 **Snap je het zo?** Hoeveel amplitudes hebben 3 qubits? → 8 (2 × 2 × 2), één voor elke stand van 000 tot 111.
+**Kies.** Goed: 8 | Fout: 3 | 6 | 9
 **Maar let op.** Meet je de qubits, dan krijg je toch maar **één** stand te zien, met de kansen uit de pijltjes. Je kunt die 2ⁿ pijltjes dus niet uitlezen. De kunst is om met interferentie (kaartje 5) te zorgen dat het goede antwoord een lang pijltje heeft. Dat leer je verder in hoofdstuk 1 en 2.
 
 ## Oefenvragen

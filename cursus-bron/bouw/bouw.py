@@ -62,7 +62,7 @@ def blokken(lines):
 # ---------------------------------------------------------------- kaartjes
 LAB = re.compile(r'^\*\*([^*]+?)[.:]?\*\*[.:]?\s*(.*)$')
 
-def snap_html(t):
+def snap_delen(t):
     t = t.strip()
     vraag, antw = t, ''
     if '→' in t:
@@ -76,6 +76,10 @@ def snap_html(t):
             if m:
                 vraag, antw = m.group(1), m.group(2)
     antw = re.sub(r'^(Antwoord|Bijvoorbeeld):\s*', '', antw)
+    return vraag, antw
+
+def snap_html(t):
+    vraag, antw = snap_delen(t)
     h = f'<div class="snap"><div class="label">🤔 Snap je het zo?</div><p style="margin:4px 0 0">{inline(vraag)}</p>'
     if antw:
         h += f'<details><summary>Bekijk het antwoord</summary><p>{inline(antw)}</p></details>'
@@ -83,7 +87,7 @@ def snap_html(t):
 
 def kaartje(body):
     """body = regels onder een ### Kaartje-kop."""
-    html_, buf, dieper, snaps = [], [], [], []
+    html_, buf, dieper, snaps, ruw, kies = [], [], [], [], [], []
     i = 0
     def flush():
         if buf:
@@ -108,7 +112,9 @@ def kaartje(body):
                 i += 1
                 while i < len(body) and body[i].strip() and not LAB.match(body[i].strip()) and not body[i].strip().startswith('>'):
                     extra.append(body[i].strip()); i += 1
-                snaps.append(snap_html(' '.join(extra))); continue
+                ruw.append(' '.join(extra)); snaps.append(snap_html(' '.join(extra))); continue
+            if low == 'kies':   # **Kies.** Goed: kort antwoord | Fout: a | b | c  -> klikvraag i.p.v. uitklap-antwoord
+                kies.append(rest); i += 1; continue
             if low.startswith('ga dieper'):
                 flush()
                 q = [rest]; i += 1
@@ -121,10 +127,18 @@ def kaartje(body):
                 flush(); html_.append(f'<div class="beeld">🖼️ {inline(rest)}</div>'); i += 1; continue
         buf.append(l); i += 1
     flush()
+    check = None
+    if kies and ruw:
+        m = re.match(r'^\s*Goed:\s*(.+?)\s*\|\s*Fout:\s*(.+)$', kies[0])
+        assert m, ('Kies-regel klopt niet', kies[0])
+        vraag, antw = snap_delen(ruw[0])
+        fout = [x.strip() for x in m.group(2).split('|') if x.strip()]
+        check = [inline(vraag), m.group(1).strip(), '|'.join(fout), inline(antw)]
+        snaps = snaps[1:]
     h = ''.join(html_) + ''.join(snaps)
     if dieper:
         h += '<details class="dieper"><summary>🔍 Ga dieper</summary>' + ''.join(dieper) + '</details>'
-    return h
+    return h, check
 
 # ---------------------------------------------------------------- vragen
 def vragen(lines, hid):
@@ -233,7 +247,7 @@ def hoofdstuk(pad, hid, ic):
     lpl = sec('leerpad'); kaart, body = None, []
     def klaar():
         if kaart:
-            lp.append([kaart, kaartje(body), None])
+            lp.append([kaart, *kaartje(body)])
     for l in lpl:
         if l.startswith('### '):
             klaar()
