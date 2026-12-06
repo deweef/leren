@@ -303,6 +303,7 @@ DELEN = {
               'veiligheid, jouw eigen werkomgeving en gegevens, meerdere AI’s laten samenwerken en de vraag of het een bubbel is. Stand van zaken: begin december 2026.',
         berg='De servertoren', bergic='🗼', top='de wolk',
         gw={'*': [5, 4, 2, 1]}, eind=[8, 7, 7],
+        extra='<a class="mode" href="film-taalmodel.html" style="text-decoration:none;color:inherit"><h3>🎬 Filmpje: hoe werkt een taalmodel?</h3><p>Anderhalve minuut: het volgende woord raden, met kansen (proefversie).</p></a>',
         kleur=[None, '#D2B4DE', '#BB8FCE', '#A569BD', '#8E44AD', '#7D3C98', '#6C3483']),
 }
 

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>Hoe werkt een taalmodel?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+*{touch-action:manipulation}
+:root{--bg:#F5F2EC;--surface:#fff;--ink:#1E2230;--muted:#5D6375;--line:#DDD6CB;--chip:#EEE8DE;--accent:#2E7D5B;--good:#1E8E5A;--good-bg:#E3F4EA;--bad:#C0392B;--bad-bg:#FBE9E7;
+ --stage:#FFFDF8;--grid:#ECE6DA;--coin:#E2A72E;--coin-edge:#A8741A;--coin-ink:#5A3B05;--lamp:#FFC83D;--lamp-off:#D9D3C7;--w1:#2F6FD6;--w2:#D6457A;--sum:#2E7D5B;--off:#B9B2A5;--b4:#C96F1E;--brick-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#5FC596;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;
+ --stage:#191C25;--grid:#262A35;--coin:#E8B84A;--coin-edge:#9C7420;--coin-ink:#3B2700;--lamp:#FFD45E;--lamp-off:#3A3E4A;--w1:#6EA2FF;--w2:#FF7AA8;--sum:#5FC596;--off:#545A68;--b4:#F0A050;--brick-ink:#11141B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#5FC596;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;
+ --stage:#191C25;--grid:#262A35;--coin:#E8B84A;--coin-edge:#9C7420;--coin-ink:#3B2700;--lamp:#FFD45E;--lamp-off:#3A3E4A;--w1:#6EA2FF;--w2:#FF7AA8;--sum:#5FC596;--off:#545A68;--b4:#F0A050;--brick-ink:#11141B;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+#film{max-width:960px;margin:0 auto;padding:10px 16px 18px;min-height:100%;display:flex;flex-direction:column;gap:10px}
+.kop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.terug{color:inherit;opacity:.75;text-decoration:none;font:700 14px system-ui,sans-serif;white-space:nowrap}
+.titel{font:800 18px/1.1 Archivo,system-ui,sans-serif;font-stretch:90%;margin:0;text-align:right}
+.scherm{position:relative;background:var(--stage);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+#svg{display:block;width:100%;height:auto;max-height:62vh}
+#svg text{font-family:Archivo,system-ui,sans-serif}
+.scnaam{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 -4px}
+#start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--stage) 70%,transparent);border:0;color:var(--ink);font:inherit;cursor:pointer;width:100%}
+#start b{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:34px;padding-left:6px}
+#start span{font:800 20px Archivo,system-ui,sans-serif}
+#start small{color:var(--muted)}
+.ondertitel{min-height:3.2em;display:flex;align-items:center;justify-content:center;text-align:center;font:700 clamp(17px,2.6vw,22px)/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;padding:8px 12px;background:var(--ink);color:var(--bg);border-radius:12px}
+.balk{height:8px;background:var(--chip);border-radius:6px;overflow:hidden;position:relative}
+.balk i{display:block;height:100%;width:0;background:var(--accent)}
+.knoppen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.knop{font:700 16px system-ui,sans-serif;min-width:48px;height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.knop.hoofd{background:var(--ink);color:var(--bg);min-width:64px}
+.stem{font-size:13px;color:var(--muted);text-align:center;margin:0}
+/* eindscherm */
+#eind{display:none}
+#eind.aan{display:block}
+.kaart{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.kaart h2{font:800 20px/1.2 Archivo,system-ui,sans-serif;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt.goed{background:var(--good-bg);border-color:var(--good)}
+.opt.fout{background:var(--bad-bg);border-color:var(--bad)}
+.uitleg{margin:6px 0 0;color:var(--muted)}
+.rij{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{font:700 16px system-ui,sans-serif;padding:11px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.licht{background:none;color:var(--ink)}
+/* telefoon liggend: beeld links, tekst en knoppen rechts */
+@media (orientation:landscape) and (max-height:560px){
+ #film{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto;column-gap:14px;row-gap:8px;padding-top:6px;padding-bottom:6px}
+ .kop{grid-column:1/-1}
+ .scherm{grid-column:1;grid-row:2/6;align-self:start}
+ #svg{max-height:calc(100vh - 60px)}
+ .ondertitel{grid-column:2;grid-row:2;align-self:stretch;font-size:17px}
+ .scnaam{display:none}
+ .balk{grid-column:2;grid-row:3}
+ .knoppen{grid-column:2;grid-row:4}
+ .stem{grid-column:2;grid-row:5}
+ #eind{grid-column:1/-1}
+ .knop{height:42px;min-width:44px;padding:0 10px}
+}
+</style>
+</head>
+<body>
+<div id="film">
+ <div class="kop"><a class="terug" href="ai.html">‹ Terug naar de cursus</a><h1 class="titel">Hoe werkt een taalmodel?</h1></div>
+ <div class="scherm">
+  <svg id="svg" viewBox="0 0 800 450" role="img" aria-label="Animatie bij de uitleg"></svg>
+  <button id="start" aria-label="Filmpje afspelen"><b>▶</b><span>Bekijk het filmpje</span><small>ongeveer 1,5 minuut · met voorlezer</small></button>
+ </div>
+ <div class="ondertitel" id="sub" aria-live="polite">Hoe werkt een taalmodel?</div>
+ <div class="scnaam" id="scnaam"></div>
+ <div class="balk"><i id="voortgang"></i></div>
+ <div class="knoppen">
+  <button class="knop" id="bTerug" title="Scène terug" aria-label="Scène terug">⏮</button>
+  <button class="knop hoofd" id="bPlay" title="Afspelen of pauze" aria-label="Afspelen">▶</button>
+  <button class="knop" id="bVerder" title="Scène verder" aria-label="Scène verder">⏭</button>
+  <button class="knop" id="bTempo" title="Tempo">normaal</button>
+  <button class="knop" id="bGeluid" title="Geluid aan of uit" aria-label="Geluid">🔊</button>
+ </div>
+ <p class="stem" id="stemnaam"></p>
+ <div id="eind"></div>
+</div>
+<script>
+/* ============ Het script: scènes met zinnen en een tekenfunctie ============
+   Een scène = {naam, zinnen:[...], teken(z, t)}: z = welke zin (0, 1, ...), t = seconden sinds die zin begon
+   (bij tempo 1). teken() geeft de inhoud van de SVG (viewBox 800×450) terug. Een volgend filmpje = nieuwe SCENES. */
+const W=800,H=450;
+const kl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const zacht=x=>{x=kl(x);return x*x*(3-2*x)};
+const vaag=(t,van=0,duur=.5)=>zacht((t-van)/duur);
+const tekst=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||28}" font-weight="${o.fw||800}" fill="var(${o.c||'--ink'})" opacity="${o.op??1}"${o.extra||''}>${s}</text>`;
+const MONO=' font-family="JetBrains Mono,monospace"';
+function bord(s,x=400,y=420){return tekst(x,y,s,{fs:27,fw:700,c:'--muted'})}
+const groep=(op,inh)=>`<g opacity="${op}">${inh}</g>`;
+
+/* munt uit het qubit-filmpje (voor de link met kansen) */
+function munt(cx,cy,r,a){const c=Math.cos(a),sx=Math.max(.04,Math.abs(c)),kant=c>=0?'0':'1';
+ const rand=Math.min(8,r*.12)*Math.sqrt(1-c*c)+2;
+ return `<g transform="translate(${cx},${cy})">
+ <ellipse cx="${c>=0?-rand*.6:rand*.6}" cy="0" rx="${r*sx+rand}" ry="${r}" fill="var(--coin-edge)"/>
+ <ellipse cx="0" cy="0" rx="${r*sx}" ry="${r}" fill="var(--coin)" stroke="var(--coin-edge)" stroke-width="3"/>
+ <g transform="scale(${sx},1)"><circle r="${r*.78}" fill="none" stroke="var(--coin-edge)" stroke-width="2" opacity=".6"/>
+ <text x="0" y="${r*.36}" text-anchor="middle" font-size="${r}" font-weight="900" fill="var(--coin-ink)" font-family="JetBrains Mono,monospace">${kant}</text></g></g>`}
+
+/* legosteentje met een stukje tekst; breedte via sw() */
+const sw=(s,fs=26)=>Math.max(44,s.length*fs*.6+26);
+function steen(x,y,s,kleur,o={}){const fs=o.fs||26,h=o.h||52,w=o.w||sw(s,fs),n=Math.max(1,Math.floor(w/38));let st='';
+ for(let i=0;i<n;i++){const sx=x+w*(i+.5)/n-9;st+=`<rect x="${sx.toFixed(1)}" y="${y-9}" width="18" height="11" rx="3" fill="var(${kleur})" stroke="var(--ink)" stroke-width="2"/>`}
+ return `<g opacity="${o.op??1}">${st}<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="7" fill="var(${kleur})" stroke="var(--ink)" stroke-width="2.5"/>${tekst((x+w/2).toFixed(1),(y+h/2+fs*.36).toFixed(1),s,{fs,c:'--brick-ink'})}</g>`}
+/* rij steentjes rond cx; geeft de x-posities terug */
+function rijX(lab,cx,fs=26,gap=10){const b=lab.map(s=>sw(s,fs)),tot=b.reduce((a,c)=>a+c,0)+gap*(lab.length-1);let x=cx-tot/2;return b.map(w=>{const r=x;x+=w+gap;return r})}
+const KLEUR=['--w1','--w2','--sum','--b4'];
+
+/* het taalmodel als vriendelijk kastje */
+function model(x,y,s=1,mond='blij'){const m=mond==='blij'?'M-30 14 Q0 40 30 14':mond==='zeker'?'M-34 10 Q0 44 34 10':'M-28 20 Q-14 10 0 20 Q14 30 28 20';
+ return `<g transform="translate(${x},${y}) scale(${s})"><line x1="0" y1="-70" x2="0" y2="-90" stroke="var(--ink)" stroke-width="4"/><circle cy="-96" r="9" fill="var(--accent)"/>
+ <rect x="-70" y="-70" width="140" height="120" rx="26" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/>
+ <circle cx="-26" cy="-22" r="11" fill="var(--ink)"/><circle cx="26" cy="-22" r="11" fill="var(--ink)"/>
+ <path d="${m}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></g>`}
+/* liggende kansbalk: label links, balk, percentage */
+function kansBalk(cy,label,p,kleur,g,o={}){const x0=o.x0||250,sc=o.sc||6,h=o.h||40,fs=o.fs||28,w=p*sc*g;
+ return tekst(x0-16,cy+fs*.36,label,{a:'end',fs})+`<rect x="${x0}" y="${cy-h/2}" width="${Math.max(0,w).toFixed(1)}" height="${h}" rx="7" fill="var(${kleur})"/>`
+  +tekst(x0+w+12,cy+fs*.36,p+'%',{a:'start',fs:fs-4,fw:700,c:'--muted',op:g,extra:MONO})}
+const KANS=[['thee',60,'--sum'],['koffie',30,'--w1'],['soep',2,'--w2'],['de rest',8,'--off']];
+function knop(x,y,r,hoek){let tk='';for(let a=-120;a<=120;a+=40)tk+=`<line x1="0" y1="${-r-4}" x2="0" y2="${-r-11}" stroke="var(--muted)" stroke-width="3" transform="rotate(${a})"/>`;
+ return `<g transform="translate(${x},${y})">${tk}<circle r="${r}" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="${-r*.72}" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" transform="rotate(${hoek.toFixed(1)})"/><circle r="5" fill="var(--ink)"/></g>`}
+function slot(x,y,s,p){return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-18 0 V-20 A18 18 0 0 1 18 -20 V0" fill="none" stroke="var(--ink)" stroke-width="7" transform="translate(0,${(-(1-p)*18).toFixed(1)})"/>
+ <rect x="-28" y="-4" width="56" height="44" rx="8" fill="var(--coin)" stroke="var(--ink)" stroke-width="3"/><circle cx="0" cy="14" r="6" fill="var(--coin-ink)"/><rect x="-2.5" y="16" width="5" height="12" fill="var(--coin-ink)"/></g>`}
+function loep(x,y,r){return `<g transform="translate(${x},${y})"><line x1="${r*.7}" y1="${r*.7}" x2="${r*1.6}" y2="${r*1.6}" stroke="var(--ink)" stroke-width="${r*.26}" stroke-linecap="round"/><circle r="${r}" fill="var(--chip)" stroke="var(--ink)" stroke-width="${r*.14}"/></g>`}
+/* draaiende markering die vertraagt en op 'eind' stopt */
+function spin(t,t0,dur,eind,stap,n=4){if(t<t0)return -1;const p=kl((t-t0)/dur),k=Math.floor((1-(1-p)*(1-p))*stap);return (((eind-stap+k)%n)+n)%n}
+
+const SCENES=[
+{naam:'Hoe werkt een taalmodel?',zinnen:[
+ 'Hoe werkt een taalmodel? Het lijkt op iets wat je al kent: je telefoon.'],
+ teken(z,t){let s='';const op=vaag(t,0,.8);const WO=['de','kat','thee','ik','ben','naar','huis','kopje','ont','bijt','koek','zo','is','het'];
+  for(let i=0;i<14;i++){const x=(i*61+t*(18+i%5*8))%880-40,y=55+(i*97)%340;s+=tekst(x,y,WO[i],{fs:20+i%3*7,c:'--grid'})}
+  s+=groep(op,tekst(400,140,'Hoe werkt een',{fs:44})+tekst(400,225,'taalmodel?',{fs:84,fw:900,c:'--accent'}));
+  ['huis','school','jou'].forEach((w,i)=>{const x=400+(i-1)*150,o=vaag(t,1+i*.3);
+   s+=groep(o,`<rect x="${x-62}" y="275" width="124" height="48" rx="24" fill="var(--chip)" stroke="var(--line)" stroke-width="2"/>`+tekst(x,307,w,{fs:24,fw:700}))});
+  if(t>2.2)s+=groep(vaag(t,2.2),bord('het lijkt op… je telefoon',400,400));
+  return s}},
+{naam:'Automatisch aanvullen',zinnen:[
+ 'Je telefoon raadt het volgende woord. Ik ben onderweg naar… huis, school of jou?',
+ 'Een taalmodel doet hetzelfde, maar dan gigantisch: het leerde van een enorme berg tekst en kijkt een hele pagina terug.',
+ 'Het kiest een stukje, plakt het vast en kiest het volgende. Zo groeit een antwoord, stukje voor stukje.'],
+ teken(z,t){let s='';
+  if(z===0){const px=90,py=22,pw=270,ph=405;
+   s+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="32" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/><rect x="${px+pw/2-30}" y="${py+12}" width="60" height="9" rx="4.5" fill="var(--line)"/>`;
+   s+=`<rect x="${px+16}" y="${py+190}" width="${pw-32}" height="96" rx="14" fill="var(--stage)" stroke="var(--line)" stroke-width="2"/>`;
+   const zin='Ik ben onderweg naar',n=Math.min(zin.length,Math.floor(t*14)),r1=zin.slice(0,Math.min(n,15)),r2=n>15?zin.slice(16,n):'';
+   s+=tekst(px+30,py+228,r1,{a:'start',fs:24,fw:700})+tekst(px+30,py+266,r2+(n<zin.length||Math.floor(t*2.5)%2?'':' …'),{a:'start',fs:24,fw:700});
+   ['huis','school','jou'].forEach((w,i)=>{const cw=(pw-32-16)/3,x=px+16+i*(cw+8),o=vaag(t,1.7+i*.25);
+    s+=groep(o,`<rect x="${x}" y="${py+300}" width="${cw}" height="38" rx="10" fill="var(--chip)"/>`+tekst(x+cw/2,py+325,w,{fs:19,fw:700}))});
+   for(let r=0;r<2;r++)for(let k=0;k<8;k++)s+=`<rect x="${px+20+k*29}" y="${py+350+r*24}" width="24" height="19" rx="4" fill="var(--chip)"/>`;
+   s+=groep(vaag(t,.3),tekst(590,170,'het volgende',{fs:34})+tekst(590,215,'woord raden',{fs:34}));
+   if(t>1.7)s+=groep(vaag(t,1.7),`<path d="M420 330 Q445 312 478 302" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" marker-end="url(#pijl)"/>`+tekst(600,308,'huis? school? jou?',{fs:24,fw:700,c:'--accent'}));
+   if(t>2.6)s+=groep(vaag(t,2.6),tekst(590,380,'dat kun je al!',{fs:24,fw:700,c:'--muted'}))}
+  if(z===1){s+=tekst(200,55,'telefoon',{fs:30,c:'--w1'})+tekst(565,55,'taalmodel',{fs:30,c:'--w2'});
+   s+=`<line x1="380" y1="80" x2="380" y2="380" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 8"/>`;
+   s+=tekst(200,190,'… ik ben',{fs:24,fw:700,c:'--muted'})+tekst(200,232,'onderweg naar',{fs:24,fw:700});
+   s+=`<rect x="105" y="205" width="190" height="38" rx="8" fill="none" stroke="var(--w1)" stroke-width="4"/>`;
+   s+=tekst(200,360,'kijkt 3 woorden terug',{fs:20,fw:700,c:'--muted'});
+   const np=Math.min(8,1+Math.floor(t*2.2));
+   for(let i=np-1;i>=0;i--){const x=480+i*6,y=120-i*6;s+=`<rect x="${x}" y="${y}" width="170" height="210" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`}
+   for(let l=0;l<9;l++)s+=`<rect x="496" y="${140+l*20}" width="${l===8?70:138-(l*23)%40}" height="8" rx="4" fill="var(--off)"/>`;
+   if(t>1)s+=`<rect x="470" y="110" width="190" height="230" rx="10" fill="none" stroke="var(--w2)" stroke-width="4" stroke-dasharray="10 6" opacity="${vaag(t,1)}"/>`;
+   s+=tekst(565,372,'kijkt een hele pagina terug',{fs:20,fw:700,c:'--muted'});
+   s+=groep(vaag(t,2),bord('zelfde idee, maar gigantisch',400,428))}
+  if(z===2){s+=`<rect x="200" y="30" width="400" height="58" rx="18" fill="var(--chip)"/>`+tekst(400,69,'Hoofdstad van Frankrijk?',{fs:26,fw:700});
+   const L=['De','hoofdstad','is','Parijs','.'],xs=rijX(L,400),k=Math.floor((t-.3)/.75);
+   L.forEach((w,i)=>{const t0=.3+i*.75;if(t<t0){if(i===Math.max(0,k+1)||(k<0&&i===0))s+=`<rect x="${xs[i]}" y="210" width="${sw(w)}" height="52" rx="7" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 6"/>`+tekst(xs[i]+sw(w)/2,246,'?',{fs:26,c:'--muted'});return}
+    const p=vaag(t,t0,.4);s+=steen(xs[i],210-60*(1-p),w,KLEUR[i%4],{op:p})});
+   s+=groep(vaag(t,.8),tekst(400,345,'kies  →  plak vast  →  kies het volgende',{fs:25,fw:700,c:'--accent'}));
+   s+=bord('stukje voor stukje',400,420)}
+  return s}},
+{naam:'Kansen',zinnen:[
+ 'Weet je nog, de kansen uit de quantumcursus? Een taalmodel geeft elk volgend woord ook een kans.',
+ 'Ik drink graag een kopje… thee 60%, koffie 30%, soep 2%.',
+ 'Meestal wint thee, maar er zit een beetje toeval in. Daarom krijg je niet altijd hetzelfde antwoord.'],
+ teken(z,t){let s='';
+  if(z===0){s+=tekst(400,55,'weet je nog? kansen!',{fs:30,c:'--accent'});
+   s+=munt(210,205,70,t*7)+tekst(210,325,'qubit: kans op 0 of 1',{fs:22,fw:700,c:'--muted'});
+   s+=groep(vaag(t,.8),`<path d="M320 205 H430" stroke="var(--ink)" stroke-width="4" marker-end="url(#pijl)"/>`);
+   s+=groep(vaag(t,1),model(580,215,.85,'blij')+tekst(580,325,'taalmodel: kans per woord',{fs:22,fw:700,c:'--muted'}));
+   [['thee?',470,105],['koffie?',705,120],['soep?',710,270]].forEach(([w,x,y],i)=>s+=groep(vaag(t,1.6+i*.35),tekst(x,y+4*Math.sin(t*3+i),w,{fs:24,fw:700,c:KLEUR[i]})));
+   s+=groep(vaag(t,2.4),bord('zelfde idee: kansen',400,410))}
+  if(z===1){s+=tekst(400,72,'Ik drink graag een kopje '+(Math.floor(t*2.5)%2?'…':'… '),{fs:32});
+   KANS.forEach(([w,p,k],i)=>s+=kansBalk(140+i*62,w,p,k,vaag(t,.3+i*.35,.8)));
+   s+=bord('elk woord krijgt een kans',400,425)}
+  if(z===2){const rows=[100,148,196,244];KANS.forEach(([w,p,k],i)=>s+=kansBalk(rows[i],w,p,k,1,{h:32,fs:26,sc:5.5}));
+   const a=spin(t,0,1.8,0,13),b=spin(t,2.3,1.8,1,14),m=t<2.3?a:b;
+   if(m>=0)s+=`<rect x="90" y="${rows[m]-24}" width="640" height="48" rx="10" fill="none" stroke="var(--accent)" stroke-width="4"/>`;
+   if(t>=1.8)s+=groep(vaag(t,1.8,.3),tekst(400,322,'1e keer: …een kopje <tspan fill="var(--sum)">thee</tspan>',{fs:26}));
+   if(t>=4.1)s+=groep(vaag(t,4.1,.3),tekst(400,364,'2e keer: …een kopje <tspan fill="var(--w1)">koffie</tspan>',{fs:26}));
+   s+=bord('een beetje toeval = niet altijd hetzelfde',400,425)}
+  return s}},
+{naam:'Tokens',zinnen:[
+ 'Het model leest geen letters, maar tokens: stukjes tekst, een beetje zoals legosteentjes.',
+ 'Een kort woord is meestal één steentje. Een lang woord wordt in stukjes geknipt.',
+ 'Daarom is letters tellen soms lastig voor een model: het ziet steentjes, geen losse letters.'],
+ teken(z,t){let s='';
+  if(z===0){const L=['Ik',' drink',' graag',' thee'],xs=rijX(L,400,30,12);
+   s+=tekst(400,110,'Ik drink graag thee',{fs:42,op:1-vaag(t,1,.6)*.6});
+   s+=groep(vaag(t,.6),`<path d="M400 135 V180" stroke="var(--ink)" stroke-width="4" marker-end="url(#pijl)"/>`);
+   L.forEach((w,i)=>{const p=vaag(t,1+i*.3,.4);s+=steen(xs[i],230+30*(1-p),w,KLEUR[i],{fs:30,h:58,op:p})});
+   if(t>2.6)s+=groep(vaag(t,2.6),tekst(400,345,'tokens',{fs:36,c:'--accent'}));
+   s+=bord('stukjes tekst, zoals legosteentjes',400,420)}
+  if(z===1){s+=steen(210-sw('kat',30)/2,170,'kat','--w1',{fs:30,h:58})+tekst(210,300,'kort woord: 1 steentje',{fs:22,fw:700,c:'--muted'});
+   const g=14*vaag(t,1,.8),L=['ont','bijt','koek'],b=L.map(w=>sw(w,30)),tot=b[0]+b[1]+b[2]+2*g;let x=570-tot/2;
+   L.forEach((w,i)=>{s+=steen(x,170,w,t<1.4?'--w2':KLEUR[(i+1)%4],{fs:30,h:58});x+=b[i]+g});
+   s+=tekst(570,300,`lang woord: ${t<1.4?'?':'3 steentjes'}`,{fs:22,fw:700,c:'--muted'});
+   s+=groep(vaag(t,2.2),bord('hoe er geknipt wordt, verschilt per model',400,420))}
+  if(z===2){s+=tekst(400,60,'Hoeveel keer de letter r in aardbei?',{fs:28});
+   s+=tekst(220,130,'jij ziet',{fs:24,fw:700,c:'--muted'})+tekst(590,130,'het model ziet',{fs:24,fw:700,c:'--muted'});
+   [...'aardbei'].forEach((c,i)=>{const x=80+i*40,r=c==='r';s+=`<rect x="${x}" y="165" width="34" height="48" rx="6" fill="var(${r&&t>2.6?'--good-bg':'--surface'})" stroke="var(${r&&t>2.6?'--good':'--line'})" stroke-width="2.5"/>`+tekst(x+17,199,c,{fs:28,extra:MONO})});
+   const xs=rijX(['aard','bei'],590,28,10);s+=steen(xs[0],163,'aard','--w1',{fs:28})+steen(xs[1],163,'bei','--w2',{fs:28});
+   if(t>1.4)s+=groep(vaag(t,1.4),tekst(590,300,'model: "eh… 2?"',{fs:26,c:'--bad'}));
+   if(t>2.6)s+=groep(vaag(t,2.6),tekst(220,300,'echt: 1',{fs:26,c:'--good'}));
+   s+=bord('het ziet steentjes, geen letters',400,420)}
+  return s}},
+{naam:'Trainen',zinnen:[
+ 'Hoe leert het dat? Door te oefenen: in heel veel tekst wordt steeds een stukje weggelaten, en het model raadt wat er stond.',
+ 'Fout geraden? Dan draait het een heel klein beetje aan zijn knoppen, de parameters. En dat miljarden keren.',
+ 'Daarna staat het vast. Het leert niet bij tijdens jouw gesprek, en kent geen nieuws van na de training, tenzij de app het opzoekt.'],
+ teken(z,t){let s='';
+  if(z===0){s+=`<rect x="140" y="38" width="520" height="300" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>`;
+   const R=['Ik drink graag een kopje ','De zon komt op in het ','Twee plus twee is ','Fietsen doe je op twee '];
+   R.forEach((r,i)=>{const y=100+i*66,o=vaag(t,i*.45),gx=168+r.length*14.4,kn=Math.floor(t*2.5+i)%2;
+    s+=groep(o,tekst(168,y,r,{a:'start',fs:24,fw:700,extra:MONO})+`<rect x="${gx}" y="${y-26}" width="90" height="34" rx="6" fill="var(${kn?'--chip':'--grid'})" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/>`+tekst(gx+45,y,'?',{fs:24,c:'--muted'}))});
+   s+=groep(vaag(t,2.4),bord('raad wat er weggelaten is',400,400))}
+  if(z===1){const gx=135+25*16.8,ok=t>=2.4,fout=t>=.4&&!ok,w=ok?'thee':fout?'soep':'';
+   s+=tekst(135,90,'Ik drink graag een kopje ',{a:'start',fs:28,fw:700,extra:MONO});
+   s+=`<rect x="${gx}" y="58" width="110" height="44" rx="8" fill="var(${ok?'--good-bg':fout?'--bad-bg':'--chip'})" stroke="var(${ok?'--good':fout?'--bad':'--muted'})" stroke-width="3"/>`+tekst(gx+55,90,w,{fs:28,c:ok?'--good':'--bad',extra:MONO});
+   if(fout&&t>.8)s+=tekst(gx+138,92,'✗',{fs:34,c:'--bad'});if(ok)s+=tekst(gx+138,92,'✓',{fs:34,c:'--good'});
+   const draai=zacht((t-1)/1.2),D=[18,-12,25,-20,9,-28],B=[-40,60,10,-90,120,-10];
+   D.forEach((d,i)=>s+=knop(180+i*88,215,30,B[i]+d*draai));
+   s+=tekst(400,295,'knoppen = parameters',{fs:24,fw:700,c:'--accent'});
+   if(t>3){const n=Math.floor(Math.pow(10,kl((t-3)/2)*9));s+=groep(vaag(t,3),tekst(400,360,'keer: '+n.toLocaleString('nl-NL'),{fs:28,extra:MONO}))}
+   s+=bord('fout? een tikje bijdraaien',400,425)}
+  if(z===2){s+=model(220,200,1,'blij')+slot(290,265,1,vaag(t,.3,.6))+tekst(220,345,'staat vast',{fs:26});
+   s+=`<line x1="440" y1="200" x2="620" y2="200" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/><line x1="620" y1="200" x2="745" y2="200" stroke="var(--off)" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/>`;
+   s+=tekst(530,175,'geleerd',{fs:22,fw:700,c:'--accent'})+`<line x1="620" y1="160" x2="620" y2="240" stroke="var(--ink)" stroke-width="4"/>`+tekst(620,272,'kennisgrens',{fs:22,fw:700});
+   s+=groep(vaag(t,1.2),tekst(695,180,'?',{fs:40,c:'--muted'})+tekst(695,140,'nieuws',{fs:20,fw:700,c:'--muted'}));
+   if(t>2.8)s+=groep(vaag(t,2.8),loep(470,335,16)+tekst(510,343,'tenzij de app opzoekt',{a:'start',fs:22,fw:700}));
+   s+=bord('leert niet bij tijdens jouw gesprek',400,428)}
+  return s}},
+{naam:'Hallucineren',zinnen:[
+ 'Soms verzint een taalmodel iets en klinkt het toch heel zeker. Dat heet hallucineren.',
+ 'Het is gebouwd om tekst te maken die past, niet om feiten te controleren. Een gat vult het met iets wat goed klinkt.',
+ 'Dus: klik bronnen na en check belangrijke dingen op een tweede plek.'],
+ teken(z,t){let s='';
+  if(z===0){s+=model(160,210,.95,'zeker');
+   s+=`<path d="M295 95 H735 Q750 95 750 110 V245 Q750 260 735 260 H320 Q305 260 305 245 V190 L262 205 L305 165 V110 Q305 95 320 95Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>`;
+   ['Zeker weten! Dat staat in','"Het Grote Kaasboek"','(2019), bladzijde 42.'].forEach((r,i)=>s+=groep(vaag(t,.2+i*.45),tekst(330,145+i*42,r,{a:'start',fs:26,fw:i===1?800:700})));
+   if(t>2)s+=`<g opacity="${vaag(t,2,.3)}" transform="translate(530,320) rotate(-6) scale(${1.4-.4*vaag(t,2,.3)})"><rect x="-145" y="-34" width="290" height="62" rx="10" fill="none" stroke="var(--bad)" stroke-width="5"/>${tekst(0,11,'BESTAAT NIET',{fs:32,fw:900,c:'--bad'})}</g>`;
+   s+=bord('klinkt zeker, klopt niet',400,425)}
+  if(z===1){const r='De hoofdstad van Australië is ',gx=100+r.length*15.6,p=vaag(t,.8,.4);
+   s+=tekst(100,110,r,{a:'start',fs:26,fw:700,extra:MONO});
+   s+=`<rect x="${gx}" y="80" width="124" height="42" rx="8" fill="var(${t>2.6?'--bad-bg':'--chip'})" stroke="var(${t>2.6?'--bad':'--muted'})" stroke-width="3"/>`+tekst(gx+62,110,'Sydney',{fs:26,op:p,extra:MONO});
+   if(t>1.6)s+=groep(vaag(t,1.6),tekst(400,215,'✓ past mooi in de zin',{fs:30,c:'--good'}));
+   if(t>2.6)s+=groep(vaag(t,2.6),tekst(400,275,'✗ maar klopt niet: het is Canberra',{fs:30,c:'--bad'}));
+   s+=groep(vaag(t,3.2),bord('gemaakt om te passen, niet om te checken',400,420))}
+  if(z===2){s+=loep(150,200,58);
+   ['klik bronnen na','check op een tweede plek','pas op bij cijfers en citaten'].forEach((r,i)=>{const o=vaag(t,.3+i*.7);
+    s+=groep(o,tekst(285,150+i*70,'✓',{a:'start',fs:32,c:'--good'})+tekst(325,150+i*70,r,{a:'start',fs:26,fw:700}))});
+   s+=bord('belangrijk? even nakijken',400,420)}
+  return s}},
+{naam:'Samengevat',zinnen:[
+ 'Samengevat: een taalmodel kiest stukje voor stukje het volgende woord, met kansen.',
+ 'Het leerde door gaten in te vullen, en staat daarna vast.',
+ 'Het klinkt altijd zeker, dus controleer wat belangrijk is.'],
+ teken(z,t){let s='',T=[0,0,0];T[z]=t;for(let i=0;i<z;i++)T[i]=9;
+  const blok=(x,o,inh,lab)=>`<g opacity="${o}">${inh}${tekst(x,370,lab,{fs:24})}</g>`;
+  const b1=KANS.slice(0,3).map(([w,p,k],i)=>`<rect x="152" y="${165+i*42}" width="${(p*1.7*vaag(T[0],.2+i*.2,.6)).toFixed(1)}" height="30" rx="6" fill="var(${k})"/>`+tekst(144,188+i*42,w,{a:'end',fs:18,fw:700})).join('');
+  s+=blok(150,vaag(T[0]),b1,'kiest met kansen');
+  const draai=Math.sin(t*2)*20;
+  s+=blok(400,z>=1?vaag(T[1]):0,knop(350,175,26,draai)+knop(450,175,26,-draai*1.3)+slot(400,255,1,z>=1?vaag(T[1],.5,.5):0),'oefende, staat vast');
+  s+=blok(650,z>=2?vaag(T[2]):0,loep(635,205,48)+tekst(635,222,'✓',{fs:44,c:'--good'}),'check wat telt');
+  return s}}
+];
+
+/* ============ Speler ============ */
+const $=s=>document.querySelector(s);
+const TEMPO=[['langzaam',.8],['normaal',1],['snel',1.2],['sneller',1.45]];
+const KEY='film-taalmodel-v1';
+let I={tempo:1,geluid:true};try{Object.assign(I,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const bewaar=()=>{try{localStorage.setItem(KEY,JSON.stringify(I))}catch(e){}};
+const kanPraten='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+/* stemkeuze zoals in geschiedenis.html: verbeterde/premium stemmen gaan voor, eigen keuze in leren-stem */
+const stemKw=v=>{const t=(v.voiceURI||'')+' '+v.name;return /premium/i.test(t)?3:/enhanced|verbeterd|neural|natural|online/i.test(t)?2:/compact/i.test(t)?0:1};
+const stemLabel=v=>`${v.name.replace(/\s*\((verbeterd|enhanced|premium)\)/i,'')}${stemKw(v)>=2?' (verbeterd)':''}${/BE/i.test(v.lang)?' · Vlaams':''}`;
+function nlStemmen(){try{return kanPraten?speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang)):[]}catch(e){return []}}
+function eigenKeuze(){try{return JSON.parse(localStorage.getItem('leren-stem')||'{}')}catch(e){return {}}}
+function stem(){const nl=nlStemmen();if(!nl.length)return null;const k=eigenKeuze(),zoek=u=>nl.find(v=>v.voiceURI===u);
+ return zoek(k.een)||zoek(k.E)||[...nl].sort((a,b)=>(stemKw(b)+(/nl-NL/i.test(b.lang)?.5:0))-(stemKw(a)+(/nl-NL/i.test(a.lang)?.5:0)))[0]}
+const heeftStemmen=()=>{try{return kanPraten&&speechSynthesis.getVoices().length>0}catch(e){return false}};
+/* alleen voor de stem: % uitspreken als procent, quantum als kwantum */
+const spraakTekst=s=>s.replace(/(\d+)%/g,'$1 procent').replace(/quantum/gi,'kwantum').replace(/…/g,'... ');
+/* vaste tijd per zin als er geen stem is (of geluid uit), bij tempo 1 */
+const duur=s=>.29*s.split(/\s+/).length+.7;
+const ZIN=[];SCENES.forEach((sc,i)=>sc.zinnen.forEach((z,j)=>ZIN.push({sc:i,z:j,d:duur(z)})));
+const TOTAAL=ZIN.reduce((a,b)=>a+b.d,0);
+
+const P={sc:0,z:0,t:0,speelt:false,klaar:false,stemModus:false,wacht:false,tok:0};
+const rate=()=>TEMPO[I.tempo][1];
+const zinNr=()=>ZIN.findIndex(x=>x.sc===P.sc&&x.z===P.z);
+
+function teken(){const sc=SCENES[P.sc];let s='<defs><marker id="pijl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
+ for(let y=30;y<H;y+=40)s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--grid)" stroke-width="1" opacity=".5"/>`;
+ s+=sc.teken(P.z,P.t*rate());$('#svg').innerHTML=s;
+ $('#svg').style.opacity=P.z===0?kl(.25+P.t*rate()/.4,0,1):1;
+ const zin=sc.zinnen[P.z];if($('#sub').textContent!==zin)$('#sub').textContent=zin;
+ const sn=`${P.sc+1}/${SCENES.length} · ${sc.naam}`;if($('#scnaam').textContent!==sn)$('#scnaam').textContent=sn;
+ const nr=zinNr(),voor=ZIN.slice(0,nr).reduce((a,b)=>a+b.d,0),deel=Math.min(1,P.t*rate()/ZIN[nr].d);
+ $('#voortgang').style.width=(P.klaar?100:(voor+deel*ZIN[nr].d)/TOTAAL*100).toFixed(1)+'%'}
+
+function stilte(){P.tok++;if(kanPraten){try{speechSynthesis.cancel()}catch(e){}}}
+/* begin de huidige zin: met stem (klaar = onend) of op de klok */
+function beginZin(){stilte();P.t=0;P.wacht=false;const tok=P.tok;
+ P.stemModus=I.geluid&&heeftStemmen();
+ if(P.stemModus){const u=new SpeechSynthesisUtterance(spraakTekst(SCENES[P.sc].zinnen[P.z]));u.lang='nl-NL';const v=stem();if(v){try{u.voice=v}catch(e){}}u.rate=rate();
+  let klaar=false;const af=()=>{if(klaar||tok!==P.tok)return;klaar=true;P.wacht=true;setTimeout(()=>{if(tok===P.tok&&P.speelt)volgende()},350)};
+  u.onend=af;u.onerror=e=>{if(tok!==P.tok)return;if(e&&e.error==='interrupted'||e&&e.error==='canceled')return;P.stemModus=false};
+  /* vangnet: blijft onend uit (gebeurt soms), dan toch door */
+  setTimeout(af,(duur(SCENES[P.sc].zinnen[P.z])*2.2+3)*1000/rate());
+  try{speechSynthesis.speak(u)}catch(e){P.stemModus=false}}
+ toonStem()}
+function volgende(){if(P.z<SCENES[P.sc].zinnen.length-1)P.z++;else if(P.sc<SCENES.length-1){P.sc++;P.z=0}else return einde();beginZin()}
+function naarScene(i){P.sc=kl(i,0,SCENES.length-1);P.z=0;P.t=0;P.klaar=false;$('#eind').classList.remove('aan');if(P.speelt)beginZin();else stilte();teken()}
+function einde(){P.speelt=false;P.klaar=true;P.t=Math.max(P.t,9);stilte();knopStand();teken();toonEind()}
+
+let vorige=null;
+function lus(ts){if(vorige!==null&&P.speelt&&!P.wacht){const dt=Math.min(.1,(ts-vorige)/1000);P.t+=dt;
+  if(!P.stemModus&&P.t*rate()>=ZIN[zinNr()].d)volgende()}
+ vorige=ts;if(P.speelt)teken();requestAnimationFrame(lus)}
+
+function speel(){if(P.klaar){P.sc=0;P.z=0;P.klaar=false;$('#eind').classList.remove('aan')}
+ $('#start').style.display='none';P.speelt=true;
+ /* hervat midden in een zin: met stem opnieuw vanaf het begin van die zin, op de klok gewoon verder */
+ if(I.geluid&&heeftStemmen())beginZin();else{P.stemModus=false;toonStem()}
+ knopStand()}
+function pauze(){P.speelt=false;stilte();knopStand();teken()}
+function knopStand(){const b=$('#bPlay');b.textContent=P.speelt?'⏸':'▶';b.setAttribute('aria-label',P.speelt?'Pauze':'Afspelen');
+ $('#bTempo').textContent=TEMPO[I.tempo][0];$('#bGeluid').textContent=I.geluid?'🔊':'🔇';$('#bGeluid').setAttribute('aria-label',I.geluid?'Geluid uitzetten':'Geluid aanzetten')}
+function toonStem(){const n=$('#stemnaam');if(!I.geluid){n.textContent='Geluid uit: het filmpje loopt op een vaste tijd per zin.';return}
+ if(!kanPraten||!heeftStemmen()){n.textContent='Geen voorleesstem op dit apparaat: het filmpje loopt op een vaste tijd per zin.';return}
+ const v=stem();n.textContent=v?`Voorlezer: ${stemLabel(v)}`:'Geen Nederlandse stem gevonden: de standaardstem leest voor.'}
+
+$('#start').onclick=speel;
+$('#bPlay').onclick=()=>P.speelt?pauze():speel();
+$('#bTerug').onclick=()=>{const begin=P.z===0&&P.t*rate()<2;naarScene(begin?P.sc-1:P.sc)};
+$('#bVerder').onclick=()=>{if(P.sc<SCENES.length-1)naarScene(P.sc+1);else{P.z=SCENES[P.sc].zinnen.length-1;einde()}};
+$('#bTempo').onclick=()=>{I.tempo=(I.tempo+1)%TEMPO.length;bewaar();knopStand();if(P.speelt&&P.stemModus)beginZin()};
+$('#bGeluid').onclick=()=>{const t=P.t;I.geluid=!I.geluid;bewaar();knopStand();if(P.speelt){beginZin();if(!P.stemModus)P.t=t}else toonStem()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&P.speelt)pauze()});
+addEventListener('pagehide',stilte);
+if(kanPraten){try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',toonStem)}catch(e){}}
+
+/* ============ Eind: twee checkvragen ============ */
+const VRAGEN=[
+ ['Je stelt een taalmodel twee keer dezelfde vraag en krijgt twee verschillende antwoorden. Hoe kan dat?','Er zit een beetje toeval in het kiezen van het volgende stukje',['Het model leert van elk gesprek en is de tweede keer slimmer','Het model zoekt elke keer een andere website op'],
+  'Het model geeft elk mogelijk volgend stukje een kans en kiest niet altijd het meest waarschijnlijke: dat toeval geeft variatie. Bijleren tijdens je gesprek doet het niet, want na de training staat het vast. En opzoeken op internet doet het alleen als de app dat kan; ook zonder zoeken verschillen de antwoorden al.'],
+ ['Een taalmodel noemt een bron met titel, jaartal en bladzijde. Wat doe je?','Zelf opzoeken of die bron echt bestaat en dit zegt',['Overnemen: zo precies verzint niemand iets','Overnemen als het model zegt dat het het zeker weet'],
+  'Een taalmodel maakt tekst die past, geen gecontroleerde feiten. Juist precieze details zoals titels en jaartallen kan het verzinnen, dus "zo precies" bewijst niets. En zeker klinken doet het altijd, ook als het niet klopt: dat maakt hallucineren zo verraderlijk. Dus: zelf nakijken.']];
+const hussel=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toonEind(){const E=$('#eind');let h='';
+ VRAGEN.forEach((v,i)=>{h+=`<div class="kaart" data-v="${i}"><h2>Check ${i+1}: ${v[0]}</h2>${hussel([v[1],...v[2]]).map(o=>`<button class="opt" data-goed="${o===v[1]?1:0}">${o}</button>`).join('')}<p class="uitleg" hidden>${v[3]}</p></div>`});
+ h+=`<div class="rij"><a class="btn" href="ai.html">‹ Terug naar de cursus</a><button class="btn licht" id="nogEens">↺ Nog eens kijken</button></div>`;
+ E.innerHTML=h;E.classList.add('aan');
+ E.querySelectorAll('.kaart').forEach(k=>k.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(k.dataset.af)return;k.dataset.af=1;
+  k.querySelectorAll('.opt').forEach(x=>{if(x.dataset.goed==='1')x.classList.add('goed')});if(b.dataset.goed!=='1')b.classList.add('fout');
+  const u=k.querySelector('.uitleg');u.hidden=false;u.insertAdjacentHTML('afterbegin',b.dataset.goed==='1'?'<b>Goed!</b> ':'<b>Net niet.</b> ')}));
+ $('#nogEens').onclick=()=>{naarScene(0);speel();scrollTo({top:0,behavior:'smooth'})};
+ setTimeout(()=>E.scrollIntoView({behavior:'smooth',block:'start'}),300)}
+
+/* voor de proefopname: zet de film stil op seconde x (klok-modus, tempo 1) */
+window.__film={totaal:TOTAAL,seek(x){P.speelt=false;stilte();let a=0;for(const z of ZIN){if(x<a+z.d){P.sc=z.sc;P.z=z.z;P.t=(x-a)/rate();$('#start').style.display='none';teken();return true}a+=z.d}return false},einde};
+/* telefoon staand: zijkanten iets bijsnijden, dan wordt alles groter */
+const staand=matchMedia('(orientation:portrait)');const zetVB=()=>$('#svg').setAttribute('viewBox',staand.matches?'40 0 720 450':'0 0 800 450');
+try{staand.addEventListener('change',zetVB)}catch(e){}zetVB();
+knopStand();toonStem();teken();requestAnimationFrame(lus);
+</script>
+</body>
+</html>

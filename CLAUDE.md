@@ -296,6 +296,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   **Proeffilmpje** `film-qubit.html` (los, met de hand gemaakt, `film-qubit-v1`): "Wat is een qubit?", 7 scènes / 21 zinnen (±86 s) uit q1 kaartjes 1-4, geanimeerde
   SVG + ondertitels + voorlezer via speechSynthesis (stemkeuze als geschiedenis, `leren-stem`; volgende zin pas na de stem, zonder stem vaste tijd per zin; "qubit" →
   "kjoebit" voor de stem), knoppen ▶/⏸ ⏮ ⏭ tempo 🔊, 2 checkvragen, terug naar quantum.html. Scène = `{naam, zinnen, teken(z, t)}`: bij meer filmpjes de speler naar een gedeelde film.js.
+  **Filmpje 2** `film-taalmodel.html` (`film-taalmodel-v1`, kopie van de speler): "Hoe werkt een taalmodel?", 7 scènes / 19 zinnen (±100 s) uit a1 kaartjes 1-4 (aanvullen, kansen met link naar de qubit-munt, tokens, trainen, hallucineren), knop op ai.html via `extra`; stem zegt "procent"/"kwantum". Nu twee kopieën van de speler: bij een derde filmpje eerst film.js maken.
 
 ## Leerlogboek en scores (gedeeld met deweef/spelletjes)
 - `leerlog.js` staat in de `<head>` van elke vakpagina (vóór de andere scripts). Per bezoek stuurt het stil één
