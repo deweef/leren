@@ -1,0 +1,14 @@
+{"feit":{
+"n1":[["Bij de storing waren HEMA, bol en Albert Heijn zelf gehackt.","mythe","Niet de winkels, maar hun leverancier Intersolve werd aangevallen. Dat is ketenrisico."],
+["Intersolve haalde zijn systeem zelf offline.","feit","Om de aanvaller niet verder te laten komen: eerst isoleren, dan uitzoeken."],
+["Het staat vast dat de tegoeden op de cadeaukaarten veilig zijn.","half waar","Dat zegt Intersolve zelf. Waarschijnlijk, maar op 6 december nog niet onafhankelijk bevestigd."],
+["Na zo'n storing kun je het beste op de link in een mail van het bedrijf klikken.","mythe","Juist dan sturen oplichters nepmails. Ga zelf naar de app of de bekende website."],
+["De Cyberbeveiligingswet vraagt ook aandacht voor de risico's van leveranciers.","feit","Zorgplicht inclusief ketenrisico, plus een meldplicht voor grote incidenten."]],
+"n2":[["De NSA zegt dat er nu een quantumcomputer is die onze versleuteling kraakt.","mythe","Nee: de boodschap is dat de overstap jaren duurt, dus begin nu."],
+["Versleutelde gegevens die nu worden onderschept, kunnen later alsnog open.","feit","Nu oogsten, later ontsleutelen: daarom is er nu al haast."],
+["Anthropic en OpenAI vonden zwakke plekken met een quantumcomputer.","mythe","Het waren nog niet uitgebrachte AI-modellen, geen quantumcomputer."],
+["De nieuwe NIST-standaarden zijn gekraakt.","mythe","Volgens de verklaring zijn die juist niet geraakt."],
+["De verklaring van de AI-bedrijven is volledig controleerbaar.","mythe","De details zijn geheim. Daarom noemde Gizmodo het vaag."]]},
+"begr":{
+"n1":[["ketenrisico","Geraakt worden doordat een leverancier iets overkomt"],["phishing","Nepbericht dat je naar een valse site lokt"],["zorgplicht","Verplichting om je digitale risico's te beheersen"],["meldplicht","Verplichting om grote incidenten snel te melden"],["isoleren","Een systeem afsluiten zodat een aanvaller niet verder komt"]],
+"n2":[["crypto-inventaris","Lijst van alle plekken waar versleuteling zit"],["post-quantum","Versleuteling die bestand is tegen quantumcomputers"],["nu oogsten, later ontsleutelen","Nu gegevens opslaan om ze later te kraken"],["verantwoord melden","Een lek eerst stil melden bij wie het kan dichten"],["CNSA 2.0","De NSA-set quantumveilige recepten"]]}}

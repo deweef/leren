@@ -305,6 +305,15 @@ DELEN = {
         gw={'*': [5, 4, 2, 1]}, eind=[8, 7, 7],
         extra='<a class="mode" href="film-taalmodel.html" style="text-decoration:none;color:inherit"><h3>🎬 Filmpje: hoe werkt een taalmodel?</h3><p>Anderhalve minuut: het volgende woord raden, met kansen (proefversie).</p></a>',
         kleur=[None, '#D2B4DE', '#BB8FCE', '#A569BD', '#8E44AD', '#7D3C98', '#6C3483']),
+    'nieuws': dict(
+        titel='Nieuws uitgelegd · week 49', key='nieuws-v1', map='nieuws', pre='n',
+        ics=[None, '🎁', '🔐'],
+        sub='Echte berichten van deze week, uitgelegd in gewone taal: wat gebeurde er, wat staat vast, wat is nog een claim, en wat leer je ervan?',
+        intro='<b>Nieuws uitgelegd.</b> Twee berichten uit de eerste week van december 2026: de hack die de cadeaukaarten platlegde, '
+              'en de haast met quantumveilige versleuteling (NSA-advies en de verklaring van twee AI-bedrijven). Feiten en claims staan los van elkaar. '
+              'Sluit aan op Quantum & AI. Stand: 6 december 2026.',
+        berg='De nieuwstoren', bergic='📰', top='de krant van morgen',
+        kleur=[None, '#FAD7A0', '#F5B041']),
 }
 
 # naast elkaar leren: één volgorde door beide delen, met steeds de link tussen de twee (op beide pagina's hetzelfde)

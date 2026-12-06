@@ -298,6 +298,12 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   "kjoebit" voor de stem), knoppen ▶/⏸ ⏮ ⏭ tempo 🔊, 2 checkvragen, terug naar quantum.html. Scène = `{naam, zinnen, teken(z, t)}`: bij meer filmpjes de speler naar een gedeelde film.js.
   **Filmpje 2** `film-taalmodel.html` (`film-taalmodel-v1`, kopie van de speler): "Hoe werkt een taalmodel?", 7 scènes / 19 zinnen (±100 s) uit a1 kaartjes 1-4 (aanvullen, kansen met link naar de qubit-munt, tokens, trainen, hallucineren), knop op ai.html via `extra`; stem zegt "procent"/"kwantum". Nu twee kopieën van de speler: bij een derde filmpje eerst film.js maken.
 
+- **Nieuws uitgelegd** (`nieuws.html`, `nieuws-v1`, blok Voor iedereen; dec 2026): echte nieuwsberichten van de week uitgelegd, op dezelfde bouwer als Quantum & AI
+  (`cursus-bron/nieuws/<n>-*.md` + eigen `spel.json`, DELEN `nieuws`, pre `n`, automatische gewichten). Week 49: n1 cadeaukaarten-hack (Intersolve, Deployteq,
+  ketenrisico, nepmails, Cyberbeveiligingswet) en n2 NSA-advies post-quantum + verklaring Anthropic/OpenAI (5 dec; meld steeds dat Claude van Anthropic is).
+  Regels: **feiten en claims apart** ("volgens het bedrijf"), alleen wat via meerdere bronnen bevestigd is, onbevestigde berichten weglaten of als LACUNE noemen,
+  bronnen met datum onderaan. Nieuw bericht = nieuw genummerd md-bestand (of een oud weghalen), titel/sub in DELEN bijwerken (weeknummer) en opnieuw bouwen.
+
 ## Leerlogboek en scores (gedeeld met deweef/spelletjes)
 - `leerlog.js` staat in de `<head>` van elke vakpagina (vóór de andere scripts). Per bezoek stuurt het stil één
   regel (wie, vak, actieve minuten, wat erbij kwam, stand) met `sendBeacon` naar het Apps Script van het
