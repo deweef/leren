@@ -313,6 +313,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
 - **Beginnetjes** (Voor iedereen, elk 2 hoofdstukken, `cursus-bron/<map>/`): `muziek.html` (m1-m2, plaatjes via `bouw/maakfig_muziek.py`), `schaak.html` (s1-s2,
   `bouw/maakfig_schaak.py` met `bord({'e1':'K'}, pijlen, stippen, ...)`; stukken met U+FE0E zodat iOS er geen emoji van maakt), `italiaans.html` (i1-i2, geen
   plaatjes). Geluidswensen staan als `> LACUNE: GELUID: …` in de bron (komen bij de bronnen); geluid zelf later, met `js/muziek.js` uit de spelletjes-repo.
+- Stoppen halverwege een ronde (sjabloon, `quiz`): eerst `confirm` ‘Je bent bij i van de n … Toch stoppen?’ (Marcel stopte per ongeluk bij 7 en verloor zijn vinkje).
 - `typOk` (sjabloon): extra woorden in een typantwoord tellen alleen als **hele woorden** uit de vraag (eerst gaf 'come stai' goed bij 'come sta').
 
 ## Leerlogboek en scores (gedeeld met deweef/spelletjes)

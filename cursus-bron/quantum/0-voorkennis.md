@@ -30,7 +30,7 @@ Na dit hoofdstuk kun je…
 
 ### Kaartje 3 — Kansen: een getal tussen 0 en 1
 **Uitleg.** Een kans zeggen we vaak in procenten, maar wiskundigen schrijven hem als getal tussen 0 en 1. Kans 0 = gebeurt nooit, kans 1 = gebeurt zeker, kans 0,5 = de helft van de keren (50%). **Alle mogelijkheden samen hebben altijd kans 1**, want er gebeurt altijd wel iets.
-**Beeld.** Een eerlijke munt: kop 0,5 en munt 0,5. Samen 1. Een dobbelsteen: elke kant 1/6, zes kanten samen 6/6 = 1.
+**Beeld.** Een eerlijke munt: kop 0,5 en munt 0,5. Samen 1. Een dobbelsteen: elke kant 1/6, zes kanten samen 6/6 = 1. Of het weerbericht: 70% kans op regen is 0,7, dus 0,3 kans dat het droog blijft. Regen of droog, één van de twee gebeurt altijd: samen 1. (Samen 0 kan bij kansen nooit. Dat "tegen elkaar wegvallen" komt pas bij pijltjes, kaartje 5.)
 **Snap je het zo?** Een oneerlijke munt valt in 70% van de keren op kop. Wat is de kans op munt? → 0,3 (30%), want samen moet het 1 zijn.
 **Kies.** Goed: 0,3 (30%) | Fout: 0,7 (70%) | 0,5 (50%) | Dat kun je niet weten
 **Ga dieper.** Kansen zijn altijd 0 of groter. Een negatieve kans bestaat niet: "−20% kans op regen" betekent niets. Onthoud dit, want bij het volgende kaartje komt daar een verrassing.
