@@ -16,7 +16,7 @@ Na dit hoofdstuk kun je…
 ## Leerpad (kaartjes)
 
 ### Kaartje 1 — Je zegt wat er staat: de klinkers
-**Uitleg.** Italiaans heeft vijf klinkers: **a, e, i, o, u**. Ze klinken altijd ongeveer hetzelfde: **a** als in "bad" (maar langer), **e** als in "bed" of "twee", **i** als in "vies", **o** als in "bos" of "boot", **u** als **oe** in "boek". En: je spreekt **elke klinker** uit, ook die aan het eind. "Pizza" is pit-tsa, niet "pits". "Grazie" is gra-tsie-e, drie lettergrepen.
+**Uitleg.** Italiaans heeft vijf klinkers: **a, e, i, o, u**. Ze klinken altijd ongeveer hetzelfde: **a** als in "bad" (maar langer), **e** als in "bed" of "twee", **i** als in "vies", **o** als in "bos" of "boot", **u** als **oe** in "boek". En: je spreekt **elke klinker** uit, ook die aan het eind. "Pizza" is pit-tsa, niet "pits". "Pane" (brood) is pa-ne, niet "paan".
 **Waarom zo regelmatig?** Het Italiaans ligt dicht bij het Latijn, en de spelling is eeuwen geleden vrij logisch vastgelegd, op basis van het Florentijns (de taal van Dante). Sindsdien is er weinig aan veranderd. Het Engels en het Frans hebben veel oude spellingen bewaard die allang anders klinken.
 **Beeld.** Italiaans klinkt "zingend" omdat bijna elk woord op een klinker eindigt. Daarom is het ook de taal van de opera.
 **Snap je het zo?** Hoeveel lettergrepen heeft "gelato"? → Drie: ge-la-to. Ook de o aan het eind spreek je uit.
@@ -120,7 +120,7 @@ U: Gn = nj: njok-ki, bo-lon-ja. Je hoort geen losse g, geen ng-klank zoals in he
 
 **M6** V: Waarom moet je "nonno" anders uitspreken dan "nono"?
 A: Een dubbele medeklinker houd je langer vast, en dat verandert de betekenis: opa tegenover negende.
-Fout: Dat hoeft niet, ze klinken hetzelfde | De o wordt korter, net als in het Nederlands | De dubbele n spreek je uit als nj
+Fout: Dat hoeft niet, ze klinken hetzelfde | De n wordt een m | De dubbele n spreek je uit als nj
 💡 Kaartje 5: wat gebeurt er met de n zelf?
 U: In het Italiaans hoor je de dubbele medeklinker echt, en een ander woord ontstaat. Het Nederlandse trucje (dubbele letter = korte klinker ervoor) werkt hier niet: het gaat om de medeklinker. Nj is de klank van gn, niet van nn.
 

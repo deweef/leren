@@ -229,13 +229,14 @@ def _():
 def _():
     s = T(180, 20, 'Tempo in bpm (tellen per minuut)', 13, b=True)
     x = lambda b: 20 + (b - 40) * 320 / 160
-    s += R(x(40), 60, x(80) - x(40), 22, BL, .4, 0, 0) + R(x(80), 60, x(130) - x(80), 22, GR, .4, 0, 0) + R(x(130), 60, x(200) - x(130), 22, OR, .45, 0, 0)
+    s += R(x(40), 60, x(80) - x(40), 22, BL, .4, 0, 0) + R(x(80), 60, x(140) - x(80), 22, GR, .4, 0, 0) + R(x(140), 60, x(200) - x(140), 22, OR, .45, 0, 0)
     s += R(x(40), 60, x(200) - x(40), 22, GY, 0, 4, 1.2)
-    s += T((x(40) + x(80)) / 2, 76, 'langzaam', 11, b=True) + T((x(80) + x(130)) / 2, 76, 'gemiddeld', 11, b=True) + T((x(130) + x(200)) / 2, 76, 'snel', 11, b=True)
+    s += T((x(40) + x(80)) / 2, 76, 'langzaam', 11, b=True) + T((x(80) + x(140)) / 2, 76, 'gemiddeld', 11, b=True) + T((x(140) + x(200)) / 2, 76, 'snel', 11, b=True)
     for b in (40, 60, 80, 100, 120, 140, 160, 180, 200):
         s += L(x(b), 82, x(b), 88, CC, 1.2) + T(x(b), 100, str(b), 10, op=.8)
-    for b, t, y in [(60, 'klok: 1 per seconde', 124), (70, 'rustige hartslag', 142), (110, 'veel pop', 124), (170, 'drum-\'n-bass', 124)]:
+    for b, t, y in [(60, 'klok: 1 per seconde', 124), (110, 'veel pop', 124), (170, 'drum-\'n-bass', 124)]:
         s += L(x(b), 106, x(b), y - 11, CC, 1, '2 3', .5) + T(x(b), y, t, 10)
+    s += T(x(60), 138, 'rustige hartslag: 60-80', 10)
     s += T(180, 162, '120 bpm = 2 tellen per seconde', 11, op=.75)
     return s
 
@@ -251,7 +252,7 @@ def _():
         s += T(308, b.y(2 * i + 1) + 4, f'ruimte {i + 1}', 10, 'start', col=GR)
     for k, p in enumerate([0, 1, 2, 3, 4, 5, 6, 7, 8]):
         s += b.noot(90 + k * 25, p, 'hele', OR if k == 0 else CC)
-    s += A(24, 150, 24, 60, CC, 1.6, 7) + T(18, 172, 'hoger', 11, 'start', op=.8)
+    s += A(24, 150, 24, 60, CC, 1.6, 7) + T(12, 50, 'hoger', 11, 'start', op=.8)
     s += A(60, 178, 300, 178, CC, 1.4, 7) + T(180, 192, 'tijd: eerst links, dan rechts', 11, op=.75)
     s += T(52, b.y(8) - 12, 'lijn', 10, 'end', col=BL, op=.85)
     return s

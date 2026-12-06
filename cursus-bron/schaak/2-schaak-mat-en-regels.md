@@ -33,7 +33,7 @@ Na dit hoofdstuk kun je…
 ### Kaartje 3 — Het herdersmat: pas op voor f7
 **Uitleg.** Het **herdersmat** is een snelle valstrik in 4 zetten. Wit speelt e4, zet de loper op c4 en de dame op h5, en slaat dan met de dame op **f7**: mat. Het veld f7 (voor wit: f2) is aan het begin het **zwakste veld**, want alleen de koning zelf beschermt het.
 **Waarom is het mat?** De dame op f7 geeft schaak. De koning kan haar niet slaan, want de loper op c4 beschermt haar. Wegzetten lukt niet: d7 en d8 staan vol met eigen stukken, f8 ook, en e7 wordt door de dame bestreken.
-**Hoe voorkom je het?** Let op als de dame vroeg naar h5 komt. Zet een paard op f6 en dek f7 met de dame of zet g6 op het juiste moment. Beginners trappen er vaak één keer in, en daarna nooit meer.
+**Hoe voorkom je het?** Let op als de dame vroeg naar h5 komt en de loper al op c4 staat: dek f7 dan met je dame (De7) of zet g6 als de dame je pion op e5 niet kan slaan. Een paard op f6 helpt dán niet: de dame slaat gewoon op f7 (dat zie je in het plaatje). Staat de dame nog op f3, dan blokkeert een paard op f6 wel. Beginners trappen er vaak één keer in, en daarna nooit meer.
 **Snap je het zo?** Waarom is f7 aan het begin zo zwak? → Alleen de koning beschermt het, dus een aanval met twee stukken (dame + loper) is genoeg.
 **Kies.** Goed: Alleen de koning beschermt het | Fout: Aan het begin staat er geen pion op f7 | Zwart mag f7 niet verdedigen | De dame van zwart staat er pal naast
 **Ga dieper.** Het nog snellere **gekkenmat** (2 zetten) is het kortste mat dat er bestaat: 1. f3 e5 2. g4 Dh4 mat. Wit heeft daar zijn eigen koning bloot gezet. Goed om te weten, en zo goed als nooit te zien.
@@ -47,7 +47,7 @@ Na dit hoofdstuk kun je…
 **Ga dieper.** Andere vormen van remise: allebei afspreken; **drie keer dezelfde stelling**; **50 zetten** achter elkaar zonder dat er een pion beweegt of iets geslagen wordt; of te weinig stukken om ooit mat te geven (bijvoorbeeld alleen twee koningen).
 
 ### Kaartje 5 — Rokeren: de koning in veiligheid
-**Uitleg.** **Rokeren** is de enige zet waarbij je twee stukken tegelijk verzet: de koning en een toren. De **koning gaat twee velden opzij** richting de toren, en de **toren springt over de koning heen** naar het veld ernaast. **Kort rokeren** (aan de kant van de koning): koning e1 naar g1, toren h1 naar f1. **Lang rokeren** (aan de kant van de dame): koning e1 naar c1, toren a1 naar d1.
+**Uitleg.** **Rokeren** is de enige zet waarbij je twee stukken tegelijk verzet: de koning en een toren. De **koning gaat twee velden opzij** richting de toren, en de **toren springt over de koning heen** naar het veld ernaast (de enige keer dat een ander stuk dan het paard springt). **Kort rokeren** (aan de kant van de koning): koning e1 naar g1, toren h1 naar f1. **Lang rokeren** (aan de kant van de dame): koning e1 naar c1, toren a1 naar d1.
 **Waarom bestaat rokeren?** In het midden staat de koning bloot zodra de pionnen in het centrum naar voren gaan. Met rokeren zet je hem in één zet in een hoekje achter zijn pionnen, en komt de toren meteen naar het midden waar hij nuttig is. Twee vliegen in één klap.
 **Voorwaarden.** Je mag alleen rokeren als: de koning en die toren **nog niet bewogen** hebben; er **niets tussen** staat; de koning **niet schaak** staat; en de koning **niet over of op een aangevallen veld** komt.
 **Snap je het zo?** Je koning heeft al één keer een stapje gezet en is teruggegaan. Mag je nog rokeren? → Nee: de koning heeft al bewogen, ook al staat hij weer op e1.

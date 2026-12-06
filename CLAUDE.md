@@ -335,6 +335,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
 ## Werkwijze
 - **Werk deze CLAUDE.md bij in dezelfde commit als de wijziging** (nieuw onderdeel, nieuwe afspraak, of een les uit
   een fout), zodat een nieuwe sessie altijd de laatste stand kent.
+- **Controle-agent** (Marcels wens, dec): laat bij elk nieuw onderdeel vóór ‘klaar’ een aparte agent alles nalopen (plaatjes renderen en vergelijken met de tekst, feiten, goede/foute opties); die rapporteert alleen, jij verbetert. Eerste ronde op schaak/muziek/italiaans vond o.a. herdersmat-tip ‘paard op f6’ (juist de blunder), ‘grazie’ = 2 lettergrepen, 3/4 vs 6/8. Schaakplaatjes: `licht` = gele ring (veldkleur blijft zichtbaar), `blok` = blauwe ruit (ertussen zetten), pijl met 4e getal = opzij schuiven, `trim` = pijl begint buiten het stuk.
 - Wijzigingen direct op `main` (dan staat het binnen een minuut live), maar pas na een test in de browser.
 - Testen: start een `http.server.ThreadingHTTPServer` (met `request_queue_size = 128`) in de map en gebruik
   Playwright met Chromium (`executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'`,

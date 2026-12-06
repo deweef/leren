@@ -40,7 +40,7 @@ def stuk(x, y, s, sq):
                 f'<text x="{x}" y="{yb:.1f}" {st} fill="#111111">{OPEN[k]}{VS}</text>')
     return f'<text x="{x}" y="{yb:.1f}" {st} fill="#111111">{DICHT[k]}{VS}</text>'
 
-def bord(stand=None, pijlen=(), stippen=(), kruis=(), licht=(), x0=24, y0=10, sq=28, coord=True, stippel=()):
+def bord(stand=None, pijlen=(), stippen=(), kruis=(), licht=(), x0=24, y0=10, sq=28, coord=True, stippel=(), blok=(), trim=0):
     """Tekent een bord linksboven op (x0, y0). pijlen: [(van, naar)] in oranje; stippel: [(van, naar)] gestippeld grijs
     (een zet die net gedaan is); stippen: groene stip = hier mag het stuk heen; kruis: rode ring = hier kan het slaan;
     licht: geel gemarkeerd veld."""
@@ -55,7 +55,8 @@ def bord(stand=None, pijlen=(), stippen=(), kruis=(), licht=(), x0=24, y0=10, sq
             s += f'<rect x="{x0 + c * sq}" y="{y0 + r * sq}" width="{sq}" height="{sq}" fill="{kl}"/>'
     for v in licht:
         cx, cy = xy(v)
-        s += f'<rect x="{cx - sq / 2}" y="{cy - sq / 2}" width="{sq}" height="{sq}" fill="#F7E463" fill-opacity=".75"/>'
+        w = sq * .12   # ring binnen het veld: de veldkleur blijft zichtbaar
+        s += f'<rect x="{cx - sq / 2 + w / 2:.1f}" y="{cy - sq / 2 + w / 2:.1f}" width="{sq - w:.1f}" height="{sq - w:.1f}" fill="none" stroke="#E8B400" stroke-width="{w:.1f}"/>'
     s += f'<rect x="{x0}" y="{y0}" width="{8 * sq}" height="{8 * sq}" fill="none" stroke="{RAND}" stroke-width="2.5"/>'
     if coord:
         for i in range(8):
@@ -67,13 +68,18 @@ def bord(stand=None, pijlen=(), stippen=(), kruis=(), licht=(), x0=24, y0=10, sq
         s += f'<circle cx="{cx}" cy="{cy}" r="{sq * .44:.1f}" fill="none" stroke="{RD}" stroke-width="2.6"/>'
     for v, p in stand.items():
         cx, cy = xy(v); s += stuk(cx, cy, p, sq)
+    for v in blok:   # blauw vierkantje = hier kan een stuk ertussen
+        cx, cy = xy(v); b = sq * .3
+        s += f'<rect x="{cx - b / 2:.1f}" y="{cy - b / 2:.1f}" width="{b:.1f}" height="{b:.1f}" fill="{BL}" fill-opacity=".85" transform="rotate(45 {cx:.1f} {cy:.1f})"/>'
     for v in stippen:
         cx, cy = xy(v)
         s += f'<circle cx="{cx}" cy="{cy}" r="{sq * .17:.1f}" fill="{GR}" fill-opacity=".85"/>'
     for pl, col, dash in [(p, OR, None) for p in pijlen] + [(p, '#555555', '4 3') for p in stippel]:
         a, b = pl[0], pl[1]; dy = pl[2] * sq if len(pl) > 2 else 0   # 3e getal = verschuiving (in velden), voor pijlen over elkaar
-        (x1, y1), (x2, y2) = xy(a), xy(b); y1 += dy; y2 += dy
+        dx = pl[3] * sq if len(pl) > 3 else 0                          # 4e getal = verschuiving opzij
+        (x1, y1), (x2, y2) = xy(a), xy(b); y1 += dy; y2 += dy; x1 += dx; x2 += dx
         ang = math.atan2(y2 - y1, x2 - x1); hs = sq * .42
+        x1 += math.cos(ang) * trim * sq; y1 += math.sin(ang) * trim * sq   # trim: begin buiten het stuk
         ex, ey = x2 - math.cos(ang) * hs * .7, y2 - math.sin(ang) * hs * .7
         d = f' stroke-dasharray="{dash}"' if dash else ''
         s += (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{col}" stroke-width="{sq * .16:.1f}" '
@@ -196,8 +202,8 @@ def _():
 def _():
     st = {'b5': 'B', 'e1': 'K', 'e8': 'k', 'c7': 'p', 'b8': 'n', 'd8': 'q', 'a7': 'p'}
     s = T(150, 16, 'Schaak! De koning wordt aangevallen', 13, b=True)
-    s += bord(st, pijlen=[('b5', 'e8')], licht=['e8'], stippen=['e7', 'f7', 'f8', 'd7', 'c6'], x0=34, y0=26, sq=28)
-    s += T(150, 280, 'uit schaak: wegzetten (e7), ertussen (c6, d7)', 11, op=.8)
+    s += bord(st, pijlen=[('b5', 'e8')], licht=['e8'], stippen=['e7', 'f7', 'f8'], blok=['d7', 'c6'], x0=34, y0=26, sq=28)
+    s += T(150, 280, 'groen: koning zet weg · blauw: stuk ertussen', 11, op=.8)
     s += T(150, 295, 'of het aanvallende stuk slaan', 11, op=.8)
     return s
 
@@ -231,14 +237,13 @@ def _():
     s += T(150, 295, 'aangevallen veld (rood). Uitslag: remise', 11, op=.8)
     return s
 
-@fig('s2-5', 360, 228, 'Kort rokeren: koning van e1 naar g1, toren van h1 naar f1; lang rokeren: koning naar c1, toren naar d1')
+@fig('s2-5', 300, 300, 'Rokeren: kort = koning van e1 naar g1 en toren van h1 naar f1; lang = koning naar c1 en toren naar d1')
 def _():
-    sq = 19
-    st = {'e1': 'K', 'h1': 'R', 'a1': 'R', 'f2': 'P', 'g2': 'P', 'h2': 'P', 'a2': 'P', 'b2': 'P', 'c2': 'P'}
-    s = bord(st, pijlen=[('e1', 'g1', -.28)], stippel=[('h1', 'f1', .28)], x0=20, y0=8, sq=sq)
-    s += bord({'g1': 'K', 'f1': 'R', 'a1': 'R', 'f2': 'P', 'g2': 'P', 'h2': 'P', 'a2': 'P', 'b2': 'P', 'c2': 'P'}, licht=['g1', 'f1'], x0=200, y0=8, sq=sq)
-    s += T(180, 88, '→', 22, b=True, op=.7)
-    s += onder(96, 200, 'Kort rokeren (O-O)', 'koning 2 opzij, toren eroverheen') + onder(276, 200, 'Erna', 'koning veilig achter de pionnen')
+    st = {'e1': 'K', 'h1': 'R', 'a1': 'R', 'f2': 'P', 'g2': 'P', 'h2': 'P', 'a2': 'P', 'b2': 'P', 'c2': 'P', 'e8': 'k'}
+    s = T(150, 16, 'Rokeren: kort en lang', 13, b=True)
+    s += bord(st, pijlen=[('e1', 'g1', -.3), ('e1', 'c1', -.3)], stippel=[('h1', 'f1', .3), ('a1', 'd1', .3)], x0=34, y0=26, sq=28, trim=.3)
+    s += T(150, 280, 'oranje: koning 2 opzij · grijs: toren eroverheen', 11, op=.8)
+    s += T(150, 295, 'kort (O-O) naar rechts, lang (O-O-O) naar links', 11, op=.8)
     return s
 
 @fig('s2-6', 300, 300, 'Promotie: een witte pion gaat van e7 naar e8 en wordt een dame')
@@ -255,7 +260,7 @@ def _():
 def _():
     st = {'e5': 'P', 'd5': 'p', 'e1': 'K', 'e8': 'k'}
     s = T(150, 16, 'En passant: slaan in het voorbijgaan', 13, b=True)
-    s += bord(st, stippel=[('d7', 'd5')], pijlen=[('e5', 'd6')], kruis=['d5'], stippen=['d6'], x0=34, y0=26, sq=28)
+    s += bord(st, stippel=[('d7', 'd5', 0, -.3)], pijlen=[('e5', 'd6')], kruis=['d5'], x0=34, y0=26, sq=28, trim=.35)
     s += T(150, 280, 'zwart zet net d7-d5 (grijs). Wit slaat meteen naar d6,', 11, op=.8)
     s += T(150, 295, 'en de pion op d5 gaat van het bord (rood)', 11, op=.8)
     return s

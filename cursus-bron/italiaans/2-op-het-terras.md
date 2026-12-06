@@ -38,7 +38,7 @@ Na dit hoofdstuk kun je…
 **Beeld.** Zie "un" en "una" als twee kopjes: een blauw voor woorden op -o, een roze voor woorden op -a. Het woord bepaalt welk kopje.
 **Snap je het zo?** Is het un pizza of una pizza? → Una pizza: pizza eindigt op -a en is vrouwelijk.
 **Kies.** Goed: Una pizza: vrouwelijk, want hij eindigt op -a | Fout: Un pizza: eten is altijd mannelijk | Un' pizza: zoals un'acqua | Uno pizza: zoals uno (1)
-**Ga dieper.** Mannelijke woorden die beginnen met s + medeklinker of met z krijgen **uno**: **uno spritz**, **uno zucchero** (een suikerklontje). Dat klinkt gewoon makkelijker dan "un spritz".
+**Ga dieper.** Mannelijke woorden die beginnen met s + medeklinker of met z krijgen **uno**: **uno spritz**, **uno zaino** (een rugzak). Dat klinkt gewoon makkelijker dan "un spritz".
 
 ### Kaartje 4 — Per favore, grazie en prego
 > LACUNE: GELUID: Per favore. / Grazie! / Prego! / Grazie mille! / Prego, si accomodi.

@@ -66,7 +66,7 @@ Na dit hoofdstuk kun je…
 **Beeld.** Een schommel: één grote zwaai (EEN) en dan even zweven (twee, drie) voordat je weer afzet.
 **Snap je het zo?** Je telt EEN-twee-drie, EEN-twee-drie bij een liedje. Welke dans past erbij? → Een wals: dat is 3/4.
 **Kies.** Goed: Een wals (3/4) | Fout: Een mars (4/4) | Een discodans (4/4) | Een hiphopnummer (4/4)
-**Ga dieper.** Twee maten 3/4 hebben samen 6 tellen, net als 6/8, een maatsoort die je vaak in volksliedjes en ballads hoort. Het verschil zit in hoe je groepeert: 3/4 = 1-2-3 1-2-3 (drie zware tellen per twee maten), 6/8 = 1-2-3-4-5-6 met nadruk op 1 en 4 (twee zware tellen die elk in drieën worden gedeeld). Dat is voor later.
+**Ga dieper.** Twee maten 3/4 hebben samen 6 tellen, net als 6/8, een maatsoort die je vaak in volksliedjes en ballads hoort. Het verschil zit in hoe je groepeert: één maat 3/4 = drie tellen, elk in tweeën gedeeld (1-en-2-en-3-en), één maat 6/8 = twee tellen, elk in drieën gedeeld (1-2-3-4-5-6 met nadruk op 1 en 4). Allebei zes achtsten, maar het voelt anders: 3/4 is een wals, 6/8 schommelt. Dat is voor later.
 
 ### Kaartje 7 — Tempo en bpm: hoe snel?
 > LACUNE: GELUID: dezelfde drumbeat op 60, 90, 120 en 160 bpm na elkaar.

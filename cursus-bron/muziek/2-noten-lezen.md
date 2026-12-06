@@ -17,7 +17,7 @@ Na dit hoofdstuk kun je…
 
 ### Kaartje 1 — De notenbalk: een grafiek voor toonhoogte
 > LACUNE: GELUID: een noot die stap voor stap omhoog wandelt over de balk (C-D-E-F-G-A-B-C op piano), terwijl de noot op het plaatje meeloopt.
-**Uitleg.** Een **notenbalk** bestaat uit **5 lijnen** met **4 ruimtes** ertussen. Een noot staat óp een lijn (de lijn gaat door het bolletje) of ín een ruimte (tussen twee lijnen). Elke stap omhoog, van lijn naar ruimte naar lijn, is één toon hoger. We tellen de lijnen **van onder naar boven**: de onderste is lijn 1.
+**Uitleg.** Een **notenbalk** bestaat uit **5 lijnen** met **4 ruimtes** ertussen. Een noot staat óp een lijn (de lijn gaat door het bolletje) of ín een ruimte (tussen twee lijnen). Elke stap omhoog, van lijn naar ruimte naar lijn, is de volgende noot omhoog (de volgende letter). We tellen de lijnen **van onder naar boven**: de onderste is lijn 1.
 **Waarom zo?** Het is gewoon een grafiek: links naar rechts is de tijd (wat je eerst speelt en wat daarna), onder naar boven is de toonhoogte. Zo zie je in één oogopslag of een melodie stijgt of daalt, nog voordat je de namen van de noten kent.
 **Beeld.** Een trap met 9 treden: 5 lijnen en 4 ruimtes om en om. Een noot die naar boven klimt, klimt ook in toon.
 **Snap je het zo?** Waarom zijn er niet gewoon 9 lijnen, één per toon? → Dan wordt het een onleesbaar hekwerk. Met lijnen én ruimtes passen er 9 tonen op maar 5 lijnen, en het oog ziet makkelijk "op de lijn" of "ertussen".
