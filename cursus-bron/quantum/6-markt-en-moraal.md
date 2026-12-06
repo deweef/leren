@@ -79,6 +79,16 @@ Na dit hoofdstuk kun je…
 5. Wat zou ik zien als het niet waar was?
 **Snap je het zo?** Bij een bericht "AI-lab bewijst P = BQP": welke stap gebruik je als eerste? → Wat is er gemeld en door wie (en is het bevestigd door het lab zelf)? In december 2026 ontkende het lab het binnen een dag.
 
+### Kaartje 8 — Wat als het slot breekt? Drie scenario's
+**Uitleg.** Stel: er komt een quantumcomputer die de handtekeningen van bitcoin kan kraken. Gaat de koers dan naar nul? Dat hangt vooral af van één vraag: **is het netwerk op tijd overgestapt?** Eerst wat er precies breekt. Bitcoin gebruikt twee soorten wiskunde: de **handtekening** (bewijzen dat jij de eigenaar bent) is kwetsbaar voor Shor; de **hashfunctie** (mijnen, blokken aan elkaar rijgen) krijgt van Grover maar een kleine versnelling en blijft vrijwel veilig. De keten zelf breekt dus niet. Wat kan: munten **stelen** van adressen waarvan de publieke sleutel al zichtbaar is (hoofdstuk 4: ruwweg 5 tot 7 miljoen BTC).
+- **Scenario 1: op tijd.** Er is een quantumveilig adrestype en eigenaren hebben hun munten overgezet. Het blijft dezelfde munt, alleen met een nieuw slot. Waarschijnlijk onrust, geen ramp.
+- **Scenario 2: te laat.** Een dief kan miljoenen munten wegnemen en op de markt gooien. Dan dreigt een flinke koersval, maar vooral **verlies van vertrouwen**: de waarde van bitcoin bestaat uit niets anders.
+- **Scenario 3: splitsing.** De gemeenschap wordt het niet eens over de verloren munten (bevriezen of laten stelen, kaartje 5). Dan kan de keten in twee munten splitsen. Dat gebeurde eerder: Bitcoin en Bitcoin Cash (2017), Ethereum en Ethereum Classic (2016). Die "nieuwe munt" is dus geen fantasie.
+**En de banken?** Bij een bank is je geld een regel in de boekhouding, gekoppeld aan jouw identiteit. Lekt een sleutel uit, dan vervangt de bank sleutels, certificaten en pasjes, en kan een foute betaling worden teruggedraaid. Bij bitcoin **is** de sleutel het eigendom en is een betaling definitief. Banken lopen wel risico (vervalste handtekeningen, nu oogsten en later ontsleutelen, het verkeer tussen banken), en daarom stappen ze nu over, onder toezicht van DNB en de ECB. Dat is duur en kan storingen geven, maar je saldo verdwijnt niet als een slot breekt.
+**Beeld.** Bitcoin is een kluis waarvan de sleutel het bewijs van eigendom is: wie de sleutel heeft, is de eigenaar. Een bank is een kluis met een portier die je kent: raakt de sleutel zoek, dan laat hij je met je paspoort toch binnen en vervangt hij het slot.
+**Snap je het zo?** Waarom is een gekraakt slot voor een bitcoin-eigenaar erger dan voor een bankklant? → Bij bitcoin is de sleutel het eigendom en kan niemand een diefstal terugdraaien; bij de bank hangt je geld aan je identiteit en kan de bank sloten vervangen en betalingen terugdraaien.
+**Ga dieper.** *"Crypto is lucht."* Klopt half: de waarde van bitcoin is vertrouwen, maar dat geldt voor al het geld. Een briefje van twintig euro is ook papier; de waarde zit in het vertrouwen dat anderen hem aannemen. Het verschil is **waar dat vertrouwen op rust**. Bij de euro: een centrale bank, wetten, belastingen die je in euro betaalt, en toezicht. Bij bitcoin: wiskunde, code en een gemeenschap die het eens moet blijven. Zonder baas kan niemand ingrijpen als een slot breekt, en dat is precies waarom de overstap trager gaat. Vertrouwen is zo sterk als de zwakste schakel in de keten (de woordspeling met blockchain is gratis). Ook "gewoon" geld heeft het vertrouwen wel eens verloren, denk aan hyperinflatie (Duitsland 1923, Zimbabwe 2008). Met welke wiskunde of welk systeem dan ook: vertrouwen moet steeds opnieuw verdiend worden. En zoals overal in deze cursus: dit is uitleg, geen beleggingsadvies.
+
 ## Oefenvragen
 
 **M1** V: Wat is het verschil tussen "slapende" en "verloren" munten?
@@ -128,6 +138,30 @@ A: "Bitcoin daalde op donderdag" (te controleren in koersdata).
 Fout: "Bevriezen is onrechtvaardig" | "De quantumbedreiging is overdreven" | "Quantum komt in 2029".
 💡 Welke uitspraak kun je met data controleren?
 U: De rest zijn meningen of voorspellingen. Let op: ook de koersbeweging moet je met een betrouwbare bron controleren; bij kleine details lopen bronnen uiteen.
+
+**M9** V: Wat breekt er bij bitcoin als een sterke quantumcomputer de handtekeningen kan kraken?
+A: Munten op adressen met een zichtbare publieke sleutel kunnen gestolen worden; de keten zelf (hashfunctie, mijnen) blijft vrijwel veilig.
+Fout: De hele blockchain wordt gewist | Alle bitcoins worden in één klap waardeloos, wat er ook gebeurt | Niets, want bitcoin gebruikt geen versleuteling.
+💡 Bitcoin gebruikt twee soorten wiskunde. Welke is kwetsbaar voor Shor?
+U: Alleen de handtekening is kwetsbaar, dus het gevaar is diefstal van munten met een open slot. De keten wordt niet gewist, de waarde hangt af van op tijd overstappen (niet "wat er ook gebeurt"), en bitcoin gebruikt wel degelijk cryptografie (handtekeningen).
+
+**M10** V: Hoe kan er door een quantumdreiging een "nieuwe munt" ontstaan?
+A: Als de gemeenschap het oneens blijft over bijvoorbeeld de verloren munten, kan de keten splitsen in twee munten.
+Fout: De quantumcomputer maakt zelf nieuwe munten aan | Banken geven dan een eigen bitcoin uit | Elke gestolen munt wordt automatisch een nieuwe munt.
+💡 Denk aan Bitcoin Cash in 2017.
+U: Een splitsing (fork) ontstaat bij onenigheid over de regels. Een quantumcomputer maakt geen munten aan, banken geven geen bitcoin uit, en gestolen munten blijven gewoon bitcoin.
+
+**M11** V: Waarom verdwijnt je banksaldo niet als een oud bankslot wordt gekraakt?
+A: Je geld is een regel in de boekhouding van de bank, gekoppeld aan jouw identiteit; de bank kan sloten vervangen en foute betalingen terugdraaien.
+Fout: Omdat banken geen versleuteling gebruiken | Omdat quantumcomputers niet bij banken mogen komen | Omdat de overheid elk verlies altijd volledig vergoedt.
+💡 Wat is bij bitcoin het eigendom, en wat bij een bank?
+U: Bij de bank hangt eigendom aan je identiteit, niet aan een sleutel. Banken gebruiken juist veel versleuteling (daarom stappen ze over), een verbod helpt niet tegen aanvallers, en een volledige vergoeding door de overheid is geen garantie.
+
+**M12** V: "Crypto is lucht." Wat is de eerlijkste reactie?
+A: De waarde is vertrouwen, maar dat geldt voor al het geld; het verschil is waar dat vertrouwen op rust (staat en wetten, of code en een gemeenschap).
+Fout: Klopt helemaal, euro's hebben wel een echte waarde in goud | Klopt niet, bitcoin is gedekt door de wiskunde zelf | Klopt niet, want de koers is altijd gestegen.
+💡 Waarom neemt de bakker jouw briefje van twintig aan?
+U: Ook de euro is vertrouwen (hij is al lang niet meer in goud gedekt). Wiskunde beveiligt bitcoin, maar geeft hem geen waarde. En de koers is zeker niet altijd gestegen.
 
 **I1** (invul, woord) V: Een regelwijziging die oude software nog accepteert, heet een ___ fork (zacht). A: soft.
 💡 Er zijn twee soorten fork in kaartje 5: één die het netwerk splitst en één die oude software laat meedoen. Welke is de "zachte"?

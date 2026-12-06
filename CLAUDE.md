@@ -297,6 +297,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   SVG + ondertitels + voorlezer via speechSynthesis (stemkeuze als geschiedenis, `leren-stem`; volgende zin pas na de stem, zonder stem vaste tijd per zin; "qubit" →
   "kjoebit" voor de stem), knoppen ▶/⏸ ⏮ ⏭ tempo 🔊, 2 checkvragen, terug naar quantum.html. Scène = `{naam, zinnen, teken(z, t)}`: bij meer filmpjes de speler naar een gedeelde film.js.
   **Filmpje 2** `film-taalmodel.html` (`film-taalmodel-v1`, kopie van de speler): "Hoe werkt een taalmodel?", 7 scènes / 19 zinnen (±100 s) uit a1 kaartjes 1-4 (aanvullen, kansen met link naar de qubit-munt, tokens, trainen, hallucineren), knop op ai.html via `extra`; stem zegt "procent"/"kwantum". Nu twee kopieën van de speler: bij een derde filmpje eerst film.js maken.
+  q6 kaartje 8 "Wat als het slot breekt? Drie scenario's" (op tijd / te laat / splitsing, bank tegenover bitcoin, Ga dieper ‘crypto is lucht’ = al het geld is vertrouwen; Marcels vraag, dec) met M9-M12.
 
 - **Nieuws uitgelegd** (`nieuws.html`, `nieuws-v1`, blok Voor iedereen; dec 2026): echte nieuwsberichten van de week uitgelegd, op dezelfde bouwer als Quantum & AI
   (`cursus-bron/nieuws/<n>-*.md` + eigen `spel.json`, DELEN `nieuws`, pre `n`, automatische gewichten). Week 49: n1 cadeaukaarten-hack (Intersolve, Deployteq,
