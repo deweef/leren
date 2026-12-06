@@ -1874,7 +1874,8 @@ function rVal(r){if(r[5]==='samen')return S.samen?1:0;const ty=r[5],a=r[6];
  if(ty==='hard'){const l=WORDS.filter(w=>HARD.includes(w.en));return l.length?l.filter(w=>((S.w[w.en]||{}).l||0)>=3).length/l.length:0}return 0}
 function rGoal(r){const ty=r[5];if(ty==='toets')return .7;return ty==='learn'?.5:ty==='game'||ty==='hard'?.8:ty==='gram'?.67:1}
 function rDone(r){return rVal(r)>=rGoal(r)}
-function rPct(){return ROUTE.filter(rDone).reduce((a,r)=>a+r[4],0)}
+/* ook halve stappen tellen naar rato mee (Ben: ‘ik krijg er nooit procenten bij’); 100% = alle doelen gehaald */
+function rPct(){const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*Math.min(1,rGoal(r)?rVal(r)/rGoal(r):0),0));return ROUTE.every(rDone)?100:Math.min(99,p)}
 window.leerVoortgang=rPct;
 function rProg(r){if(r[5]==='samen')return rVal(r)?'gelezen':'lees dit op de ochtend van de toets';const ty=r[5],v=Math.round(rVal(r)*100);
  if(ty==='learn')return `${v}% geoefend · doel 50%`;
@@ -1888,21 +1889,21 @@ function kiesSpel(i){show('play');G={mode:'kies'};const b=BLOKKEN[i];
   <div class="modes">${Object.entries(SPELNAAM).map(([g,n])=>`<button class="mode" data-sp="${g}"><h3>${n}</h3></button>`).join('')}</div>
   <p class="src" style="margin:0">Elk goed woord telt mee voor "gekend". Na het spel kom je terug in het woordjespad.</p></div></div>`;
  $('#quit').onclick=goHome;P.querySelectorAll('[data-sp]').forEach(x=>x.onclick=()=>{S.sel=[...b.p];save();start(x.dataset.sp)})}
-function rGo(r){RT={on:true,before:new Set(ROUTE.filter(rDone).map(x=>x[0]))};if(r[5]==='samen')return samenvatting();const ty=r[5],a=r[6];
+function rGo(r){RT={on:true,before:new Set(ROUTE.filter(rDone).map(x=>x[0])),p0:rPct()};if(r[5]==='samen')return samenvatting();const ty=r[5],a=r[6];
  if(ty==='learn'){S.sel=[...BLOKKEN[a].p];save();return start('learn')}
  if(ty==='game')return kiesSpel(a);
  if(ty==='klim')return klimPlay(a);
  if(ty==='gram')return gTopic(a);
  if(ty==='toets')return toets();
  if(ty==='hard'){S.sel=['hard'];save();return start('learn')}}
-function routeScreen(){const before=RT.before;RT={on:false,before:null};show('play');G={mode:'route'};
+function routeScreen(){const before=RT.before,p0=RT.p0;RT={on:false,before:null};show('play');G={mode:'route'};
  const pct=rPct(),nxt=ROUTE.find(r=>!rDone(r));const fresh=before?ROUTE.filter(r=>rDone(r)&&!before.has(r[0])):[];if(fresh.length)confetti();
  const gek=WORDS.filter(w=>((S.w[w.en]||{}).l||0)>=3).length;
  let deel='';const rows=ROUTE.map((r,i)=>{const d=rDone(r),cur=r===nxt;let h='';if(r[1]!==deel){deel=r[1];h=`<h3 class="rt-deel">${RDEEL[deel]}</h3>`}
   return h+`<button class="rt-step${d?' done':''}${cur?' cur':''}" data-r="${i}"><span class="rt-ic">${d?'✓':cur?'▶':i+1}</span><span class="rt-tx"><b>${esc(r[2])}</b><span>${cur?esc(r[3])+'<br>':''}${rProg(r)}${d?'':(rProg(r)?' · ':'')+'± '+(RMIN[r[5]]||10)+' min'}</span></span><span class="rt-w">${r[4]?(d?'':'+')+r[4]+'%':''}</span></button>`}).join('');
  P.innerHTML=`<div class="playbar"><button class="btn small ghost" id="quit">Naar start</button><span class="bar"><i style="width:${pct}%"></i></span><span class="count">${pct}%</span></div>
  <div class="pass">${headHtml('Woordjespad','Engels Unit 4 & 5')}<div class="pass-body">
-  ${fresh.length?`<div class="fb good"><div class="t">Gehaald: ${fresh.map(r=>esc(r[2])).join(', ')}</div><div class="tip">+${fresh.reduce((a,r)=>a+r[4],0)}% · je staat nu op ${pct}%</div></div>`:''}
+  ${fresh.length?`<div class="fb good"><div class="t">Gehaald: ${fresh.map(r=>esc(r[2])).join(', ')}</div><div class="tip">+${fresh.reduce((a,r)=>a+r[4],0)}% · je staat nu op ${pct}%</div></div>`:before&&pct>p0?`<div class="fb good"><div class="t">Goed bezig: +${pct-p0}%</div><div class="tip">Je staat nu op ${pct}%. De stap is nog niet helemaal klaar: ga verder waar je was.</div></div>`:''}
   <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline"><div><div class="q">Hoe ver ben je?</div><div class="big">${pct}%</div></div><div class="count">${gek} van ${WORDS.length} woorden gekend</div></div>
   ${planTekst()?`<p style="margin:0">${planTekst()}</p>`:''}
   ${nxt?`<div class="nextbox"><h3>Volgende stap: ${esc(nxt[2])}</h3><p style="margin:4px 0 10px">${esc(nxt[3])}</p><button class="btn primary" id="rtgo">Start ↵</button></div>`:'<div class="fb good"><div class="t">Alles gehaald!</div><div class="tip">Houd het warm met een spelletje.</div></div>'}
