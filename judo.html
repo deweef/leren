@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>LO · Judo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* iPad: twee keer snel tikken mag niet inzoomen (knijpen om te zoomen blijft werken) */
+*{touch-action:manipulation}
+:root{--bg:#F5F2EC;--surface:#fff;--ink:#1E2230;--muted:#5D6375;--line:#DDD6CB;--chip:#EEE8DE;--accent:#1F6F78;--gold:#B8860B;--good:#1E8E5A;--good-bg:#E3F4EA;--bad:#C0392B;--bad-bg:#FBE9E7;--tip:#FFF6DA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#4FC3C9;--gold:#E8B84A;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;--tip:#2E2A1C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#4FC3C9;--gold:#E8B84A;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;--tip:#2E2A1C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font:800 clamp(30px,7vw,44px)/1.05 Archivo,system-ui,sans-serif;font-stretch:90%;margin:4px 0 6px}
+h2{font:800 22px/1.2 Archivo,system-ui,sans-serif;margin:22px 0 8px}
+h3{font:800 18px/1.25 Archivo,system-ui,sans-serif;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.terug{display:inline-block;margin:0 0 10px;color:inherit;opacity:.7;text-decoration:none;font:700 14px system-ui,sans-serif}
+.vlag{display:inline-flex;height:10px;width:44px;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.vlag i{flex:1}.vlag i:nth-child(1){background:#111}.vlag i:nth-child(2){background:#DD0000}.vlag i:nth-child(3){background:#FFCE00}
+.kaart{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.opdracht{border-color:var(--ink)}
+.opdracht ol{padding-left:22px;margin:8px 0}.opdracht li{margin:4px 0}
+.label{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.mode{display:block;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;font:inherit;position:relative}
+.mode h3{margin:0 0 4px}.mode p{margin:0;color:var(--muted);font-size:15px}
+.mode.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mode.main p{color:var(--bg);opacity:.8}
+.mode.gehaald{background:var(--good-bg);border-color:var(--good)}
+.mode.gehaald::after{content:"✓ gehaald";position:absolute;top:8px;right:10px;font:700 11px "JetBrains Mono",monospace;color:var(--good)}
+.balk{height:10px;background:var(--chip);border-radius:6px;overflow:hidden;margin:8px 0 4px}.balk i{display:block;height:100%;background:var(--good);transition:width .3s}
+.btn{font:700 16px system-ui,sans-serif;padding:11px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.licht{background:none;color:var(--ink)}
+.btn.klein{font-size:14px;padding:7px 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top>*{white-space:nowrap}
+.teller{font:700 14px "JetBrains Mono",monospace;padding:6px 10px;border-radius:10px;background:var(--chip)}
+.teller.ok{background:var(--good-bg);color:var(--good)}.teller.te{background:var(--bad-bg);color:var(--bad)}
+.stap{font:700 13px "JetBrains Mono",monospace;color:var(--muted)}
+textarea{width:100%;min-height:120px;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.tip{background:var(--tip);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.stenen{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.steen{font:15px "Atkinson Hyperlegible",system-ui,sans-serif;padding:7px 11px;border-radius:10px;border:1.5px dashed var(--muted);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.steen small{display:block;color:var(--muted);font-size:12.5px}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--line)}
+.check li::before{position:absolute;left:4px;top:7px;font-weight:800}
+.check li.ja::before{content:"✓";color:var(--good)}.check li.nee::before{content:"✗";color:var(--bad)}.check li.let::before{content:"!";color:var(--gold)}
+.check li small{display:block;color:var(--muted);font-size:14px}
+label.zelf{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.zelf input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--good)}
+.brief{white-space:pre-wrap;font:17px/1.6 Georgia,"Times New Roman",serif;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:16px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.opt.goed{border-color:var(--good);background:var(--good-bg)}.opt.fout{border-color:var(--bad);background:var(--bad-bg)}
+.uitleg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--chip)}
+.tegels{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:12px;border:2px dashed var(--line);margin:10px 0}
+.tegel{font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.tegel.weg{visibility:hidden}
+.goed-t{color:var(--good);font-weight:700}.fout-t{color:var(--bad);font-weight:700}
+[hidden]{display:none!important}
+.kaart ul{padding-left:20px;margin:6px 0}.kaart li{margin:4px 0}
+.opt{font-size:17px;overflow-wrap:anywhere}
+.top .stap{white-space:normal;text-align:center;flex:1;min-width:0}
+.vraag{margin:6px 0 0;font:700 19px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+.groot{font:800 54px Archivo,system-ui;margin:8px 0}.groot span{font-size:.45em;color:var(--muted)}
+.ex{background:var(--chip);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;margin:10px 0}
+.src{color:var(--muted);font-size:14px}
+.gt{display:block;overflow-x:auto;border-collapse:collapse;font-size:14.5px;margin:8px 0}.gt th,.gt td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:normal}.gt th{background:var(--chip)}
+.fig{display:block;width:100%;max-width:240px;margin:6px auto;color:var(--ink)}
+.figrij{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0;text-align:center}.figrij small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.check{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.typerow{display:flex;gap:10px;margin-top:12px}.typerow input{flex:1;min-width:0;font:700 18px "Atkinson Hyperlegible",system-ui;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn.ok{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.hk h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+dl.begr{margin:0}.begr dt{font-weight:700;margin-top:8px}.begr dd{margin:0 0 0 12px;color:var(--muted)}
+.fig.breed{max-width:440px}.fig.veld{max-width:360px}
+.volgrij{min-height:40px;margin:10px 0;padding-left:26px}.volgrij li{font-weight:700;margin:4px 0}
+.gt td,.gt th{overflow-wrap:normal}
+.lijnleg{padding-left:24px;font-size:15.5px}.lijnleg li{margin:4px 0}
+.band{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer}
+.band svg{flex:none;width:96px;height:auto;color:var(--ink)}
+.band .bi{flex:1;min-width:0}.band .bi b{display:block}.band .bi small{color:var(--muted)}
+.band.klaar{border-color:var(--good);background:var(--good-bg)}
+.band.dicht{opacity:.5;cursor:default}
+.band.nu{border-color:var(--accent)}
+.knoopstap{display:grid;grid-template-columns:28px 1fr;gap:6px 8px;margin:8px 0}.knoopstap b{font:800 18px Archivo,system-ui;color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="home">
+  <a href="index.html" class="terug">‹ Alle vakken</a>
+  <h1>LO · Judo</h1>
+  <p class="sub">Toets regels en termen uit de module judo: termen en etiquette, wedstrijd en punten, worpen en valbreken, grondwerk, achtergrond, kleding en banden. Volg de leerroute, dan heb je alles gehad.</p>
+  <div id="stand"></div>
+  <h2>Spellen en oefenen</h2>
+  <div class="modes">
+    <button class="mode" id="pberg"><h3>🥋 De bandenberg</h3><p>Begin met wit en verdien band na band, tot de zwarte band.</p></button>
+    <button class="mode" id="psch"><h3>🧑‍⚖️ Jij bent de scheids</h3><p>Ippon, waza-ari, yuko of koka? Hajime of matte?</p></button>
+    <button class="mode" id="pvolg"><h3>🧩 Op volgorde</h3><p>Banden, de knoop, kantelen, keren en meer in de goede volgorde.</p></button>
+    <button class="mode" id="pblitz"><h3>⚡ Termenblitz</h3><p>60 seconden alle Japanse termen door elkaar.</p></button>
+    <button class="mode" id="ptoets"><h3>🎯 Proeftoets</h3><p>20 vragen uit alles, met een cijfer. Doel: een 7.</p></button>
+    <button class="mode" id="fouten" hidden><h3>🔁 Mijn fouten</h3><p></p></button>
+    <button class="mode" id="psamen"><h3>📄 Alles nog eens lezen</h3><p>Alle uitleg en termen onder elkaar.</p></button>
+  </div>
+  <div id="hst"></div>
+  <div class="acts"><button class="btn licht klein" id="wis">Voortgang wissen</button></div>
+</main>
+<main id="play" hidden></main>
+<script>
+/* ---------- plaatjes (inline SVG) ---------- */
+const SVG=(w,h,inh,lab,cls)=>`<svg viewBox="0 0 ${w} ${h}" class="fig${cls?' '+cls:''}" role="img" aria-label="${lab||''}">${inh}</svg>`;
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${o}>${t}</text>`;
+const BAND=[['wit','#FFFFFF','6e kyu','Witte'],['geel','#F4D03F','5e kyu','Gele'],['oranje','#E67E22','4e kyu','Oranje'],['groen','#27AE60','3e kyu','Groene'],['blauw','#2E86C1','2e kyu','Blauwe'],['bruin','#7B4A26','1e kyu','Bruine'],['zwart','#151515','1e dan en hoger','Zwarte']];
+/* een band (obi) met knoop en twee hangende uiteinden */
+function obi(k,w=120){const m=w/2,s='stroke="#8A8A8A" stroke-width="1.2"';
+ return SVG(w,44,`<rect x="1" y="6" width="${w-2}" height="11" rx="3" fill="${k}" ${s}/><path d="M${m-5} 16 L${m-17} 40 L${m-8} 41 L${m+1} 18Z" fill="${k}" ${s}/><path d="M${m+5} 16 L${m+17} 40 L${m+8} 41 L${m-1} 18Z" fill="${k}" ${s}/><rect x="${m-9}" y="2" width="18" height="18" rx="4" fill="${k}" ${s}/>`,'band')}
+function figBanden(){return SVG(320,7*30+6,BAND.map((b,i)=>{const y=6+i*30;return `<rect x="10" y="${y+6}" width="110" height="11" rx="3" fill="${b[1]}" stroke="#8A8A8A"/><rect x="56" y="${y+2}" width="18" height="18" rx="4" fill="${b[1]}" stroke="#8A8A8A"/><text x="134" y="${y+16}" font-size="14" font-weight="700" fill="currentColor">${i+1}. ${b[0]}</text><text x="210" y="${y+16}" font-size="13" fill="currentColor" opacity=".75">${b[2]}</text>`}).join(''),'De banden van wit naar zwart','breed')}
+function figScore(){const st='stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"',mat=x=>`<rect x="${x+4}" y="100" width="112" height="8" rx="3" fill="#2E86C1" opacity=".45"/>`;
+ const p1=`${mat(0)}<circle cx="22" cy="91" r="7" fill="currentColor"/><path d="M30 94 L82 94 M46 94 L40 74 M58 94 L64 76 M82 94 L96 78 M82 94 L104 84" ${st}/>`;
+ const p2=`${mat(120)}<circle cx="142" cy="86" r="7" fill="currentColor"/><path d="M150 90 L198 96 M164 92 L170 99 M176 93 L168 78 M198 96 L210 84 L222 97 M198 96 L214 99" ${st}/>`;
+ const p3=`${mat(240)}<circle cx="290" cy="56" r="7" fill="currentColor"/><path d="M290 64 L295 97 M295 97 L332 98 M292 76 L274 96 M292 76 L310 86" ${st}/>`;
+ return SVG(360,150,p1+p2+p3+T(60,128,'plat op de rug','font-size="12" fill="currentColor"')+T(60,145,'ippon','font-size="14" font-weight="800" fill="currentColor"')+T(180,128,'op de zijkant','font-size="12" fill="currentColor"')+T(180,145,'yuko','font-size="14" font-weight="800" fill="currentColor"')+T(300,128,'op de billen','font-size="12" fill="currentColor"')+T(300,145,'koka','font-size="14" font-weight="800" fill="currentColor"')+T(180,18,'Hoe landt uke? (volgens de reader)','font-size="13" font-weight="700" fill="currentColor"'),'Ippon: plat op de rug. Yuko: op de zijkant. Koka: op de billen.','breed')}
+function figIndeling(){const bx=(x,y,w,n,b,k)=>`<rect x="${x}" y="${y}" width="${w}" height="42" rx="9" fill="${k}"/><text x="${x+w/2}" y="${y+18}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${n}</text><text x="${x+w/2}" y="${y+34}" text-anchor="middle" font-size="11.5" fill="#fff">${b}</text>`;
+ const l=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="1.6"/>`;
+ return SVG(360,300,T(180,16,'Waar gebeurt het?','font-size="13" font-weight="700" fill="currentColor"')+bx(20,26,150,'tachi-waza','staande technieken','#1F6F78')+bx(190,26,150,'ne-waza','liggend, op de grond','#1F6F78')
+ +T(180,104,'Wat voor techniek?','font-size="13" font-weight="700" fill="currentColor"')+bx(20,114,150,'nage-waza','werptechnieken','#C0392B')+bx(190,114,150,'katame-waza','insluittechnieken','#7D3C98')
+ +l(95,156,95,180)+l(30,180,160,180)+l(30,180,30,196)+l(95,180,95,196)+l(160,180,160,196)+l(265,156,265,196)
+ +bx(2,196,56,'ashi','been','#E67E22')+bx(62,196,66,'kata','schouder','#E67E22')+bx(132,196,56,'goshi','heup','#E67E22')+bx(196,196,138,'osae-komi','houdgrepen','#7D3C98')
+ +T(95,262,'worpen: -waza achter de naam','font-size="11" fill="currentColor"')+T(265,262,'houdgreep = osae-komi-waza','font-size="11" fill="currentColor"')+T(180,290,'ukemi-waza = valbreken (moet iedereen kunnen)','font-size="12" font-weight="700" fill="currentColor"'),'Indeling van de judotechnieken','breed')}
+function figJudogi(){const lab=(x,y,t,x2,y2)=>`<line x1="${x2}" y1="${y2}" x2="${x<110?x+46:x-46}" y2="${y-4}" stroke="currentColor" stroke-width="1"/><text x="${x}" y="${y}" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">${t}</text>`;
+ return SVG(260,250,`<path d="M80 30 L110 22 L130 40 L150 22 L180 30 L215 95 L192 106 L178 78 L178 140 L82 140 L82 78 L68 106 L45 95Z" fill="#F7F7F7" stroke="#8A8A8A" stroke-width="2"/><path d="M110 22 L130 92 L150 22" fill="none" stroke="#8A8A8A" stroke-width="2"/>
+ <path d="M86 140 L174 140 L170 236 L136 236 L130 168 L124 236 L90 236Z" fill="#F7F7F7" stroke="#8A8A8A" stroke-width="2"/>
+ <rect x="80" y="122" width="100" height="13" rx="3" fill="#151515"/><rect x="121" y="118" width="18" height="20" rx="4" fill="#151515"/><path d="M126 136 L116 162 L124 163 L131 138Z M134 136 L144 162 L136 163 L129 138Z" fill="#151515"/>`
+ +lab(40,40,'kimono (jas)',88,50)+lab(222,150,'obi (band)',178,128)+lab(40,200,'zubon (broek)',92,200)+T(130,248,'samen: de judogi','font-size="13" font-weight="800" fill="currentColor"'),'Judogi: kimono, obi en zubon')}
+const VB=t=>`<div class="ex">${t}</div>`;
+
+/* ---------- de stof (eigen woorden, naar de module judo) ---------- */
+const H=[
+{id:'ter',t:'Termen en etiquette',ic:'🙇',lp:[
+ ['Judo in het kort',`<p><b>Judo</b> is een Japanse vechtsport. Het woord betekent <b>‘zachte weg’</b>. Iemand die judo doet heet een <b>judoka</b>, de mat heet <b>tatami</b>.</p><p>Voor de toets moet je de belangrijkste <b>Japanse termen</b> kennen. Ze komen hieronder één voor één langs.</p>`,['Hoe heet iemand die judo doet?','judoka','tatami|judogi|uke','Judoka = de beoefenaar. Tatami is de mat, judogi het pak en uke degene die geworpen wordt.']],
+ ['Tori en uke',`<p>Bij elke oefening heb je twee rollen:</p><ul><li><b>tori</b> = de <b>werper</b>: hij voert de techniek uit;</li><li><b>uke</b> = degene die <b>geworpen wordt</b> (de techniek ondergaat).</li></ul><p>Je wisselt steeds: eerst werp jij, dan word jij geworpen.</p>${VB('Ezelsbrug: <b>t</b>ori <b>t</b>rekt en gooit, <b>u</b>ke gaat <b>u</b>nderuit (onderuit).')}`,['Daan gooit Sem over zijn heup. Wie is uke?','Sem','Daan|allebei|de scheidsrechter','Uke is degene die geworpen wordt: Sem. Daan werpt, dus Daan is tori.']],
+ ['Rei: groeten',`<p>Een judoles begint <b>geknield</b>: de leraar zit tegenover de rij leerlingen. Op het commando <b>rei</b> (= groeten) buigen ze naar elkaar. Dat laat <b>wederzijds respect</b> zien.</p><p>Ook vóór en na elke oefening of partij groet je je partner.</p>`,['Wat betekent rei?','groeten','beginnen|stoppen|opgeven','Rei = groeten (buigen), uit respect. Beginnen is hajime, stoppen is matte.']],
+ ['Hajime en matte',`<p>De scheidsrechter (of je leraar) gebruikt twee korte commando's:</p><ul><li><b>hajime</b> = <b>begin</b>!</li><li><b>matte</b> = <b>stop</b>, wacht: je laat meteen los en wacht tot er weer hajime klinkt.</li></ul>${VB('Ezelsbrug: <b>ha</b>jime = <b>ha</b>, we gaan! <b>Ma</b>tte = <b>ma</b>ak even pauze.')}`,['De scheids roept matte. Wat doe je?','meteen loslaten en wachten tot hij weer hajime zegt','doorgaan tot je een punt hebt|groeten en van de mat lopen|afkloppen','Matte = stop. Je laat los en wacht op hajime. Groeten doe je pas aan het eind van de partij.']],
+ ['Afkloppen',`<p><b>Afkloppen</b> = <b>opgeven</b>. Je klopt minstens twee keer duidelijk op de mat of op je partner (met je hand, of met je voet als je handen vastzitten).</p><p><b>Wanneer?</b></p><ul><li>als een armklem of verwurging <b>pijn doet</b>;</li><li>als je in een houdgreep zit en <b>niet meer los</b> kunt komen of wilt opgeven;</li><li>als je bang bent dat je geblesseerd raakt.</li></ul><p>Klopt je partner af, dan laat je <b>meteen los</b>. In een wedstrijd is afkloppen ippon voor de ander.</p>`,['Je partner klopt af. Wat doe je?','meteen loslaten','nog even doorduwen tot de scheids iets zegt|nog 25 seconden vasthouden|terugkloppen','Afkloppen = opgeven. Direct loslaten, anders kan je partner geblesseerd raken.']],
+ ['Veilig judoën',`<p>Judo is alleen leuk als het veilig is. Afspraken uit de les:</p><ul><li><b>niet kietelen</b>;</li><li>je partner <b>niet bij de nek of het hoofd vastpakken</b>;</li><li>alles <b>voorzichtig</b> doen, zodat niemand een blessure krijgt;</li><li>afkloppen = meteen loslaten.</li></ul><p>Verder normaal in elke judoles: geen sieraden, korte nagels en op blote voeten op de mat.</p>`,['Welke van deze mag NIET in de judoles?','je partner bij de nek vastpakken','je partner bij de mouw pakken|je partner bij de rever (revers van de jas) pakken|je partner groeten','Nek en hoofd zijn gevaarlijk. Mouw en rever zijn de gewone plekken om vast te pakken.']]],
+ q:[
+ ['Wat betekent rei?','groeten','beginnen|stoppen|opgeven','Rei = groeten. Hajime = beginnen, matte = stoppen, afkloppen = opgeven.'],
+ ['Wie is tori?','degene die de techniek uitvoert (de werper)','degene die geworpen wordt|de scheidsrechter|de leraar','Tori werpt, uke wordt geworpen.'],
+ ['Wie is uke?','degene die geworpen wordt','degene die werpt|de scheidsrechter|de tijdwaarnemer','Uke ondergaat de techniek. Tori is de werper.'],
+ ['Wat roept de scheids om de partij te laten beginnen?','hajime','matte|rei|ippon','Hajime = begin. Matte = stop, rei = groeten en ippon is de hoogste score.'],
+ ['Wat betekent matte?','stop: loslaten en wachten','begin|groeten|een punt voor tori','Matte = stop, wacht. Daarna gaat het verder met hajime.'],
+ ['Hoe heet de judomat?','tatami','judogi|obi|zubon','Tatami = de mat. Judogi = het pak, obi = de band, zubon = de broek.'],
+ ['Hoe heet iemand die judo beoefent?','judoka','tori|uke|judogi','Judoka = beoefenaar van judo. Tori en uke zijn rollen tijdens een oefening.'],
+ ['Wat betekent afkloppen?','je geeft op','je groet je partner|je vraagt om te beginnen|je krijgt een punt','Afkloppen = opgeven, bijvoorbeeld als een klem pijn doet.'],
+ ['Wanneer klop je af?','als een klem, verwurging of houdgreep pijn doet of je niet meer los kunt komen','als je de partij wilt laten beginnen|als je partner te zacht werpt|als je zelf een punt hebt gescoord','Afkloppen doe je om op te geven, vooral als het pijn doet of gevaarlijk wordt.'],
+ ['Je partner klopt af. Wat doe je?','meteen loslaten','doorduwen tot de scheids matte zegt|nog 25 seconden vasthouden|zelf ook afkloppen','Meteen loslaten is de belangrijkste veiligheidsregel.'],
+ ['Welke afspraak hoort bij veilig judoën?','niet kietelen en niet bij de nek vastpakken','altijd zo hard mogelijk gooien|met sokken op de mat|nooit afkloppen','Kietelen en in de nek pakken mogen niet. Alles gaat voorzichtig.'],
+ ['Waarom groeten judoka’s elkaar (rei)?','om respect voor elkaar te laten zien','om op te warmen|om te laten zien wie de hoogste band heeft|om de scheids te laten weten dat ze klaar zijn','Groeten = wederzijds respect, een vast onderdeel van elke les en partij.'],
+ ['Hoe begint een judoles traditioneel?','geknield, de leraar tegenover de rij, en dan rei','staand in een kring met een spel|met een judorol|met afkloppen','Eerst geknield groeten, dan begint de les.'],
+ ['Jij gooit Lisa, daarna gooit Lisa jou. Wie is in die tweede beurt tori?','Lisa','jij|allebei|niemand','Tori is wie op dat moment werpt. In de tweede beurt werpt Lisa.']]},
+
+{id:'wed',t:'Wedstrijd en punten',ic:'🏆',lp:[
+ ['Het doel: ippon',`<p>In een wedstrijd wil je je tegenstander <b>in volle vaart plat op de rug</b> gooien. Lukt dat, dan geeft de scheids <b>ippon</b> en is de wedstrijd <b>direct afgelopen</b>.</p><p>Je kunt ook ippon krijgen met:</p><ul><li>een <b>houdgreep</b> die je <b>25 seconden</b> volhoudt;</li><li>een <b>verwurging</b> of <b>armklem</b> waarbij de ander afklopt.</li></ul>`,['Wanneer is een judowedstrijd direct afgelopen?','als iemand ippon scoort','na de eerste waza-ari|als de scheids matte roept|na de eerste yuko','Ippon = de wedstrijd is meteen voorbij. Matte is alleen een pauze.']],
+ ['Scores voor ‘bijna’',`<p>Ippon is heel moeilijk. Daarom zijn er ook scores voor worpen die <b>niet perfect</b> lukken (en voor houdgrepen die korter duren dan 25 seconden):</p>${figScore()}<table class="gt"><tr><th>ippon</th><td>plat op de rug, met vaart: wedstrijd voorbij</td></tr><tr><th>waza-ari</th><td>net niet perfect</td></tr><tr><th>yuko</th><td>uke valt op de zijkant</td></tr><tr><th>koka</th><td>uke landt op de billen</td></tr></table><p><b>Twee keer waza-ari = ippon</b>: ook dan is de wedstrijd voorbij.</p>${VB('Van hoog naar laag: <b>ippon → waza-ari → yuko → koka</b>.')}`,['Uke landt na een worp op zijn billen. Welke score?','koka','yuko|waza-ari|ippon','Op de billen = koka. Op de zijkant = yuko, net niet perfect = waza-ari, plat op de rug met vaart = ippon.']],
+ ['Zo gaat een wedstrijd',`<ol><li>De judoka's stappen de mat op en <b>groeten</b> (rei).</li><li>De scheids roept <b>hajime</b>: begin.</li><li>Ze proberen elkaar zo goed mogelijk <b>vast te pakken</b> (de <b>pakking</b>, meestal bij de rever en de mouw) en uit balans te brengen.</li><li>Moet er even gestopt worden (bijvoorbeeld buiten de mat, of het pak zit los), dan roept de scheids <b>matte</b>.</li><li>Een partij duurt een vast aantal minuten (hoe lang verschilt per leeftijd). Scoort iemand <b>ippon</b>, dan is het meteen voorbij. Anders wint wie aan het eind de beste scores heeft.</li><li>Aan het eind <b>groeten</b> ze weer.</li></ol>`,['Wat bedoelen ze met de pakking?','hoe je je tegenstander vastpakt, bijvoorbeeld bij rever en mouw','de tas met je judopak|de knoop in je band|de manier waarop je valt','Pakking = vastpakken. Beide judoka’s proberen een zo gunstig mogelijke pakking te krijgen.']],
+ ['Wit pak, blauw pak',`<p>Bij wedstrijden van hoog niveau (zoals het NK) draagt de ene judoka een <b>wit</b> en de andere een <b>blauw</b> pak. Dat was het idee van <b>Anton Geesink</b>, de beroemde Nederlandse judoka (olympisch kampioen in 1964).</p><p><b>Waarom?</b> De scheids ziet beter welk arm of been bij wie hoort, en voor publiek en tv is het duidelijker.</p><p>Bij <b>kleine wedstrijden</b> krijgt de ene judoka een <b>rode</b> en de andere een <b>witte</b> band om.</p>`,['Waarom draagt bij het NK de ene judoka een blauw pak?','zodat scheids en publiek beter zien wie wie is','blauw is voor de judoka met de hoogste band|blauw is voor de winnaar van vorig jaar|blauw is voor de gastploeg','Wit tegen blauw is het idee van Anton Geesink: je ziet meteen welk lichaamsdeel bij wie hoort.']],
+ ['Slaan en schoppen?',`<p>Judotechnieken zijn bedoeld om iemand <b>buiten gevecht te stellen zonder hem te verwonden</b>. <b>Slaan, stoten en schoppen</b> zijn in een judowedstrijd daarom <b>verboden</b>.</p><p>Bij de hogere graden leren judoka's deze technieken wel, om te begrijpen waar judo vandaan komt. Voor beginners zijn ze te gevaarlijk.</p>${VB('Let op: bij echt topjudo zijn de puntenregels na deze reader een paar keer veranderd (koka bestaat daar niet meer en een houdgreep hoeft minder lang). <b>Voor de toets leer je wat hierboven staat</b>, want dat staat in jullie reader.')}`,['Wat is verboden in een judowedstrijd?','slaan, stoten en schoppen','werpen|houdgrepen|afkloppen','Judo werkt met worpen, houdgrepen en klemmen, niet met slaan of schoppen.']]],
+ q:[
+ ['Wanneer is een judowedstrijd direct afgelopen?','als iemand ippon scoort','na de eerste waza-ari|na de eerste yuko|na de eerste keer matte','Ippon beëindigt de wedstrijd meteen.'],
+ ['Uke landt in volle vaart plat op zijn rug. Welke score?','ippon','waza-ari|yuko|koka','Plat op de rug met vaart = de perfecte worp = ippon.'],
+ ['Uke valt op de zijkant van zijn lichaam. Welke score?','yuko','ippon|koka|waza-ari','Op de zijkant = yuko. Op de billen zou koka zijn.'],
+ ['Uke landt op zijn billen. Welke score?','koka','yuko|waza-ari|geen score, want het telt pas op je rug','Op de billen = koka, de laagste score.'],
+ ['De worp is net niet perfect. Welke score?','waza-ari','ippon|koka|yuko','Net niet perfect = waza-ari, één stap onder ippon.'],
+ ['Een judoka scoort zijn tweede waza-ari. Wat gebeurt er?','dat telt als ippon: de wedstrijd is voorbij','het blijft gewoon twee keer waza-ari|hij krijgt er een yuko bij|de scheids roept matte en het begint opnieuw','Twee keer waza-ari staat gelijk aan ippon.'],
+ ['Hoe lang moet je een houdgreep volhouden voor ippon (volgens de reader)?','25 seconden','10 seconden|60 seconden|5 seconden','Volgens de reader: 25 seconden. Korter vasthouden geeft een lagere score.'],
+ ['Welke van deze levert GEEN ippon op?','een worp waarbij uke op zijn billen landt','een verwurging waarbij uke afklopt|een armklem waarbij uke afklopt|een houdgreep van 25 seconden','Op de billen landen is koka. De andere drie zijn allemaal ippon.'],
+ ['Wat is de goede volgorde van hoog naar laag?','ippon, waza-ari, yuko, koka','ippon, yuko, waza-ari, koka|koka, yuko, waza-ari, ippon|waza-ari, ippon, koka, yuko','Ippon is het hoogst, koka het laagst.'],
+ ['Van wie kwam het idee van een wit en een blauw judopak?','Anton Geesink','Jigoro Kano|de Japanse keizer|de Olympische Spelen van 2000','Anton Geesink, de bekende Nederlandse judoka. Jigoro Kano bedacht judo zelf.'],
+ ['Waarom een wit en een blauw pak in een wedstrijd?','de scheids en het publiek zien beter wie wie is','blauw is voor de hoogste band|wit is alleen voor beginners|blauw is warmer','Je ziet meteen welk lichaamsdeel bij welke judoka hoort, ook op tv.'],
+ ['Hoe zie je bij een kleine wedstrijd wie wie is?','de ene judoka draagt een rode, de andere een witte band','de ene draagt een blauw pak|ze dragen een nummer op hun rug|de ene draagt een gele band','Bij kleine wedstrijden: rode en witte band.'],
+ ['Waarom zijn er scores voor worpen die niet perfect lukken?','omdat ippon heel moeilijk te halen is','zodat de wedstrijd korter duurt|omdat ippon bij de jeugd verboden is|zodat de scheids minder hoeft te kijken','Ippon lukt niet vaak, dus tellen ook bijna-perfecte worpen mee.'],
+ ['Wat is verboden in een judowedstrijd?','slaan, stoten en schoppen','werpen|houdgrepen|groeten','Judo is bedoeld om iemand buiten gevecht te stellen zonder te verwonden.']]},
+
+{id:'tech',t:'Worpen, rol en valbreken',ic:'🤸',lp:[
+ ['Staand of op de grond',`<p>Judo deel je op twee manieren in:</p>${figIndeling()}<ul><li><b>tachi-waza</b> = staande technieken, <b>ne-waza</b> = liggende technieken (grondgevecht).</li><li><b>nage-waza</b> = werptechnieken (worpen): <b>ashi-waza</b> beenworpen, <b>kata-waza</b> schouderworpen, <b>goshi-waza</b> heupworpen.</li><li><b>katame-waza</b> = insluittechnieken, zoals <b>osae-komi-waza</b> = houdgrepen.</li></ul><p>En iedereen moet <b>ukemi-waza</b> kennen: <b>valbreken</b>.</p>${VB('<b>waza</b> = techniek. <b>ashi</b> = been, <b>kata</b> = schouder, <b>goshi</b> = heup.')}`,['Wat zijn goshi-waza?','heupworpen','beenworpen|schouderworpen|houdgrepen','Goshi = heup. Ashi = been, kata = schouder, osae-komi = houdgrepen.']],
+ ['Eerst pakken en uit balans',`<p>Een worp gaat in stappen:</p><ol><li><b>pakken</b>: zo gunstig mogelijk vastpakken (rever en mouw);</li><li><b>uit balans brengen</b>: trekken of duwen, zodat uke niet stevig staat;</li><li><b>werpen</b>;</li><li><b>gecontroleerd laten vallen</b>: houd de mouw van uke vast, zodat hij veilig landt.</li></ol><p>Daar let je docent op bij de beoordeling: kun je werpen én je partner netjes laten vallen?</p>`,['Waarom houd je de mouw van uke vast als hij valt?','zodat hij gecontroleerd en veilig valt','zodat je een extra punt krijgt|zodat hij niet kan afkloppen|zodat je meteen een houdgreep hebt','Gecontroleerd laten vallen hoort bij de techniek: uke landt veilig.']],
+ ['O-soto-gari: de 1e beenworp',`<p><b>O-soto-gari</b> = <b>grote buitenwaartse beenhaak</b> (o = groot, soto = buiten, gari = maaien). Het is een <b>beenworp</b> (ashi-waza).</p><ol><li>Tori stapt met zijn voet <b>naast</b> uke.</li><li>Hij brengt uke <b>naar achteren</b> uit balans, op zijn hielen.</li><li>Hij zwaait zijn andere been langs en <b>maait uke's been van achteren weg</b>.</li><li>Uke valt <b>achterover</b>; tori houdt de mouw vast.</li></ol>`,['Wat voor worp is o-soto-gari?','een beenworp: je maait uke’s been van achteren weg','een heupworp: uke gaat over je heup|een schouderworp: uke gaat over je schouder|een houdgreep op de grond','O-soto-gari = grote buitenwaartse beenhaak, een ashi-waza.']],
+ ['O-goshi: de heupworp',`<p><b>O-goshi</b> is de <b>heupworp</b> uit de module (goshi-waza). In de reader heet hij ‘kleine heupworp’, al betekent de naam letterlijk ‘grote heupworp’.</p><ol><li>Tori draait in, met zijn <b>rug naar uke</b>.</li><li>Zijn <b>heup komt lager</b> dan die van uke, zijn arm gaat om uke's rug of middel.</li><li>Hij trekt uke <b>over zijn heup</b> heen.</li><li>Uke valt voor tori op de mat; tori houdt de mouw vast.</li></ol>`,['Bij welke worp gaat uke over de heup van tori?','o-goshi','o-soto-gari|ippon-seo-nage|kesa-gatame','O-goshi = heupworp. O-soto-gari is een beenworp, ippon-seo-nage een schouderworp en kesa-gatame een houdgreep.']],
+ ['Ippon-seo-nage: de schouderworp',`<p><b>Ippon-seo-nage</b> (ook geschreven als ippon-seoi-nage) is de <b>schouderworp</b> uit de module (volgens de reader een kata-waza).</p><ol><li>Tori pakt met één hand de <b>mouw</b> van uke.</li><li>Hij draait in en zijn andere arm gaat <b>onder uke's oksel</b>; hij klemt uke's arm.</li><li>Hij buigt door zijn knieën, zakt onder uke.</li><li>Hij gooit uke <b>over zijn schouder</b>.</li></ol>${VB('Pas op: <b>ippon</b> betekent hier <b>‘één’</b> (je gebruikt één arm), niet de score ippon.')}`,['Wat betekent ‘ippon’ in de naam ippon-seo-nage?','één (je werpt met één arm onder de oksel)','dat je met deze worp altijd ippon scoort|dat het de eerste worp is die je leert|dat uke op zijn rug moet landen','Ippon kan ook gewoon ‘één’ betekenen. Bij deze worp: met één arm.']],
+ ['Valbreken (ukemi-waza)',`<p>Je wordt in judo vaak geworpen, dus je moet goed kunnen vallen. <b>Valbreken</b> (<b>ukemi-waza</b>) = je val <b>verzachten</b>:</p><ul><li>met je arm(en) <b>plat afslaan</b> op de mat;</li><li><b>kin op je borst</b>, zodat je hoofd de mat niet raakt;</li><li>uitademen als je landt.</li></ul><p>De niveaus uit de les: <b>1</b> afslaan vanuit lig op de grond, <b>2</b> zijwaarts vallen vanuit stand, <b>3</b> zijwaarts vallen met hulp van een partner.</p><p>De zachte <b>tatami</b> helpt ook: die geeft een beetje mee.</p>`,['Wat doe je met je hoofd als je valt?','kin op je borst, zodat je hoofd de mat niet raakt','hoofd naar achteren|hoofd als eerste op de mat|met je hoofd afslaan','Kin op de borst beschermt je hoofd en nek.']],
+ ['De judorol',`<p>De <b>judorol</b> is een <b>rol voorwaarts</b>, schuin over je <b>schouder</b> en rug (niet over je hoofd). Zo kom je na een worp veilig weer overeind.</p><p>Niveaus uit de les:</p><ol><li>rol <b>vanuit stand</b>;</li><li>rol met een <b>aanloopje</b>;</li><li>rol <b>over een bokje</b>, met je hand in de kraag;</li><li>rol <b>met aanloop over een bokje</b>.</li></ol><p>De judorol telt mee in je cijfer (0,5 tot 2 punten).</p>`,['Waarom rol je bij de judorol over je schouder en niet over je hoofd?','zo blijven je hoofd en nek veilig','dan rol je sneller|dan krijg je meer punten|zo kun je beter afkloppen','Schuin over de schouder: je nek wordt niet belast.']]],
+ q:[
+ ['Wat voor worp is o-soto-gari?','een beenworp','een heupworp|een schouderworp|een houdgreep','O-soto-gari is een ashi-waza: een beenworp.'],
+ ['Wat betekent o-soto-gari?','grote buitenwaartse beenhaak','kleine binnenwaartse beenhaak|grote heupworp|schouderworp met één arm','O = groot, soto = buiten, gari = maaien.'],
+ ['Wat voor worp is o-goshi?','een heupworp','een beenworp|een schouderworp|een rol voorwaarts','Goshi = heup.'],
+ ['Wat voor worp is ippon-seo-nage?','een schouderworp','een heupworp|een beenworp|een houdgreep','Uke gaat over je schouder.'],
+ ['Bij welke worp maai je het been van uke van achteren weg?','o-soto-gari','o-goshi|ippon-seo-nage|kesa-gatame','Beenhaak = o-soto-gari.'],
+ ['Bij welke worp draai je in en gooi je uke over je heup?','o-goshi','o-soto-gari|ippon-seo-nage|hon-gesa-gatame','Heupworp = o-goshi.'],
+ ['Bij welke worp gaat je arm onder de oksel van uke en gooi je hem over je schouder?','ippon-seo-nage','o-goshi|o-soto-gari|kesa-gatame','Schouderworp = ippon-seo-nage.'],
+ ['Wat zijn ashi-waza?','beenworpen','heupworpen|schouderworpen|houdgrepen','Ashi = been.'],
+ ['Wat zijn kata-waza (volgens de reader)?','schouderworpen','beenworpen|heupworpen|valbreektechnieken','Kata = schouder.'],
+ ['Wat zijn nage-waza?','werptechnieken (worpen)','houdgrepen|valbreektechnieken|staande groeten','Nage-waza = alle worpen.'],
+ ['Wat is het verschil tussen tachi-waza en ne-waza?','tachi-waza is staand, ne-waza is liggend (op de grond)','tachi-waza is werpen, ne-waza is groeten|tachi-waza is voor beginners, ne-waza voor gevorderden|er is geen verschil','Tachi = staand, ne = liggend.'],
+ ['Wat is ukemi-waza?','valbreken','werpen|houdgrepen|groeten','Ukemi-waza = de techniek om je val te verzachten.'],
+ ['Waarom houd je de mouw van uke vast als je werpt?','zodat hij gecontroleerd en veilig valt','zodat hij niet kan afkloppen|omdat het anders niet telt|zodat je sneller kunt lopen','Gecontroleerd laten vallen hoort bij een goede worp.'],
+ ['Wat is het hoogste niveau van de judorol uit de les?','met aanloop over een bokje rollen','rol vanuit stand|rol met een aanloopje|rol vanuit lig','1 vanuit stand, 2 met aanloopje, 3 over een bokje, 4 met aanloop over een bokje.'],
+ ['Wat doe je met je armen bij valbreken?','plat afslaan op de mat','je handen eerst neerzetten om je op te vangen|je armen om je hoofd slaan|je armen stijf langs je lichaam houden','Plat afslaan verdeelt de klap. Je handen neerzetten is gevaarlijk voor je polsen.'],
+ ['In welke volgorde gaat een worp?','pakken, uit balans brengen, werpen, gecontroleerd laten vallen','werpen, pakken, uit balans brengen, groeten|uit balans brengen, werpen, pakken, loslaten|pakken, werpen, uit balans brengen, afkloppen','Eerst pakken, dan uit balans, dan pas werpen.']]},
+
+{id:'grond',t:'Grondwerk',ic:'🤼',lp:[
+ ['Op de grond (ne-waza)',`<p>Bij het grondwerk wil je je tegenstander <b>op zijn rug</b> krijgen en hem daar <b>vasthouden</b> (een houdgreep). Twee beginsituaties:</p><ul><li>uke zit op <b>handen en knieën</b> (de <b>tafel</b>): je gaat <b>kantelen</b>;</li><li>uke ligt op zijn <b>buik</b>: je gaat <b>keren</b>.</li></ul><p>Doe alles <b>voorzichtig</b>, zodat niemand een blessure krijgt.</p>`,['Uke zit op handen en knieën. Hoe heet die houding in de les?','de tafel','de brug|de kaars|de kikker','Handen en knieën = de tafel. Die ga je kantelen.']],
+ ['Kantelen',`<p>Uke zit op handen en knieën. Tori:</p><ol><li>gaat <b>aan de zijkant</b> van uke op zijn <b>knieën</b> zitten;</li><li>brengt zijn <b>rechterarm onder de oksel</b> van uke door, naar de nek;</li><li><b>trekt met zijn linkerarm</b> de rechterarm van uke weg;</li><li><b>duwt tegelijk</b> met zijn rechterhand uke op zijn <b>rug</b>.</li></ol><p>Bij de controle: trek de rechterarm van uke <b>stevig aan</b> en zet je <b>benen wijd</b> (een <b>breed vlak</b>), dan sta je stevig.</p>`,['Waarom zet tori bij de controle zijn benen wijd uit elkaar?','een breed vlak maakt je stabiel, zodat uke je niet omrolt','zodat uke kan ontsnappen|omdat dat mooier staat|zodat de scheids het beter ziet','Breed vlak = stevig staan, net als een tafel met wijde poten.']],
+ ['Uke als tafel: steeds meer tegenstand',`<p>Je oefent in stappen. Uke:</p><ol><li>geeft eerst <b>bijna geen tegenkracht</b>;</li><li>geeft daarna wat <b>tegengas</b> door de <b>knieën wijder</b> uit elkaar te zetten;</li><li>laat zich uiteindelijk <b>niet meer</b> omkantelen en gebruikt kracht.</li></ol><p>Tori let op: goed <b>sturen met je armen</b>, de arm van uke <b>stevig aantrekken</b> en je <b>benen spreiden</b>. Wissel steeds van rol.</p>`,['Uke wil niet omgekanteld worden. Wat helpt hem?','zijn knieën wijder uit elkaar zetten','zijn knieën tegen elkaar zetten|op één hand gaan zitten|zijn hoofd op de mat leggen','Wijde knieën = een breder vlak, moeilijker om te kantelen.']],
+ ['Keren',`<p>Uke ligt op zijn <b>buik</b>. Tori:</p><ol><li>komt <b>van de zijkant</b>;</li><li>trekt aan de <b>linkerelleboog</b> van uke en schuift zijn <b>knie tegen uke's lichaam</b>;</li><li>brengt zijn <b>rechterarm onder de oksel</b> door naar de nek;</li><li><b>trekt met links</b> de rechterhand van uke naar voren en <b>duwt tegelijk</b> met rechts;</li><li>uke draait op zijn rug en tori <b>controleert</b> hem.</li></ol>`,['Hoe ligt uke als je begint met keren?','op zijn buik','op handen en knieën|op zijn rug|op zijn zij, al in een houdgreep','Keren begint vanuit buiklig. Vanuit handen en knieën heet het kantelen.']],
+ ['Kesa-gatame: de houdgreep',`<p><b>Kesa-gatame</b> is de eerste <b>houdgreep</b> (osae-komi-waza). De basisvorm heet <b>hon-gesa-gatame</b> (‘hon’ = basis).</p><ul><li>Tori zit <b>naast</b> uke, met zijn heup tegen uke's zij.</li><li>Hij <b>klemt uke's arm</b> onder zijn eigen oksel.</li><li>Zijn andere arm gaat <b>om uke's hoofd en schouder</b>.</li><li>Zijn <b>benen staan wijd</b> (breed vlak) en zijn hoofd blijft laag.</li></ul><p>Houdt tori dit <b>25 seconden</b> vol, dan is het ippon (volgens de reader).</p>`,['Wat is kesa-gatame?','een houdgreep','een worp|een manier van groeten|een valbreektechniek','Kesa-gatame is een osae-komi-waza: een houdgreep op de grond.']],
+ ['Loskomen uit de houdgreep',`<p>Lig je zelf in kesa-gatame? In de les leer je <b>drie manieren</b> om los te komen. Eén ervan staat in de reader: <b>schommelen</b>. Je schommelt heen en weer en gebruikt die vaart om tori van je af te rollen.</p><p>Andere manieren die vaak geoefend worden: je <b>heupen hoog</b> duwen (een brug) en tori over je heen rollen, of je <b>vastgeklemde arm lostrekken</b> en naar tori toe draaien.</p><p>Komt uke los vóór de 25 seconden, dan is het <b>geen ippon</b>.</p>`,['Welke manier om los te komen uit kesa-gatame staat in de reader?','schommelen','afkloppen|kietelen|matte roepen','Schommelen: heen en weer, en met die vaart tori van je af rollen. Afkloppen is opgeven, niet loskomen.']]],
+ q:[
+ ['Uke zit op handen en knieën. Hoe heet die houding in de les?','de tafel','de brug|de kaars|de kikker','Handen en knieën = de tafel.'],
+ ['Waar zit tori bij het kantelen?','op zijn knieën aan de zijkant van uke','op de rug van uke|voor het hoofd van uke|staand achter uke','Aan de zijkant, op je knieën.'],
+ ['Waar gaat de rechterarm van tori bij het kantelen?','onder de oksel van uke door, naar de nek','om de knieën van uke|om het middel van uke|in de broek van uke','Onder de oksel door: zo krijg je grip om te kantelen.'],
+ ['Wat doet tori bij het kantelen met zijn linkerarm?','de rechterarm van uke wegtrekken','zich op de mat afzetten|de knieën van uke vastpakken|afkloppen','Trek de steunarm weg, dan valt de tafel om.'],
+ ['Wat is het doel van kantelen?','uke van handen en knieën op zijn rug krijgen','uke op zijn buik krijgen|uke laten opstaan|uke over je schouder gooien','Kantelen = de tafel omgooien, zodat uke op zijn rug komt.'],
+ ['Waarom zet tori zijn benen wijd bij de controle?','een breed vlak maakt hem stabiel','dan kan uke beter ontsnappen|dat is verplicht voor de scheids|dan kan hij sneller opstaan','Breed vlak = stevig.'],
+ ['Hoe ligt uke als je begint met keren?','op zijn buik','op handen en knieën|op zijn rug|zittend','Keren = vanuit buiklig op de rug draaien.'],
+ ['Waar trek je eerst aan bij het keren?','de linkerelleboog van uke','zijn enkel|zijn band|zijn haar','Eerst de elleboog, dan je knie tegen zijn lichaam.'],
+ ['Uke wil niet gekanteld worden. Wat helpt hem?','zijn knieën wijder uit elkaar zetten','zijn knieën tegen elkaar zetten|zijn armen naar voren strekken|zijn ogen dichtdoen','Wijde knieën = breder vlak = moeilijker te kantelen.'],
+ ['Wat is kesa-gatame?','een houdgreep','een worp|een armklem|een valbreektechniek','Kesa-gatame = houdgreep op de grond.'],
+ ['Wat is hon-gesa-gatame?','de basisvorm van kesa-gatame','een heupworp|een manier van groeten|een band','Hon = basis.'],
+ ['Hoe heten houdgrepen in het Japans?','osae-komi-waza','nage-waza|ukemi-waza|ashi-waza','Osae-komi-waza = houdgrepen. Nage-waza = worpen, ukemi-waza = valbreken.'],
+ ['Welke manier om los te komen uit een houdgreep staat in de reader?','schommelen','afkloppen|kietelen|stil blijven liggen','Schommelen. Afkloppen is opgeven.'],
+ ['Tori houdt uke 15 seconden in een houdgreep, dan komt uke los. Is het ippon?','nee, daarvoor moet het 25 seconden zijn','ja, want uke lag op zijn rug|ja, elke houdgreep is ippon|nee, houdgrepen tellen nooit','Volgens de reader: 25 seconden voor ippon. Korter geeft hooguit een lagere score.'],
+ ['Waarom doe je kantelen en keren voorzichtig?','zodat niemand een blessure krijgt','omdat het anders niet telt|zodat het langer duurt|omdat de scheids het zegt','De reader zegt het twee keer: voorzichtig, geen blessures.']]},
+
+{id:'ach',t:'Geschiedenis en filosofie',ic:'⛩️',lp:[
+ ['Jigoro Kano',`<p>Judo is rond <b>1882</b> bedacht door de Japanner <b>Jigoro Kano</b>. Hij haalde het uit oudere verdedigingskunsten, zoals <b>jiujitsu</b>.</p><p>Kano wilde niet alleen het lichaam trainen, maar nadrukkelijk ook de <b>geest</b>.</p><p><b>Judo</b> = <b>zachte weg</b>. ‘Do’ betekent <b>weg</b>, maar ook ‘manier’ en zelfs <b>levenspad</b>.</p>`,['Wie bedacht judo?','Jigoro Kano','Anton Geesink|Bruce Lee|een Japanse keizer','Jigoro Kano, rond 1882. Anton Geesink is de Nederlandse kampioen die het blauwe pak bedacht.']],
+ ['Seiryoku Zenyo',`<p>Kano's filosofie heeft twee begrippen. Het eerste:</p><p><b>Seiryoku Zenyo</b> = <b>maximale effectiviteit met minimale inzet</b>.</p><ul><li>In judo: je gebruikt de <b>kracht van je tegenstander</b> om hem ten val te brengen.</li><li>In het leven: de juiste dingen doen op het juiste moment.</li></ul>${VB('Voorbeeld: je tegenstander duwt hard. In plaats van terug te duwen, geef je mee en trek je: zijn eigen kracht brengt hem uit balans.')}`,['Wat betekent Seiryoku Zenyo?','maximale effectiviteit met minimale inzet','wederzijds profijt en welbevinden|de zachte weg|eerst groeten, dan judoën','Seiryoku Zenyo = met zo weinig mogelijk kracht zo veel mogelijk bereiken. Wederzijds profijt is Jita Kyoei.']],
+ ['Jita Kyoei',`<p>Het tweede begrip:</p><p><b>Jita Kyoei</b> = <b>wederzijds profijt en welbevinden</b>.</p><ul><li>Je hebt <b>respect</b> voor jezelf en voor de ander.</li><li>Je <b>leert samen</b>: zonder partner kun je geen judo leren. Je werpt en je wordt geworpen.</li><li>Dat samenwerkend leren geldt ook buiten de judozaal.</li></ul>${VB('Ezelsbrug: <b>Jita Kyoei</b>, samen <b>K</b>ijken hoe je elkaar beter maakt. <b>Seiryoku</b>, <b>S</b>lim je kracht gebruiken.')}`,['Je helpt je partner om beter te worden, want zonder hem kun jij niet oefenen. Welk principe is dat?','Jita Kyoei','Seiryoku Zenyo|ukemi-waza|ippon','Wederzijds profijt = Jita Kyoei.']],
+ ['Waarom een zachte mat?',`<p>Judo wordt gedaan op een <b>tatami</b>: een mat die een beetje <b>meegeeft</b>. Zo krijg je meestal geen letsel, ook niet als je hard geworpen wordt.</p><p>Daarnaast leer je <b>valbreken</b>: je eigen val verzachten, en die van je partner (door hem gecontroleerd te laten vallen).</p>`,['Waarom geeft de tatami een beetje mee?','zodat je bij een worp meestal geen letsel krijgt','zodat je hoger kunt springen|zodat de scheids het hoort als je valt|zodat je niet uitglijdt','Een zachte mat plus goed valbreken = veilig geworpen worden.']]],
+ q:[
+ ['Wie bedacht judo?','Jigoro Kano','Anton Geesink|Bruce Lee|Mark Huizinga','Jigoro Kano. Geesink en Huizinga zijn Nederlandse judokampioenen.'],
+ ['Rond welk jaar werd judo ontworpen?','rond 1882','rond 1964|rond 1600|rond 1920','Rond 1882. In 1964 won Anton Geesink olympisch goud.'],
+ ['Wat betekent het woord judo?','zachte weg','harde vuist|lege hand|weg van het zwaard','Judo = zachte weg. Lege hand is karate, weg van het zwaard is kendo.'],
+ ['Uit welke oudere verdedigingskunst haalde Kano judo?','jiujitsu','karate|boksen|schermen','Judo komt uit oudere kunsten zoals jiujitsu.'],
+ ['Wat betekent ‘do’ in judo?','weg (ook: manier, levenspad)','zacht|vechten|kracht','Ju = zacht, do = weg.'],
+ ['Wat wilde Kano naast het lichaam ook trainen?','de geest','de stem|alleen de spieren|de ogen','Judo is ook een training van de geest.'],
+ ['Wat betekent Seiryoku Zenyo?','maximale effectiviteit met minimale inzet','wederzijds profijt en welbevinden|zachte weg|respect voor de leraar','Slim je kracht gebruiken, en die van de ander.'],
+ ['Wat betekent Jita Kyoei?','wederzijds profijt en welbevinden','maximale effectiviteit met minimale inzet|de weg van het zwaard|altijd winnen','Samen beter worden, met respect.'],
+ ['Je tegenstander duwt hard. Wat doe je volgens Seiryoku Zenyo?','meegeven en zijn eigen kracht gebruiken','nog harder terugduwen|meteen afkloppen|stokstijf blijven staan','Gebruik de kracht van de ander, dan heb je zelf weinig nodig.'],
+ ['Je werpt en je wordt geworpen: zo leer je samen. Welk principe is dat?','Jita Kyoei','Seiryoku Zenyo|tachi-waza|hajime','Samenwerkend leren = Jita Kyoei.'],
+ ['Waarom zijn judotechnieken niet bedoeld om te slaan of te schoppen?','ze zijn bedoeld om iemand buiten gevecht te stellen zonder hem te verwonden','omdat slaan te lang duurt|omdat slaan geen punten oplevert in de les|omdat de mat dan kapotgaat','Daarom zijn slaan, stoten en schoppen verboden in competities.'],
+ ['Wanneer leren judoka’s wel slaan en schoppen?','bij de hogere graden, om de geschiedenis van judo te begrijpen','meteen in de eerste les|nooit, het is verboden om te leren|alleen bij wedstrijden','Voor beginners is het te gevaarlijk.'],
+ ['Waarom geeft de judomat een beetje mee?','zodat je bij een worp meestal geen letsel krijgt','zodat je hoger kunt springen|zodat je niet kunt afkloppen|zodat het stiller is','De tatami vangt een deel van de klap op.']]},
+
+{id:'kle',t:'Kleding, banden en beoordeling',ic:'🥋',lp:[
+ ['De judogi',`<p>Het judopak heet <b>judogi</b>. Het bestaat uit:</p>${figJudogi()}<ul><li><b>zubon</b> = de witte katoenen <b>broek</b>;</li><li><b>kimono</b> = de <b>jas</b>;</li><li><b>obi</b> = de <b>band</b> die de jas bij elkaar houdt.</li></ul><p>Meisjes dragen een wit T-shirt onder de kimono.</p>${VB('Ezelsbrug: z<b>u</b>bon = broek, <b>o</b>bi = <b>o</b>m je middel.')}`,['Wat is de obi?','de band','de broek|de jas|de mat','Obi = band. Zubon = broek, kimono = jas, tatami = mat.']],
+ ['De banden',`<p>De kleur van je band laat zien hoe ver je bent:</p>${figBanden()}<ul><li>Je begint met <b>wit</b>, daarna <b>geel, oranje, groen, blauw, bruin</b> en <b>zwart</b>.</li><li>Wit tot en met bruin zijn de <b>kyu</b>-graden. Die tellen <b>af</b>: een hogere graad heeft een <b>lager nummer</b> (in Nederland is wit 6e kyu en bruin 1e kyu).</li><li>Zwart = de <b>dan</b>-graden (meestergraden). Het verschil zie je aan <b>witte streepjes</b> dwars op het uiteinde van de zwarte band.</li><li>Kinderen tot <b>12 jaar</b> kunnen een <b>slip</b> in een andere kleur aan hun band hebben: ze zitten dan tussen twee banden in.</li></ul>`,['Welke band komt na oranje?','groen','geel|blauw|bruin','Wit, geel, oranje, groen, blauw, bruin, zwart.']],
+ ['Wachttijden en het judopaspoort',`<ul><li>Tussen twee kyu-graden zit minimaal <b>zes maanden</b>.</li><li>Van <b>1e kyu</b> (bruin) naar <b>1e dan</b> (zwart) wacht je minimaal <b>een jaar</b>.</li><li>Hoe hoger de dan, hoe langer de wachttijd.</li><li>Judoka's zijn lid van de nationale judobond en hebben een <b>judopaspoort</b> voor wedstrijden en examens.</li></ul>`,['Hoe lang wacht je minimaal tussen twee kyu-graden?','zes maanden','een maand|een jaar|twee jaar','Zes maanden. Van 1e kyu naar 1e dan is het minimaal een jaar.']],
+ ['De band knopen',`<p>Zo knoop je je band (een <b>platte knoop</b>):</p><div class="knoopstap"><b>1</b><span>Houd de band voor je buik, met beide uiteinden <b>even lang</b>.</span><b>2</b><span>Breng beide uiteinden <b>om je rug</b> en weer terug naar voren.</span><b>3</b><span>Kruis ze voor je buik, <b>links over rechts</b>; het bovenste uiteinde gaat <b>onder beide windingen</b> door.</span><b>4</b><span>Kruis nog een keer, nu <b>rechts over links</b>: een platte knoop. De uiteinden hangen netjes naar elke kant.</span></div><p>Een goed zittend pak en een goede knoop leveren 0,5 punt op.</p>`,['Wat is de eerste stap bij het knopen van je band?','de band voor je buik houden, met beide uiteinden even lang','meteen een knoop leggen|de band om je nek hangen|de band eerst om je rug leggen met één lang uiteinde','Eerst even lang voor je buik, dan om je rug en terug.']],
+ ['Waar word je op beoordeeld?',`<p>Voor de module judo word je beoordeeld op:</p><table class="gt"><tr><th>actieve deelname in de lessen</th><td>0,5 tot 2 punten</td></tr><tr><th>beenworp (o-soto-gari)</th><td>0,5 tot 1,5</td></tr><tr><th>heupworp (o-goshi)</th><td>0,5 tot 1,5</td></tr><tr><th>schouderworp (ippon-seo-nage)</th><td>0,5 tot 1,5</td></tr><tr><th>judorol</th><td>0,5 tot 2</td></tr><tr><th>judotermen (de toets)</th><td>0,5 tot 1</td></tr><tr><th>judopak en knopen</th><td>0,5</td></tr></table><p>Waar de docent op let: kun je je tegenstander met de <b>drie technieken werpen en gecontroleerd laten vallen</b>, neem je <b>initiatief</b>, heb je een goede <b>pakking</b>, breng je de ander <b>uit balans</b> (en voorkom je dat het jou overkomt) en kun je de ander <b>controleren</b>.</p>`,['Welk onderdeel staat NIET in de beoordeling van de module?','kantelen en keren','de judorol|de schouderworp|judopak en knopen','Kantelen en keren oefen je wel, maar de beoordeling gaat over deelname, de drie worpen, de judorol, de termen en pak en knoop.']]],
+ q:[
+ ['Waaruit bestaat een judogi?','zubon (broek), kimono (jas) en obi (band)','tatami, obi en zubon|kimono, tori en uke|alleen een jas en een band','Judogi = het hele pak: broek, jas en band.'],
+ ['Wat is de zubon?','de broek','de jas|de band|de mat','Zubon = broek.'],
+ ['Wat is de kimono in judo?','de jas','de broek|de band|het T-shirt','Kimono = jas.'],
+ ['Met welke band begin je?','wit','geel|groen|zwart','Iedere beginner heeft een witte band.'],
+ ['Welke band komt na blauw?','bruin','groen|zwart|oranje','… groen, blauw, bruin, zwart.'],
+ ['Wat is de goede volgorde van de banden?','wit, geel, oranje, groen, blauw, bruin, zwart','wit, oranje, geel, groen, bruin, blauw, zwart|geel, wit, groen, oranje, blauw, zwart, bruin|wit, geel, groen, oranje, bruin, blauw, zwart','Wit - geel - oranje - groen - blauw - bruin - zwart.'],
+ ['Hoe zit het met de nummers van de kyu-graden?','een hogere graad heeft een lager nummer','een hogere graad heeft een hoger nummer|alle banden hebben hetzelfde nummer|alleen zwart heeft een nummer','Kyu telt af: bruin is 1e kyu, de hoogste kyu.'],
+ ['Hoe lang wacht je minimaal tussen twee kyu-graden?','zes maanden','een maand|drie jaar|een week','Zes maanden.'],
+ ['Hoe lang wacht je minimaal van 1e kyu naar 1e dan?','een jaar','zes maanden|een maand|tien jaar','Minimaal een jaar.'],
+ ['Wat betekent een slip aan de band van een judoka van 10?','hij zit tussen zijn band en de volgende in','hij heeft een wedstrijd gewonnen|hij is scheidsrechter|zijn band is kapot','De slip in een andere kleur laat zien dat je tussen twee banden in zit (tot 12 jaar).'],
+ ['Hoe zie je het verschil tussen de dan-graden?','aan witte streepjes dwars op het uiteinde van de zwarte band','aan de kleur van het pak|aan een gekleurde slip|aan de lengte van de band','Witte streepjes op de zwarte band.'],
+ ['Wat heb je nodig voor wedstrijden en examens?','een judopaspoort','een rijbewijs|een blauwe judogi|een zwarte band','Judopaspoort, en je bent lid van de nationale judobond.'],
+ ['Welke knoop leg je in je band?','een platte knoop','een strik|een dubbele knoop met een lus|geen knoop, je stopt hem in','Platte knoop: de uiteinden hangen naar elke kant.'],
+ ['Welk onderdeel staat NIET in de beoordeling van de module?','kantelen en keren','de judorol|de beenworp|de judotermen','Beoordeeld: deelname, beenworp, heupworp, schouderworp, judorol, termen, pak en knoop.'],
+ ['Waar let de docent op bij het werpen?','dat je werpt én je partner gecontroleerd laat vallen','dat je zo hard mogelijk gooit|dat je partner zo hard mogelijk valt|dat je zo snel mogelijk afklopt','Werpen en gecontroleerd laten vallen horen bij elkaar.']]}];
+
+/* zwarte band: gemengde situatievragen uit alles */
+const ZWART=[
+ ['Tori gooit uke met o-soto-gari. Uke valt met vaart plat op zijn rug. Wat gebeurt er?','de scheids geeft ippon: de wedstrijd is voorbij','de scheids geeft waza-ari en ze gaan door|de scheids geeft yuko en ze gaan door|de scheids roept matte en ze beginnen opnieuw','Plat op de rug met vaart = ippon, en ippon beëindigt de wedstrijd.'],
+ ['Lisa heeft al een waza-ari. Ze gooit haar tegenstander nog een keer net niet perfect. Wat gebeurt er?','tweede waza-ari = ippon: Lisa wint','ze krijgt een yuko erbij|het blijft één waza-ari|de scheids roept hajime','Twee keer waza-ari staat gelijk aan ippon.'],
+ ['Tim ligt in kesa-gatame, kan niet los en het doet pijn. Wat doet hij?','afkloppen','zijn tegenstander kietelen|stil blijven liggen tot de scheids iets zegt|zijn tegenstander in de nek pakken','Afkloppen = opgeven. Kietelen en in de nek pakken mogen nooit.'],
+ ['Welke rij hoort bij elkaar?','ippon-seo-nage, schouderworp, kata-waza','o-goshi, beenworp, ashi-waza|o-soto-gari, heupworp, goshi-waza|kesa-gatame, worp, nage-waza','Ippon-seo-nage is een schouderworp (kata-waza). O-goshi is een heupworp, o-soto-gari een beenworp en kesa-gatame een houdgreep.'],
+ ['Een judoka heeft een bruine band. Welke band komt hierna?','zwart (1e dan)','blauw|rood|bruin met een slip','Bruin = 1e kyu, daarna zwart = 1e dan (na minimaal een jaar).'],
+ ['Tori houdt uke 15 seconden vast in een houdgreep, dan komt uke los. Wat geldt?','geen ippon: daarvoor moet het 25 seconden zijn','ippon, want uke lag op zijn rug|uke krijgt een punt omdat hij loskwam|de wedstrijd begint helemaal opnieuw','Volgens de reader is een houdgreep van 25 seconden ippon. Korter = hooguit een lagere score.'],
+ ['Je duwt hard tegen je partner. Hij geeft mee en gooit je met je eigen kracht. Welk principe is dat?','Seiryoku Zenyo','Jita Kyoei|ukemi-waza|osae-komi-waza','Maximale effectiviteit met minimale inzet: de kracht van de ander gebruiken.'],
+ ['Welke rij klopt helemaal?','tori werpt, uke valt, rei = groeten, hajime = begin','tori valt, uke werpt, rei = groeten, hajime = begin|tori werpt, uke valt, rei = begin, hajime = groeten|tori werpt, uke valt, rei = groeten, hajime = stop','Tori = werper, uke = geworpen, rei = groeten, hajime = begin, matte = stop.'],
+ ['De scheids roept matte terwijl jij bijna een worp hebt. Wat doe je?','meteen loslaten en wachten op hajime','de worp nog snel afmaken|groeten en van de mat lopen|afkloppen','Matte = stop. Doorgaan na matte telt niet en is onsportief.'],
+ ['Je oefent kantelen en uke geeft steeds meer tegenstand. Wat helpt jou als tori?','de arm van uke stevig aantrekken en je benen breed zetten','je benen dicht tegen elkaar houden|uke kietelen zodat hij lacht|op de rug van uke springen','Goed sturen met je armen en een breed vlak maken.'],
+ ['Een judoka van 10 draagt een gele band met een oranje slip. Wat betekent dat?','hij zit tussen geel en oranje in','hij heeft een oranje band gewonnen|hij mag al zwart dragen|hij is scheidsrechter','Een slip laat zien dat je tussen twee banden in zit (tot 12 jaar).'],
+ ['Uke valt na een worp op zijn zijkant. Even later landt hij nog een keer op zijn billen. Welke scores zijn dat?','eerst yuko, dan koka','eerst koka, dan yuko|twee keer waza-ari|eerst ippon, dan koka','Zijkant = yuko, billen = koka.']];
+
+/* jij bent de scheids */
+const SCHEIDS=[
+ ['De twee judoka’s staan klaar. Wat roep je om te beginnen?','hajime','matte|rei|ippon','Hajime = begin.'],
+ ['De judoka’s rollen van de mat af. Wat roep je?','matte','hajime|ippon|rei','Matte = stop. Daarna terug naar het midden en weer hajime.'],
+ ['Uke landt met veel vaart plat op zijn rug.','ippon','waza-ari|yuko|koka','De perfecte worp: ippon, de wedstrijd is voorbij.'],
+ ['Uke landt op zijn zijkant.','yuko','ippon|koka|waza-ari','Zijkant = yuko.'],
+ ['Uke landt op zijn billen.','koka','yuko|waza-ari|niets','Billen = koka.'],
+ ['De worp was bijna perfect, maar net niet.','waza-ari','ippon|koka|yuko','Net niet perfect = waza-ari.'],
+ ['Een judoka met al één waza-ari scoort er nog een.','ippon: einde wedstrijd','waza-ari: doorgaan|yuko: doorgaan|matte: opnieuw beginnen','Twee waza-ari = ippon.'],
+ ['Tori houdt uke 25 seconden in kesa-gatame.','ippon','waza-ari|koka|matte, want het duurt te lang','25 seconden houdgreep = ippon (volgens de reader).'],
+ ['Uke zit in een armklem en klopt af.','ippon voor tori','matte en opnieuw beginnen|een waarschuwing voor tori|koka voor uke','Afkloppen = opgeven, dus ippon voor de ander.'],
+ ['Een judoka geeft zijn tegenstander een stoot.','dat mag niet: slaan en stoten zijn verboden','waza-ari voor de stoot|yuko voor de stoot|dat mag als het zacht is','Slaan, stoten en schoppen zijn verboden in een judowedstrijd.'],
+ ['Een judoka pakt zijn tegenstander bij de nek.','dat mag niet: niet bij de nek vastpakken','dat is een goede pakking|dat levert koka op|dat mag alleen bij zwarte banden','Nek en hoofd: niet vastpakken, gevaarlijk.'],
+ ['Kleine clubwedstrijd: hoe weet je wie wie is?','de ene judoka draagt een rode, de andere een witte band','de ene draagt een blauw pak|ze dragen een rugnummer|je kijkt naar hun bandkleur','Kleine wedstrijden: rode en witte band. Wit en blauw pak is voor hoog niveau.'],
+ ['De wedstrijd is afgelopen. Wat doen de judoka’s nog?','groeten (rei)','afkloppen|hajime roepen|meteen van de mat rennen','Je begint én eindigt met groeten.'],
+ ['Sem gooit Daan met o-goshi. Wie is tori?','Sem','Daan|de scheids|allebei','Tori = de werper.'],
+ ['Tori houdt uke 12 seconden vast, dan komt uke los.','geen ippon: hooguit een lagere score','ippon|einde wedstrijd|uke krijgt ippon','Ippon pas na 25 seconden.'],
+ ['Uke klopt af tijdens een houdgreep.','ippon voor tori, en tori laat meteen los','tori houdt nog even vast|matte, opnieuw beginnen|koka voor tori','Afkloppen = opgeven = ippon voor de ander. Meteen loslaten.']];
+function schVragen(){return shuffle(SCHEIDS).slice(0,10).map(s=>({q:`<span class="label">Jij bent de scheids</span><br>${s[0]}`,a:s[1],opts:[s[1],...s[2].split('|')],w:s[3]}))}
+
+const VOLG=[
+ ['De banden, van beginner naar meester',['wit','geel','oranje','groen','blauw','bruin','zwart']],
+ ['De band knopen',['band voor je buik, uiteinden even lang','uiteinden om je rug en terug','links over rechts, onder beide windingen door','rechts over links: platte knoop']],
+ ['Kantelen (tori)',['aan de zijkant op je knieën','rechterarm onder de oksel door','met links de rechterarm van uke wegtrekken','uke op zijn rug duwen']],
+ ['Keren (tori)',['van de zijkant komen','aan de linkerelleboog trekken, knie tegen het lichaam','rechterarm onder de oksel door naar de nek','trekken met links, duwen met rechts','uke controleren']],
+ ['De judorol, van makkelijk naar moeilijk',['rol vanuit stand','rol met een aanloopje','rol over een bokje, hand in de kraag','rol met aanloop over een bokje']],
+ ['Valbreken, van makkelijk naar moeilijk',['afslaan vanuit lig','zijwaarts vallen vanuit stand','zijwaarts vallen met hulp van een partner']],
+ ['De scores, van hoog naar laag',['ippon','waza-ari','yuko','koka']],
+ ['Een wedstrijd',['groeten (rei)','hajime','elkaar pakken','werpen en scoren','groeten aan het eind']],
+ ['Een worp in stappen',['vastpakken (rever en mouw)','uit balans brengen','werpen','gecontroleerd laten vallen']],
+ ['Uke als tafel: steeds meer tegenstand',['bijna geen tegenkracht','knieën wijder: wat tegengas','niet meer laten kantelen']]];
+
+const BEGR=[['rei','groeten'],['hajime','begin!'],['matte','stop, wacht'],['tori','de werper'],['uke','degene die geworpen wordt'],['judoka','iemand die judo doet'],['tatami','de judomat'],['judogi','het judopak'],['zubon','de broek'],['kimono','de jas'],['obi','de band'],['afkloppen','opgeven'],
+ ['ippon','plat op de rug met vaart: einde wedstrijd'],['waza-ari','net niet perfect'],['yuko','val op de zijkant'],['koka','landen op de billen'],['tachi-waza','staande technieken'],['ne-waza','liggende technieken (grond)'],['nage-waza','werptechnieken'],['katame-waza','insluittechnieken'],
+ ['ashi-waza','beenworpen'],['kata-waza','schouderworpen'],['goshi-waza','heupworpen'],['osae-komi-waza','houdgrepen'],['ukemi-waza','valbreken'],['o-soto-gari','grote buitenwaartse beenhaak'],['o-goshi','heupworp uit de module'],['ippon-seo-nage','schouderworp met één arm'],
+ ['kesa-gatame','de eerste houdgreep'],['hon-gesa-gatame','basisvorm van kesa-gatame'],['Seiryoku Zenyo','maximale effectiviteit met minimale inzet'],['Jita Kyoei','wederzijds profijt en welbevinden'],['judo','zachte weg'],['Jigoro Kano','bedacht judo rond 1882'],['Anton Geesink','bedacht het wit-blauwe pak'],['kyu','graden van wit tot bruin'],['dan','meestergraden (zwarte band)']];
+const pick=a=>a[Math.random()*a.length|0];
+
+const KEY='judo-v1';
+const $=s=>document.querySelector(s);
+const NIEUW=()=>({lp:{},b:{},sp:{},toets:0,blitz:0,mis:{},samen:0,klim:{}});
+let S=NIEUW();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const P=$('#play');
+function show(id){$('#home').hidden=id!=='home';P.hidden=id!=='play';scrollTo(0,0)}
+const mcItem=(v,h)=>({q:v[0],a:v[1],opts:[v[1],...v[2].split('|')],w:v[3],h,id:v[0]});
+const SPEL={sch:{t:'🧑‍⚖️ Jij bent de scheids',p:'Welke score, welk commando, mag dit wel?',doel:.8,v:schVragen},
+ volg:{t:'🧩 Op volgorde',p:'Zet banden, stappen en scores in de goede volgorde.',doel:.75}};
+
+/* ---------- de bandenberg: elke band = een kamp, alles één keer goed ---------- */
+const KCAMPS=BAND.map((b,i)=>({band:b[0],k:b[1],naam:b[3]+' band',h:H[i]?H[i].id:null}));
+const kPool=i=>{const c=KCAMPS[i];if(!c.h)return ZWART.map(v=>Object.assign(mcItem(v,null),{kid:'zwart|'+v[0]}));const h=H.find(x=>x.id===c.h);return h.q.map(v=>Object.assign(mcItem(v,h),{kid:c.band+'|'+v[0]}))};
+const klimPct=i=>{const p=kPool(i);return p.filter(q=>S.klim[q.kid]).length/p.length};
+const kOpen=i=>i===0||klimPct(i-1)>=1;
+const mijnBand=()=>{let b=-1;KCAMPS.forEach((c,i)=>{if(klimPct(i)>=1&&b===i-1)b=i});return b};
+
+/* ---------- leerroute ---------- */
+const ROUTE=[];
+H.forEach((h,i)=>{ROUTE.push([h.id+'-lp',h.id,`📖 Leerpad: ${h.t}`,'Kaartjes met uitleg, na elk kaartje een checkvraag.',4,'lp',h.id]);
+ ROUTE.push([h.id+'-pr',h.id,`✅ Oefenronde: ${h.t}`,'10 vragen, haal er 8 in één keer goed.',5,'pr',h.id]);
+ if(h.id==='wed')ROUTE.push(['sch','wed',SPEL.sch.t,'Welke score of welk commando? Doel: 8 van de 10.',6,'sp','sch']);
+ ROUTE.push(['kamp'+i,h.id,`🥋 ${KCAMPS[i].naam} verdienen`,`Bandenberg: alle ${h.q.length} vragen van dit onderdeel één keer goed.`,3,'kamp',i]);
+ if(h.id==='kle')ROUTE.push(['volg','kle',SPEL.volg.t,'Banden, knoop, kantelen en meer op volgorde. Doel: 6 van de 8.',5,'sp','volg'])});
+ROUTE.push(['kamp6','eind','🥋 Zwarte band verdienen',`Bandenberg: ${ZWART.length} lastige situatievragen uit alles, allemaal één keer goed.`,4,'kamp',6],['blitz','eind','⚡ Termenblitz: 15 punten','60 seconden: welke term hoort bij de uitleg?',4,'blitz'],['toets','eind','🎯 Proeftoets: een 7','20 gemengde vragen uit alles. Een 7 = klaar voor de toets.',9,'toets'],['samen','eind','📄 Alles nog eens lezen','Alle uitleg onder elkaar, voor de avond vóór de toets.',0,'samen']);
+const HNAAM={eind:'Eindsprint'};H.forEach(h=>HNAAM[h.id]=`${h.ic} ${h.t}`);
+const rDone=r=>r[5]==='lp'?!!S.lp[r[6]]:r[5]==='pr'?(S.b[r[6]]||0)>=.8:r[5]==='sp'?(S.sp[r[6]]||0)>=SPEL[r[6]].doel:r[5]==='kamp'?klimPct(r[6])>=1:r[5]==='blitz'?S.blitz>=15:r[5]==='toets'?S.toets>=7:!!S.samen;
+const rDeel=r=>{if(rDone(r))return 1;const t=r[5],v=t==='pr'?(S.b[r[6]]||0)/.8:t==='sp'?(S.sp[r[6]]||0)/SPEL[r[6]].doel:t==='kamp'?klimPct(r[6]):t==='blitz'?(S.blitz||0)/15:t==='toets'?Math.max(0,(S.toets||0)-1)/6:0;return Math.min(.99,v||0)};
+/* halve stappen tellen naar rato mee; 100 pas als alles gehaald */
+const pct=()=>{const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*rDeel(r),0));return ROUTE.every(rDone)?100:Math.min(99,p)};window.leerVoortgang=pct;
+const RT={on:false,p0:0};
+function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;const t=r[5];if(t==='lp')leerpad(r[6]);else if(t==='pr')ronde(r[6]);else if(t==='sp')spel(r[6]);else if(t==='kamp')kamp(r[6]);else if(t==='blitz')blitz();else if(t==='toets')toets();else samen()}
+function routeScreen(){show('play');const p=pct(),nxt=ROUTE.find(r=>!rDone(r)),win=RT.on&&p>RT.p0?p-RT.p0:0;RT.on=false;let deel='';
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">Leerroute</span><span class="teller ok">${p}%</span></div>
+ ${win?`<div class="kaart" style="border-color:var(--good);background:var(--good-bg)"><b class="goed-t">${ROUTE.filter(rDone).length>(RT.d0||0)?'Gehaald!':'Goed bezig:'} +${win}%</b></div>`:''}
+ <div class="kaart"><div class="balk"><i style="width:${p}%"></i></div><p class="sub" style="margin:4px 0 0">Van boven naar beneden: per onderdeel eerst het leerpad, dan oefenen, dan verdien je de volgende band. Een stap is pas groen als het doel gehaald is.</p>
+ ${nxt?`<div class="acts"><button class="btn" id="rtgo">Ga verder: ${nxt[2]} →</button></div>`:'<p><b>Alles gehaald. Klaar voor de toets! 🎉</b></p>'}</div>
+ ${ROUTE.map((r,i)=>{const kop=r[1]!==deel?(deel=r[1],`<h2>${HNAAM[r[1]]}</h2>`):'';return kop+`<button class="mode${rDone(r)?' gehaald':''}" data-r="${i}" style="width:100%;margin:8px 0"><h3>${r[2]}</h3><p>${r[3]}${r[4]?` · ${r[4]}%`:' · telt niet mee'}</p></button>`}).join('')}`;
+ $('#terug').onclick=()=>{RT.on=false;goHome()};P.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rGo(ROUTE[+b.dataset.r]));const g=$('#rtgo');if(g){g.onclick=()=>rGo(nxt);g.focus()}}
+
+/* ---------- hoofdscherm ---------- */
+function renderHome(){const nx=ROUTE.find(r=>!rDone(r)),mb=mijnBand();
+ $('#stand').innerHTML=`<button class="mode main" id="rtbox" style="width:100%"><h3>${nx?(pct()?'Ga verder: ':'Begin: ')+nx[2]:'Leerroute klaar. Herhalen?'}</h3><p>🧭 Leerroute · ${pct()}%${S.toets?` · beste proeftoets ${String(S.toets).replace('.',',')}`:''}</p><div class="balk" style="background:rgba(127,127,127,.35)"><i style="width:${pct()}%"></i></div></button>`;
+ $('#rtbox').onclick=routeScreen;
+ $('#pberg p').textContent=mb<0?'Begin met wit en verdien band na band, tot de zwarte band.':mb>=6?'Zwarte band! Alles van de bandenberg gehaald.':`Je hebt de ${KCAMPS[mb].naam.toLowerCase()}. Volgende: ${KCAMPS[mb+1].band}.`;
+ $('#hst').innerHTML=`<h2>Onderdelen</h2>`+H.map(h=>`<div class="kaart hk"><h3>${h.ic} ${h.t}</h3><div class="acts" style="margin-top:8px"><button class="btn klein${S.lp[h.id]?' ok':' licht'}" data-lp="${h.id}">📖 Leerpad${S.lp[h.id]?' ✓':''}</button><button class="btn klein${(S.b[h.id]||0)>=.8?' ok':' licht'}" data-pr="${h.id}">✅ Oefenen${S.b[h.id]!=null?' '+Math.round(S.b[h.id]*10)+'/10':''}</button></div></div>`).join('');
+ const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};Object.keys(SPEL).forEach(k=>g('p'+k,(S.sp[k]||0)>=SPEL[k].doel));g('pberg',mb>=6);g('pblitz',S.blitz>=15);g('ptoets',S.toets>=7);g('psamen',!!S.samen);
+ const fm=Object.keys(S.mis).length;$('#fouten').hidden=!fm;$('#fouten p').textContent=`${fm} vraag${fm===1?'':'en'} die je eerder fout had.`;P.innerHTML=''}
+function goHome(){clearInterval(window.__klok);if(RT.on)return routeScreen();show('home');renderHome()}
+document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-lp],[data-pr]');if(!b)return;if(b.dataset.lp)leerpad(b.dataset.lp);else ronde(b.dataset.pr)});
+Object.keys(SPEL).forEach(k=>$('#p'+k).onclick=()=>spel(k));$('#pberg').onclick=()=>berg();$('#pblitz').onclick=()=>blitz();$('#ptoets').onclick=()=>toets();$('#psamen').onclick=()=>samen();$('#fouten').onclick=()=>foutRonde();
+$('#wis').onclick=()=>{if(confirm('Al je voortgang bij judo wissen?')){S=NIEUW();save();renderHome()}};
+
+/* ---------- leerpad: kaartje voor kaartje, met checkvraag ---------- */
+function leerpad(id){const h=H.find(x=>x.id===id);let i=0;show('play');
+ const teken=()=>{const c=h.lp[i];const opts=c[2]?shuffle([c[2][1],...c[2][2].split('|')]):[];
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">Leerpad · ${h.t}</span><span class="teller">${i+1}/${h.lp.length}</span></div>
+  <div class="balk"><i style="width:${i/h.lp.length*100}%"></i></div>
+  <div class="kaart"><h2 style="margin-top:0">${c[0]}</h2>${c[1]}${c[2]?`<div class="check"><div class="label">Even checken</div><h3 style="margin:6px 0 0;font-family:inherit">${c[2][0]}</h3><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="fb"></div></div>`:''}
+  <div class="acts" id="nav" ${c[2]?'hidden':''}>${i?'<button class="btn licht" id="vor">← Terug</button>':''}<button class="btn" id="vd">${i<h.lp.length-1?'Verder →':'Klaar ✓'}</button></div></div>`;
+  $('#stop').onclick=goHome;const vd=()=>{i++;if(i>=h.lp.length){S.lp[id]=1;save();klaar()}else teken()};
+  const nav=()=>{$('#nav').hidden=false;$('#vd').onclick=vd;const v=$('#vor');if(v)v.onclick=()=>{i--;teken()};$('#vd').focus()};
+  if(c[2])P.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(P.querySelector('.opt.goed'))return;const ok=opts[+b.dataset.k]===c[2][1];
+   P.querySelectorAll('.opt').forEach((x,k)=>{if(opts[k]===c[2][1])x.classList.add('goed');else if(x===b)x.classList.add('fout')});
+   $('#fb').innerHTML=`<div class="uitleg"><b class="${ok?'goed-t':'fout-t'}">${ok?'Goed!':'Niet goed.'}</b> ${c[2][3]}</div>`;nav()});else nav()};
+ const klaar=()=>{P.innerHTML=`<div class="kaart" style="text-align:center"><div class="label">Leerpad klaar</div><h2>${h.ic} ${h.t}</h2><p>Nu oefenen: 10 vragen, haal er 8.</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">✅ Oefenronde</button><button class="btn licht" id="hm">${RT.on?'Terug naar de route':'Naar het overzicht'}</button></div></div>`;
+  $('#opn').onclick=()=>ronde(id);$('#hm').onclick=goHome;$('#opn').focus()};
+ teken()}
+
+/* ---------- vragen stellen (meerkeuze); fout = herkansing aan het eind ---------- */
+function quiz(qs,o){let i=0,goed=0,opnieuw=[];const n=qs.length;
+ const volgende=()=>{if(i>=qs.length){if(opnieuw.length&&!o.geenHer){qs=qs.concat(opnieuw);opnieuw=[]}else return einde()}
+  const q=qs[i],her=i>=n;const opts=shuffle(q.opts);
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">${o.titel}</span><span class="teller">${Math.min(i+1,n)}/${n}${her?' · herkansing':''}</span></div>
+  <div class="kaart">${her?'<div class="label" style="color:var(--gold)">Herkansing: deze ging eerder fout</div>':''}${q.h?`<div class="label">${q.h.ic} ${q.h.t}</div>`:''}${q.fig||''}<h3 class="vraag">${q.q}</h3>
+  <div class="opts">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')}</div><div id="fb"></div></div>`;
+  $('#stop').onclick=()=>{if(i>0&&i<n&&!confirm(`Je bent bij vraag ${i+1} van de ${n}. Als je nu stopt, telt deze ronde niet. Toch stoppen?`))return;goHome()};
+  const af=ok=>{if(!her&&ok)goed++;if(ok){if(q.id)delete S.mis[q.id];if(o.opGoed)o.opGoed(q)}else{if(q.id&&q.h)S.mis[q.id]=q.h.id;if(!her)opnieuw.push(q)}save();
+   $('#fb').innerHTML=`<div class="uitleg"><b class="${ok?'goed-t':'fout-t'}">${ok?'Goed!':'Niet goed.'}</b> ${!ok&&!q.w?`Het is: <b>${q.a}</b>.`:q.w}</div><div class="acts"><button class="btn" id="vd">Verder ↵</button></div>`;
+   i++;$('#vd').onclick=volgende;$('#vd').focus()};
+  P.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(P.querySelector('.opt.goed'))return;const ok=opts[+b.dataset.k]===q.a;P.querySelectorAll('.opt').forEach((x,k)=>{if(opts[k]===q.a)x.classList.add('goed');else if(x===b)x.classList.add('fout')});af(ok)})};
+ const einde=()=>{P.innerHTML=`<div class="kaart" style="text-align:center"><div class="label">${o.titel}</div><div class="groot">${goed}<span> / ${n}</span></div>${o.klaar(goed,n)}</div>`;o.na&&o.na()};
+ show('play');volgende()}
+const terugKnop=()=>`<button class="btn licht" id="hm">${RT.on?'Terug naar de route':'Naar het overzicht'}</button>`;
+
+function ronde(id){const h=H.find(x=>x.id===id);const qs=shuffle(h.q).slice(0,10).map(v=>mcItem(v,h));
+ quiz(qs,{titel:'Oefenronde · '+h.t,klaar:(goed,n)=>{const f=goed/n;if(f>(S.b[id]||0))S.b[id]=f;save();
+  return `<p>${f>=.8?'Gehaald! 🎉':'Nog niet: 8 van de 10 in één keer goed is het doel.'}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een ronde</button><button class="btn licht" id="lp">Leerpad nalezen</button>${terugKnop()}</div>`},
+  na:()=>{$('#opn').onclick=()=>ronde(id);$('#lp').onclick=()=>leerpad(id);$('#hm').onclick=goHome}})}
+function spelKlaar(k,goed,n){const f=goed/n,d=SPEL[k].doel;if(f>(S.sp[k]||0))S.sp[k]=f;save();
+ return `<p>${f>=d?'Gehaald! 🎉':`Doel: ${Math.ceil(d*n)} van de ${n} in één keer goed.`}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een keer</button>${terugKnop()}</div>`}
+function spel(k){if(k==='volg')return volg();
+ quiz(SPEL[k].v(),{titel:SPEL[k].t,klaar:(goed,n)=>spelKlaar(k,goed,n),na:()=>{$('#opn').onclick=()=>spel(k);$('#hm').onclick=goHome}})}
+
+/* ---------- bandenberg ---------- */
+function berg(){show('play');const mb=mijnBand();
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">De bandenberg</span><span class="teller ok">${mb<0?'nog geen band':KCAMPS[mb].band}</span></div>
+ <div class="kaart"><p style="margin:0">Elke band is een kamp. Je verdient een band als je <b>alle vragen</b> van dat onderdeel <b>één keer goed</b> hebt (je mag zo vaak proberen als je wilt). Pas dan gaat de volgende band open. De zwarte band bovenaan zijn lastige situatievragen uit alles.</p></div>
+ ${KCAMPS.map((c,i)=>({c,i})).reverse().map(({c,i})=>{const p=klimPct(i),op=kOpen(i),n=kPool(i).length,h=c.h&&H.find(x=>x.id===c.h);
+  return `<button class="band${p>=1?' klaar':''}${op?'':' dicht'}${op&&p<1&&(i===0||klimPct(i-1)>=1)?' nu':''}" data-k="${i}" ${op?'':'disabled'}>${obi(c.k)}<span class="bi"><b>${p>=1?'✓ ':op?'':'🔒 '}${c.naam}</b><small>${h?h.ic+' '+h.t:'⭐ lastige vragen uit alles'} · ${Math.round(p*n)}/${n} goed</small><span class="balk"><i style="width:${p*100}%"></i></span></span></button>`}).join('')}`;
+ $('#terug').onclick=goHome;P.querySelectorAll('.band[data-k]').forEach(b=>b.onclick=()=>{if(!b.disabled)kamp(+b.dataset.k)})}
+function kamp(i){if(!kOpen(i)){const j=KCAMPS.findIndex((c,k)=>klimPct(k)<1);alert(`Eerst de ${KCAMPS[j].naam.toLowerCase()} verdienen.`);return berg()}
+ const c=KCAMPS[i],pool=kPool(i),rest=pool.filter(q=>!S.klim[q.kid]);const qs=shuffle(rest.length?rest:pool).slice(0,10);const voor=klimPct(i);
+ quiz(qs,{titel:'🥋 '+c.naam,opGoed:q=>{S.klim[q.kid]=1},klaar:()=>{const p=klimPct(i),n=pool.length;
+  const nu=p>=1&&voor<1;return `${obi(c.k)}<p>${nu?`<b>Je hebt de ${c.naam.toLowerCase()} verdiend! 🎉</b>${KCAMPS[i+1]?` De ${KCAMPS[i+1].naam.toLowerCase()} is nu open.`:' Je bent zwarte band!'}`:p>=1?'Deze band heb je al. Goed herhaald!':`${Math.round(p*n)} van de ${n} vragen al een keer goed. Nog ${n-Math.round(p*n)} te gaan voor de ${c.naam.toLowerCase()}.`}</p>
+  <div class="acts" style="justify-content:center">${p<1?'<button class="btn" id="opn">Verder klimmen</button>':KCAMPS[i+1]&&klimPct(i+1)<1?'<button class="btn" id="vlg">Naar de '+KCAMPS[i+1].naam.toLowerCase()+'</button>':''}<button class="btn licht" id="bg">Bandenberg</button>${terugKnop()}</div>`},
+  na:()=>{const o=$('#opn');if(o)o.onclick=()=>kamp(i);const v=$('#vlg');if(v)v.onclick=()=>kamp(i+1);$('#bg').onclick=()=>{RT.on=false;berg()};$('#hm').onclick=goHome}})}
+
+/* ---------- op volgorde: tik de tegels in de goede volgorde ---------- */
+function volg(){const set=shuffle(VOLG).slice(0,8);let i=0,goed=0;show('play');
+ const teken=()=>{if(i>=set.length){P.innerHTML=`<div class="kaart" style="text-align:center"><div class="label">${SPEL.volg.t}</div><div class="groot">${goed}<span> / ${set.length}</span></div>${spelKlaar('volg',goed,set.length)}</div>`;$('#opn').onclick=volg;$('#hm').onclick=goHome;return}
+  const [titel,juist]=set[i];let los;do{los=shuffle(juist)}while(los.join()===juist.join());const rij=[];
+  const bouw=()=>{P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">${SPEL.volg.t}</span><span class="teller">${i+1}/${set.length}</span></div>
+   <div class="kaart"><div class="label">Zet op volgorde</div><h3 class="vraag">${titel}</h3><p class="sub" style="margin:4px 0 0">Tik de tegels aan van eerste naar laatste.</p>
+   <ol class="volgrij">${rij.map(t=>`<li>${t}</li>`).join('')}</ol>
+   <div class="tegels">${los.map((t,k)=>`<button class="tegel${rij.includes(t)?' weg':''}" data-k="${k}">${t}</button>`).join('')}</div>
+   <div id="fb"></div><div class="acts" id="ra">${rij.length?'<button class="btn licht klein" id="wis2">↺ Opnieuw</button>':''}</div></div>`;
+   $('#stop').onclick=goHome;const w=$('#wis2');if(w)w.onclick=()=>{rij.length=0;bouw()};
+   P.querySelectorAll('.tegel').forEach(b=>b.onclick=()=>{if(b.classList.contains('weg'))return;rij.push(los[+b.dataset.k]);if(rij.length<juist.length)return bouw();
+    bouw();const ok=rij.join()===juist.join();if(ok)goed++;$('#ra').innerHTML='';
+    $('#fb').innerHTML=`<div class="uitleg"><b class="${ok?'goed-t':'fout-t'}">${ok?'Goed!':'Niet goed.'}</b>${ok?'':` De goede volgorde:<ol>${juist.map(t=>`<li>${t}</li>`).join('')}</ol>`}</div><div class="acts"><button class="btn" id="vd">Verder ↵</button></div>`;
+    P.querySelectorAll('.tegel').forEach(x=>x.disabled=true);$('#vd').onclick=()=>{i++;teken()};$('#vd').focus()})};
+  bouw()};
+ teken()}
+
+/* ---------- proeftoets: 20 vragen uit alles ---------- */
+function toets(){const qs=shuffle(H.flatMap(h=>shuffle(h.q).slice(0,3).map(v=>mcItem(v,h))).concat(shuffle(ZWART).slice(0,2).map(v=>mcItem(v,null)))).slice(0,20);
+ quiz(qs,{titel:'Proeftoets',geenHer:1,klaar:(goed,n)=>{const c=Math.round((1+9*goed/n)*10)/10;if(c>S.toets)S.toets=c;save();
+  return `<p>Cijfer: <b style="font-size:22px">${String(c).replace('.',',')}</b>${c>=7?' 🎉':''}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een proeftoets</button>${terugKnop()}</div>`},
+  na:()=>{$('#opn').onclick=toets;$('#hm').onclick=goHome}})}
+function foutRonde(){const lijst=Object.entries(S.mis).map(([id,hid])=>{const h=H.find(x=>x.id===hid);const v=h&&h.q.find(v=>v[0]===id);return v?mcItem(v,h):null}).filter(Boolean);
+ if(!lijst.length){S.mis={};save();return goHome()}quiz(shuffle(lijst).slice(0,15),{titel:'Mijn fouten',klaar:()=>`<p>${Object.keys(S.mis).length?`Nog ${Object.keys(S.mis).length} in je foutenlijst.`:'Foutenlijst leeg. Top!'}</p><div class="acts" style="justify-content:center">${terugKnop()}</div>`,na:()=>{$('#hm').onclick=goHome}})}
+
+/* ---------- termenblitz ---------- */
+function blitz(){let punten=0,eind=Date.now()+60000;show('play');
+ const vraag=()=>{if(Date.now()>=eind)return stop();const b=pick(BEGR),rev=Math.random()<.5;const fout=shuffle(BEGR.filter(x=>x!==b)).slice(0,2);const goedT=rev?b[0]:b[1];const opts=shuffle([goedT,...fout.map(x=>rev?x[0]:x[1])]);
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="teller ok">${punten} punten</span><span class="teller" id="tijd">60 s</span></div>
+  <div class="kaart"><div class="label">${rev?'Welke term hoort hierbij?':'Wat betekent dit?'}</div><h3 class="vraag">${rev?b[1]:b[0]}</h3><div class="opts">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')}</div><div id="fb"></div></div>`;
+  tik();$('#stop').onclick=goHome;
+  P.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(P.querySelector('.opt.goed'))return;const ok=opts[+x.dataset.k]===goedT;P.querySelectorAll('.opt').forEach((y,k)=>{if(opts[k]===goedT)y.classList.add('goed');else if(y===x)y.classList.add('fout')});
+   if(ok){punten++;setTimeout(vraag,350)}else{$('#fb').innerHTML=`<div class="uitleg"><b class="fout-t">Fout.</b> <b>${b[0]}</b> = ${b[1]}.</div><div class="acts"><button class="btn" id="vd">Verder ↵</button></div>`;$('#vd').onclick=vraag;$('#vd').focus()}})};
+ const tik=()=>{const e=$('#tijd');if(e)e.textContent=Math.max(0,Math.ceil((eind-Date.now())/1000))+' s'};
+ const stop=()=>{clearInterval(window.__klok);const rec=punten>S.blitz;if(rec)S.blitz=punten;save();
+  P.innerHTML=`<div class="kaart" style="text-align:center"><div class="label">Termenblitz</div><div class="groot">${punten}</div><p>${rec?'Nieuw record! 🎉':`Record: ${S.blitz}`}${S.blitz>=15?'':' · doel: 15'}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een keer</button>${terugKnop()}</div></div>`;
+  $('#opn').onclick=blitz;$('#hm').onclick=goHome};
+ window.__klok=setInterval(()=>{tik();if(Date.now()>=eind&&!P.querySelector('#vd'))stop()},250);vraag()}
+
+/* ---------- alles nalezen ---------- */
+function samen(){S.samen=1;save();show('play');
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Terug</button><span class="stap">Alles nog eens lezen</span></div>
+ <div class="kaart"><p style="margin:0"><b>Judo · toets regels en termen.</b> Hieronder alle uitleg van de leerpaden op een rij, met onderaan alle Japanse termen.</p></div>
+ ${H.map(h=>`<h2>${h.ic} ${h.t}</h2>${h.lp.map(c=>`<div class="kaart"><h3>${c[0]}</h3>${c[1]}</div>`).join('')}`).join('')}
+ <h2>Alle termen</h2><div class="kaart"><dl class="begr">${BEGR.map(b=>`<dt>${b[0]}</dt><dd>${b[1]}</dd>`).join('')}</dl></div>
+ <div class="acts"><button class="btn licht" id="terug2">‹ Terug</button></div>`;$('#terug').onclick=goHome;$('#terug2').onclick=goHome}
+
+renderHome();
+</script>
+</body>
+</html>

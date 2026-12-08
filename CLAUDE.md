@@ -206,6 +206,12 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   werpcirkel, helpersvak, wachtcirkel, backstop, zijveld-/verreveldafrastering, warningtrack, eindpalen), `figLijnen(hl)` (genummerd, of één oranje
   voor de vraag 'hoe heet de oranje lijn?', 2× in Softbal-scheids), `legLijnen()`; kaartje "Lijnen en vakken op het veld" met tekentip.
 
+- **Judo** (`judo.html`, Ben, `judo-v1`; LO-module judo, reader als pdf-bijlage van Marcel, dec; toets ± 10 dec): opbouw als `bsm.html` (`H` = 6 onderdelen ter, wed, tech,
+  grond, ach, kle met `lp`/`q`, eigen woorden). Puntentelling volgens de **reader** (koka billen, yuko zijkant, waza-ari, ippon; 2× waza-ari = ippon; houdgreep 25 s), met een
+  kaartje dat het topjudo nu andere regels heeft. Plaatjes `figScore`, `figIndeling`, `figJudogi`, `figBanden`, `obi(kleur)`. De berg = **de bandenberg** (Marcels idee):
+  `KCAMPS` = de 7 banden uit `BAND`, wit = onderdeel 1 … bruin = onderdeel 6, zwart = `ZWART` (situatievragen uit alles); een band = alle vragen één keer goed
+  (`S.klim['band|vraag']`, `klimPct`), de volgende band gaat pas open als de vorige gehaald is (`kOpen`). Spellen: Jij bent de scheids (`SCHEIDS`), Op volgorde (`VOLG`),
+  Termenblitz (`BEGR`). Route: per onderdeel lp 4 + oefenronde 5 + band 3; scheids 6, volg 5, zwart 4, blitz 4, toets 9.
 - **Google Spreadsheets** (`spreadsheet.html`, `spreadsheet-v1`, wiskunde 4 havo, volgend hoofdstuk van Ben; geen boek, zelf opgezet): staat sinds 1 nov
   bij **Ben** (eerst even onder Marcel). Eigen rekenkern (`Blad`, `tokens`, `FN`, `schuif`
   voor doortrekken, `Fout` met #DEEL/0!, #NAAM?, #WAARDE!, #VERW!, #FOUT!): Nederlandse én Engelse functienamen (SOM/SUM, GEMIDDELDE, MEDIAAN, MODUS,
