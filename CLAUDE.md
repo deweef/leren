@@ -206,7 +206,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   werpcirkel, helpersvak, wachtcirkel, backstop, zijveld-/verreveldafrastering, warningtrack, eindpalen), `figLijnen(hl)` (genummerd, of één oranje
   voor de vraag 'hoe heet de oranje lijn?', 2× in Softbal-scheids), `legLijnen()`; kaartje "Lijnen en vakken op het veld" met tekentip.
 
-- **Judo** (`judo.html`, Ben, `judo-v1`; LO-module judo, reader als pdf-bijlage van Marcel, dec; toets ± 10 dec): opbouw als `bsm.html` (`H` = 6 onderdelen ter, wed, tech,
+- **Judo** (`judo.html`, Ben, `judo-v1`; BSM-module judo, kaart ‘BSM · Judo’ zodat hij onder BSM valt, reader als pdf-bijlage van Marcel, dec; toets ± 10 dec): opbouw als `bsm.html` (`H` = 6 onderdelen ter, wed, tech,
   grond, ach, kle met `lp`/`q`, eigen woorden). Puntentelling volgens de **reader** (koka billen, yuko zijkant, waza-ari, ippon; 2× waza-ari = ippon; houdgreep 25 s), met een
   kaartje dat het topjudo nu andere regels heeft. Plaatjes `figScore`, `figIndeling`, `figJudogi`, `figBanden`, `obi(kleur)`. De berg = **de bandenberg** (Marcels idee):
   `KCAMPS` = de 7 banden uit `BAND`, wit = onderdeel 1 … bruin = onderdeel 6, zwart = `ZWART` (situatievragen uit alles); een band = alle vragen één keer goed
