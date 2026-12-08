@@ -1875,7 +1875,8 @@ function rVal(r){if(r[5]==='samen')return S.samen?1:0;const ty=r[5],a=r[6];
 function rGoal(r){const ty=r[5];if(ty==='toets')return .7;return ty==='learn'?.5:ty==='game'||ty==='hard'?.8:ty==='gram'?.67:1}
 function rDone(r){return rVal(r)>=rGoal(r)}
 /* ook halve stappen tellen naar rato mee (Ben: ‘ik krijg er nooit procenten bij’); 100% = alle doelen gehaald */
-function rPct(){const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*Math.min(1,rGoal(r)?rVal(r)/rGoal(r):0),0));return ROUTE.every(rDone)?100:Math.min(99,p)}
+/* het % zakt niet meer door een fout antwoord (bij inprenten gaat een woord dan een niveau omlaag): per stap telt het beste ooit (S.rb) */
+function rPct(){if(!S.rb)S.rb={};const p=Math.round(ROUTE.reduce((a,r)=>{const f=Math.min(1,rGoal(r)?rVal(r)/rGoal(r):0);if(f>(S.rb[r[0]]||0))S.rb[r[0]]=Math.round(f*1000)/1000;return a+r[4]*(S.rb[r[0]]||0)},0));return ROUTE.every(rDone)?100:Math.min(99,p)}
 window.leerVoortgang=rPct;
 function rProg(r){if(r[5]==='samen')return rVal(r)?'gelezen':'lees dit op de ochtend van de toets';const ty=r[5],v=Math.round(rVal(r)*100);
  if(ty==='learn')return `${v}% geoefend · doel 50%`;
@@ -1946,6 +1947,13 @@ function tEnd(){const t=G.Q.length,c=Math.round((1+9*G.ok/t)*10)/10;const best=S
   <div class="acts"><button class="btn primary" id="again">Nieuwe proeftoets</button><button class="btn ghost" id="home2">${RT.on?'Terug naar het pad':'Naar start'}</button></div></div></div>`;
  $('#again').onclick=toets;$('#home2').onclick=goHome;window.scrollTo(0,0)}
 
+/* eenmalig herstel voor Ben (8 dec): zijn stand ging door een synchronisatiefout van ± 24% naar 10%. Blok 1-2 helemaal en blok 3 (inprenten + spelletje)
+   weer op gekend, zoals de route ze afloopt; verlaagt nooit iets. Wacht tot de online stand opgehaald is en telt als echte wijziging, zodat hij overal komt. */
+function herstel24(){if(S.herstel24)return;if(rPct()>=20){S.herstel24=1;return}
+ [0,1,2].forEach(i=>blokW(BLOKKEN[i]).forEach(w=>{const s=ws(w);s.l=Math.max(s.l,3);if(i<2)klimS().m[w.en]=1}));
+ S.herstel24=1;if(window.lerenEcht)window.lerenEcht();save();if(document.querySelector('#home')&&!document.querySelector('#home').hidden)renderHome()}
+(function wacht(){if(S.herstel24||localStorage.getItem('leren-wie')!=='ben')return;
+ if(document.documentElement.classList.contains('leren-laden'))return setTimeout(wacht,500);setTimeout(herstel24,1500)})();
 
 renderHome();
 </script>

@@ -34,7 +34,11 @@ bouwt het samen met Claude; hij wil ook zelf kunnen meeleren (scheikunde: hij be
   wat online ontbreekt of ouder is gaat meteen mee (niet pas bij weggaan: `sendBeacon` mag maar ~64 kB).
   Google antwoordt vaak pas na 2-10 s: een laat antwoord wordt nog verwerkt (versturen altijd; overnemen alleen als er
   nog niets aangeraakt is). Na overnemen is de oude pagina `bevroren` (mag niets meer opslaan) tot het herladen, anders
-  overschrijft zijn laatste `save()` de nieuwe stand. Marcel/Anja hebben op index.html "Synchronisatie controleren"
+  overschrijft zijn laatste `save()` de nieuwe stand. **Sinds 8 dec** (Bens Engels zakte van ± 24 naar 10%: een Chromebook/telefoon met een oude stand
+  tikte vóór Google antwoordde, kreeg `Date.now()` en overschreef de nieuwe online stand): er wordt **niets verstuurd vóór het antwoord binnen is**
+  (`opgehaald`), een nieuwere online stand wint **altijd**, ook als het antwoord laat komt (een paar tikken kwijt is beter), en een tabblad dat ≥ 60 s
+  op de achtergrond stond haalt bij terugkomen eerst opnieuw op (vergelijkt met `tijd` van dat moment, versturen staat zolang stil).
+  `window.lerenEcht()` = de pagina meldt zelf een echte wijziging (gebruikt door het herstel in Engels). Marcel/Anja hebben op index.html "Synchronisatie controleren"
   (`#synk`): antwoordtijd, wat er online staat en wat er op het apparaat staat.
 - Het leerlogboek zet in de stand ook `afgerond: 0, 1.1, ...` (delen van `ROUTE` waarvan alle stappen met gewicht
   gehaald zijn, via `rDone`) en in "wat gedaan" `deel X afgerond ✓`.
@@ -111,7 +115,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   voor een hele zin. Woorden per stukje van ~20 (`PLAB`: § 4.1a …), `GITEMS` 141 zinnen (ook Verbeter-/Combineer-items) met `mc` voor kies-vragen (q mag HTML bevatten), `GTOP` met `hint`
   (💡-uitklapper onder elke grammaticavraag, weg na nakijken). **Proeftoets** `toets()` (20 grammatica + 10 woorden, cijfer in `S.toets`, routestap 9%). Na een controle door een aparte agent (dec): elke werkwoordsvorm helemaal in het gat (niet 'It ___ rain. (rain)'), geen 'had better', items met maar één goed antwoord; woorden met dezelfde betekenis via `ALT` (broad/wide, crispy/crunchy). **Tijdsinschatting** (`RMIN` minuten per staptype: inprenten 20, spelletje 10, kamp 10, grammatica 20, proeftoets 25, lastig 10, samenvatting 10; ruim, Marcels wens) +
   `planTekst()` = alleen de tijd voor het stuk waar je nu bent (blok = inprenten + spelletje + kamp, ± 40 min; anders de stap) op de routekaart en het
-  routescherm, ± min per stap. **Geen totaal en geen ‘per dag’** (Marcel: ‘vandaag 2,5 uur’ demotiveert). **Procenten naar rato** (`rPct`: elke stap telt gewicht × min(1, waarde/doel), afgerond; 100 pas als alles gehaald; routescherm ‘Goed bezig: +x%’ via `RT.p0`; Ben kreeg eerst pas procenten bij een hele stap). **Voorlezen aan/uit** (`#stemSeg` onder Richting, `S.stem` 0 = uit, per persoon; Bens wens): `speak(t)` zwijgt dan, een tik op een 🔊-knop (`data-say` → `speak(t,1)`) spreekt wel. Brondata en
+  routescherm, ± min per stap. **Geen totaal en geen ‘per dag’** (Marcel: ‘vandaag 2,5 uur’ demotiveert). **Procenten naar rato** (`rPct`: elke stap telt gewicht × min(1, waarde/doel), afgerond; 100 pas als alles gehaald; routescherm ‘Goed bezig: +x%’ via `RT.p0`; Ben kreeg eerst pas procenten bij een hele stap). **Het % zakt niet** door een fout bij inprenten (woord gaat een niveau omlaag): per stap telt het beste ooit (`S.rb`). Eenmalig herstel `herstel24()` voor Ben (8 dec, `S.herstel24`): blok 1-2 helemaal en blok 3 inprenten + spelletje weer gekend, alleen als hij onder 20% staat; verlaagt niets. **Voorlezen aan/uit** (`#stemSeg` onder Richting, `S.stem` 0 = uit, per persoon; Bens wens): `speak(t)` zwijgt dan, een tik op een 🔊-knop (`data-say` → `speak(t,1)`) spreekt wel. Brondata en
   bouwscript stonden in de scratchpad (`en45/build.py`): wijzig voortaan direct in de html.
 - **Natuurkunde H1** (`natuurkunde.html`, Dana, Newton 3 vwo deel A): zelfde opbouw als wiskunde (SECS 1.2-1.5, `GENS`, `MC` met
   theorie-sleutel als 6e veld voor `LEES`, `LP`, `ROUTE`). Toetsstof volgens Marcel: § 1.1 t/m 1.5 plus de **verdieping van 1.2, 1.4 en 1.5**

@@ -29,8 +29,9 @@ try{const P=Storage.prototype,get=P.getItem,set=P.setItem,del=P.removeItem,key=P
     voortgang zelf: tijd = 1 + score (opgaven, leerpaden, reeksen, toetsen, woordjes; zie score). Zo wint de eerste keer de stand met de meeste
     voortgang, en wint daarna altijd een echte wijziging. Online staan ze als 'v2-<sleutel>' (oude regels tellen niet). */
  const TK='leren-tijd2@'+opslag;let tijd={};try{tijd=JSON.parse(get.call(ls,TK)||'{}')||{}}catch(e){}
- const tijd0=Object.assign({},tijd),vuil=new Set();let wacht=null,klaar=false,aangeraakt=false,bevroren=false; // echt = na het ophalen én na een tik of toets (niet wat de pagina zelf bij het openen opslaat)
+ const tijd0=Object.assign({},tijd),vuil=new Set();let wacht=null,klaar=false,aangeraakt=false,bevroren=false,opgehaald=false; // echt = na het ophalen én na een tik of toets (niet wat de pagina zelf bij het openen opslaat)
  ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{aangeraakt=true},{capture:true,passive:true}));
+ window.lerenEcht=()=>{aangeraakt=true}; // een pagina kan zelf een echte wijziging melden (bijv. herstel)
  const zetTijd=(k,t)=>{tijd[k]=t;try{set.call(ls,TK,JSON.stringify(tijd))}catch(e){}};
  // voortgang van een opgeslagen stand: opgaven, XP, leerpaden, reeksen, oefenrondes, toetsen, bergkampen, woordjes
  const score=d=>{let o;try{o=JSON.parse(d)}catch(e){return 0}if(!o||typeof o!=='object')return 0;
@@ -51,13 +52,23 @@ try{const P=Storage.prototype,get=P.getItem,set=P.setItem,del=P.removeItem,key=P
  const vak=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
  if(!vak||vak==='index'){klaar=true;return}
  const body=k=>{const d=get.call(ls,k+'@'+opslag)||'';return new URLSearchParams({actie:'bewaar',naam,sleutel:'v2-'+k,tijd:String(tijd[k]||eerst(d)),data:d})};
- function stuur(viaBaken){if(navigator.onLine===false)return;vuil.forEach(k=>{const b=body(k);let ok=false;
+ function stuur(viaBaken){if(navigator.onLine===false||!opgehaald)return; // nooit versturen vóór we weten wat er online staat: anders wint een oude stand van dit apparaat (Ben, dec)
+vuil.forEach(k=>{const b=body(k);let ok=false;
    if(viaBaken){try{ok=navigator.sendBeacon(URL,b)}catch(e){}}
    if(!ok){try{fetch(URL,{method:'POST',body:b,mode:'no-cors',keepalive:viaBaken&&b.toString().length<60000}).catch(()=>{})}catch(e){}}});
   vuil.clear()}
  function plan(){if(!naam||!klaar)return;clearTimeout(wacht);wacht=setTimeout(()=>stuur(false),15000)}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&klaar){clearTimeout(wacht);stuur(true)}});
  addEventListener('pagehide',()=>{if(klaar){clearTimeout(wacht);stuur(true)}});
+
+ /* ---- tabblad dat lang op de achtergrond stond (telefoon, Chromebook): eerst opnieuw kijken of er online iets nieuwers is ---- */
+ let weg=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){weg=Date.now();return}
+  if(!opgehaald||!weg||Date.now()-weg<60000||navigator.onLine===false)return;weg=0;const t0=Object.assign({},tijd);opgehaald=false; // even niets versturen tot we het weten
+  const verder=()=>{opgehaald=true;if(vuil.size)plan()};
+  fetch(URL+'?actie=stand&naam='+naam,{cache:'no-store'}).then(r=>r.json()).then(o=>{if(!o||typeof o.stand!=='object'||bevroren)return verder();let nieuw=false;
+   for(const [k0,v] of Object.entries(o.stand)){if(!k0.startsWith('v2-')||!v||typeof v.d!=='string')continue;const k=k0.slice(3);if(!eigen(k))continue;
+    const tv=Number(v.t)||0,hier=get.call(ls,k+'@'+opslag);if(tv>(t0[k]||0)&&v.d!==hier){set.call(ls,k+'@'+opslag,v.d);zetTijd(k,tv);vuil.delete(k);nieuw=true}}
+   if(nieuw){bevroren=true;location.reload()}else verder()}).catch(verder)});
 
  /* ---- ophalen bij openen ---- */
  if(navigator.onLine===false||!window.fetch){klaar=true;return}
@@ -69,7 +80,7 @@ try{const P=Storage.prototype,get=P.getItem,set=P.setItem,del=P.removeItem,key=P
  // Google antwoordt soms pas na 5-10 s (script wordt wakker): ook dan nog versturen, en ophalen als er nog niets aangeraakt is
  fetch(URL+'?actie=stand&naam='+naam,{cache:'no-store'}).then(r=>r.json()).then(o=>{
   if(!o||typeof o.stand!=='object')return af();
-  const laat=klaar,magNemen=!laat||!aangeraakt;
+  opgehaald=true;const magNemen=true; // nieuwere stand online wint altijd, ook als het antwoord laat kwam: beter een paar tikken kwijt dan oude voortgang over nieuwe heen
   const online={};for(const [k,v] of Object.entries(o.stand))if(k.startsWith('v2-')&&v&&typeof v.d==='string')online[k.slice(3)]=v;
   let nieuw=false;
   new Set([...mijn(),...Object.keys(online)]).forEach(k=>{if(!eigen(k))return;
