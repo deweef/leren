@@ -921,7 +921,7 @@ $('#resetBtn').onclick=askReset;
 
 /* ---------- gedeeld ---------- */
 const P=$('#play');let G=null;
-function show(v){$('#home').hidden=v!=='home';P.hidden=v!=='play';window.scrollTo(0,0)}
+function show(v){if(v==='play'&&$('#play').hidden)try{window.PCT0=rPct()}catch(e){}$('#home').hidden=v!=='home';P.hidden=v!=='play';window.scrollTo(0,0)}
 function goHome(){if(G&&G.timer)clearInterval(G.timer);if(G&&G.traf)cancelAnimationFrame(G.traf);if(G&&G.raf)cancelAnimationFrame(G.raf);G=null;save();if(RT.on)return routeScreen();renderHome();show('home')}
 function dirFor(){return S.dir==='mix'?pick(['nl','en']):S.dir}
 function distractors(w,n=2){let pool=WORDS.filter(x=>x.page===w.page&&x.en!==w.en&&norm(x.nl)!==norm(w.nl));if(pool.length<n)pool=pool.concat(WORDS.filter(x=>Math.abs(x.page-w.page)===1&&norm(x.nl)!==norm(w.nl)));return shuffle(pool).slice(0,n)}
@@ -1002,6 +1002,7 @@ function endScreen(){
   if(pct>=80)confetti();save();
   P.innerHTML=`<div class="pass">${headHtml(G.mode==='flash'?'Flitskaarten':'Inprenten','Klaar')}<div class="pass-body">
     <div><div class="q">In één keer goed</div><div class="big">${G.firstOk}<span style="font-size:.45em;color:var(--muted)"> / ${t}</span></div></div>
+    ${(()=>{try{const d=rPct()-(window.PCT0??rPct());return d>0?`<div class="fb good"><div class="t">+${d}% erbij in de leerroute 🎉 (nu ${rPct()}%)</div></div>`:''}catch(e){return ''}})()}
     <div>${pct>=90?'Super. Deze zitten erin.':pct>=60?'Goed bezig. Nog één ronde en ze zitten vast.':'Dit waren lastige. Nog een ronde, dan gaat het al veel beter.'}</div>
     ${mist.length?`<div><div class="q" style="margin-bottom:6px">Oefen deze nog even</div><ul class="mist">${mist.map(w=>`<li><b>${esc(w.en)} ${spk(w)}</b><span>${esc(w.nl)}</span></li>`).join('')}</ul></div>`:''}
     <div class="acts"><button class="btn primary" id="again">Nog een ronde</button>${mist.length?'<button class="btn" id="onlyMist">Alleen mijn fouten</button>':''}<button class="btn ghost" id="home2">Naar start</button></div>
@@ -1820,7 +1821,7 @@ ROUTE.push(['toets','af','Proeftoets: haal een 7','30 vragen zoals op de toets: 
 ROUTE.push(['hard','af','Lastige woorden','Woorden die veel leerlingen lastig vinden.',4,'hard']);
 ROUTE.push(['samen','af','Samenvatting: ochtend voor de toets','Alles nog één keer doorlezen, zonder vragen. Ongeveer 10 minuten.',0,'samen',null,1]);
 /* ruime tijdsinschatting per soort stap (minuten; liever te ruim dan te krap, Marcel); getoond per stuk, nooit als totaal */
-const RMIN={learn:20,game:10,klim:10,gram:20,toets:25,hard:10,samen:10};
+const RMIN={learn:15,game:10,klim:10,gram:20,toets:25,hard:10,samen:10};
 const uMin=m=>m>=60?Math.floor(m/60)+' uur'+(m%60?' en '+m%60+' min':''):m+' min';
 function planTekst(){const nxt=ROUTE.find(r=>!rDone(r));if(!nxt)return '';
  /* geen totaal of dagplanning (Marcel: dat demotiveert), alleen de tijd voor het stuk waar je nu bent */
@@ -1872,15 +1873,16 @@ function rVal(r){if(r[5]==='samen')return S.samen?1:0;const ty=r[5],a=r[6];
  if(ty==='gram')return gMastery(a);
  if(ty==='toets')return (S.toets||0)/10;
  if(ty==='hard'){const l=WORDS.filter(w=>HARD.includes(w.en));return l.length?l.filter(w=>((S.w[w.en]||{}).l||0)>=3).length/l.length:0}return 0}
-function rGoal(r){const ty=r[5];if(ty==='toets')return .7;return ty==='learn'?.5:ty==='game'||ty==='hard'?.8:ty==='gram'?.67:1}
+/* 8 dec (Ben: ‘ik kom zo langzaam vooruit’): inprenten klaar bij 0,4 (± 4 van de 5 woorden één keer goed), spelletje bij 60% gekend */
+function rGoal(r){const ty=r[5];if(ty==='toets')return .7;return ty==='learn'?.4:ty==='game'?.6:ty==='hard'?.8:ty==='gram'?.67:1}
 function rDone(r){return rVal(r)>=rGoal(r)}
 /* ook halve stappen tellen naar rato mee (Ben: ‘ik krijg er nooit procenten bij’); 100% = alle doelen gehaald */
 /* het % zakt niet meer door een fout antwoord (bij inprenten gaat een woord dan een niveau omlaag): per stap telt het beste ooit (S.rb) */
 function rPct(){if(!S.rb)S.rb={};const p=Math.round(ROUTE.reduce((a,r)=>{const f=Math.min(1,rGoal(r)?rVal(r)/rGoal(r):0);if(f>(S.rb[r[0]]||0))S.rb[r[0]]=Math.round(f*1000)/1000;return a+r[4]*(S.rb[r[0]]||0)},0));return ROUTE.every(rDone)?100:Math.min(99,p)}
 window.leerVoortgang=rPct;
 function rProg(r){if(r[5]==='samen')return rVal(r)?'gelezen':'lees dit op de ochtend van de toets';const ty=r[5],v=Math.round(rVal(r)*100);
- if(ty==='learn')return `${v}% geoefend · doel 50%`;
- if(ty==='game'||ty==='hard')return `${v}% van de woorden gekend · doel 80%`;
+ if(ty==='learn')return `${v}% geoefend · doel 40%`;
+ if(ty==='game'||ty==='hard')return `${v}% van de woorden gekend · doel ${ty==='game'?60:80}%`;
  if(ty==='klim')return `${v}% van dit kamp gehaald`;
  if(ty==='gram')return `${v}% onder de knie · doel 67%`;
  if(ty==='toets')return S.toets?`beste cijfer ${String(S.toets).replace('.',',')} · doel 7`:'nog niet gedaan · doel 7';return ''}
