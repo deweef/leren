@@ -227,7 +227,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   'Biologie Thema 2 deel 1-4'): `H` = 6 basisstoffen 2.1-2.6 {id, t, kort, ic, lp} (kaartjes met plaatjes; context uit het boek alleen als `VB()`-voorbeeld
   met ‘hoef je niet te leren’: bananen, anabolen, endometriose, Nikkie, mannenpil). **Podcast** `POD[sec]` = 3 delen per basisstof, stemmen Lotte (E) en
   Sem (D), zelfde speler/stemkeuze als geschiedenis (`podMenu`, `podStart`, `podAlles`, `spreek`, `stemmen`, `leren-stem`), daarna checkvragen.
-  `MCQ[sec]` (≈30 per basisstof), `BEGR` (100), `OPEN` (38, nakijken als geschiedenis: `openSet`/`openNakijk`/`oMarkeer`, `S.open`), `EXAM` (27
+  `MCQ[sec]` (≈30 per basisstof), `BEGR` (= precies de begrippenlijst van school, 62, met die omschrijvingen; Ben, 9 dec: ‘er staan er een paar in die ik niet kan vinden en ik raak in de war’; ook in thema 3, 30 begrippen; blitz zet nooit twee begrippen met dezelfde omschrijving naast elkaar, zoals FSH/LH of genotype/genetische informatie), `OPEN` (38, nakijken als geschiedenis: `openSet`/`openNakijk`/`oMarkeer`, `S.open`), `EXAM` (27
   examenstijl-vragen met gegevens/tabellen, o.a. de 4 MC-examenvragen uit het boek; `examen()`, doel 70%, `S.ex`). Spellen: Cyclus-detective (`CYC`, met
   `figCyclus(dag)`), Chromosomen tellen (`chrVraag()`, invulgetal), Op volgorde (`VOLG`; tegels moeten unieke teksten hebben). Plaatjes: `figCelcyclus`,
   `figMitose`, `figMeiose`, `figBevruchting`, `figBloem`, `figRouteMan/Vrouw`, `figCyclus`, `figRegelMan/Vrouw`, `figZwanger`, `figStam`. Route: per
