@@ -353,6 +353,9 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   script.google.com is vanuit de cloud niet bereikbaar: vang het af met `context.route` en een nagemaakt
   antwoord. Let op fouten in de console.
 - Na een grote wijziging: kort uitleggen wat er te zien is, in gewone taal (Marcel is geen programmeur).
+- **Begrippenlijst van school** (afspraak 9 dec): heeft de school een begrippenlijst (Ben stuurde die van biologie T2/T3), dan bevat `BEGR`/de blitz
+  **precies** die begrippen met die omschrijvingen. Vraag bij een nieuw hoofdstuk eerst of zo'n lijst er is; zelf begrippen uit het boek halen
+  maakte het te ruim en verwarrend.
 - Lesstof voor een nieuw vak: Marcel zet foto's of pdf's van het boek in OneDrive onder
   `Documenten/Claude Code/Leren/<vak>/`. Haal ze daar zelf op met de Microsoft 365-connector
   (`sharepoint_folder_search` / `read_resource`) in plaats van om uploads te vragen.
