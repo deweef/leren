@@ -265,15 +265,15 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
 
 - **Grieks H6 Hades** (`grieks.html`, Dana, `grieks-h6-v1`; Argo Grieks hulpboek 2, grammatica blz 111-127, foto's in OneDrive `Leren/Grieks` 'Grieks Thema 6 Hades grammatica 01-19'; dec):
   het participium, 6.1 t/m 6.9. **Het boek nummert de laatste paragraaf 6.13: dat is 6.9** (Marcel). De uitleg van de leraar is soms matig, dus de leerpaden leggen alles
-  stap voor stap uit (eigen woorden en eigen voorbeeldzinnen, geen boektekst). Delen in `H`: '0' Herhaling (stammen, bepaling, lidwoord, bijwoorden) en 6.1-6.9. Eigen engine
+  stap voor stap uit (eigen woorden en eigen voorbeeldzinnen, geen boektekst). Delen in `H`: '0' Herhaling (stammen, bepaling, lidwoord, uitleg woordenlijst) en 6.1-6.9. Eigen engine
   (afgeleid van latijn.html, zonder podcast). **Rijtjestrainer** (Dana dacht dat ze veel rijtjes moest leren): `TABS` = 9 rijtjes (praesens λύων, ὤν, ποιῶν, νικῶν; aoristus λαβών,
   λύσας, ἀγγείλας, βάς, γνούς; vormen per geslacht in de volgorde nom gen dat acc ev, nom gen dat acc mv, `st` = stamlengte voor de rode uitgang, `kleur`/`splits` met NFD),
   `rijTabel(id, {hl, dek})`, `rijMenu`, `rijStart` (bekijken met kolommen afdekken), `rijBouw` (kolom voor kolom tegels aantikken, 2 lokkers; na 3 fouten op één vakje verschijnt het
   antwoord vaag), score `S.rij[id]` = (24 − fouten)/24, doel 22/24 (`RIJD`). Spellen (`SPEL`, generatoren): Vormendetective (`vormVraag`, alle plekken met dezelfde vorm als
   ‘gen ev m/o’, lokkers delen geen plek met het antwoord; deels praesens of aoristus uit `PAAR`), Maak de vorm (`maakVraag`, `ZNW` + lidwoord `LW`), Zinnenlab (`ZIN`, soort of
-  vertaling), Aoristus-kenner (`AOR`, 80% de tien van 6.9, `AORTAB(kern)`), Bijwoorden (`BIJW`). Berg = **Omhoog uit de Hades** (10 stops van Tartaros naar het daglicht, vrij te
-  kiezen). Vertaalzinnen `OPEN` (nakijken als geschiedenis). Route: lp 3 + oefenronde 2 + kamp 1 per paragraaf (Herhaling 2/1/1), rijtjes 9 × 2 (na 6.2 en 6.5), vorm 3, maak 3,
-  zin 3, aor 3, bijw 1, blitz 2, open 4, toets 5 (20 vragen: 1 MCQ per deel + generatoren). Mediale participia (-μενος) zijn nog niet behandeld: niet gebruiken.
+  vertaling), Aoristus-kenner (`AOR`, 80% de tien van 6.9, `AORTAB(kern)`). **Woordenlijst van school** (Dana, 13 dec: bijwoorden hoeven niet, wel de woordenlijst uit de bijlage, nr 1-175): `WL` = [nr, grieks, nl] precies zoals op de lijst, Woordjestrainer `woordMenu`/`woordBlok`/`woordOefen` in 7 blokjes van 25 (`WBLOKKEN`), meerkeuze beide kanten op (`woordVraag`, lokkers met dezelfde betekenis eruit via `wLijkt`), gekend = 2 keer goed (`S.w[nr]` niveau 0-2, fout = −1), beste per blok `S.wb`. Berg = **Omhoog uit de Hades** (10 stops van Tartaros naar het daglicht, vrij te
+  kiezen). Vertaalzinnen `OPEN` (nakijken als geschiedenis). Route: lp 2 + oefenronde 2 + kamp 1 per paragraaf (Herhaling 2/1/1), woordjesblok 2 vóór het kamp van 0 en 6.1-6.6 (7 × 2), rijtjes 9 × 2 (na 6.2 en 6.5), vorm 3, maak 3,
+  zin 3, aor 2, blitz 1, open 3, toets 4 (20 vragen: 1 MCQ per deel + generatoren + 2 woordjes). Mediale participia (-μενος) zijn nog niet behandeld: niet gebruiken.
 
 - **Scheikunde H1 3 vwo** (`scheikunde-h1v.html`, Dana, `chem3v-h1-v1`; Nova 3A vwo/gym, scans OneDrive `Leren/Scheikunde` 'Scheikunde NOVA H1 deel 1-2'; toets ± wo/do
   11-12 nov): biologie-engine met podcast (Eva/Daan, per paragraaf een rode draad: zeppelin, ijsthee, chocolademelk bij het kampvuur, emmer zeewater). § 1.1 Materialen,
