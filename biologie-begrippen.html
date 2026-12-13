@@ -256,7 +256,13 @@ const PAR={'2.1':'Ongeslachtelijke voortplanting','2.2':'Geslachtelijke voortpla
 const ALLE=LIJST.map(([t,p,b,o])=>({id:t+':'+b,t,p:p==='3.4'?'3.3':p,b,o}));
 const norm=s=>s.toLowerCase().replace(/\s*\(.*?\)/g,'').trim();
 /* twee begrippen 'botsen' als ze allebei goed zouden zijn: dezelfde omschrijving (FSH/LH, genotype/genetische informatie) of hetzelfde woord (chromosomen in thema 2 en 3) */
-const botst=(a,x)=>a===x||a.o===x.o||norm(a.b)===norm(x.b);
+/* en paren die inhoudelijk allebei zouden passen (controle-agent, 13 dec): die komen nooit samen in één vraag, en bij Koppelen tellen ze allebei goed */
+const BIJNA=[['oestrogeen','progesteron'],['geslachtscellen','haploïde cellen'],['lichaamscellen','diploïde cellen'],['geslachtscellen','eicel'],['geslachtscellen','spermacellen'],['haploïde cellen','eicel'],['haploïde cellen','spermacellen'],
+ ['voortplantingsorganen','meeldraad'],['voortplantingsorganen','stamper'],['voortplantingsorganen','eierstokken'],['voortplantingsorganen','teelballen'],['reductiedeling (meiose)','meiose I'],['autosomen','homologe chromosomen'],
+ ['seksueel overdraagbare aandoening (soa)','aids'],['levensfase','adolescentie'],['hormoonklieren','hypofyse'],['anticonceptie','voorbehoedsmiddelen'],['genoom','genetische informatie (genetische code)'],['genoom','chromosomen'],['genoom','genotype'],
+ ['allel','multipele allelen'],['mitose','meiose II'],['X-chromosomaal','gekoppelde genen']];
+const BIJ=new Set(BIJNA.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
+const botst=(a,x)=>a===x||a.o===x.o||norm(a.b)===norm(x.b)||BIJ.has(a.b+'|'+x.b);
 const BLOKKEN=[];
 {const groep={};ALLE.forEach(x=>{(groep[x.p]=groep[x.p]||[]).push(x)});
  Object.keys(groep).forEach(p=>{const it=groep[p],k=Math.ceil(it.length/10),m=Math.ceil(it.length/k);
@@ -270,9 +276,16 @@ const ACT=()=>ALLE.filter(x=>S.th[x.t]);
 const NOOT={
  'follikelstimulerend hormoon (FSH)':'Op de lijst hebben FSH en LH precies dezelfde omschrijving. Leer ze als setje: allebei hormonen van de hypofyse. F = Follikel: FSH laat de follikel groeien. LH geeft het seintje voor de eisprong.',
  'luteïniserend hormoon (LH)':'Op de lijst hebben FSH en LH precies dezelfde omschrijving. Leer ze als setje: allebei hormonen van de hypofyse. LH geeft het seintje voor de eisprong (en het gele lichaam = corpus luteum, vandaar ‘lute’).',
- 'genotype':'Genotype en genetische informatie hebben op de lijst dezelfde omschrijving. Allebei goed bij die omschrijving.',
- 'genetische informatie (genetische code)':'Genetische informatie en genotype hebben op de lijst dezelfde omschrijving. Allebei goed bij die omschrijving.',
- 'chromosomen':'Chromosomen staat op beide lijsten, met een andere omschrijving. Thema 2: lange moleculen DNA. Thema 3: draden in de celkern van opgerold DNA. Allebei goed.',
+ 'genotype':'Genotype en genetische informatie hebben op de lijst dezelfde omschrijving. Zie je die omschrijving op de toets, dan is elk van de twee goed.',
+ 'genetische informatie (genetische code)':'Genetische informatie en genotype hebben op de lijst dezelfde omschrijving. Zie je die omschrijving op de toets, dan is elk van de twee goed.',
+ 'chromosomen':'Chromosomen staat op beide lijsten, met een andere omschrijving. Thema 2: lange moleculen DNA. Thema 3: draden in de celkern van opgerold DNA. Leer allebei de omschrijvingen.',
+ 'oestrogeen':'Oestrogeen = hét vrouwelijke geslachtshormoon (op de lijst). Progesteron = gemaakt door het gele lichaam (op de lijst). Let op welke omschrijving bij welk woord hoort.',
+ 'progesteron':'Progesteron: denk aan ‘pro-gestatie’ (zwangerschap): het gele lichaam maakt het om het baarmoederslijmvlies klaar te houden. Oestrogeen = het vrouwelijke geslachtshormoon.',
+ 'reductiedeling (meiose)':'Reductiedeling = het hele proces (meiose I + meiose II) waarbij het aantal chromosomen kleiner wordt. Meiose I en II zijn de twee stappen.',
+ 'autosomen':'Autosomen = alle chromosomen behalve de geslachtschromosomen. Homologe chromosomen = de twee van één paar die gelijk zijn van vorm en lengte.',
+ 'homologe chromosomen':'Homoloog = gelijk: de twee chromosomen van één paar. Autosomen = alle chromosomen die geen geslachtschromosoom zijn.',
+ 'voortplantingsorganen':'Voortplantingsorganen is de verzamelnaam. Meeldraad, stamper, eierstokken en teelballen zijn er voorbeelden van.',
+ 'aids':'Aids is de ziekte, hiv is het virus. Soa is de verzamelnaam voor alle infecties die je via seks kunt krijgen.',
  'geslachtscellen':'Geslachtscellen = enkelvoud = haploïde (n). Lichaamscellen = tweevoud = diploïde (2n).',
  'haploïde cellen':'Haploïde = één set (n), net als geslachtscellen. Diploïde = twee sets (2n), net als lichaamscellen. Di = twee.',
  'lichaamscellen':'Lichaamscellen = tweevoud = diploïde (2n). Geslachtscellen = enkelvoud = haploïde (n).',
@@ -355,7 +368,7 @@ function leer(k,lastig){const items=lastig?ACT().filter(x=>S.f[x.id]):k.items;le
  const titel=lastig?'🔁 Lastige begrippen':`🧠 ${k.naam}`;show('play');
  quiz({titel,qs:shuffle(pool).map(leerVraag),herkans:true,terug:goHome,
   opGoed:q=>{if(q.herh)return;const w=W(q.x);w.l=Math.min(3,w.l+1);w.b=Math.max(w.b,w.l);if(S.f[q.x.id]&&--S.f[q.x.id]<=0)delete S.f[q.x.id]},
-  opFout:q=>{const w=W(q.x);w.l=Math.max(0,w.l-1);S.f[q.x.id]=(S.f[q.x.id]||0)+1},
+  opFout:q=>{if(q.herh)return;const w=W(q.x);w.l=Math.max(0,w.l-1);S.f[q.x.id]=(S.f[q.x.id]||0)+1},
   klaar:({goed,n})=>{const gk=nGekend(items),af=gk===items.length;
    P.innerHTML=`<div class="kaart"><h3>${goed} van de ${n} in één keer goed</h3><p>Gekend${lastig?'':' in dit blokje'}: <b>${gk} van de ${items.length}</b>${af&&!lastig?' 🎉':` · stapjes gezet: ${items.reduce((s,x)=>s+Math.min(3,best(x)),0)} van de ${3*items.length}`}</p><div class="balk"><i style="width:${Math.round(100*(lastig?gk/items.length:blokPct(k)))}%"></i></div>
    <p class="src">${af?(lastig?'':'Alles gekend. Nu koppelen: alle begrippen van het blokje tegelijk.'):'Een begrip is gekend als je het drie keer goed hebt, steeds een beetje lastiger. Fout = een stapje terug.'}</p>
@@ -373,7 +386,7 @@ function koppel(k){const it=k.items,t0=Date.now();let sel=null,fout=0,klaar=0;
  P.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(b.disabled)return;P.querySelectorAll('.chip.sel').forEach(c=>c.classList.remove('sel'));sel=b;b.classList.add('sel')});
  P.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(!sel){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),300);return}
   const x=byId(sel.dataset.b),y=byId(b.dataset.o);
-  if(x.o===y.o){b.disabled=true;b.classList.add('klaar');b.innerHTML=`<b>${esc(x.b)}</b><br>${esc(y.o)}`;sel.disabled=true;sel.classList.remove('sel');sel.classList.add('klaar');sel=null;klaar++;b.parentNode.appendChild(b);
+  if(x.o===y.o||BIJ.has(x.b+'|'+y.b)){b.disabled=true;b.classList.add('klaar');b.innerHTML=`<b>${esc(x.b)}</b><br>${esc(y.o)}`;sel.disabled=true;sel.classList.remove('sel');sel.classList.add('klaar');sel=null;klaar++;b.parentNode.appendChild(b);
    if(klaar===it.length){const sec=Math.round((Date.now()-t0)/1000);S.kop[k.id]=Math.min(S.kop[k.id]??99,fout);save();
     setTimeout(()=>{P.innerHTML=`<div class="kaart"><h3>${fout<=2?'Gelukt! 🎉':'Alles gekoppeld'}</h3><p>${fout} fout${fout===1?'':'en'} in ${sec} seconden.${fout>2?' Doel: hooguit 2 fouten. Nog een keer?':''}</p>
      <div class="acts">${fout>2?'<button class="btn" id="verder">Nog een keer ↵</button>':'<button class="btn" id="verder">Verder ↵</button>'}<button class="btn licht" id="nog">${fout>2?'Terug':'Nog een keer'}</button></div></div>`;
@@ -381,12 +394,12 @@ function koppel(k){const it=k.items,t0=Date.now();let sel=null,fout=0,klaar=0;
   else{fout++;W(x);S.f[x.id]=(S.f[x.id]||0)+1;save();$('#kf').textContent=`${fout} fout${fout===1?'':'en'}`;$('#kf').className='teller te';[b,sel].forEach(e=>{e.classList.add('shake');setTimeout(()=>e.classList.remove('shake'),300)})}})}
 
 /* ---------- 🔤 husselwoord: letters in de goede volgorde tikken ---------- */
-function hussel(){const kand=shuffle(ACT().filter(x=>{const w=norm(x.b);return w.replace(/[^a-zà-ÿ]/gi,'').length<=14&&w.length>=4})).slice(0,10);let i=0,goed=0;
+function hussel(){const gezien=new Set();const kand=shuffle(ACT().filter(x=>{const w=norm(x.b);return w.replace(/[^a-zà-ÿ]/gi,'').length<=14&&w.length>=4})).filter(x=>!gezien.has(norm(x.b))&&gezien.add(norm(x.b))).slice(0,10);let i=0,goed=0;
  const woord=()=>{const x=kand[i],w=x.b.replace(/\s*\(.*?\)/g,'').trim(),tekens=[...w],nodig=tekens.map((c,j)=>/[\s-]/.test(c)?null:j).filter(j=>j!==null);
   let pos=0,fout=0,ffw=0;const tiles=shuffle(nodig.map(j=>tekens[j]));
   P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">🔤 Husselwoord</span><span class="teller">${i+1}/${kand.length}</span></div>
   <div class="kaart"><p class="sub" style="margin:0 0 6px">Welk begrip is dit? Tik de letters in de goede volgorde.</p><div class="paar" style="margin:0">${esc(x.o)}</div>
-  <div class="slots" id="sl"></div><div class="stenen">${tiles.map((c,j)=>`<button class="tegel" data-t="${j}">${esc(c)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  <div class="slots" id="sl"></div><div class="stenen">${tiles.map((c,j)=>`<button class="tegel" data-t="${j}">${esc(c.toLowerCase())}</button>`).join('')}</div><div id="fb"></div></div>`;
   const slots=()=>{$('#sl').innerHTML=tekens.map((c,j)=>/[\s-]/.test(c)?(c==='-'?'-':'&nbsp;'):j<nodig[pos]||pos>=nodig.length?`<span>${esc(c)}</span>`:'<span class="leeg">_</span>').join('')};slots();
   $('#stop').onclick=()=>{if(i>0&&!confirm(`Je bent bij ${i+1} van de ${kand.length}. Toch stoppen?`))return;goHome()};
   P.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(pos>=nodig.length||b.classList.contains('weg'))return;const c=tiles[+b.dataset.t];
@@ -438,7 +451,7 @@ function bouwRoute(){const ks=SEL(),eind=[['hus','eind',`🔤 Husselwoord: ${HUS
  ROUTE.push(...eind)}
 const rDone=r=>{const t=r[5],k=r[6];return t==='zien'?zienPct(k)===1:t==='leer'?blokPct(k)===1:t==='kop'?kopKlaar(k):t==='hus'?S.hus>=HUSD:t==='blitz'?S.blitz>=BLITZD:t==='toets'?S.bestToets>=7:!!S.lijst};
 const rDeel=r=>{if(rDone(r))return 1;const t=r[5],k=r[6],v=t==='zien'?zienPct(k):t==='leer'?blokPct(k):t==='hus'?(S.hus||0)/HUSD:t==='blitz'?(S.blitz||0)/BLITZD:t==='toets'?Math.max(0,(S.bestToets||0)-1)/6:0;return Math.min(.99,v||0)};
-const pct=()=>{const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*rDeel(r),0));return ROUTE.every(rDone)?100:Math.min(99,p)};window.leerVoortgang=pct;
+const pct=()=>{const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*rDeel(r),0));return ROUTE.filter(r=>r[4]).every(rDone)?100:Math.min(99,p)};window.leerVoortgang=pct;
 const RT={on:false,p0:0,d0:0};
 function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;const t=r[5],k=r[6];
  if(t==='zien')bekijk(k,Math.max(0,k.items.findIndex(x=>!S.zien[x.id])));else if(t==='leer')leer(k);else if(t==='kop')koppel(k);else if(t==='hus')hussel();else if(t==='blitz')blitz();else if(t==='toets')toets();else lijst()}

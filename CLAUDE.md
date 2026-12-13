@@ -246,7 +246,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   🧠 Inprenten (`leer`: niveau `S.w[id].l` 0→3, l0 begrip→omschrijving, l1 omschrijving→begrip, l2 lastig met lokkers uit hetzelfde blokje; fout = −1 en later opnieuw; voor het %
   telt het beste niveau `.b`), 🔗 Koppelen (`koppel`: alle begrippen van het blokje tegelijk, doel ≤ 2 fouten, `S.kop`). Spellen: 🔤 Husselwoord (letters tikken, 7/10 met ≤ 1 mis),
   ⚡ Blitz (60 s, ook ‘klopt dit?’, doel 15), 🎯 Proeftoets (25 vragen, `S.bestToets`), 🔁 Lastige begrippen (`S.f`), 📄 lijst. **Nooit twee goede opties**: `botst()` = zelfde
-  omschrijving (FSH/LH, genotype/genetische informatie) of zelfde woord (chromosomen in T2 én T3); `NOOT` = ezelsbruggetjes bij verwarrende paren. Route: per blokje zien 1 + koppelen 1 +
+  omschrijving (FSH/LH, genotype/genetische informatie), zelfde woord (chromosomen in T2 én T3) of een paar uit `BIJNA` (inhoudelijk allebei goed: oestrogeen/progesteron, geslachtscellen/haploïde, voortplantingsorganen/meeldraad …; bij Koppelen tellen die allebei goed); `NOOT` = ezelsbruggetjes bij verwarrende paren. Route: per blokje zien 1 + koppelen 1 +
   inprenten naar rato van het aantal begrippen (rest), eind husselwoord 4, blitz 5, toets 8, lijst 0; som altijd 100.
 
 - **Hintknop biologie** (`biologie-t2.html`, `biologie-t3.html`): onder elke vraag (niet in de proeftoets) "💡 Hoe pak ik dit aan?" = `hintVan(q)`: `q.hint` (de aanpak, bij
