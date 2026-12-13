@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>Grieks · H6 Hades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* iPad: twee keer snel tikken mag niet inzoomen (knijpen om te zoomen blijft werken) */
+*{touch-action:manipulation}
+:root{--bg:#F5F2EC;--surface:#fff;--ink:#1E2230;--muted:#5D6375;--line:#DDD6CB;--chip:#EEE8DE;--accent:#2E7D5B;--gold:#B8860B;--good:#1E8E5A;--good-bg:#E3F4EA;--bad:#C0392B;--bad-bg:#FBE9E7;--tip:#FFF6DA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#5FC596;--gold:#E8B84A;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;--tip:#2E2A1C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#5FC596;--gold:#E8B84A;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;--tip:#2E2A1C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Noto Serif",system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font:800 clamp(30px,7vw,44px)/1.05 Archivo,system-ui,sans-serif;font-stretch:90%;margin:4px 0 6px}
+h2{font:800 22px/1.2 Archivo,system-ui,sans-serif;margin:22px 0 8px}
+h3{font:800 18px/1.25 Archivo,system-ui,sans-serif;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.terug{display:inline-block;margin:0 0 10px;color:inherit;opacity:.7;text-decoration:none;font:700 14px system-ui,sans-serif}
+.vlag{display:inline-flex;height:10px;width:44px;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.vlag i{flex:1}.vlag i:nth-child(1){background:#111}.vlag i:nth-child(2){background:#DD0000}.vlag i:nth-child(3){background:#FFCE00}
+.kaart{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.opdracht{border-color:var(--ink)}
+.opdracht ol{padding-left:22px;margin:8px 0}.opdracht li{margin:4px 0}
+.label{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.mode{display:block;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;font:inherit;position:relative}
+.mode h3{margin:0 0 4px}.mode p{margin:0;color:var(--muted);font-size:15px}
+.mode.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mode.main p{color:var(--bg);opacity:.8}
+.mode.gehaald{background:var(--good-bg);border-color:var(--good)}
+.mode.gehaald::after{content:"✓ gehaald";position:absolute;top:8px;right:10px;font:700 11px "JetBrains Mono",monospace;color:var(--good)}
+.balk{height:10px;background:var(--chip);border-radius:6px;overflow:hidden;margin:8px 0 4px}.balk i{display:block;height:100%;background:var(--good);transition:width .3s}
+.btn{font:700 16px system-ui,sans-serif;padding:11px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.licht{background:none;color:var(--ink)}
+.btn.klein{font-size:14px;padding:7px 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top>*{white-space:nowrap}
+.teller{font:700 14px "JetBrains Mono",monospace;padding:6px 10px;border-radius:10px;background:var(--chip)}
+.teller.ok{background:var(--good-bg);color:var(--good)}.teller.te{background:var(--bad-bg);color:var(--bad)}
+.stap{font:700 13px "JetBrains Mono",monospace;color:var(--muted)}
+textarea{width:100%;min-height:120px;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.tip{background:var(--tip);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.stenen{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.steen{font:15px "Atkinson Hyperlegible",system-ui,sans-serif;padding:7px 11px;border-radius:10px;border:1.5px dashed var(--muted);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.steen small{display:block;color:var(--muted);font-size:12.5px}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--line)}
+.check li::before{position:absolute;left:4px;top:7px;font-weight:800}
+.check li.ja::before{content:"✓";color:var(--good)}.check li.nee::before{content:"✗";color:var(--bad)}.check li.let::before{content:"!";color:var(--gold)}
+.check li small{display:block;color:var(--muted);font-size:14px}
+label.zelf{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.zelf input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--good)}
+.brief{white-space:pre-wrap;font:17px/1.6 Georgia,"Times New Roman",serif;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:16px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.opt.goed{border-color:var(--good);background:var(--good-bg)}.opt.fout{border-color:var(--bad);background:var(--bad-bg)}
+.uitleg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--chip)}
+.tegels{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:12px;border:2px dashed var(--line);margin:10px 0}
+.tegel{font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.tegel.weg{visibility:hidden}
+.goed-t{color:var(--good);font-weight:700}.fout-t{color:var(--bad);font-weight:700}
+[hidden]{display:none!important}
+.kaart ul{padding-left:20px;margin:6px 0}.kaart li{margin:4px 0}
+.opt{font-size:17px;overflow-wrap:anywhere}
+.top .stap{white-space:normal;text-align:center;flex:1;min-width:0}
+.vraag{margin:6px 0 0;font:700 19px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+.groot{font:800 54px Archivo,system-ui;margin:8px 0}.groot span{font-size:.45em;color:var(--muted)}
+.ex{background:var(--chip);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;margin:10px 0}
+.src{color:var(--muted);font-size:14px}
+.gt{display:block;overflow-x:auto;border-collapse:collapse;font-size:14.5px;margin:8px 0}.gt th,.gt td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:normal}.gt th{background:var(--chip)}
+.fig{display:block;width:100%;max-width:240px;margin:6px auto;color:var(--ink)}
+.figrij{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0;text-align:center}.figrij small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.check{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.typerow{display:flex;gap:10px;margin-top:12px}.typerow input{flex:1;min-width:0;font:700 18px "Atkinson Hyperlegible",system-ui;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn.ok{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.hk h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+dl.begr{margin:0}.begr dt{font-weight:700;margin-top:8px}.begr dd{margin:0 0 0 12px;color:var(--muted)}
+.fig.breed{max-width:440px}.fig.veld{max-width:360px}
+.volgrij{min-height:40px;margin:10px 0;padding-left:26px}.volgrij li{font-weight:700;margin:4px 0}
+.gt td,.gt th{overflow-wrap:normal}
+.lijnleg{padding-left:24px;font-size:15.5px}.lijnleg li{margin:4px 0}
+
+.vb{background:var(--tip);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15.5px}
+.vraag{margin:6px 0 0;font:700 18px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}.vraag .gt{font-weight:400}
+.podmode,.speler,.tempo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.speler{background:var(--chip);border-radius:12px;padding:10px}
+.transcript{display:grid;gap:4px;margin-top:10px}.vl{margin:0 0 6px;line-height:1.6}.vkop{margin:14px 0 4px;font-size:16px;color:var(--accent)}
+.wie{display:inline-block;font-size:12px;letter-spacing:.03em;padding:1px 8px;border-radius:999px;margin-right:4px;color:#fff;vertical-align:1px}.wie.E{background:#C2417A}.wie.D{background:#2F6BD8}
+.transcript.luis .z{cursor:pointer;border-radius:4px}.z.nu{background:#FFE88A;color:#1E2230}
+.stemkies{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}.stemkies label{display:flex;gap:6px;align-items:center;min-width:0}
+.stemkies select{min-width:0;flex:1;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.stemdet{background:var(--chip);border-radius:12px;padding:10px 12px;margin-top:8px}.stemdet summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}.stemdet summary::-webkit-details-marker{display:none}.stemdet summary u{color:var(--accent);white-space:nowrap}
+.ovraag{display:grid;gap:8px}.ovraag textarea{width:100%;min-height:110px}
+.oantw,.omodel{border-radius:10px;padding:10px 12px;line-height:1.55}.oantw{background:var(--chip)}.omodel{background:var(--good-bg);border-left:4px solid var(--good)}
+.oantw mark{background:#FFE58A;color:#1E2230;border-radius:3px;padding:0 2px}
+.opunt{display:grid;gap:6px}.opunt label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.opunt input{width:20px;height:20px;flex:none;margin-top:2px}
+.fig{max-width:460px}.fig.breed{max-width:460px}.volgrij{min-height:40px;margin:10px 0;padding-left:26px}.volgrij li{font-weight:700;margin:4px 0}
+.gt td,.gt th{overflow-wrap:normal}.typerow{display:flex;gap:10px;margin-top:12px}
+.kt{border-collapse:collapse;margin:10px auto;font-size:1.05rem}.kt th,.kt td{border:1.5px solid var(--line,#999);padding:8px 14px;text-align:center;white-space:nowrap}.kt th{background:rgba(127,127,127,.15)}.kt td.mk{background:rgba(46,204,113,.28);font-weight:800}.kt .hoek{font-size:.8rem}
+.hintrij{margin-top:12px}.hintbox{background:var(--chip);border-left:4px solid #e0b100;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:15.5px;line-height:1.5}.hkaart{margin-top:8px}.hkaart summary{cursor:pointer;font-weight:700;color:var(--accent)}.hkaart[open]{background:var(--surface);border-radius:8px;padding:6px 10px}
+.gt{display:block;overflow-x:auto;max-width:100%}.tw{display:flex;flex-wrap:wrap;gap:8px}.tw .gt{flex:1 1 280px;display:table}.gt td,.gt th{padding:5px 6px;font-size:14.5px}
+.lat{font-family:Georgia,serif;font-size:1.05em;background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px;line-height:1.55}.lat b,b.rel{color:#C0392B}.lat u,u.aa{text-decoration-color:#2E86C1;text-decoration-thickness:2px}
+.qqq td,.qqq th{text-align:center;padding:5px 6px;white-space:nowrap}.qqq td.mk{background:rgba(46,204,113,.3);font-weight:800}
+
+/* Grieks: rijtjes, voorbeeldzinnen, sandwich */
+.gr{font-family:"Noto Serif",Georgia,serif;font-size:1.05em}
+.gk{font-family:"Noto Serif",Georgia,serif;font-size:1.12em;background:var(--chip);border-radius:10px;padding:8px 12px;margin:6px 0 8px;line-height:1.6}.gk i{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:.85em;color:var(--muted)}.gk u,.vraag u{text-decoration-color:#2E86C1;text-decoration-thickness:2px;text-underline-offset:3px}
+.rtw{overflow-x:auto;max-width:100%;margin:8px 0}
+.rt{border-collapse:collapse;margin:0 auto 6px;font-size:15.5px}.rt caption{font-weight:700;padding:2px 0 6px;font-size:14.5px;text-align:left}.rt caption i{font-weight:400;color:var(--muted)}
+.rt th,.rt td{border:1px solid var(--line);padding:5px 8px;white-space:nowrap;overflow-wrap:normal;text-align:left}.rt th{background:var(--chip);font-size:13.5px}
+.rt td{font-family:"Noto Serif",Georgia,serif;font-size:16.5px}.rt tr.mvr>*{border-top:3px solid var(--muted)}
+.rt .uit{color:var(--bad);font-weight:700}.rt td.mk{background:rgba(46,204,113,.3)}.dek{color:var(--muted);font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.rt.mini{display:block;overflow-x:auto;max-width:100%;width:max-content}.rt.mini td{font-size:15px;padding:4px 6px;white-space:normal;font-family:inherit}.rt.mini th{white-space:normal}.rt.mini th{padding:3px 7px}
+.rt.aor td.bt{font-family:inherit;white-space:normal;font-size:14px;min-width:130px}.rt tr.sk th{background:var(--tip);text-align:left}
+.rt.bouw td{min-width:92px;text-align:center}.rt.bouw td.mk{font-weight:800}.leeg{opacity:.35}
+.sw{display:inline-block;padding:1px 9px;border-radius:8px;margin:2px 1px;font-family:"Noto Serif",Georgia,serif;color:#1E2230;border:1.5px solid rgba(0,0,0,.15)}.sw.lw{background:#D6EAF8}.sw.pt{background:#FAD7A0}.sw.zn{background:#D5F5E3}.swrij{margin:6px 0;line-height:2.1}
+.tegel.gr{font-family:"Noto Serif",Georgia,serif;font-weight:400;font-size:18px}.tegel.fout{border-color:var(--bad);background:var(--bad-bg)}
+</style>
+</head>
+<body>
+<main id="home">
+  <a href="index.html" class="terug">‹ Alle vakken</a>
+  <h1>Grieks · H6 Hades: het participium</h1>
+  <p class="sub">Grammatica 6.1 t/m 6.9 (in het boek heet de laatste paragraaf 6.13). Stap voor stap uitgelegd, met een rijtjestrainer en bij elke vraag een 💡 tip. Volg de leerroute, dan heb je alles gehad.</p>
+  <div id="stand"></div>
+  <h2>Oefenen en spellen</h2>
+  <div class="modes">
+    <button class="mode" id="prij"><h3>📚 Rijtjestrainer</h3><p>De 9 rijtjes bekijken, afdekken en zelf bouwen.</p></button>
+    <button class="mode" id="pvorm"><h3>🔎 Vormendetective</h3><p>Welke naamval, welk getal, welk geslacht?</p></button>
+    <button class="mode" id="pmaak"><h3>🧩 Maak de vorm</h3><p>Kies het participium dat bij een znw past.</p></button>
+    <button class="mode" id="pzin"><h3>🧪 Zinnenlab</h3><p>Welke constructie, en hoe vertaal je hem?</p></button>
+    <button class="mode" id="paor"><h3>🗝️ Aoristus-kenner</h3><p>De werkwoorden van 6.9 en de herhaling.</p></button>
+    <button class="mode" id="pbijw"><h3>⏩ Bijwoorden</h3><p>De bijwoorden uit het kader.</p></button>
+    <button class="mode" id="pberg"><h3>⛰️ Omhoog uit de Hades</h3><p>Alle vragen, één stop per deel.</p></button>
+    <button class="mode" id="popen"><h3>✍️ Vertaalzinnen</h3><p>Zelf vertalen, dan nakijken.</p></button>
+    <button class="mode" id="pblitz"><h3>⚡ Begrippenblitz</h3><p>60 seconden alle begrippen.</p></button>
+    <button class="mode" id="ptoets"><h3>🎯 Proeftoets</h3><p>20 vragen met een cijfer. Doel: een 7.</p></button>
+    <button class="mode" id="fouten" hidden><h3>🔁 Mijn fouten</h3><p></p></button>
+    <button class="mode" id="psamen"><h3>📄 Alles nog eens lezen</h3><p>Alle uitleg, rijtjes en woorden onder elkaar.</p></button>
+  </div>
+  <h2>Per paragraaf</h2>
+  <div id="hst"></div>
+  <div class="acts"><button class="btn licht klein" id="wis">Voortgang wissen</button></div>
+</main>
+<main id="play" hidden></main>
+<script>
+/* ---------- onregelmatige aoristus: [praesens, aoristus, betekenis, participium aoristus, soort, 1 = toetsstof 6.9 (boek 6.13) / 0 = herhaling] ---------- */
+const AOR=[
+ ['ἄρχω','ἦρξα','1 beginnen · 2 (+ gen) heersen (over)','ἄρξας','sigmatisch',1],
+ ['δείδω','ἔδεισα','vrezen','δείσας','sigmatisch',1],
+ ['θάπτω','ἔθαψα','begraven','θάψας','sigmatisch',1],
+ ['ἀγείρω','ἤγειρα','verzamelen, bijeenroepen','ἀγείρας','pseudosigmatisch',1],
+ ['ἀποφαίνω','ἀπέφηνα','aantonen, bewijzen','ἀποφήνας','pseudosigmatisch',1],
+ ['ἁμαρτάνω','ἥμαρτον','1 (+ gen) (het doel) missen · 2 zich vergissen','ἁμαρτών','thematisch',1],
+ ['ἀνάγω','ἀνήγαγον','omhoog leiden','ἀναγαγών','thematisch',1],
+ ['ἐντυγχάνω','ἐνέτυχον','tegenkomen, ontmoeten','ἐντυχών','thematisch',1],
+ ['κατέχω','κατέσχον','1 vasthouden, tegenhouden · 2 in zijn macht houden, beheersen','κατασχών','thematisch',1],
+ ['διαβαίνω','διέβην','oversteken','διαβάς','stamaoristus',1],
+ ['βλέπω','ἔβλεψα','kijken','βλέψας','sigmatisch',0],
+ ['τελέω','ἐτέλεσα','voltooien, volbrengen','τελέσας','sigmatisch',0],
+ ['ἐθέλω','ἠθέλησα','willen','ἐθελήσας','sigmatisch',0],
+ ['δοκέω','ἔδοξα','lijken, menen','δόξας','sigmatisch',0],
+ ['κλέπτω','ἔκλεψα','stelen','κλέψας','sigmatisch',0],
+ ['καλέω','ἐκάλεσα','roepen, noemen','καλέσας','sigmatisch',0],
+ ['ἐλπίζω','ἤλπισα','hopen','ἐλπίσας','sigmatisch',0],
+ ['τάττω','ἔταξα','opstellen, ordenen','τάξας','sigmatisch',0],
+ ['ἀφαιρέω','ἀφεῖλον','afnemen','ἀφελών','thematisch',0],
+ ['φέρω','ἤνεγκον','dragen, brengen','ἐνεγκών','thematisch',0],
+ ['ἄγω','ἤγαγον','leiden, brengen','ἀγαγών','thematisch',0],
+ ['μανθάνω','ἔμαθον','leren, begrijpen','μαθών','thematisch',0],
+ ['πίνω','ἔπιον','drinken','πιών','thematisch',0],
+ ['τρέχω','ἔδραμον','rennen','δραμών','thematisch',0],
+ ['πάσχω','ἔπαθον','ondergaan, lijden','παθών','thematisch',0],
+ ['θνῄσκω','ἔθανον','sterven','θανών','thematisch',0],
+ ['λείπω','ἔλιπον','(achter)laten, verlaten','λιπών','thematisch',0],
+ ['πίπτω','ἔπεσον','vallen','πεσών','thematisch',0],
+ ['ὁράω','εἶδον','zien','ἰδών','thematisch',0],
+ ['βάλλω','ἔβαλον','werpen, gooien','βαλών','thematisch',0],
+ ['λέγω','εἶπον','zeggen','εἰπών','thematisch',0],
+ ['ἔρχομαι','ἦλθον','gaan, komen','ἐλθών','thematisch',0],
+ ['λαμβάνω','ἔλαβον','nemen, krijgen','λαβών','thematisch',0],
+ ['φεύγω','ἔφυγον','vluchten','φυγών','thematisch',0],
+ ['ἀναγιγνώσκω','ἀνέγνων','lezen','ἀναγνούς','stamaoristus',0],
+ ['γιγνώσκω','ἔγνων','begrijpen, leren kennen','γνούς','stamaoristus',0],
+ ['βαίνω','ἔβην','gaan','βάς','stamaoristus',0]];
+const AORTAB=kern=>`<div class="rtw"><table class="rt aor"><tr><th>werkwoord</th><th>aoristus</th><th>betekenis</th><th>ptc aor</th></tr>${(kern?['sigmatisch','pseudosigmatisch','thematisch','stamaoristus']:[0]).map(s=>(kern?`<tr class="sk"><th colspan="4">${s}</th></tr>`:'')+AOR.filter(a=>kern?a[5]===1&&a[4]===s:a[5]===0).map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td class="bt">${a[2]}</td><td>${a[3]}</td></tr>`).join('')).join('')}</table></div>`;
+
+/* ---------- bijwoorden (herhaling) ---------- */
+const BIJW=[['ἀεί','altijd, steeds'],['αὐτίκα','meteen'],['ἐνίοτε','soms'],['ἐξαίφνης','plotseling'],['ἔπειτα','daarna'],['ἔτι','nog'],['εὐθύς','onmiddellijk'],['ἤδη','al, reeds'],['νῦν','nu, op dit moment'],['οὐκέτι','niet meer'],['οὔποτε','nooit'],['πολλάκις','vaak'],['ποτε','eens, ooit'],['πρῶτον','eerst'],['τέλος','tenslotte'],['τότε','dan, toen, op dat moment'],
+ ['ἆρα','vraagwoord (niet vertalen)'],['ἆρα μή','toch (zeker) niet'],['ἆρ’ οὐ(κ)','toch (zeker) wel'],['αὖθις','opnieuw'],['δεῦρο','hierheen'],['ἐνταῦθα','daar'],['καὶ δὴ καί','en ook, en vooral'],['μάλα','zeer, erg'],['μάλιστα','vooral, het meest'],['μόνον','alleen (maar)'],['οὕτω(ς)','zo, op deze wijze'],['πῶς','hoe'],['σφόδρα','hevig, zeer, erg'],['τάχα','snel, spoedig'],['ὡς τάχιστα','zo snel mogelijk']];
+
+/* ---------- zelfstandige naamwoorden voor ‘Maak de vorm’ (met lidwoord) ---------- */
+const ZNW=[['m','ἀδελφός','broer',['ἀδελφός','ἀδελφοῦ','ἀδελφῷ','ἀδελφόν','ἀδελφοί','ἀδελφῶν','ἀδελφοῖς','ἀδελφούς']],
+ ['m','ἵππος','paard',['ἵππος','ἵππου','ἵππῳ','ἵππον','ἵπποι','ἵππων','ἵπποις','ἵππους']],
+ ['v','κόρη','meisje',['κόρη','κόρης','κόρῃ','κόρην','κόραι','κορῶν','κόραις','κόρας']],
+ ['v','θεά','godin',['θεά','θεᾶς','θεᾷ','θεάν','θεαί','θεῶν','θεαῖς','θεάς']],
+ ['o','τέκνον','kind',['τέκνον','τέκνου','τέκνῳ','τέκνον','τέκνα','τέκνων','τέκνοις','τέκνα']],
+ ['o','πλοῖον','schip',['πλοῖον','πλοίου','πλοίῳ','πλοῖον','πλοῖα','πλοίων','πλοίοις','πλοῖα']]];
+
+/* ---------- praesens of aoristus? [werkwoord, betekenis, ptc praesens, ptc aoristus] ---------- */
+const PAAR=[['λαμβάνω','nemen','λαμβάνων','λαβών'],['βάλλω','werpen','βάλλων','βαλών'],['φεύγω','vluchten','φεύγων','φυγών'],['πίπτω','vallen','πίπτων','πεσών'],['λείπω','verlaten','λείπων','λιπών'],['λύω','losmaken','λύων','λύσας'],['πέμπω','sturen','πέμπων','πέμψας'],['ἄγω','leiden','ἄγων','ἀγαγών'],['ὁράω','zien','ὁρῶν','ἰδών'],['λέγω','zeggen','λέγων','εἰπών'],['φέρω','dragen','φέρων','ἐνεγκών'],['πάσχω','lijden','πάσχων','παθών'],['τρέχω','rennen','τρέχων','δραμών'],['μανθάνω','leren','μανθάνων','μαθών'],['θνῄσκω','sterven','θνῄσκων','θανών'],['βαίνω','gaan','βαίνων','βάς'],['γιγνώσκω','begrijpen','γιγνώσκων','γνούς'],['ἄρχω','beginnen','ἄρχων','ἄρξας'],['θάπτω','begraven','θάπτων','θάψας'],['διώκω','achtervolgen','διώκων','διώξας'],['κελεύω','bevelen','κελεύων','κελεύσας'],['τιμάω','eren','τιμῶν','τιμήσας'],['ἀγγέλλω','berichten','ἀγγέλλων','ἀγγείλας'],['ἀποκτείνω','doden','ἀποκτείνων','ἀποκτείνας'],['πίνω','drinken','πίνων','πιών'],['ἁμαρτάνω','missen','ἁμαρτάνων','ἁμαρτών'],['ποιέω','maken','ποιῶν','ποιήσας'],['νικάω','overwinnen','νικῶν','νικήσας'],['ἐντυγχάνω','tegenkomen','ἐντυγχάνων','ἐντυχών'],['διαβαίνω','oversteken','διαβαίνων','διαβάς']];
+
+/* ---------- Zinnenlab: eigen zinnen. [§, Grieks met <u>constructie</u>, soort, goede vertaling, 'fout|fout', uitleg, woordjes] ---------- */
+const SOORT={bijv:'bijvoeglijk participium',pred:'predicatief participium (woordgroep)',gen:'genitivus absolutus',acp:'acp (accusativus met participium)',gemoed:'participium bij een gemoedsaandoening',lidw:'participium met lidwoord (als znw)',ate:'participium met ἅτε of καίπερ'};
+const ZIN=[
+ ['6.3','ὁ <u>ᾄδων</u> παῖς οἴκαδε τρέχει.','bijv','Het zingende kind rent naar huis.','Het kind rent zingend naar huis.|Nadat het kind gezongen heeft, rent het naar huis.','ᾄδων staat tussen ὁ en παῖς, binnen de sandwich: bijvoeglijk. Welk kind? Het zingende.',''],
+ ['6.3','αἱ γυναῖκες αἱ <u>δακρύουσαι</u> τὸν Χάρωνα ὁρῶσιν.','bijv','De huilende vrouwen zien Charon.','De vrouwen zien Charon, terwijl hij huilt.|De vrouwen zien de huilende Charon.','δακρύουσαι staat achter het znw mét herhaald lidwoord (αἱ): bijvoeglijk. Het is nom mv v, dus het hoort bij αἱ γυναῖκες, niet bij Charon.','δακρύω = huilen'],
+ ['6.3','τὸν <u>φεύγοντα</u> δοῦλον ὁ δεσπότης καλεῖ.','bijv','De meester roept de vluchtende slaaf.','Vluchtend roept de meester de slaaf.|De slaaf vlucht, als de meester hem roept.','φεύγοντα staat tussen τόν en δοῦλον: bijvoeglijk. Het is acc ev m, net als τὸν δοῦλον.','ὁ δεσπότης = meester'],
+ ['6.3','<u>ᾄδων</u> ὁ παῖς οἴκαδε τρέχει.','pred','Het kind rent zingend naar huis.','Het zingende kind rent naar huis.|Het kind zingt, nadat het naar huis gerend is.','ᾄδων staat vóór het lidwoord, buiten de sandwich: predicatief. Het zegt hoe het kind rent: zingend.',''],
+ ['6.4','ὁ Ἡρακλῆς <u>τὸν ποταμὸν διαβὰς</u> τὸν Κέρβερον εἶδεν.','pred','Nadat Herakles de rivier was overgestoken, zag hij Kerberos.','Terwijl Herakles de rivier overstak, zag hij Kerberos.|Herakles zag Kerberos de rivier oversteken.','Woordgroep τὸν ποταμὸν διαβάς hoort bij het onderwerp Herakles. διαβάς is aoristus: voortijdig, dus ‘nadat … was overgestoken’.',''],
+ ['6.4','ἡ μήτηρ <u>τὸ δεῖπνον παρασκευάζουσα</u> ᾄδει.','pred','Terwijl moeder het eten klaarmaakt, zingt ze.','Nadat moeder het eten heeft klaargemaakt, zingt ze.|Moeder zingt voor het eten dat klaargemaakt wordt.','Participium praesens = gelijktijdig: ‘terwijl’. De woordgroep hoort bij ἡ μήτηρ (onderwerp).','τὸ δεῖπνον = maaltijd, eten'],
+ ['6.6','οἱ ξένοι <u>τὸ δεῖπνον φαγόντες</u> οἴκαδε ἀπῆλθον.','pred','Nadat de gasten het eten opgegeten hadden, gingen ze naar huis.','Terwijl de gasten het eten opaten, gingen ze naar huis.|Nadat de gasten het eten opgegeten hebben, gaan ze naar huis.','φαγόντες is aoristus: voortijdig. ἀπῆλθον is verleden tijd, dus ‘opgegeten hadden’.','φαγών = ptc aor van ἐσθίω (eten)'],
+ ['6.6','ὁ Ὀρφεὺς <u>ᾄδων</u> τὸν Χάρωνα ἔπεισεν.','pred','Orpheus overtuigde Charon door te zingen.','Nadat Orpheus gezongen had, overtuigde hij Charon.|De zingende Charon overtuigde Orpheus.','ᾄδων is praesens: gelijktijdig, tijdens het zingen. ‘Door te zingen’ of ‘terwijl hij zong’. Het is nom, dus het hoort bij Orpheus.',''],
+ ['6.7','<u>τοῦ Κερβέρου ὑλακτοῦντος</u> αἱ ψυχαὶ ἔφυγον.','gen','Terwijl Kerberos blafte, vluchtten de zielen.','De zielen van de blaffende Kerberos vluchtten.|Nadat Kerberos geblaft had, vluchten de zielen.','τοῦ Κερβέρου + ὑλακτοῦντος in de genitivus, los van de zin: genitivus absolutus. Praesens = gelijktijdig, hoofdzin verleden: ‘terwijl … blafte’.','ὑλακτέω = blaffen · ἡ ψυχή = ziel'],
+ ['6.7','<u>τοῦ πατρὸς ἀπελθόντος</u> οἱ παῖδες ἔπαιζον.','gen','Nadat vader weggegaan was, speelden de kinderen.','De kinderen van de weggegane vader speelden.|Terwijl vader wegging, speelden de kinderen.','Genitivus absolutus met een aoristus (ἀπελθόντος): voortijdig, ‘nadat … weggegaan was’.','παίζω = spelen'],
+ ['6.7','<u>τῆς μητρὸς ᾀδούσης</u> τὸ τέκνον καθεύδει.','gen','Terwijl moeder zingt, slaapt het kind.','Het kind van de zingende moeder slaapt.|Nadat moeder gezongen heeft, slaapt het kind.','Genitivus absolutus met praesens: gelijktijdig. ‘Het kind van …’ is fout: het stuk staat los.','καθεύδω = slapen'],
+ ['6.7','<u>τῶν πολεμίων τὸν ποταμὸν διαβάντων</u> ἡ στρατιὰ ἔφυγεν.','gen','Nadat de vijanden de rivier waren overgestoken, vluchtte het leger.','Het leger van de vijanden stak de rivier over en vluchtte.|Terwijl de vijanden de rivier overstaken, vlucht het leger.','Genitivus absolutus (τῶν πολεμίων … διαβάντων) met aoristus: voortijdig, ‘nadat … waren overgestoken’.',''],
+ ['6.7','<u>τοῦ Ἡρακλέους τὸν κύνα ἀναγαγόντος</u> ὁ Εὐρυσθεὺς ἔδεισεν.','gen','Nadat Herakles de hond naar boven had gebracht, werd Eurystheus bang.','Eurystheus vreesde de hond van Herakles.|Terwijl Herakles de hond naar boven bracht, is Eurystheus bang.','Genitivus absolutus met ἀναγαγόντος (ptc aor van ἀνάγω): voortijdig. ἔδεισεν is de aoristus van δείδω.',''],
+ ['6.8','ὁρῶ <u>τὸν ἵππον τρέχοντα</u>.','acp','Ik zie het paard rennen.','Rennend zie ik het paard.|Ik zie het paard, nadat het gerend heeft.','Na ὁράω (zien): accusativus + participium = acp. Vertaal ‘ik zie het paard rennen’ of ‘ik zie dat het paard rent’.',''],
+ ['6.8','εἴδομεν <u>τὰς κόρας ᾀδούσας</u>.','acp','We zagen de meisjes zingen.','Zingend zagen we de meisjes.|We zien de zingende meisjes.','Na ὁράω (zien, aoristus εἶδον): acp. εἴδομεν is verleden tijd: ‘we zagen’.',''],
+ ['6.8','ὁ Χάρων εἶδε <u>τὸν Ἡρακλέα οὔπω θανόντα</u>.','acp','Charon zag dat Herakles nog niet gestorven was.','Charon, die nog niet gestorven was, zag Herakles.|Charon zag Herakles sterven.','Na εἶδε (zag): acp. θανόντα is aoristus (voortijdig) en οὔπω = nog niet: ‘dat Herakles nog niet gestorven was’.','οὔπω = nog niet'],
+ ['6.8','χαίρω <u>σε ὁρῶν</u>.','gemoed','Ik ben blij jou te zien.','Ik zie jou blij.|Jij bent blij als je mij ziet.','Na χαίρω (blij zijn) een participium in de nominativus (ὁρῶν hoort bij ‘ik’): waarover ben ik blij? Jou te zien.',''],
+ ['6.8','οἱ παῖδες χαίρουσι <u>τὸν πατέρα ἰδόντες</u>.','gemoed','De kinderen zijn blij dat ze hun vader gezien hebben.','De kinderen zien hun blije vader.|De vader is blij dat hij de kinderen ziet.','ἰδόντες is nom mv m en hoort bij οἱ παῖδες: waarover zijn ze blij? Dat ze vader gezien hebben (aoristus = voortijdig).',''],
+ ['6.8','ἀγανακτῶ <u>ταῦτα ἀκούων</u>.','gemoed','Ik erger me eraan dit te horen.','Ik hoor dat jij je ergert.|Ik hoor deze boze mensen.','ἀγανακτέω = zich ergeren: gemoedsaandoening. ἀκούων (nom) hoort bij ‘ik’: ik erger me dit te horen.','ἀγανακτέω = zich ergeren · ταῦτα = dit, deze dingen'],
+ ['6.8','τὸν Κέρβερον οὐχ ὁρῶσιν <u>οἱ φεύγοντες</u>.','lidw','De mensen die vluchten, zien Kerberos niet.','Zij zien de vluchtende Kerberos niet.|Vluchtend zien zij Kerberos niet.','οἱ + participium zonder znw: het participium is zelf het znw. ‘De vluchtenden’ = de mensen die vluchten.',''],
+ ['6.8','<u>τοῖς τὸν ποταμὸν διαβᾶσιν</u> ὁ Χάρων οὐδὲν λέγει.','lidw','Tegen de mensen die de rivier zijn overgestoken, zegt Charon niets.','Charon steekt de rivier over en zegt niets.|Charon zegt niets, terwijl ze de rivier oversteken.','τοῖς … διαβᾶσιν: lidwoord + participium (dat mv van διαβάς), zonder znw. Aoristus = voortijdig: ‘die zijn overgestoken’.','οὐδέν = niets'],
+ ['6.8','ἡ κόρη <u>τοὺς γελῶντας</u> οὐ φιλεῖ.','lidw','Het meisje houdt niet van de mensen die lachen.','Het lachende meisje houdt niet van hen.|Het meisje lacht niet om haar vrienden.','τοὺς γελῶντας: lidwoord + participium zonder znw = ‘de mensen die lachen’. Het is acc mv m: lijdend voorwerp.','φιλέω = houden van'],
+ ['6.8','ὁ δοῦλος <u>ἅτε τὰ χρήματα κλέψας</u> ἔφυγεν.','ate','De slaaf vluchtte, omdat hij het geld gestolen had.','De slaaf vluchtte, hoewel hij het geld gestolen had.|De slaaf vluchtte, terwijl hij het geld stal.','ἅτε = omdat. κλέψας is aoristus: voortijdig, ‘gestolen had’.','τὰ χρήματα = geld, bezit'],
+ ['6.8','ὁ Ἡρακλῆς <u>καίπερ οὔπω θανὼν</u> πρὸς τοὺς νεκροὺς κατέβη.','ate','Herakles daalde af naar de doden, hoewel hij nog niet gestorven was.','Herakles daalde af naar de doden, omdat hij nog niet gestorven was.|Terwijl Herakles stierf, daalde hij af naar de doden.','καίπερ = hoewel. θανών is aoristus: ‘gestorven was’.','ὁ νεκρός = dode · καταβαίνω, κατέβην = afdalen']];
+
+/* ---------- begrippen ---------- */
+const BEGR=[['participium','werkwoordsvorm die als bijvoeglijk naamwoord in de zin staat (deelwoord)'],['participium praesens','gemaakt van de praesensstam (λύων); vertaal je gelijktijdig'],['participium aoristus','gemaakt van de aoristusstam zonder augment (λύσας, λαβών); vertaal je meestal voortijdig'],['gelijktijdig','het gebeurt tegelijk met de persoonsvorm (‘terwijl’)'],['voortijdig','het gebeurde eerder dan de persoonsvorm (‘nadat’)'],['congrueren','overeenkomen in geslacht, getal en naamval'],['bijvoeglijk gebruikt participium','staat tussen lidwoord en znw (of erachter met herhaald lidwoord) en zegt welk'],['predicatief participium','staat vóór het lidwoord of achter het znw zonder lidwoord; zegt iets over het znw én over de handeling'],['participiumwoordgroep','een participium met alle woorden die erbij horen'],['genitivus absolutus','znw + participium in de genitivus, los van de rest van de zin'],['acp','accusativus met participium, na werkwoorden van zien, horen, merken'],['ἅτε + participium','omdat'],['καίπερ + participium','hoewel'],['participium met lidwoord','participium als zelfstandig naamwoord: degene(n) die, de dingen die'],['participium bij een gemoedsaandoening','participium in de nominativus na blij zijn, zich ergeren, zich schamen'],['augment','de ἐ- (of verlengde klinker) vóór de verleden tijd; nooit in een participium'],['thematische aoristus','aoristus op -ον, zoals ἔλαβον; participium λαβών'],['sigmatische aoristus','aoristus met σ, zoals ἔλυσα; participium λύσας'],['pseudosigmatische aoristus','aoristus op -α zonder σ, zoals ἤγγειλα; participium ἀγγείλας'],['stamaoristus','aoristus zonder uitgangsklinker, zoals ἔβην en ἔγνων; participium βάς, γνούς'],['verba contracta','werkwoorden op -έω of -άω; ε + ο wordt ου (ποιοῦντος), α + ο wordt ω (νικῶντος)']];
+
+/* ---------- vertaalzinnen (open): [§, vraag, goede vertaling, [[punt, regex]]] ---------- */
+const OPEN=[
+ ['6.3','Vertaal: ὁ φεύγων ἵππος εἰς τὸν ποταμὸν ἔπεσεν.','Het vluchtende paard viel in de rivier.',[['bijvoeglijk vertaald: het vluchtende paard (of: het paard dat vluchtte)','vluchtend\\w* paard|paard (dat|die) vlucht'],['ἔπεσεν = viel (verleden tijd)','\\bviel\\b'],['in de rivier','rivier']]],
+ ['6.3','Vertaal: δακρύουσα ἡ κόρη τὴν μητέρα ἐκάλεσεν. (δακρύω = huilen)','Het meisje riep huilend haar moeder. / Terwijl het meisje huilde, riep ze haar moeder.',[['predicatief: huilend / terwijl ze huilde (niet: het huilende meisje)','huilend(?!e)|al huilende|(terwijl|toen).*huilde'],['ἐκάλεσεν = riep','\\briep\\b'],['τὴν μητέρα = (haar) moeder als lijdend voorwerp','moeder']]],
+ ['6.4','Vertaal: ὁ γέρων πολλὰ δῶρα τοῖς παισὶ φέρων οἴκαδε ἦλθεν.','De oude man kwam naar huis, terwijl hij veel geschenken voor de kinderen droeg.',[['ὁ γέρων = de oude man','oude man|grijsaard|\\boude\\b'],['ἦλθεν = kwam/ging (verleden tijd)','\\b(kwam|ging)\\b'],['woordgroep als bijzin of ‘dragend’: terwijl hij … droeg/bracht','droeg|dragend|bracht|brengend'],['veel geschenken voor de kinderen','geschenk|cadeau|gift|gaven']]],
+ ['6.6','Vertaal: οἱ ναῦται τὸν οἶνον πιόντες ᾖδον. (ὁ ναύτης = zeeman)','Nadat de zeelieden de wijn gedronken hadden, zongen ze.',[['voortijdig: nadat (of: toen)','nadat|toen|\\bna\\b'],['de goede tijd: gedronken hadden','gedronken hadden|hadden.*gedronken'],['ᾖδον = zongen','zongen']]],
+ ['6.6','Vertaal: ὁ παῖς τὸν κύνα ἰδὼν φεύγει.','Nadat het kind de hond gezien heeft, vlucht het.',[['voortijdig: nadat (of: toen)','nadat|toen'],['de goede tijd: gezien heeft','gezien heeft|heeft.*gezien'],['φεύγει = vlucht (tegenwoordige tijd)','vlucht(?!t)']]],
+ ['6.7','Vertaal: τοῦ Κερβέρου ὑλακτοῦντος αἱ ψυχαὶ ἔφυγον. (ὑλακτέω = blaffen, ἡ ψυχή = ziel)','Terwijl Kerberos blafte, vluchtten de zielen.',[['genitivus absolutus als bijzin: terwijl (of toen)','terwijl|toen'],['Kerberos als onderwerp: Kerberos blafte','kerberos.{0,10}blafte|blafte'],['ἔφυγον = vluchtten','vluchtten|op de vlucht|(renden|liepen|gingen) weg'],['αἱ ψυχαί = de zielen','zielen']]],
+ ['6.7','Vertaal: τῶν πολεμίων ἀπελθόντων οἱ Ἀθηναῖοι ἔχαιρον.','Nadat de vijanden weggegaan waren, waren de Atheners blij.',[['genitivus absolutus met aoristus: nadat (of: toen)','nadat|toen|\\bna\\b'],['de vijanden als onderwerp van de bijzin','vijand'],['weggegaan waren','(weggegaan|vertrokken|weg) waren|waren.*(weggegaan|vertrokken|weg)'],['ἔχαιρον = waren blij','blij|verheugd']]],
+ ['6.8','Vertaal: ὁρῶμεν τὸν Ὀρφέα ᾄδοντα.','We zien Orpheus zingen.',[['ὁρῶμεν = we zien','\\bzien\\b'],['acp: Orpheus zingen / dat Orpheus zingt','zingen|zingt'],['Orpheus','orpheus|orfeus']]],
+ ['6.8','Vertaal: καίπερ πολλὰ χρήματα ἔχων ὁ ἀνὴρ οὐ χαίρει.','Hoewel de man veel geld heeft, is hij niet blij.',[['καίπερ = hoewel','hoewel'],['veel geld/bezit heeft','veel (geld|bezit|spullen|rijkdom)|rijk'],['οὐ χαίρει = is niet blij','niet (blij|gelukkig)|ongelukkig']]],
+ ['6.8','Vertaal: οἱ τὸν ποταμὸν διαβάντες τὸν Χάρωνα οὐκέτι ὁρῶσιν.','De mensen die de rivier zijn overgestoken, zien Charon niet meer.',[['lidwoord + participium: de mensen die / degenen die','(mensen|degenen|personen|zij|zielen) die'],['aoristus: zijn overgestoken','overgestoken zijn|zijn overgestoken|over.{0,25}(gegaan|gevaren) zijn|zijn.{0,25}over(gegaan|gevaren)'],['οὐκέτι = niet meer','niet meer'],['ὁρῶσιν = zien (tegenwoordige tijd)','\\bzien\\b']]],
+ ['6.9','Vertaal: ὁ Ἡρακλῆς τὸν κύνα κατασχὼν ἀνήγαγεν.','Nadat Herakles de hond in zijn macht had gekregen, bracht hij hem naar boven.',[['κατασχών = ptc aor van κατέχω: nadat … vastgehouden / in zijn macht gekregen had','vastgehouden|vastgepakt|macht|bedwang|tegengehouden'],['voortijdig: nadat … had (of: toen)','nadat|toen|\\bna\\b'],['ἀνήγαγεν = (hij) leidde/bracht naar boven','naar boven|omhoog']]],
+ ['6.9','Vertaal: οἱ στρατιῶται πολλοὺς ἀνθρώπους ἀγείραντες τὴν πόλιν ἐφύλαττον. (ὁ στρατιώτης = soldaat)','Nadat de soldaten veel mensen verzameld hadden, bewaakten ze de stad.',[['ἀγείραντες = ptc aor van ἀγείρω: verzameld / bijeengeroepen','verzameld|bijeengeroepen|bij elkaar geroepen'],['voortijdig: nadat … hadden (of: toen)','nadat|toen|\\bna\\b'],['ἐφύλαττον = bewaakten','bewaakten|beschermden']]]];
+
+/* ---------- Grieks thema 6 Hades (Argo hulpboek 2, grammatica 6.1-6.9; 6.13 in het boek = 6.9) ----------
+   Alles in eigen woorden en met eigen voorbeeldzinnen (openbare repo, geen boektekst). De rijtjes zijn de standaardvormen.
+   TABS: per rijtje 8 vormen per geslacht in de volgorde nom gen dat acc ev, nom gen dat acc mv. st = aantal letters van de stam (voor het kleuren). */
+const TABS={
+ luon:{w:'λύω',b:'losmaken',s:'participium praesens',st:2,tip:'Het basisrijtje. Ken je dit, dan ken je bijna alles.',
+  m:['λύων','λύοντος','λύοντι','λύοντα','λύοντες','λυόντων','λύουσι(ν)','λύοντας'],
+  v:['λύουσα','λυούσης','λυούσῃ','λύουσαν','λύουσαι','λυουσῶν','λυούσαις','λυούσας'],
+  o:['λῦον','λύοντος','λύοντι','λῦον','λύοντα','λυόντων','λύουσι(ν)','λύοντα']},
+ on:{w:'εἰμί',b:'zijn',s:'participium praesens',st:0,tip:'Dit zijn precies de uitgangen van λύων, zonder stam ervoor (met een ademteken).',
+  m:['ὤν','ὄντος','ὄντι','ὄντα','ὄντες','ὄντων','οὖσι(ν)','ὄντας'],
+  v:['οὖσα','οὔσης','οὔσῃ','οὖσαν','οὖσαι','οὐσῶν','οὔσαις','οὔσας'],
+  o:['ὄν','ὄντος','ὄντι','ὄν','ὄντα','ὄντων','οὖσι(ν)','ὄντα']},
+ poion:{w:'ποιέω',b:'maken, doen',s:'participium praesens (contractum, ε-stam)',st:3,tip:'ε-stam: ε + ο wordt ου. Je ziet dus steeds ου: ποιοῦντος, ποιοῦσα.',
+  m:['ποιῶν','ποιοῦντος','ποιοῦντι','ποιοῦντα','ποιοῦντες','ποιούντων','ποιοῦσι(ν)','ποιοῦντας'],
+  v:['ποιοῦσα','ποιούσης','ποιούσῃ','ποιοῦσαν','ποιοῦσαι','ποιουσῶν','ποιούσαις','ποιούσας'],
+  o:['ποιοῦν','ποιοῦντος','ποιοῦντι','ποιοῦν','ποιοῦντα','ποιούντων','ποιοῦσι(ν)','ποιοῦντα']},
+ nikon:{w:'νικάω',b:'overwinnen',s:'participium praesens (contractum, α-stam)',st:3,tip:'α-stam: α + ο of ου wordt ω. Je ziet dus steeds ω: νικῶντος, νικῶσα.',
+  m:['νικῶν','νικῶντος','νικῶντι','νικῶντα','νικῶντες','νικώντων','νικῶσι(ν)','νικῶντας'],
+  v:['νικῶσα','νικώσης','νικώσῃ','νικῶσαν','νικῶσαι','νικωσῶν','νικώσαις','νικώσας'],
+  o:['νικῶν','νικῶντος','νικῶντι','νικῶν','νικῶντα','νικώντων','νικῶσι(ν)','νικῶντα']},
+ labon:{w:'λαμβάνω, ἔλαβον',b:'nemen, krijgen',s:'participium thematische aoristus',st:3,tip:'Dezelfde uitgangen als λύων! Alleen de stam is anders (λαβ, zonder augment) en het accent ligt op de uitgang.',
+  m:['λαβών','λαβόντος','λαβόντι','λαβόντα','λαβόντες','λαβόντων','λαβοῦσι(ν)','λαβόντας'],
+  v:['λαβοῦσα','λαβούσης','λαβούσῃ','λαβοῦσαν','λαβοῦσαι','λαβουσῶν','λαβούσαις','λαβούσας'],
+  o:['λαβόν','λαβόντος','λαβόντι','λαβόν','λαβόντα','λαβόντων','λαβοῦσι(ν)','λαβόντα']},
+ lusas:{w:'λύω, ἔλυσα',b:'losmaken',s:'participium sigmatische aoristus',st:3,tip:'Kenletters: αντ (mannelijk en onzijdig) en ασ (vrouwelijk). Waar λύων ο/ου heeft, heeft λύσας α.',
+  m:['λύσας','λύσαντος','λύσαντι','λύσαντα','λύσαντες','λυσάντων','λύσασι(ν)','λύσαντας'],
+  v:['λύσασα','λυσάσης','λυσάσῃ','λύσασαν','λύσασαι','λυσασῶν','λυσάσαις','λυσάσας'],
+  o:['λῦσαν','λύσαντος','λύσαντι','λῦσαν','λύσαντα','λυσάντων','λύσασι(ν)','λύσαντα']},
+ aggeilas:{w:'ἀγγέλλω, ἤγγειλα',b:'berichten',s:'participium pseudosigmatische aoristus',st:6,tip:'Precies als λύσας, alleen zonder σ: de stam ἀγγειλ krijgt direct -ας, -ασα, -αν.',
+  m:['ἀγγείλας','ἀγγείλαντος','ἀγγείλαντι','ἀγγείλαντα','ἀγγείλαντες','ἀγγειλάντων','ἀγγείλασι(ν)','ἀγγείλαντας'],
+  v:['ἀγγείλασα','ἀγγειλάσης','ἀγγειλάσῃ','ἀγγείλασαν','ἀγγείλασαι','ἀγγειλασῶν','ἀγγειλάσαις','ἀγγειλάσας'],
+  o:['ἀγγεῖλαν','ἀγγείλαντος','ἀγγείλαντι','ἀγγεῖλαν','ἀγγείλαντα','ἀγγειλάντων','ἀγγείλασι(ν)','ἀγγείλαντα']},
+ bas:{w:'βαίνω, ἔβην',b:'gaan',s:'participium stamaoristus',st:1,tip:'Stam βα + ντ: βάντος, βάντι. Vrouwelijk βᾶσα. Lijkt op λύσας zonder λυσ ervoor.',
+  m:['βάς','βάντος','βάντι','βάντα','βάντες','βάντων','βᾶσι(ν)','βάντας'],
+  v:['βᾶσα','βάσης','βάσῃ','βᾶσαν','βᾶσαι','βασῶν','βάσαις','βάσας'],
+  o:['βάν','βάντος','βάντι','βάν','βάντα','βάντων','βᾶσι(ν)','βάντα']},
+ gnous:{w:'γιγνώσκω, ἔγνων',b:'begrijpen, leren kennen',s:'participium stamaoristus',st:2,tip:'Stam γνο + ντ: γνόντος. Vrouwelijk γνοῦσα (zoals λύουσα). Vanaf de genitivus lijkt het op λαβόντος: γνόντος, γνόντι …',
+  m:['γνούς','γνόντος','γνόντι','γνόντα','γνόντες','γνόντων','γνοῦσι(ν)','γνόντας'],
+  v:['γνοῦσα','γνούσης','γνούσῃ','γνοῦσαν','γνοῦσαι','γνουσῶν','γνούσαις','γνούσας'],
+  o:['γνόν','γνόντος','γνόντι','γνόν','γνόντα','γνόντων','γνοῦσι(ν)','γνόντα']}};
+const RIJ_PR=['luon','on','poion','nikon'],RIJ_AO=['labon','lusas','aggeilas','bas','gnous'];
+const NVK=['nom','gen','dat','acc'],GSL={m:'mannelijk',v:'vrouwelijk',o:'onzijdig'};
+/* stam | uitgang splitsen (accenten tellen niet mee) */
+function splits(f,n){const d=f.normalize('NFD');let c=0,i=0;for(;i<d.length;i++){if(/\p{M}/u.test(d[i]))continue;if(c===n)break;c++}return [d.slice(0,i).normalize('NFC'),d.slice(i).normalize('NFC')]}
+const kleur=(f,n)=>{const [a,b]=splits(f,n);return `${a}<b class="uit">${b}</b>`};
+function rijTabel(id,o={}){const T=TABS[id],cols=o.cols||['m','v','o'];
+ return `<div class="rtw"><table class="rt"><caption>${T.w} <i>${T.b}</i> · ${T.s}</caption><tr><th></th>${cols.map(g=>`<th title="${GSL[g]}">${g}</th>`).join('')}</tr>${[0,1,2,3,4,5,6,7].map(k=>`<tr${k===4?' class="mvr"':''}><th>${k<4?(k?'':'ev '):(k>4?'':'mv ')}${NVK[k%4]}</th>${cols.map(g=>`<td${o.hl&&o.hl[0]===g&&o.hl[1]===k?' class="mk"':''}>${o.dek&&o.dek[g]?'<span class="dek">?</span>':kleur(T[g][k],T.st)}</td>`).join('')}</tr>`).join('')}</table></div>`}
+/* lidwoord (herhaling) */
+const LW={m:['ὁ','τοῦ','τῷ','τόν','οἱ','τῶν','τοῖς','τούς'],v:['ἡ','τῆς','τῇ','τήν','αἱ','τῶν','ταῖς','τάς'],o:['τό','τοῦ','τῷ','τό','τά','τῶν','τοῖς','τά']};
+const lwTabel=()=>`<div class="rtw"><table class="rt"><caption>het lidwoord ὁ, ἡ, τό</caption><tr><th></th><th>m</th><th>v</th><th>o</th></tr>${[0,1,2,3,4,5,6,7].map(k=>`<tr${k===4?' class="mvr"':''}><th>${k===0?'ev ':k===4?'mv ':''}${NVK[k%4]}</th>${['m','v','o'].map(g=>`<td>${LW[g][k]}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const gk=(g,n)=>`<div class="gk">${g}${n?`<br><i>${n}</i>`:''}</div>`;
+const TIP=(t,h)=>`<div class="tip"><b>${t}</b><br>${h}</div>`;
+const sw=(a,b)=>`<span class="sw${b?' '+b:''}">${a}</span>`;
+function figTijd(){const t=(x,y,s,w,a)=>`<text x="${x}" y="${y}" font-size="${s}" ${w?'font-weight="700"':''} ${a?`text-anchor="${a}"`:''} fill="currentColor">`;
+ return `<svg viewBox="0 0 340 150" class="fig breed" role="img" aria-label="Tijdlijn: participium praesens tegelijk, participium aoristus eerder">
+ <line x1="10" y1="110" x2="325" y2="110" stroke="currentColor" stroke-width="2"/><path d="M325 104 L336 110 L325 116 Z" fill="currentColor"/>${t(330,132,11,0,'end')}tijd</text>
+ <line x1="230" y1="20" x2="230" y2="118" stroke="#C0392B" stroke-width="3"/>${t(230,14,11.5,1,'middle')}persoonsvorm</text>${t(230,145,11,0,'middle')}nu (of toen)</text>
+ <rect x="180" y="34" width="100" height="22" rx="6" fill="#2E86C1"/><text x="230" y="49" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">ptc praesens</text>${t(178,48,11,0,'end')}tegelijk →</text>
+ <rect x="40" y="70" width="120" height="22" rx="6" fill="#D68910"/><text x="100" y="85" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">ptc aoristus</text>${t(166,85,11,0,'start')}eerder ✓</text></svg>`}
+
+const H=[
+{id:'0',ic:'🔁',t:'Herhaling: stammen, bepaling, lidwoord',kort:'Wat je al moet weten voordat je begint: de twee stammen, de bijvoeglijke bepaling, het lidwoord en de bijwoorden.',lp:[
+ ['Waar gaat thema 6 over?',`<p>Het hele thema draait om één ding: het <b>participium</b> (deelwoord). In het Nederlands ken je het al: ‘het <u>huilende</u> kind’, ‘de <u>gevallen</u> man’.</p>
+ <ul><li><b>6.1-6.2</b>: wat een participium is en hoe het participium <b>praesens</b> eruitziet (λύων = losmakend).</li><li><b>6.3-6.4</b>: hoe het in de zin staat en hoe je het mooi vertaalt.</li><li><b>6.5-6.6</b>: het participium <b>aoristus</b> (λύσας = losgemaakt hebbend) en het verschil in tijd.</li><li><b>6.7</b>: de genitivus absolutus (net als de ablativus absolutus bij Latijn).</li><li><b>6.8</b>: vier bijzondere gevallen.</li><li><b>6.9</b>: werkwoorden met een onregelmatige aoristus (in het boek heet dit stuk 6.13).</li></ul>
+ ${TIP('Goed nieuws over de rijtjes','Het lijken negen rijtjes, maar het is steeds hetzelfde trucje met een andere stam. In 6.2 en 6.5 leer je dat trucje. Daarna oefen je elk rijtje in de <b>Rijtjestrainer</b>.')}`],
+ ['De twee stammen van een werkwoord',`<p>Elk Grieks werkwoord heeft (tot nu toe) <b>twee stammen</b>:</p>
+ <ul><li><b>praesensstam</b>: haal -ω van de 1e persoon ev praesens af. λύ-ω → <b>λυ</b>, λαμβάν-ω → <b>λαμβαν</b>.</li><li><b>aoristusstam</b>: haal van de 1e persoon ev aoristus het <b>augment</b> (de ἐ- ervoor) en de uitgang af. ἔ-λυσ-α → <b>λυσ</b>, ἔ-λαβ-ον → <b>λαβ</b>.</li></ul>
+ <p>Het verschil gaat niet alleen over tijd, maar vooral over <b>hoe</b> je naar de handeling kijkt: praesensstam = bezig, duurt nog; aoristusstam = één keer, afgerond.</p>
+ ${TIP('Belangrijk voor dit thema','Een participium heeft <b>nooit een augment</b>. Het augment hoort alleen bij de verleden tijd van de persoonsvorm. Dus van ἔλαβον maak je λαβών, niet ἐλαβών.')}`,
+ ['Wat is de aoristusstam van ἔφυγον (φεύγω, vluchten)?','φυγ','ἐφυγ|φευγ|φυγον','Haal het augment ἐ- en de uitgang -ον weg: φυγ. φευγ is de praesensstam.']],
+ ['De bijvoeglijke bepaling',`<p>Een <b>bijvoeglijke bepaling</b> zegt iets over een zelfstandig naamwoord: ‘de <u>wijze</u> man’. In het Grieks staat hij op een vaste plek:</p>
+ ${gk('ὁ σοφὸς ἀνήρ','de wijze man: tussen lidwoord en znw')}${gk('ὁ ἀνὴρ ὁ σοφός','de wijze man: achter het znw, met het lidwoord nog een keer')}
+ <p>De bepaling <b>congrueert</b>: hij staat in hetzelfde geslacht, getal en dezelfde naamval als het znw. Onthoud dit: een participium doet precies hetzelfde.</p>`,
+ ['Waar staat de bijvoeglijke bepaling in ὁ ἀγαθὸς παῖς?','tussen het lidwoord en het zelfstandig naamwoord','vóór het lidwoord|helemaal aan het eind van de zin|het is geen bijvoeglijke bepaling','ἀγαθός staat tussen ὁ en παῖς: dat is de vaste plek van een bijvoeglijke bepaling.']],
+ ['Het lidwoord verraadt de naamval',`<p>Twijfel je welke naamval een participium heeft? Kijk naar het <b>lidwoord</b> of het znw waar het bij hoort. Dit rijtje ken je al:</p>${lwTabel()}
+ <p>Naamvallen kort: <b>nom</b> = onderwerp, <b>gen</b> = ‘van’, <b>dat</b> = ‘aan/voor/met’ (meewerkend voorwerp), <b>acc</b> = lijdend voorwerp (of na een voorzetsel).</p>`,
+ ['Welke naamval is τῆς?','genitivus enkelvoud vrouwelijk','genitivus meervoud|dativus enkelvoud vrouwelijk|nominativus enkelvoud vrouwelijk','τῆς = van de (vrouwelijk enkelvoud). Meervoud zou τῶν zijn, dativus τῇ.']],
+ ['Bijwoorden (herhaling)',`<p>In de herhaling staan ook <b>bijwoorden</b>: kleine woordjes die in elke tekst terugkomen, zoals ἤδη (al), ἔτι (nog), οὔποτε (nooit) en σφόδρα (zeer). Ze veranderen nooit van vorm, dus je hoeft alleen de betekenis te kennen.</p>
+ <p>Twee om op te letten:</p>${gk('ἆρα μὴ …;','toch (zeker) niet …? (je verwacht ‘nee’)')}${gk('ἆρ’ οὐ …;','toch (zeker) wel …? (je verwacht ‘ja’)')}
+ <p>Oefen ze met het spel <b>Bijwoorden</b>; de hele lijst staat onder ‘Alles nog eens lezen’.</p>`]]},
+
+{id:'6.1',ic:'🧩',t:'Wat is een participium?',kort:'Een werkwoord dat zich gedraagt als een bijvoeglijk naamwoord.',lp:[
+ ['Half werkwoord, half bijvoeglijk naamwoord',`<p>Een <b>participium</b> (deelwoord) is een vorm van een werkwoord die in de zin staat als een <b>bijvoeglijk naamwoord</b>.</p>
+ ${gk('ὁ τρέχων παῖς','het rennende kind')}
+ <ul><li>τρέχων komt van het werkwoord τρέχω (rennen): het is een <b>werkwoordsvorm</b>.</li><li>Het zegt iets over παῖς (welk kind? het rennende): het is <b>bijvoeglijk</b>.</li></ul>
+ <p>Daarom heeft een participium twee gezichten: als werkwoord kan het een lijdend voorwerp of een bepaling bij zich hebben, en als bijvoeglijk naamwoord <b>verbuigt</b> het (geslacht, getal, naamval).</p>`,
+ ['Waarom heet τρέχων in ὁ τρέχων παῖς bijvoeglijk?','het zegt iets over het znw παῖς','het is een zelfstandig naamwoord|het is de persoonsvorm van de zin|het staat aan het begin','Een bijvoeglijk woord zegt iets over een zelfstandig naamwoord: welk kind? Het rennende kind.']],
+ ['Zo herken je een participium',`<p>Bijna alle vormen hebben een van deze <b>kenletters</b>:</p>
+ <ul><li><b>ντ</b> in mannelijk en onzijdig: λύ<b class="uit">οντ</b>ος, λύσ<b class="uit">αντ</b>ος, βά<b class="uit">ντ</b>ος</li><li><b>σ</b> in vrouwelijk: λύ<b class="uit">ουσ</b>α, λύσ<b class="uit">ασ</b>α, βᾶ<b class="uit">σ</b>α</li></ul>
+ <p>Uitzonderingen: de nominativus enkelvoud mannelijk (λύ<b class="uit">ων</b>, λύσ<b class="uit">ας</b>, βά<b class="uit">ς</b>, γνού<b class="uit">ς</b>) en nom/acc enkelvoud onzijdig (λῦ<b class="uit">ον</b>, λῦσ<b class="uit">αν</b>) hebben geen ντ, en de dativus meervoud mannelijk/onzijdig heeft σ (λύ<b class="uit">ουσι(ν)</b>).</p>
+ ${TIP('Snelle check','Zie je -οντ-, -ουσ-, -αντ- of -ασ- midden in een woord, en is het geen persoonsvorm? Grote kans dat het een participium is.')}`,
+ ['Welk woord is een participium?','λύοντος','λύεις|ἔλυσε|λύειν','In λύοντος zitten de kenletters -οντ-. λύεις en ἔλυσε zijn persoonsvormen, λύειν is een infinitivus.']],
+ ['Eerst letterlijk, dan mooi',`<p>Vertaal een participium eerst letterlijk, als kladje:</p>
+ <ul><li>participium praesens: <b>…end</b> (rennend, huilend)</li><li>participium aoristus: <b>ge…d hebbend</b> (gevallen zijnd, gezien hebbend)</li></ul>
+ <p>Daarna maak je er goed Nederlands van, meestal met een bijzin (‘die rent’, ‘terwijl hij rent’, ‘nadat hij gevallen is’). Hoe je kiest, leer je in 6.3 tot 6.6.</p>`,
+ ['Wat is een goede kladvertaling van ὁ ᾄδων παῖς (ᾄδω = zingen)?','het zingende kind','het kind zong|het kind dat gezongen heeft|het kind zingt','ᾄδων is een participium praesens: ‘zingend’, dus het zingende kind.']]]},
+
+{id:'6.2',ic:'🌱',t:'Het participium praesens',kort:'Praesensstam + -ων, -ουσα, -ον. Met de rijtjes van λύων, ὤν, ποιῶν en νικῶν.',lp:[
+ ['Bouwen: stam + -ων, -ουσα, -ον',`<p>Het participium praesens maak je van de <b>praesensstam</b> met deze uitgangen:</p>
+ <table class="rt mini"><tr><th>mannelijk</th><th>vrouwelijk</th><th>onzijdig</th></tr><tr><td>λύ<b class="uit">ων</b></td><td>λύ<b class="uit">ουσα</b></td><td>λῦ<b class="uit">ον</b></td></tr><tr><td colspan="3"><i>losmakend</i></td></tr></table>
+ <p>Het participium <b>congrueert</b> met het znw waar het bij hoort:</p>${gk('ὁ φεύγων ἵππος · ἡ φεύγουσα κόρη · τὸ φεῦγον πλοῖον','het vluchtende paard · het vluchtende meisje · het vluchtende schip')}`,
+ ['Hoe maak je van ᾄδω (zingen) het participium praesens mannelijk?','ᾄδων','ᾄδουσα|ᾄδον|ᾖδον','Praesensstam ᾀδ + -ων = ᾄδων. ᾄδουσα is vrouwelijk, ᾄδον onzijdig, ᾖδον is een persoonsvorm met augment.']],
+ ['Het rijtje van λύων',`${rijTabel('luon')}<p>De <b class="uit">rode</b> stukjes zijn de uitgangen. Die zijn bij elk participium praesens hetzelfde.</p>`],
+ ['Het geheim: je kent dit rijtje al half',`<p>Je hoeft dit rijtje niet als 24 losse vormen te stampen. Het bestaat uit twee rijtjes die je al kent:</p>
+ <ul><li><b>Mannelijk en onzijdig</b> gaan als de 3e declinatie met stam <b>λυοντ-</b>, net als ὁ γέρων, τοῦ γέροντος: -ος, -ι, -α · -ες, -ων, -σι, -ας.</li><li><b>Vrouwelijk</b> gaat als de 1e declinatie met korte α, net als ἡ θάλαττα: -α, -ης, -ῃ, -αν · -αι, -ῶν, -αις, -ας.</li><li><b>Onzijdig</b> = mannelijk, behalve nom en acc: die zijn gelijk (λῦον, mv λύοντα).</li></ul>
+ ${TIP('Waarom λύουσι en niet λύοντσι?','In de dativus meervoud komt -σι achter λυοντ. De ντ valt dan weg en de ο wordt ου: λύουσι(ν).')}
+ ${TIP('Onthoud per rijtje 4 vormen','nom ev m, v, o en gen ev m: <b>λύων, λύουσα, λῦον, λύοντος</b>. Uit λύοντος haal je de stam voor m en o, uit λύουσα die voor v. De rest volgt vanzelf.')}`,
+ ['Welke declinatie volgt het vrouwelijk (λύουσα)?','de 1e declinatie, zoals θάλαττα','de 3e declinatie, zoals γέρων|de 2e declinatie, zoals λόγος|een eigen rijtje dat je los moet leren','λύουσα, λυούσης, λυούσῃ, λύουσαν: precies als θάλαττα, θαλάττης, θαλάττῃ, θάλατταν.']],
+ ['Let op dubbelgangers',`<p>Sommige vormen komen vaker voor in het rijtje. Dan bepaalt het znw (of het lidwoord) welke het is:</p>
+ <ul><li><b>λύοντος, λύοντι</b>: mannelijk én onzijdig (gen, dat ev)</li><li><b>λύοντα</b>: acc ev mannelijk, of nom/acc mv onzijdig</li><li><b>λυόντων</b>: gen mv mannelijk én onzijdig</li><li><b>λύουσι(ν)</b>: dat mv mannelijk én onzijdig, en … ook de persoonsvorm ‘zij maken los’!</li></ul>
+ ${TIP('λύουσι: participium of persoonsvorm?','Hoort het bij een znw in de dativus meervoud (τοῖς παισὶ λύουσι)? Dan participium. Is er geen ander werkwoord in de zin? Dan is het de persoonsvorm.')}`,
+ ['Welke vorm kan zowel mannelijk als onzijdig zijn?','λύοντος','λύουσα|λυούσης|λύοντες','De genitivus enkelvoud is voor mannelijk en onzijdig hetzelfde: λύοντος. λύουσα en λυούσης zijn alleen vrouwelijk, λύοντες alleen mannelijk.']],
+ ['εἰμί: ὤν, οὖσα, ὄν',`<p>Het participium van εἰμί (zijn) is het makkelijkste rijtje: het zijn <b>alleen de uitgangen</b> van λύων, met een ademteken (en accent) erop.</p>${rijTabel('on')}${gk('ὁ παῖς σοφὸς ὤν','het kind, dat wijs is / omdat het wijs is')}`,
+ ['Welke vorm van εἰμί is gen ev vrouwelijk?','οὔσης','ὄντος|οὐσῶν|οὖσα','Zoals λυούσης zonder λυ: οὔσης. ὄντος is mannelijk/onzijdig, οὐσῶν is meervoud.']],
+ ['Verba contracta: ποιῶν en νικῶν',`<p>Bij de verba contracta smelt de stamklinker samen met de uitgang, zoals je al gewend bent:</p>
+ <ul><li><b>ε-stam</b> (ποιέω): ε + ο → <b>ου</b>, ε + ω → ω. Dus ποι<b class="uit">ῶν</b>, ποι<b class="uit">οῦντος</b>, ποι<b class="uit">οῦσα</b>. Bij de e-stammen overheerst <b>ου</b>.</li><li><b>α-stam</b> (νικάω): α + ο/ου/ω → <b>ω</b>. Dus νικ<b class="uit">ῶν</b>, νικ<b class="uit">ῶντος</b>, νικ<b class="uit">ῶσα</b>. Bij de a-stammen overheerst <b>ω</b>.</li></ul>
+ ${rijTabel('poion')}${rijTabel('nikon')}
+ ${TIP('Let op','Bij νικάω zijn nom ev mannelijk en onzijdig gelijk: νικῶν. Bij ποιέω niet: ποιῶν (m), ποιοῦν (o).')}`,
+ ['Wat is het participium praesens vrouwelijk van γελάω (lachen)?','γελῶσα','γελοῦσα|γελάουσα|γελῶν','γελάω is een α-stam: α + ου wordt ω, dus γελῶσα. γελοῦσα zou bij een ε-stam horen.']]]},
+
+{id:'6.3',ic:'🥪',t:'Bijvoeglijk of predicatief',kort:'De plek in de zin zegt hoe je het participium vertaalt.',lp:[
+ ['De lidwoord-sandwich',`<p>Kijk waar het participium staat ten opzichte van <b>lidwoord + znw</b>:</p>
+ <p class="swrij">${sw('ὁ','lw')} ${sw('τρέχων','pt')} ${sw('παῖς','zn')} <span class="src">binnen de sandwich = <b>bijvoeglijk</b></span></p>
+ <p class="swrij">${sw('ὁ','lw')} ${sw('παῖς','zn')} ${sw('ὁ','lw')} ${sw('τρέχων','pt')} <span class="src">achter het znw mét lidwoord = ook <b>bijvoeglijk</b></span></p>
+ <p class="swrij">${sw('τρέχων','pt')} ${sw('ὁ','lw')} ${sw('παῖς','zn')} <span class="src">vóór het lidwoord = <b>predicatief</b></span></p>
+ <p class="swrij">${sw('ὁ','lw')} ${sw('παῖς','zn')} ${sw('τρέχων','pt')} <span class="src">achter het znw zónder lidwoord = <b>predicatief</b></span></p>`,
+ ['Hoe is τρέχων gebruikt in: τρέχων ὁ παῖς πίπτει?','predicatief','bijvoeglijk|als zelfstandig naamwoord|als persoonsvorm','τρέχων staat vóór het lidwoord ὁ, dus buiten de sandwich: predicatief.']],
+ ['Bijvoeglijk: welk kind?',`<p>Een <b>bijvoeglijk</b> participium zegt alleen iets over het znw: <i>welk</i> kind? Vertaal als bijvoeglijk naamwoord of met een die/dat-zin.</p>
+ ${gk('ὁ ᾄδων παῖς οἴκαδε τρέχει.','Het zingende kind rent naar huis. / Het kind dat zingt, rent naar huis.')}
+ <p>Er zijn misschien meer kinderen; het gaat om het kind dat zingt.</p>`],
+ ['Predicatief: hoe gebeurt het?',`<p>Een <b>predicatief</b> (dubbelverbonden) participium zegt iets over het znw <b>én</b> over wat er in de zin gebeurt: <i>hoe</i>, <i>wanneer</i> of <i>waarom</i>.</p>
+ ${gk('ᾄδων ὁ παῖς οἴκαδε τρέχει.','Het kind rent zingend naar huis. / Terwijl het zingt, rent het kind naar huis.')}
+ <p>Dubbelverbonden: het hoort bij het kind (wie zingt?) en bij het rennen (hoe rent het?).</p>
+ ${TIP('Zo onthoud je het','<b>Binnen</b> de sandwich = een eigenschap (bijvoeglijk). <b>Buiten</b> de sandwich = er gebeurt iets bij de handeling (predicatief).')}`,
+ ['Wat is de beste vertaling van: ἡ κόρη δακρύουσα ἀπῆλθεν (δακρύω = huilen)?','Het meisje ging huilend weg.','Het huilende meisje ging weg.|Het meisje dat weg ging, huilde.|Het meisje huilt, omdat ze weggaat.','δακρύουσα staat achter het znw zonder eigen lidwoord: predicatief. Het zegt hoe ze wegging: huilend.']],
+ ['Waarom maakt het uit?',`<p>Vergelijk:</p>${gk('οἱ φεύγοντες πολέμιοι ἀπέθανον.','De vluchtende vijanden stierven. (alleen die vijanden die vluchtten)')}${gk('φεύγοντες οἱ πολέμιοι ἀπέθανον.','De vijanden stierven terwijl ze vluchtten. (tijdens het vluchten)')}
+ <p>Hetzelfde woord, een ander verhaal. Daarom vraagt een toets vaak: bijvoeglijk of predicatief?</p>`]]},
+
+{id:'6.4',ic:'🧺',t:'De participiumwoordgroep',kort:'Een participium met alles wat erbij hoort, vertaald als bijzin.',lp:[
+ ['Een participium neemt vrienden mee',`<p>Omdat het participium ook een werkwoord is, kan het een <b>lijdend voorwerp</b>, een <b>meewerkend voorwerp</b> of <b>bepalingen</b> bij zich hebben. Samen heet dat een <b>participiumwoordgroep</b>.</p>
+ ${gk('ἡ μήτηρ ᾄδει.','Moeder zingt.')}${gk('ἡ μήτηρ <u>τὸ δεῖπνον παρασκευάζουσα</u> ᾄδει.','Moeder zingt, terwijl ze het eten klaarmaakt.')}
+ <p>Het onderstreepte stuk is de woordgroep: participium παρασκευάζουσα + lijdend voorwerp τὸ δεῖπνον.</p>`],
+ ['Vertalen met een bijzin',`<p>Een woordgroep vertaal je meestal als <b>bijzin</b>. Begin met het voegwoord dat het best past:</p>
+ <p class="swrij">${['die/dat','terwijl','toen','nadat','als','omdat','hoewel'].map(x=>sw(x,'zn')).join(' ')}</p>
+ <ul><li>Het znw waar het participium mee congrueert, wordt het <b>onderwerp</b> van de bijzin.</li><li>Gebruik in de bijzin <b>dezelfde tijd</b> als de persoonsvorm (tegenwoordige of verleden tijd).</li></ul>
+ ${gk('ἡ μήτηρ τὸ δεῖπνον παρασκευάζουσα ᾖδεν.','Moeder zong, terwijl ze het eten klaarmaakte. (verleden tijd, want ᾖδεν)')}`,
+ ['Welk voegwoord past het best: οἱ Ἀθηναῖοι πολλοὶ ὄντες ῥᾳδίως ἐνίκησαν (ῥᾳδίως = makkelijk)?','omdat','hoewel|nadat|voordat','De Atheners wonnen makkelijk, omdat ze met velen waren: het ‘met velen zijn’ is de reden. ‘Nadat’ past niet bij een participium praesens, ‘hoewel’ is onlogisch.']],
+ ['Stappenplan',`<ol><li>Zoek de <b>persoonsvorm</b> en het onderwerp: dat is je hoofdzin.</li><li>Zoek het <b>participium</b> (kenletters ντ / σ) en het znw waarmee het congrueert.</li><li>Bepaal de <b>woordgroep</b>: welke woorden horen bij het participium? Vaak staan ze ertussen of er vlak voor.</li><li>Vertaal de <b>hoofdzin</b>.</li><li>Maak van de woordgroep een <b>bijzin</b> met een passend voegwoord en de goede tijd.</li></ol>
+ ${TIP('Handig','De woorden van een woordgroep staan meestal netjes bij elkaar, met het participium aan het begin of het eind. Zie je een lijdend voorwerp dat niet bij de persoonsvorm past? Dan hoort het bij het participium.')}`],
+ ['Voorbeeld stap voor stap',`${gk('οἱ παῖδες τὸν κύνα ἐν τῇ ὁδῷ ὁρῶντες γελῶσιν.')}
+ <ol><li>Persoonsvorm: γελῶσιν (zij lachen), onderwerp οἱ παῖδες.</li><li>Participium: ὁρῶντες (ziend), nom mv m: hoort bij οἱ παῖδες.</li><li>Woordgroep: τὸν κύνα ἐν τῇ ὁδῷ ὁρῶντες.</li><li>Hoofdzin: De kinderen lachen,</li><li>Bijzin: … als / omdat ze de hond op straat zien.</li></ol>
+ <p><b>De kinderen lachen, als ze de hond op straat zien.</b></p>`,
+ ['Waar hoort τὸν κύνα bij in deze zin?','bij het participium ὁρῶντες (lijdend voorwerp)','bij γελῶσιν (lijdend voorwerp)|bij οἱ παῖδες (bijvoeglijke bepaling)|nergens bij','γελάω (lachen) heeft geen lijdend voorwerp; τὸν κύνα is wat de kinderen zien: lijdend voorwerp van ὁρῶντες.']]]},
+
+{id:'6.5',ic:'⏮️',t:'Het participium aoristus maken',kort:'Aoristusstam (zonder augment) + uitgangen. Drie soorten.',lp:[
+ ['Weer een stam + uitgangen',`<p>Het participium aoristus maak je van de <b>aoristusstam</b>, zonder augment. Er zijn drie soorten aoristus, dus drie soorten participium:</p>
+ <table class="rt mini"><tr><th>soort</th><th>m</th><th>v</th><th>o</th></tr>
+ <tr><td>thematisch<br><small>ἔλαβον</small></td><td>λαβ<b class="uit">ών</b></td><td>λαβ<b class="uit">οῦσα</b></td><td>λαβ<b class="uit">όν</b></td></tr>
+ <tr><td>(pseudo)sigmatisch<br><small>ἔλυσα</small></td><td>λύσ<b class="uit">ας</b></td><td>λύσ<b class="uit">ασα</b></td><td>λῦσ<b class="uit">αν</b></td></tr>
+ <tr><td>stamaoristus<br><small>ἔβην</small></td><td>β<b class="uit">άς</b></td><td>β<b class="uit">ᾶσα</b></td><td>β<b class="uit">άν</b></td></tr></table>`],
+ ['Thematisch: zelfde uitgangen als praesens',`<p>Bij een thematische aoristus (ἔλαβον, ἔφυγον, ἔπεσον …) krijgt de aoristusstam <b>precies dezelfde uitgangen als het participium praesens</b>. Het enige verschil: de stam, en het accent ligt op de uitgang.</p>
+ ${gk('λαμβάνων ↔ λαβών · φεύγων ↔ φυγών · πίπτων ↔ πεσών')}
+ <p>Je moet dus vooral de <b>aoristusstam herkennen</b>. Veel voorkomend: ἰδών (zien), ἐλθών (gaan, komen), εἰπών (zeggen), λαβών, βαλών, φυγών, πεσών, παθών, μαθών, ἀγαγών, θανών, λιπών, δραμών, ἐνεγκών (dragen).</p>`,
+ ['Wat is het participium aoristus mannelijk van φεύγω, ἔφυγον?','φυγών','φεύγων|ἐφυγών|φυγοῦσα','Aoristusstam φυγ (zonder augment) + -ών = φυγών. φεύγων is praesens, φυγοῦσα vrouwelijk.']],
+ ['(Pseudo)sigmatisch: -ας, -ασα, -αν',`<p>Bij een sigmatische aoristus (ἔλυσα) eindigt de stam op σ (of ξ, ψ). Daarachter komt <b>-ας, -ασα, -αν</b>. Kenletters in de andere naamvallen: <b>αντ</b> en <b>ασ</b>.</p>
+ ${gk('ἔλυσα → λύσας · ἔπεμψα → πέμψας · ἐδίωξα → διώξας · ἐτίμησα → τιμήσας')}
+ <p>Bij een <b>pseudosigmatische</b> aoristus (ἤγγειλα) ontbreekt de σ, maar de uitgangen zijn hetzelfde: ἀγγείλας, ἀγγείλασα, ἀγγεῖλαν.</p>
+ ${rijTabel('lusas')}`,
+ ['Wat is het participium aoristus mannelijk van κελεύω, ἐκέλευσα?','κελεύσας','κελεύων|ἐκελεύσας|κελεύσασα','Aoristusstam κελευσ + -ας = κελεύσας. Zonder augment!']],
+ ['Stamaoristus: βάς en γνούς',`<p>Een kleine groep (ἔβην, ἔγνων) heeft geen aparte uitgangsklinker. De uitgang komt direct achter de stam:</p>${rijTabel('bas')}${rijTabel('gnous')}
+ ${TIP('Vergelijk','βάντος lijkt op λύσαντος zonder λυσ; γνόντος lijkt op λαβόντος. De rijtjes zijn dus weer bekend.')}`,
+ ['Wat is βάντες?','nom mv mannelijk van het ptc aoristus van βαίνω','nom ev mannelijk van βαίνω|een persoonsvorm van βαίνω|nom mv vrouwelijk van βαίνω','βάς, βάντος … βάντες = nom mv mannelijk. Vrouwelijk zou βᾶσαι zijn.']],
+ ['De sleutel: 4 vormen per rijtje',`<p>Leer van elk rijtje deze vier vormen. Daarmee kun je alle andere afleiden:</p>
+ <table class="rt mini"><tr><th>m</th><th>v</th><th>o</th><th>gen ev</th></tr>
+ ${[['λύων','λύουσα','λῦον','λύοντος'],['ὤν','οὖσα','ὄν','ὄντος'],['λαβών','λαβοῦσα','λαβόν','λαβόντος'],['λύσας','λύσασα','λῦσαν','λύσαντος'],['ἀγγείλας','ἀγγείλασα','ἀγγεῖλαν','ἀγγείλαντος'],['βάς','βᾶσα','βάν','βάντος'],['γνούς','γνοῦσα','γνόν','γνόντος']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>
+ <p>Mannelijk en onzijdig gaan verder met de stam uit de gen ev (λυσαντ-: -ος, -ι, -α, -ες, -ων, -σι, -ας). Vrouwelijk gaat als θάλαττα.</p>`,
+ ['Wat is de dativus meervoud mannelijk van λύσας?','λύσασι(ν)','λύσαντσι|λυσάσαις|λύσαντι','Net als bij λύουσι valt ντ weg voor -σι: λύσασι(ν). λυσάσαις is vrouwelijk, λύσαντι enkelvoud.']]]},
+
+{id:'6.6',ic:'⏱️',t:'Gelijktijdig of voortijdig',kort:'Praesens = tegelijk (terwijl), aoristus = eerder (nadat).',lp:[
+ ['Twee soorten tijd',`${figTijd()}<ul><li><b>Participium praesens</b> = <b>gelijktijdig</b>: het gebeurt tegelijk met de persoonsvorm. Voegwoord vaak ‘terwijl’.</li><li><b>Participium aoristus</b> = <b>voortijdig</b>: het gebeurde <b>eerder</b> dan de persoonsvorm. Voegwoord vaak ‘nadat’.</li></ul>`,
+ ['Een participium aoristus vertaal je meestal …','voortijdig: het gebeurde eerder','gelijktijdig: het gebeurt tegelijk|altijd in de toekomende tijd|altijd met ‘omdat’','Aoristus = afgerond, dus meestal al gebeurd vóór de persoonsvorm: ‘nadat’.']],
+ ['De goede tijd in het Nederlands',`<table class="rt mini"><tr><th></th><th>persoonsvorm nu</th><th>persoonsvorm verleden</th></tr>
+ <tr><th>ptc praesens</th><td>terwijl hij rent</td><td>terwijl hij rende</td></tr><tr><th>ptc aoristus</th><td>nadat hij gevallen <b>is</b></td><td>nadat hij gevallen <b>was</b></td></tr></table>
+ ${gk('ὁ παῖς πεσὼν δακρύει.','Het kind huilt, nadat het gevallen is.')}${gk('ὁ παῖς πεσὼν ἐδάκρυεν.','Het kind huilde, nadat het gevallen was.')}
+ ${TIP('Truc','Aoristus + hoofdzin nu → ‘is/heeft’. Aoristus + hoofdzin verleden → ‘was/had’.')}`,
+ ['Beste vertaling van: ὁ ξένος τὸν οἶνον πιὼν ἀπῆλθεν (πιών = ptc aor van πίνω)?','Nadat de vreemdeling de wijn gedronken had, ging hij weg.','Terwijl de vreemdeling de wijn dronk, ging hij weg.|Nadat de vreemdeling de wijn gedronken heeft, gaat hij weg.|De vreemdeling dronk de wijn die wegging.','πιών is aoristus: voortijdig (nadat). ἀπῆλθεν is verleden tijd, dus ‘gedronken had’.']],
+ ['Praesens of aoristus? Kijk naar de stam',`<p>De uitgangen van thematische aoristus en praesens zijn gelijk. Het verschil zit in de <b>stam</b>:</p>
+ ${gk('λαμβάνων (praesens) ↔ λαβών (aoristus)<br>φεύγων ↔ φυγών · βάλλων ↔ βαλών · ὁρῶν ↔ ἰδών · λέγων ↔ εἰπών')}
+ <p>Bij sigmatisch en stamaoristus zie je het aan de uitgang: -σας / -ας, -βάς, -γνούς.</p>`,
+ ['Is πεσών praesens of aoristus?','aoristus (van πίπτω, ἔπεσον)','praesens (van πίπτω)|aoristus van πάσχω|praesens van πείθω','Praesens is πίπτων; πεσών komt van de aoristusstam πεσ (ἔπεσον).']],
+ ['Een woordje over ‘meestal’',`<p>Het boek zegt: het participium aoristus vertaal je <b>meestal</b> voortijdig. Soms gebeurt het bijna tegelijk (‘hij zei lachend’ / ‘hij antwoordde en zei’). Vertaal dan wat in goed Nederlands het meest logisch is. Op een toets: begin met ‘nadat’ en kijk of het klopt.</p>`]]},
+
+{id:'6.7',ic:'🔓',t:'De genitivus absolutus',kort:'Znw + participium in de genitivus, los van de rest van de zin.',lp:[
+ ['Je kent hem al van Latijn',`<p>Bij Latijn had je de <b>ablativus absolutus</b> (urbe capta = nadat de stad was ingenomen). Grieks heeft precies hetzelfde, maar dan in de <b>genitivus</b>: de <b>genitivus absolutus</b>.</p>
+ ${gk('<u>τοῦ πατρὸς ἀπελθόντος</u> οἱ παῖδες ἔπαιζον.','Nadat vader weggegaan was, speelden de kinderen.')}
+ <ul><li>τοῦ πατρός: znw in de genitivus</li><li>ἀπελθόντος: participium in de genitivus dat ermee congrueert</li><li>samen staan ze <b>los</b>: ze zijn geen onderwerp, lijdend voorwerp of ‘van’-bepaling in de rest van de zin</li></ul>`],
+ ['Zo herken je hem',`<ol><li>Je ziet een <b>znw (of voornaamwoord) in de genitivus</b> met een <b>participium in de genitivus</b>.</li><li>Probeer ‘van’: past dat nergens? Dan staat het los: <b>genitivus absolutus</b>.</li><li>Het staat vaak aan het begin van de zin, of tussen komma’s.</li></ol>
+ ${TIP('Test','Haal het stuk weg. Klopt de zin nog? Dan was het een genitivus absolutus.')}`,
+ ['Wat is een genitivus absolutus?','znw + participium in de genitivus, los van de rest van de zin','een participium met een lidwoord|een participium bij een werkwoord van zien of horen|elke genitivus in een zin','Los = het hoort niet bij een ander zinsdeel. Je vertaalt het als bijzin.']],
+ ['Vertalen: de genitivus wordt het onderwerp',`<p>Vertaal als <b>bijzin</b>. Het znw in de genitivus wordt het <b>onderwerp</b> van die bijzin. De tijdregels blijven gewoon gelden:</p>
+ <table class="rt mini"><tr><th></th><th>hoofdzin nu</th><th>hoofdzin verleden</th></tr>
+ <tr><th>praesens</th><td>τοῦ πατρὸς παρόντος οἱ παῖδες χαίρουσιν: <i>als vader er is, zijn de kinderen blij</i></td><td>… ἔχαιρον: <i>toen vader er was, waren de kinderen blij</i></td></tr>
+ <tr><th>aoristus</th><td>τοῦ πατρὸς ἀπελθόντος … χαίρουσιν: <i>nadat vader is weggegaan …</i></td><td>… ἔχαιρον: <i>nadat vader was weggegaan …</i></td></tr></table>`,
+ ['Beste vertaling: τῆς μητρὸς ᾀδούσης τὸ τέκνον καθεύδει (καθεύδω = slapen).','Terwijl moeder zingt, slaapt het kind.','Het kind van de zingende moeder slaapt.|Nadat moeder gezongen heeft, slaapt het kind.|Moeder zingt voor het slapende kind.','Genitivus absolutus met participium praesens: gelijktijdig, ‘terwijl’. ‘Het kind van …’ is fout: het staat los.']],
+ ['Woordgroep of genitivus absolutus?',`${gk('τοὺς παῖδας ἐν τῇ οἰκίᾳ παίζοντας ὁ δοῦλος καλεῖ.','De slaaf roept de kinderen, terwijl ze in huis spelen. (τοὺς παῖδας = lijdend voorwerp: gewone woordgroep)')}
+ ${gk('τῶν παίδων ἐν τῇ οἰκίᾳ παιζόντων ὁ δοῦλος καλεῖ.','Terwijl de kinderen in huis spelen, roept de slaaf. (τῶν παίδων heeft geen functie: genitivus absolutus)')}
+ <p>Heeft het znw een <b>functie</b> in de zin? Dan is het een gewone participiumwoordgroep. Staat het <b>los</b> in de genitivus? Genitivus absolutus.</p>`,
+ ['Wat is het verschil tussen een participiumwoordgroep en een genitivus absolutus?','bij een genitivus absolutus heeft het znw geen functie in de rest van de zin','een genitivus absolutus heeft altijd een aoristus|een participiumwoordgroep staat altijd in de genitivus|er is geen verschil','Bij een gewone woordgroep is het znw bijvoorbeeld onderwerp of lijdend voorwerp. Bij een genitivus absolutus staat het los.']]]},
+
+{id:'6.8',ic:'⭐',t:'Bijzondere gevallen',kort:'ἅτε en καίπερ, acp, gemoedsaandoening en participium met lidwoord.',lp:[
+ ['ἅτε en καίπερ: wegwijzers',`<p>Soms staat er een woordje vóór het participium dat zegt welk voegwoord je moet kiezen:</p>
+ <ul><li><b>ἅτε</b> + participium = <b>omdat</b></li><li><b>καίπερ</b> + participium = <b>hoewel</b></li></ul>
+ ${gk('ὁ δοῦλος ἅτε τὰ χρήματα κλέψας ἔφυγεν.','De slaaf vluchtte, omdat hij het geld gestolen had.')}${gk('ὁ Ἡρακλῆς καίπερ οὔπω θανὼν πρὸς τοὺς νεκροὺς κατέβη.','Herakles daalde af naar de doden, hoewel hij nog niet gestorven was.')}
+ ${TIP('Ezelsbrug','κ<b>αί</b>περ begint met καί (‘ook al’) → hoewel. ἅτε → omdat (allebei met een t: ἅ<b>τ</b>ε, omda<b>t</b>).')}`,
+ ['Wat betekent καίπερ voor een participium?','hoewel','omdat|nadat|terwijl','καίπερ = hoewel. ἅτε = omdat.']],
+ ['acp: ik zie het paard rennen',`<p>Na werkwoorden van <b>zien, horen, merken</b> (ὁράω, ἀκούω, νοέω) staat vaak een <b>accusativus met participium</b>: de <b>acp</b>.</p>
+ ${gk('ὁρῶ τὸν ἵππον τρέχοντα.','Ik zie het paard rennen. / Ik zie dat het paard rent.')}${gk('εἴδομεν τὰς κόρας ᾀδούσας.','We zagen de meisjes zingen.')}
+ <p>Het Nederlands doet hetzelfde: ‘ik zie <u>hem komen</u>’. Vertaal met een infinitief of met een dat-zin.</p>`,
+ ['Beste vertaling: ὁρῶμεν τοὺς παῖδας παίζοντας.','We zien de kinderen spelen.','Spelend zien wij de kinderen.|We zien de kinderen, nadat ze gespeeld hebben.|De kinderen zien ons spelen.','Na ὁράω (zien) een accusativus + participium: acp. ‘We zien de kinderen spelen.’']],
+ ['Blij, boos of verdrietig + participium',`<p>Na werkwoorden van een <b>gemoedsaandoening</b> (blij zijn: χαίρω; zich ergeren: ἀγανακτέω; zich (niet) schamen) staat het participium in de <b>nominativus</b>: het hoort bij het onderwerp en zegt <i>waarover</i> je blij of boos bent.</p>
+ ${gk('χαίρω σε ὁρῶν.','Ik ben blij jou te zien.')}${gk('οἱ παῖδες ἔχαιρον τὸν πατέρα ἰδόντες.','De kinderen waren blij dat ze hun vader gezien hadden.')}
+ <p>Vertaal met <b>‘te’ + infinitief</b> of met een <b>dat-zin</b>.</p>`,
+ ['In χαίρω σε ὁρῶν staat het participium in de …','nominativus, want het hoort bij het onderwerp (ik)','accusativus, want het hoort bij σε|genitivus, want het is een genitivus absolutus|dativus, want het is een meewerkend voorwerp','ὁρῶν is nom ev m: ‘ik’ ben blij en ‘ik’ zie. σε is het lijdend voorwerp van ὁρῶν.']],
+ ['Participium met lidwoord = zelfstandig',`<p>Staat er een <b>lidwoord</b> bij het participium, maar géén znw? Dan is het participium zelf het znw. Vertaal met <b>‘degene die’, ‘de mensen die’</b> of (onzijdig meervoud) <b>‘de dingen die’</b>.</p>
+ ${gk('οἱ φεύγοντες','de vluchtenden / de mensen die vluchten')}${gk('ἡ ᾄδουσα','zij die zingt / de vrouw die zingt')}${gk('οἱ νικῶντες','de winnaars / de mensen die winnen')}`,
+ ['Wat betekent οἱ τὸν ποταμὸν διαβάντες?','de mensen die de rivier zijn overgestoken','de rivier die overgestoken wordt|zij steken de rivier over|terwijl ze de rivier oversteken','Lidwoord οἱ + participium διαβάντες zonder znw: ‘de mensen die … overgestoken zijn’.']],
+ ['Alle vertaaltips op een rij',`<ol><li>Bijvoeglijk (binnen de sandwich) of predicatief (erbuiten).</li><li>Woordgroep = participium met alles wat erbij hoort.</li><li>Vertaal een woordgroep meestal als bijzin.</li><li>Voegwoord: die/dat, terwijl, toen, nadat, als, omdat, hoewel.</li><li>Praesens = gelijktijdig.</li><li>Aoristus = voortijdig.</li><li>ἅτε = omdat, καίπερ = hoewel.</li><li>acp na zien, horen, merken.</li><li>Nominativus na blij, boos, verdrietig zijn.</li><li>Met lidwoord = zelfstandig: degene(n) die.</li></ol>
+ <p>Plus 6.7: de genitivus absolutus vertaal je als bijzin met de genitivus als onderwerp.</p>`]]},
+
+{id:'6.9',ic:'🗝️',t:'Werkwoorden met een onregelmatige aoristus',kort:'Tien werkwoorden waarvan je de aoristus moet leren (in het boek § 6.13).',lp:[
+ ['Waarom leren?',`<p>Bij deze werkwoorden kun je de aoristus <b>niet zomaar raden</b> uit het praesens. Daarom leer je per werkwoord: <b>praesens – aoristus – betekenis</b>. Dan herken je ook het participium aoristus.</p>
+ <p>In het boek heet dit stuk § 6.13 (de nummering springt van 6.8 naar 6.13); hier noemen we het 6.9.</p>
+ ${AORTAB(true)}`],
+ ['Sigmatisch: de σ smelt samen',`<ul><li>ἄρχω → ἦρξα: χ + σ = <b>ξ</b> (en ἀ wordt ἠ door het augment)</li><li>θάπτω → ἔθαψα: π + σ = <b>ψ</b></li><li>δείδω → ἔδεισα: de δ valt weg voor σ</li></ul>
+ <p>Participium: ἄρξας, θάψας, δείσας (gewoon -ας, -ασα, -αν).</p>
+ ${TIP('Let op bij ἄρχω','ἄρχω betekent 1 beginnen, 2 met genitivus: heersen (over). ἄρχων τῆς πόλεως = heersend over de stad.')}`,
+ ['Wat is de aoristus van θάπτω (begraven)?','ἔθαψα','ἔθαπτα|ἔθαπσα|ἔθαπον','π + σ wordt ψ: ἔθαψα.']],
+ ['Pseudosigmatisch: geen σ',`<ul><li>ἀγείρω → ἤγειρα (verzamelen, bijeenroepen): augment ἀ → ἠ, geen σ</li><li>ἀποφαίνω → ἀπέφηνα (aantonen, bewijzen): αι wordt η, en het augment komt ná ἀπο</li></ul><p>Participium: ἀγείρας, ἀποφήνας.</p>`,
+ ['Wat is het participium aoristus van ἀγείρω?','ἀγείρας','ἠγείρας|ἀγείρων|ἀγείρσας','Zonder augment: ἀγειρ + -ας. ἀγείρων is praesens.']],
+ ['Thematisch en stamaoristus',`<ul><li>ἁμαρτάνω → ἥμαρτον: -αν valt weg (stam ἁμαρτ)</li><li>ἀνάγω → ἀνήγαγον: αγ wordt verdubbeld (αγαγ)</li><li>ἐντυγχάνω → ἐνέτυχον: stam τυχ</li><li>κατέχω → κατέσχον: stam σχ</li><li>διαβαίνω → διέβην: stamaoristus βη</li></ul>
+ <p>Participium: ἁμαρτών, ἀναγαγών, ἐντυχών, κατασχών, διαβάς.</p>`,
+ ['Van welk werkwoord komt ἐντυχών?','ἐντυγχάνω (tegenkomen)','ἔχω (hebben)|ἐνέχω (vasthouden)|τρέχω (rennen)','ἐν-τυχ-ών: aoristusstam τυχ, met voorvoegsel ἐν. Van ἐντυγχάνω, ἐνέτυχον.']],
+ ['Augment bij samengestelde werkwoorden',`<p>Heeft een werkwoord een <b>voorvoegsel</b> (ἀπο, ἐν, κατα, δια, ἀνα)? Dan komt het augment <b>tussen</b> voorvoegsel en werkwoord:</p>
+ ${gk('ἀπο-φαίνω → ἀπ-έ-φηνα · ἐν-τυγχάνω → ἐν-έ-τυχον · κατ-έχω → κατ-έ-σχον · δια-βαίνω → δι-έ-βην · ἀν-άγω → ἀν-ή-γαγον')}
+ <p>In het <b>participium</b> is het augment er niet: ἀποφήνας, ἐντυχών, κατασχών, διαβάς, ἀναγαγών.</p>`,
+ ['Wat is de aoristus van διαβαίνω?','διέβην','ἐδιάβην|διαβάς|διέβαινον','Augment tussen δια en βη: δι-έ-βην. διαβάς is het participium, διέβαινον het imperfectum.']],
+ ['Weet je ze nog? (herhaling)',`<p>Uit eerdere thema’s komen deze ook steeds terug. Het participium aoristus staat erbij:</p>${AORTAB(false)}<p class="src">De betekenis kan in jouw woordenlijst iets anders verwoord zijn.</p>`]]}
+];
+
+/* ---------- meerkeuzevragen per paragraaf: [vraag, goed, 'fout|fout|fout', uitleg, hint?] (de vraagtekst is ook de id: houd hem uniek) ---------- */
+const MCQ={
+'0':[
+ ['Wat is de praesensstam van λαμβάνω?','λαμβαν','λαβ|λαμβάνω|ἐλαβ','Haal -ω van het praesens af: λαμβαν. λαβ is de aoristusstam (van ἔλαβον).'],
+ ['Wat is de aoristusstam van ἔλαβον?','λαβ','ἐλαβ|λαμβαν|λαβον','Haal het augment ἐ- en de uitgang -ον weg: λαβ.'],
+ ['Wat is de aoristusstam van ἔβαλον (βάλλω, werpen)?','βαλ','ἐβαλ|βαλλ|βαλον','Augment ἐ- en uitgang -ον eraf: βαλ. βαλλ is de praesensstam (βάλλω), en een stam heeft nooit een augment.'],
+ ['Wat is het augment?','de ἐ- (of een verlengde beginklinker) vóór de verleden tijd','de uitgang van de 1e persoon|het lidwoord vóór een znw|de stam van het praesens','Het augment hoort bij de verleden tijd van de persoonsvorm: ἔ-λυσα, ἤ-γαγον.'],
+ ['Krijgt een participium aoristus een augment?','nee, nooit','ja, altijd|alleen bij een sigmatische aoristus|alleen in het meervoud','Het augment hoort alleen bij de persoonsvorm in de verleden tijd. ἔλαβον, maar λαβών.'],
+ ['Welke vorm van het lidwoord is dativus meervoud vrouwelijk?','ταῖς','τοῖς|τάς|τῇ','ταῖς = dat mv v. τοῖς is dat mv m/o, τάς acc mv v, τῇ dat ev v.'],
+ ['Wat kan τοῖς zijn?','dativus meervoud mannelijk of onzijdig','alleen dativus meervoud mannelijk|genitivus meervoud van alle geslachten|accusativus meervoud mannelijk','τοῖς is dat mv voor mannelijk én onzijdig. Gen mv is τῶν.'],
+ ['Wat betekent congrueren?','overeenkomen in geslacht, getal en naamval','vervoegen in de goede tijd|een bijzin maken|een woord vertalen met ‘-end’','Een bijvoeglijk woord (en een participium) congrueert met het znw waar het bij hoort.'],
+ ['In ὁ ἀνὴρ ὁ σοφός is σοφός …','een bijvoeglijke bepaling (achter het znw met herhaald lidwoord)','het onderwerp|het lijdend voorwerp|een persoonsvorm','Achter het znw met het lidwoord nog een keer: bijvoeglijke bepaling, ‘de wijze man’.'],
+ ['Wat betekent ἤδη?','al, reeds','nog|nooit|nu','ἤδη = al, reeds. ἔτι = nog, οὔποτε = nooit, νῦν = nu.'],
+ ['Wat betekent οὐκέτι?','niet meer','nog niet|nooit|nog','οὐκέτι = niet meer. Nog niet = οὔπω, nooit = οὔποτε.'],
+ ['Wat betekent ἆρα μή …;?','toch (zeker) niet …?','toch (zeker) wel …?|waarom niet?|nooit meer','Met ἆρα μή verwacht je ‘nee’: toch zeker niet? Met ἆρ’ οὐ verwacht je ‘ja’.'],
+ ['Wat betekent ἐξαίφνης?','plotseling','onmiddellijk|daarna|soms','ἐξαίφνης = plotseling. εὐθύς = onmiddellijk, ἔπειτα = daarna, ἐνίοτε = soms.'],
+ ['Wat betekent αὖθις?','opnieuw','daar|hierheen|altijd','αὖθις = opnieuw. ἐνταῦθα = daar, δεῦρο = hierheen, ἀεί = altijd.']],
+'6.1':[
+ ['Wat is een participium?','een werkwoordsvorm die als bijvoeglijk naamwoord in de zin staat','een persoonsvorm in de verleden tijd|een zelfstandig naamwoord van de 3e declinatie|een bijwoord van tijd','Een participium is half werkwoord, half bijvoeglijk naamwoord: ‘het rennende kind’.'],
+ ['Wat is het Nederlandse woord voor participium?','deelwoord','onbepaalde wijs|persoonsvorm|voorzetsel','Participium = deelwoord (rennend, gevallen). De onbepaalde wijs is de infinitivus.'],
+ ['Welke kenletters zie je in de meeste mannelijke en onzijdige vormen van een participium (zoals de genitivus)?','ντ','σθ|μεν|θη','λύοντος, λύσαντος, βάντος: steeds ντ.'],
+ ['Welke kenletters zie je in vrouwelijke participia?','-ουσ- of -ασ-','-οντ-|-ειν|-ομεν','λύουσα, λύσασα, βᾶσα: steeds σ. -οντ- hoort bij mannelijk en onzijdig.'],
+ ['Welke vorm is een participium?','φεύγοντες','φεύγετε|φεύγειν|ἔφευγον','φεύγοντες heeft -οντ-: participium. φεύγετε en ἔφευγον zijn persoonsvormen, φεύγειν is een infinitivus.'],
+ ['Welke vorm is géén participium?','λύειν','λύων|λύσας|λύουσα','λύειν is de infinitivus (losmaken). De andere drie zijn participia.'],
+ ['Waarom kan een participium een lijdend voorwerp bij zich hebben?','omdat het ook een werkwoord is','omdat het altijd in de accusativus staat|omdat het een zelfstandig naamwoord is|omdat het geen naamval heeft','Als werkwoord kan het participium een lijdend voorwerp hebben: δῶρα φέρων = geschenken dragend.'],
+ ['Waarom verbuigt een participium (geslacht, getal, naamval)?','omdat het ook bijvoeglijk is: het congrueert met een znw','omdat het een persoonsvorm is|omdat het altijd een lidwoord heeft|omdat het een bijwoord is','Net als een bijvoeglijk naamwoord past het participium zich aan het znw aan.'],
+ ['Wat is een goede kladvertaling van λύων?','losmakend','losgemaakt|hij maakt los|los te maken','Participium praesens = ‘…end’: losmakend.'],
+ ['Wat is een goede kladvertaling van een participium aoristus zoals πεσών?','gevallen (zijnd)','vallend|hij viel|om te vallen','Participium aoristus = ‘ge…d (hebbend/zijnd)’: gevallen.'],
+ ['In ὁ τρέχων παῖς: met welk woord congrueert τρέχων?','παῖς','alleen met ὁ|met niets, het staat los|met de persoonsvorm','τρέχων zegt iets over παῖς: nom ev m, net als ὁ παῖς.'],
+ ['Welke vorm is de nominativus enkelvoud mannelijk van een participium?','λύων','λύοντος|λύουσα|λύοντα','λύων is nom ev m. λύοντος gen, λύουσα vrouwelijk, λύοντα acc.']],
+'6.2':[
+ ['Hoe maak je het participium praesens?','praesensstam + -ων, -ουσα, -ον','aoristusstam + -ων, -ουσα, -ον|praesensstam + -ας, -ασα, -αν|augment + stam + -ων','Praesens = praesensstam: λυ + ων, ουσα, ον.'],
+ ['Wat is λυούσης?','gen ev vrouwelijk','gen ev mannelijk|nom mv vrouwelijk|dat ev vrouwelijk','-ούσης is gen ev v (zoals θαλάττης). Mannelijk zou λύοντος zijn.','Kijk in het rijtje van λύων, kolom vrouwelijk.'],
+ ['Wat is λύοντας?','acc mv mannelijk','acc ev mannelijk|nom mv mannelijk|gen ev onzijdig','-οντας = acc mv m (zoals γέροντας). Acc ev is λύοντα, nom mv λύοντες.','Kijk in het rijtje van λύων, kolom mannelijk.'],
+ ['Wat is λῦον?','nom of acc ev onzijdig','nom ev mannelijk|acc ev mannelijk|nom mv onzijdig','λῦον is onzijdig ev; bij onzijdig zijn nom en acc altijd gelijk.'],
+ ['Wat is λυόντων?','gen mv mannelijk of onzijdig','gen mv vrouwelijk|gen ev mannelijk|dat mv mannelijk','-όντων = gen mv m/o. Vrouwelijk is λυουσῶν.'],
+ ['Wat is λύουσαι?','nom mv vrouwelijk','nom ev vrouwelijk|dat ev vrouwelijk|acc mv vrouwelijk','-ουσαι = nom mv v (zoals θάλατται). Nom ev is λύουσα, acc mv λυούσας.'],
+ ['Welke vorm van λύων past bij τῷ ἀδελφῷ?','λύοντι','λύοντα|λυούσῃ|λύουσι(ν)','τῷ ἀδελφῷ = dat ev m, dus λύοντι. λυούσῃ is vrouwelijk, λύουσι meervoud.','Bepaal eerst naamval, getal en geslacht met het lidwoord.'],
+ ['Welke vorm van λύων past bij ταῖς κόραις?','λυούσαις','λύουσαι|λύουσι(ν)|λυουσῶν','ταῖς κόραις = dat mv v: λυούσαις. λύουσι is dat mv m/o.','Bepaal eerst naamval, getal en geslacht met het lidwoord.'],
+ ['Welke vorm van λύων past bij τὰ πλοῖα?','λύοντα','λύουσαι|λῦον|λύοντες','τὰ πλοῖα = nom/acc mv onzijdig: λύοντα. λῦον is enkelvoud.','Bepaal eerst naamval, getal en geslacht met het lidwoord.'],
+ ['Wat is ὄντες?','nom mv mannelijk van het participium van εἰμί','3e persoon mv van εἰμί (zij zijn)|nom ev mannelijk van het participium van εἰμί|gen mv van het participium van εἰμί','ὄντες = de uitgang -οντες van λύοντες: nom mv m, ‘zijnde’. Zij zijn = εἰσί(ν).'],
+ ['Wat is οὖσα?','nom ev vrouwelijk van het participium van εἰμί','nom ev mannelijk van het participium van εἰμί|een persoonsvorm van εἰμί|gen ev vrouwelijk van het participium van εἰμί','οὖσα = λύουσα zonder λυ: nom ev v.'],
+ ['Welke klinker overheerst in het participium praesens van ε-stammen (ποιέω)?','ου','ω|α|η','ε + ο wordt ου: ποιοῦντος, ποιοῦσα.'],
+ ['Welke klinker overheerst in het participium praesens van α-stammen (νικάω)?','ω','ου|α|ει','α + ο of ου wordt ω: νικῶντος, νικῶσα.'],
+ ['Wat is het participium praesens mannelijk van ζητέω (zoeken)?','ζητῶν','ζητοῦν|ζητέων|ζητῶσα','ε + ω wordt ω: ζητῶν. ζητοῦν is onzijdig. ζητῶσα bestaat niet: vrouwelijk is ζητοῦσα.'],
+ ['Wat is de genitivus enkelvoud mannelijk van ποιῶν?','ποιοῦντος','ποιῶντος|ποιέοντος|ποιούσης','ε + ο wordt ου: ποιοῦντος. ποιούσης is vrouwelijk. ποιῶντος zou bij een α-stam horen.'],
+ ['Wat kan λύουσι(ν) allemaal zijn?','dat mv m/o van het participium, of ‘zij maken los’','alleen een participium|alleen een persoonsvorm|nom mv vrouwelijk van het participium','Dubbelganger! λύουσι is zowel dat mv m/o van λύων als de 3e persoon mv praesens.']],
+'6.3':[
+ ['ὁ ᾄδων παῖς: hoe is ᾄδων gebruikt?','bijvoeglijk','predicatief|zelfstandig|als persoonsvorm','ᾄδων staat tussen lidwoord en znw: bijvoeglijk.'],
+ ['ᾄδων ὁ παῖς ἀπῆλθεν: hoe is ᾄδων gebruikt?','predicatief','bijvoeglijk|zelfstandig|als genitivus absolutus','ᾄδων staat vóór het lidwoord: predicatief. ‘Het kind ging zingend weg.’'],
+ ['ἡ κόρη ἡ γελῶσα: hoe is γελῶσα gebruikt?','bijvoeglijk','predicatief|zelfstandig|als acp','Achter het znw mét herhaald lidwoord (ἡ): bijvoeglijk, ‘het lachende meisje’.'],
+ ['ἡ κόρη γελῶσα ἀπῆλθεν: hoe is γελῶσα gebruikt?','predicatief','bijvoeglijk|zelfstandig|als gemoedsaandoening','Achter het znw zónder eigen lidwoord: predicatief. ‘Het meisje ging lachend weg.’'],
+ ['Wat is een ander woord voor predicatief?','dubbelverbonden','bijvoeglijk|zelfstandig|absoluut','Predicatief = dubbelverbonden: verbonden met het znw én met de handeling.'],
+ ['Waar staat een bijvoeglijk gebruikt participium?','tussen lidwoord en znw, of erachter met herhaald lidwoord','altijd vóór het lidwoord|altijd aan het eind van de zin|achter het znw zonder lidwoord','Binnen de sandwich (of met herhaald lidwoord) = bijvoeglijk.'],
+ ['Een predicatief participium zegt iets over …','het znw én de handeling in de zin','alleen het znw|alleen het lidwoord|een ander participium','Daarom heet het dubbelverbonden.'],
+ ['Beste vertaling: οἱ τρέχοντες παῖδες ἔπεσον.','De rennende kinderen vielen.','De kinderen vielen rennend.|Terwijl ze renden, vallen de kinderen.|De kinderen renden, nadat ze gevallen waren.','τρέχοντες staat tussen οἱ en παῖδες: bijvoeglijk. Welke kinderen? De rennende.'],
+ ['Beste vertaling: τρέχοντες οἱ παῖδες ἔπεσον.','De kinderen vielen tijdens het rennen.','De rennende kinderen vielen.|De kinderen die gevallen waren, renden.|De kinderen vallen rennend.','τρέχοντες staat vóór het lidwoord: predicatief. Het zegt wanneer ze vielen: tijdens het rennen.'],
+ ['Welke vraag beantwoordt een bijvoeglijk gebruikt participium?','welk(e)?','hoe, wanneer of waarom?|wie doet het?|wat doet de persoonsvorm?','Bijvoeglijk: welk kind? Het rennende. Predicatief: hoe of wanneer gebeurt het?'],
+ ['In ὁ ἵππος ὁ φεύγων: met welk woord congrueert φεύγων?','ἵππος','met niets|alleen met het tweede ὁ|met een woord in een andere zin','φεύγων hoort bij ἵππος (nom ev m): ‘het vluchtende paard’.'],
+ ['Beste vertaling: ὁ δοῦλος σιγῶν τὸ δεῖπνον φέρει (σιγάω = zwijgen).','De slaaf brengt zwijgend het eten.','De slaaf zwijgt over het eten dat hij brengt.|De slaaf brengt het zwijgende eten.|Nadat de slaaf gezwegen heeft, brengt hij het eten.','σιγῶν staat achter het znw zonder lidwoord: predicatief, het zegt hoe de slaaf het brengt. Praesens = tegelijk, dus niet ‘nadat’.']],
+'6.4':[
+ ['Wat is een participiumwoordgroep?','een participium met alle woorden die erbij horen','elke groep woorden in de genitivus|een bijzin met ‘dat’|twee participia naast elkaar','Een participium kan een lijdend voorwerp, meewerkend voorwerp of bepaling bij zich hebben; samen is dat de woordgroep.'],
+ ['Hoe vertaal je een participiumwoordgroep meestal?','als bijzin','altijd met ‘-end’|als zelfstandig naamwoord|als vraagzin','Een bijzin met een passend voegwoord klinkt het best: terwijl, nadat, omdat …'],
+ ['Wat wordt het onderwerp van die bijzin?','het znw waarmee het participium congrueert','het lijdend voorwerp van de hoofdzin|altijd ‘hij’|het eerste woord van de zin','Wie doet de handeling van het participium? Het znw waarmee het congrueert.'],
+ ['Welke tijd gebruik je in de bijzin bij een participium praesens?','dezelfde tijd als de persoonsvorm','altijd tegenwoordige tijd|altijd verleden tijd|de toekomende tijd','Persoonsvorm nu → bijzin nu; persoonsvorm verleden → bijzin verleden.'],
+ ['Welk voegwoord past bij een reden?','omdat','hoewel|terwijl|nadat','Een reden: omdat. Iets wat er tegenin gaat: hoewel.'],
+ ['Welk voegwoord past als iets gebeurt ondanks iets anders?','hoewel','omdat|als|toen','Ondanks = hoewel: ‘hoewel hij moe was, liep hij door’.'],
+ ['Wat is de woordgroep in: ὁ γέρων τοῖς παισὶ μῦθον λέγων γελᾷ (ὁ μῦθος = verhaal)?','τοῖς παισὶ μῦθον λέγων','ὁ γέρων|γελᾷ|ὁ γέρων τοῖς παισί','Bij λέγων horen een meewerkend voorwerp (τοῖς παισί) en een lijdend voorwerp (μῦθον).'],
+ ['Beste vertaling: ὁ γέρων τοῖς παισὶ μῦθον λέγων γελᾷ.','De oude man lacht, terwijl hij de kinderen een verhaal vertelt.','De kinderen lachen om het verhaal van de oude man.|Nadat de oude man een verhaal had verteld, lachte hij.|De oude man vertelt een verhaal over lachende kinderen.','γελᾷ (hij lacht) is de persoonsvorm; λέγων praesens = tegelijk, tegenwoordige tijd: ‘terwijl hij … vertelt’.'],
+ ['Beste vertaling: οἱ στρατιῶται τὴν πόλιν φυλάττοντες οὐκ ἐκάθευδον.','Terwijl de soldaten de stad bewaakten, sliepen ze niet.','De soldaten bewaken de stad en slapen niet.|Nadat de soldaten de stad bewaakt hadden, sliepen ze niet.|De stad bewaakte de slapende soldaten.','ἐκάθευδον is verleden tijd, φυλάττοντες praesens = tegelijk: ‘terwijl … bewaakten’.'],
+ ['In ἡ μήτηρ τοῖς τέκνοις μῦθον λέγουσα γελᾷ: welke naamval heeft λέγουσα?','nominativus, want het hoort bij ἡ μήτηρ','dativus, want het hoort bij τοῖς τέκνοις|accusativus, want het hoort bij μῦθον|genitivus, want het staat los','λέγουσα is nom ev v, net als ἡ μήτηρ: moeder vertelt.'],
+ ['Wat doe je als eerste bij een zin met een participium?','zoek de persoonsvorm en het onderwerp','vertaal het participium met -end|zoek alle bijwoorden|zet alles in de verleden tijd','Eerst de hoofdzin: persoonsvorm en onderwerp. Dan het participium.'],
+ ['Beste vertaling: ἐγέλων οἱ παῖδες τὸν κύνα ὁρῶντες.','De kinderen lachten, toen ze de hond zagen.','De kinderen lachen, als ze de hond zien.|De kinderen lachten, als ze de hond zien.|Nadat de hond de kinderen zag, lachte hij.','ἐγέλων is verleden tijd, dus ook de bijzin in de verleden tijd: ‘toen ze … zagen’.']],
+'6.5':[
+ ['Van welke stam maak je het participium aoristus?','de aoristusstam, zonder augment','de praesensstam|de aoristusstam, met augment|de infinitivus','ἔλαβον → λαβ → λαβών. Geen augment!'],
+ ['Welke uitgangen heeft het participium van een thematische aoristus?','-ών, -οῦσα, -όν (zoals het praesens)','-ας, -ασα, -αν|-ς, -σα, -ν|-εις, -εισα, -εν','λαβών, λαβοῦσα, λαβόν: dezelfde uitgangen als λύων.'],
+ ['Welke uitgangen heeft het participium van een sigmatische aoristus?','-ας, -ασα, -αν','-ων, -ουσα, -ον|-ους, -ουσα, -ον|-ης, -ησα, -ην','λύσας, λύσασα, λῦσαν.'],
+ ['Wat is het participium aoristus van ὁράω (εἶδον)?','ἰδών','εἰδών|ὁρῶν|ἰδοῦσα','Stam ἰδ (zonder augment) + -ών. ὁρῶν is praesens, ἰδοῦσα vrouwelijk.'],
+ ['Wat is het participium aoristus van λέγω (εἶπον)?','εἰπών','λέγων|εἰποῦσα|ἐπών','εἰπών (de ει blijft hier staan). λέγων is praesens.'],
+ ['Wat is het participium aoristus van ἄγω (ἤγαγον)?','ἀγαγών','ἠγαγών|ἄγων|ἀγάγας','Augment ἠ- wordt weer ἀ-: ἀγαγ + ών. ἄγων is praesens.'],
+ ['Wat is het participium aoristus van πέμπω (ἔπεμψα)?','πέμψας','ἐπέμψας|πέμπων|πεμψών','Stam πεμψ + -ας. Zonder augment!'],
+ ['Wat is het participium aoristus van τιμάω (ἐτίμησα)?','τιμήσας','τιμῶν|ἐτιμήσας|τιμάσας','Aoristusstam τιμησ + -ας. τιμῶν is praesens.'],
+ ['Wat is het participium aoristus van ἀγγέλλω (ἤγγειλα)?','ἀγγείλας','ἀγγέλλων|ἠγγείλας|ἀγγείλσας','Pseudosigmatisch: geen σ. ἀγγειλ + -ας.'],
+ ['Wat is λαβοῦσα?','nom ev vrouwelijk, ptc aoristus van λαμβάνω','nom ev vrouwelijk, ptc praesens van λαμβάνω|nom mv onzijdig van λαμβάνω|een persoonsvorm van λαμβάνω','Stam λαβ = aoristus. Praesens zou λαμβάνουσα zijn.'],
+ ['Wat is λύσαντος?','gen ev m of o, ptc aoristus van λύω','gen ev m, ptc praesens van λύω|nom ev m, ptc aoristus van λύω|gen ev v, ptc aoristus van λύω','-σαντος: aoristus (σ), gen ev m/o. Praesens is λύοντος, vrouwelijk λυσάσης.','Kijk in het rijtje van λύσας.'],
+ ['Wat is λυσάσης?','gen ev vrouwelijk, ptc aoristus van λύω','gen ev m, ptc aoristus van λύω|gen ev v, ptc praesens van λύω|nom mv v, ptc aoristus van λύω','-σάσης: aoristus, vrouwelijk, gen ev. Praesens zou λυούσης zijn.','Kijk in het rijtje van λύσας.'],
+ ['Wat is γνοῦσα?','nom ev vrouwelijk, ptc aoristus van γιγνώσκω','nom ev vrouwelijk, ptc praesens van γιγνώσκω|nom ev mannelijk, ptc aoristus van γιγνώσκω|dat mv, ptc aoristus van γιγνώσκω','Stam γνο (aoristus ἔγνων). Mannelijk is γνούς, praesens γιγνώσκουσα.'],
+ ['Wat is het participium aoristus nom ev vrouwelijk van βαίνω (ἔβην)?','βᾶσα','βάς|βαίνουσα|βᾶσαι','βάς, βᾶσα, βάν. βαίνουσα is praesens, βᾶσαι meervoud.']],
+'6.6':[
+ ['Hoe vertaal je een participium praesens?','gelijktijdig','voortijdig|altijd in de toekomende tijd|altijd met ‘omdat’','Praesens = tegelijk met de persoonsvorm: ‘terwijl’.'],
+ ['Welk voegwoord past meestal bij een participium aoristus?','nadat','terwijl|zodat|voordat','Aoristus = voortijdig: het gebeurde eerder, ‘nadat’.'],
+ ['Welk voegwoord past meestal bij een participium praesens?','terwijl','nadat|voordat|zodat','Praesens = gelijktijdig: ‘terwijl’.'],
+ ['Beste vertaling: ἡ κόρη τρέχουσα πίπτει.','Het meisje valt, terwijl ze rent.','Het meisje valt, nadat ze gerend heeft.|Het meisje viel, terwijl ze rende.|Het meisje rent, nadat ze gevallen is.','Praesens + persoonsvorm nu: ‘terwijl ze rent’.'],
+ ['Beste vertaling: ἡ κόρη τρέχουσα ἔπεσεν.','Het meisje viel, terwijl ze rende.','Het meisje valt, terwijl ze rent.|Het meisje viel, nadat ze gerend had.|Het rennende meisje valt.','Praesens = tegelijk, persoonsvorm verleden: ‘terwijl ze rende’.'],
+ ['Beste vertaling: ἡ κόρη πεσοῦσα δακρύει.','Het meisje huilt, nadat ze gevallen is.','Het meisje huilt, terwijl ze valt.|Het meisje huilde, nadat ze gevallen was.|Het meisje valt, terwijl ze huilt.','πεσοῦσα is aoristus: voortijdig. Persoonsvorm nu, dus ‘gevallen is’.'],
+ ['Beste vertaling: ἡ κόρη πεσοῦσα ἐδάκρυεν.','Het meisje huilde, nadat ze gevallen was.','Het meisje huilt, nadat ze gevallen is.|Het meisje huilde, terwijl ze viel.|Het meisje viel, nadat ze gehuild had.','Aoristus = voortijdig, persoonsvorm verleden: ‘gevallen was’.'],
+ ['Is ἰδών praesens of aoristus?','aoristus van ὁράω (εἶδον)','praesens van ὁράω|aoristus van λέγω (εἶπον)|praesens van εἰμί','ἰδ is de aoristusstam van ὁράω. Praesens is ὁρῶν.'],
+ ['Is λαμβάνων praesens of aoristus?','praesens','aoristus|allebei tegelijk|het is geen participium','λαμβαν is de praesensstam. Het participium aoristus is λαβών.'],
+ ['Waarom vertaal je een participium aoristus meestal voortijdig?','de aoristus is afgerond: de handeling is al gebeurd','de aoristus heeft altijd een augment|omdat het altijd aan het begin van de zin staat|dat is toeval','Aoristus = één keer, afgerond. Meestal is het dus al gebeurd vóór de persoonsvorm.'],
+ ['Beste vertaling: οἱ πολέμιοι τὴν πόλιν λαβόντες ἀπῆλθον.','Nadat de vijanden de stad ingenomen hadden, gingen ze weg.','Terwijl de vijanden de stad innamen, gingen ze weg.|Nadat de vijanden de stad ingenomen hebben, gaan ze weg.|De vijanden namen de stad in die wegging.','λαβόντες = aoristus: voortijdig. ἀπῆλθον is verleden tijd: ‘ingenomen hadden’.'],
+ ['Persoonsvorm in de verleden tijd + participium aoristus: ‘nadat hij gevallen …’','was','is|wordt|zal zijn','Verleden tijd in de hoofdzin → voltooid verleden in de bijzin: ‘nadat hij gevallen was’.']],
+'6.7':[
+ ['Waaruit bestaat een genitivus absolutus?','znw + participium in de genitivus','znw + participium in de accusativus|lidwoord + participium zonder znw|twee persoonsvormen','Minimaal een znw (of voornaamwoord) en een participium, allebei in de genitivus, los van de zin.'],
+ ['Hoe vertaal je een genitivus absolutus?','als bijzin, met de genitivus als onderwerp','met ‘van’|als lijdend voorwerp|als zelfstandig naamwoord','τοῦ πατρὸς ἀπελθόντος → nadat vader weggegaan was.'],
+ ['Op welke Latijnse constructie lijkt de genitivus absolutus?','de ablativus absolutus','de accusativus cum infinitivo|de relatieve aansluiting|de genitivus partitivus','Zelfde idee: znw + participium die los staan, vertaald als bijzin. Latijn gebruikt de ablativus, Grieks de genitivus.'],
+ ['Beste vertaling: τῆς μητρὸς παρούσης οἱ παῖδες χαίρουσιν (πάρειμι = aanwezig zijn).','Als moeder er is, zijn de kinderen blij.','De kinderen van de aanwezige moeder zijn blij.|Nadat moeder er geweest is, zijn de kinderen blij.|Moeder is blij als de kinderen er zijn.','Genitivus absolutus met participium praesens (παρούσης): gelijktijdig, ‘als/terwijl moeder er is’.'],
+ ['Beste vertaling: τῆς μητρὸς ἀπελθούσης οἱ παῖδες ἔπαιζον.','Nadat moeder weggegaan was, speelden de kinderen.','De kinderen van de weggegane moeder speelden.|Terwijl moeder wegging, speelden de kinderen.|Nadat moeder weggegaan is, spelen de kinderen.','ἀπελθούσης = aoristus: voortijdig. ἔπαιζον verleden tijd: ‘weggegaan was’.'],
+ ['Is het onderstreepte een genitivus absolutus? <u>τῶν παίδων παιζόντων</u> ἡ μήτηρ τὸ δεῖπνον παρασκευάζει.','ja, het staat los van de rest van de zin','nee, het is een acp|nee, het hoort bij τὸ δεῖπνον (‘het eten van de kinderen’)|nee, het is een bijvoeglijk participium','‘Van de spelende kinderen’ past nergens. Het staat los: ‘Terwijl de kinderen spelen, maakt moeder het eten klaar.’'],
+ ['Hoe test je of het een genitivus absolutus is?','probeer ‘van’: past dat nergens, dan staat het los','kijk of er ἅτε voor staat|kijk of het werkwoord zien of horen is|kijk of er een augment is','Een gewone genitivus betekent vaak ‘van’. Past dat niet en hoort er een participium bij? Genitivus absolutus.'],
+ ['Beste vertaling: τῶν πολεμίων φευγόντων οἱ Ἀθηναῖοι ἐνίκησαν.','Toen de vijanden vluchtten, wonnen de Atheners.','De Atheners van de vluchtende vijanden wonnen.|Nadat de vijanden gevlucht waren, winnen de Atheners.|De vijanden vluchtten, omdat de Atheners wonnen.','Genitivus absolutus met praesens (φευγόντων): tegelijk, persoonsvorm verleden: ‘toen/terwijl de vijanden vluchtten’.'],
+ ['Is dit een genitivus absolutus? τὸν πατέρα ἀπελθόντα οἱ παῖδες εἶδον.','nee: τὸν πατέρα ἀπελθόντα staat in de accusativus','ja, want er staat een participium|ja, want πατήρ is 3e declinatie|ja, want het staat aan het begin','Accusativus, en het is lijdend voorwerp van εἶδον (acp): ‘de kinderen zagen vader weggaan’.'],
+ ['Welke naamval heeft ἀπελθόντος?','genitivus enkelvoud','nominativus enkelvoud|accusativus meervoud|dativus enkelvoud','-όντος = gen ev m/o, net als λύοντος.'],
+ ['Hoe zeg je ‘nadat de zielen waren overgestoken’ met een genitivus absolutus?','τῶν ψυχῶν διαβασῶν','τὰς ψυχὰς διαβάσας|αἱ ψυχαὶ διαβᾶσαι|ταῖς ψυχαῖς διαβάσαις','Allebei in de genitivus meervoud vrouwelijk: τῶν ψυχῶν + διαβασῶν (zoals βασῶν).'],
+ ['Wat wordt het onderwerp van de bijzin bij τοῦ Χάρωνος τὸ πλοῖον ἄγοντος …?','Charon','het schip|de bijzin heeft geen onderwerp|de persoonsvorm van de hoofdzin','Het znw in de genitivus (Charon) wordt het onderwerp: ‘terwijl Charon het schip vaart/leidt …’']],
+'6.8':[
+ ['Hoe vertaal je ἅτε + participium?','omdat','hoewel|nadat|terwijl','ἅτε = omdat. καίπερ = hoewel.'],
+ ['Hoe vertaal je καίπερ + participium?','hoewel','omdat|zodat|toen','καίπερ = hoewel (κ-αί-περ: ‘ook al’).'],
+ ['Na welke werkwoorden staat vaak een acp?','zien, horen, merken','blij zijn, zich ergeren|gaan, komen|geven, sturen','Na zien/horen/merken: accusativus + participium. ‘Ik zie het paard rennen.’'],
+ ['Wat betekent acp?','accusativus met participium','accusativus met praepositie|aoristus met participium|actief participium','acp = accusativus met participium.'],
+ ['Beste vertaling: ὁρῶμεν τοὺς ἵππους τρέχοντας.','We zien de paarden rennen.','Rennend zien we de paarden.|We zien de rennende paarden niet.|De paarden zien ons rennen.','Na ὁράω een acp: ‘we zien de paarden rennen’.'],
+ ['Na χαίρω (blij zijn) staat het participium in de …','nominativus','accusativus|genitivus|dativus','Het participium hoort bij het onderwerp: χαίρω σε ὁρῶν, ik (nom) ben blij jou te zien.'],
+ ['Beste vertaling: χαίρομεν ὑμᾶς ὁρῶντες.','We zijn blij jullie te zien.','Jullie zijn blij ons te zien.|We zien jullie blij.|Blij zien we jullie.','ὁρῶντες is nom mv en hoort bij ‘wij’: waarover zijn we blij? Jullie te zien.'],
+ ['Wat betekent οἱ νικῶντες?','de winnaars, de mensen die winnen','de overwonnen mensen|zij winnen|terwijl ze winnen','Lidwoord + participium zonder znw: het participium is zelf het znw.'],
+ ['Wat betekent ἡ τὸν οἶνον φέρουσα?','zij die de wijn brengt','de wijn die zij brengt|zij brengt de wijn|terwijl zij de wijn brengt','ἡ + participium (vrouwelijk): ‘zij die …’ / ‘de vrouw die …’. τὸν οἶνον is het lijdend voorwerp.'],
+ ['Hoe vertaal je een participium met lidwoord, zonder znw?','degene(n) die … / de dingen die …','met ‘nadat’|met ‘omdat’|met een acp','Het participium wordt zelf een znw: οἱ φεύγοντες = de mensen die vluchten.'],
+ ['Beste vertaling: ὁ ἀνὴρ ἅτε σοφὸς ὢν σιγᾷ.','De man zwijgt, omdat hij wijs is.','De man zwijgt, hoewel hij wijs is.|De wijze man spreekt.|De man is wijs, omdat hij zwijgt.','ἅτε = omdat; ὤν = zijnde (εἰμί). σιγάω = zwijgen.'],
+ ['Beste vertaling: ἡ γυνὴ καίπερ πλουσία οὖσα οὐ χαίρει.','Hoewel de vrouw rijk is, is ze niet blij.','Omdat de vrouw rijk is, is ze niet blij.|De rijke vrouw is blij.|De vrouw is rijk, omdat ze niet blij is.','καίπερ = hoewel; οὖσα = zijnde (vrouwelijk).'],
+ ['Welke constructie is dit: ὁρῶ τοὺς παῖδας γελῶντας?','acp','genitivus absolutus|participium met lidwoord|participium bij een gemoedsaandoening','Na ὁράω (zien) een accusativus + participium: acp. ‘Ik zie de kinderen lachen.’']],
+'6.9':[
+ ['Wat is de aoristus van ἄρχω?','ἦρξα','ἤρχσα|ἄρξα|ἦρχον','χ + σ = ξ, en het augment maakt ἀ tot ἠ: ἦρξα. ἦρχον is het imperfectum.'],
+ ['Wat is de aoristus van δείδω (vrezen)?','ἔδεισα','ἔδειδα|ἔδεισον|ἔδειξα','De δ valt weg voor σ: ἔδεισα. ἔδειξα komt van een ander werkwoord (tonen).'],
+ ['Wat is de aoristus van ἀγείρω (verzamelen)?','ἤγειρα','ἤγειρσα|ἀγείρα|ἠγείρησα','Pseudosigmatisch, dus zonder σ; augment ἀ → ἠ: ἤγειρα.'],
+ ['Wat is de aoristus van ἀποφαίνω (aantonen)?','ἀπέφηνα','ἀπέφαινα|ἠπόφηνα|ἀποφήνας','Augment na het voorvoegsel ἀπο, en αι wordt η: ἀπ-έ-φηνα. ἀποφήνας is het participium.'],
+ ['Wat is de aoristus van ἁμαρτάνω?','ἥμαρτον','ἡμάρτανον|ἥμαρτα|ἁμαρτών','Thematisch: stam ἁμαρτ, augment ἁ → ἡ: ἥμαρτον. ἡμάρτανον is het imperfectum.'],
+ ['Wat is de aoristus van ἀνάγω (omhoog leiden)?','ἀνήγαγον','ἤναγον|ἀνῆγον|ἀναγαγών','Zoals ἄγω → ἤγαγον, met ἀνα ervoor: ἀν-ή-γαγον. ἀνῆγον is het imperfectum.'],
+ ['Wat is de aoristus van κατέχω?','κατέσχον','ἐκάτεχον|κατεῖχον|κατασχών','Stam σχ, augment na κατα: κατ-έ-σχον. κατεῖχον is het imperfectum.'],
+ ['Wat betekent ἐντυγχάνω?','tegenkomen, ontmoeten','toevallig vallen|binnengaan|vasthouden','ἐντυγχάνω (+ dat) = tegenkomen, ontmoeten.'],
+ ['Wat betekent ἀποφαίνω?','aantonen, bewijzen','weggaan|verschijnen|verbergen','ἀποφαίνω = aantonen, bewijzen.'],
+ ['Wat betekent ἄρχω met een genitivus?','heersen (over)','beginnen met|bang zijn voor|missen','ἄρχω = 1 beginnen, 2 met genitivus: heersen over. ἄρχων τῆς πόλεως = heersend over de stad.'],
+ ['Wat betekent ἁμαρτάνω?','(het doel) missen; zich vergissen','raken, treffen|verzamelen|begraven','ἁμαρτάνω (+ gen) = missen; ook: zich vergissen.'],
+ ['Wat is θάψας?','participium aoristus van θάπτω (begraven)','participium aoristus van θαυμάζω|participium praesens van θάπτω|aoristus 1 ev van θάπτω','θαπ + σ = θαψ, + -ας: θάψας. Praesens is θάπτων, 1 ev aoristus ἔθαψα.'],
+ ['Wat is κατασχών?','participium aoristus van κατέχω','participium praesens van κατέχω|participium aoristus van σχίζω|een persoonsvorm van ἔχω','κατα + σχ (aoristusstam) + -ών. Praesens is κατέχων.'],
+ ['Waar staat het augment bij διαβαίνω?','tussen δια en het werkwoord: διέβην','vooraan: ἐδιάβην|nergens|aan het eind','Bij een voorvoegsel komt het augment ertussen: δι-έ-βην.'],
+ ['Welke soort aoristus is διέβην?','stamaoristus','sigmatisch|thematisch|pseudosigmatisch','ἔβην is een stamaoristus; participium βάς, dus διαβάς.']]};
+const SECHINT={'0':'Weet je het niet meer? Lees het kaartje hieronder. Bij de bijwoorden helpt het spel Bijwoorden.','6.1':'Een participium = werkwoord + bijvoeglijk naamwoord. Zoek de kenletters ντ (m, o) of σ (v).','6.2':'Bepaal met het lidwoord of het znw: naamval, getal, geslacht. Zoek die plek op in het rijtje van λύων.','6.3':'Kijk naar de lidwoord-sandwich: zit het participium binnen (bijvoeglijk) of erbuiten (predicatief)?','6.4':'Zoek eerst de persoonsvorm, dan het participium. Wat hoort er bij het participium? Maak er een bijzin van.','6.5':'Zoek de aoristusstam (zonder augment). Thematisch: -ών; sigmatisch: -σας; stamaoristus: -άς / -ούς.','6.6':'Praesens = terwijl (tegelijk). Aoristus = nadat (eerder). Kijk dan naar de tijd van de persoonsvorm.','6.7':'Znw + participium in de genitivus die nergens bij horen? Maak er een bijzin van, met de genitivus als onderwerp.','6.8':'ἅτε = omdat, καίπερ = hoewel; na zien/horen een acp; na blij/boos de nominativus; met lidwoord: degene die.','6.9':'Denk aan de tabel: praesens – aoristus – betekenis. Het augment komt na het voorvoegsel; in het participium valt het weg.'};
+
+/* ---------- spellen: generatoren ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=a=>a[Math.random()*a.length|0];
+const ALLETABS=[...RIJ_PR,...RIJ_AO];
+const nvLabel=k=>`${NVK[k%4]} ${k<4?'ev':'mv'}`;
+/* alle plekken in een rijtje met dezelfde vorm, als tekst: ‘gen ev m/o’ */
+function plekken(id,f){const T=TABS[id],m=[];[0,1,2,3,4,5,6,7].forEach(k=>{const g=['m','v','o'].filter(g=>T[g][k]===f);if(g.length)m.push([k,g])});return m}
+const plekTekst=m=>m.map(([k,g])=>`${nvLabel(k)} ${g.join('/')}`).join(' of ');
+const VORMHINT='Kijk naar het eind van de vorm: λύων, λύσας, βάς, γνούς (geen ντ of σ in het midden) = nom ev m, <b>-οντος/-αντος</b> = gen ev, <b>-οντι</b> = dat ev, <b>-οντα</b> = acc ev m of nom/acc mv o, <b>-οντες</b> = nom mv m, <b>-όντων</b> = gen mv, <b>-ουσι(ν)/-ασι(ν)</b> = dat mv m/o. Zie je <b>σ</b> zonder ντ (-ουσα, -ούσης, -ασα)? Dan is het vrouwelijk, behalve -ουσι(ν)/-ασι(ν): dat is dat mv m/o. Vergelijk met het lidwoord:';
+function vormVraag(){
+ if(Math.random()<.3){const p=pick(PAAR),ao=Math.random()<.5,f=ao?p[3]:p[2];const ander=pick(PAAR.filter(x=>x!==p));
+  const goed=`participium ${ao?'aoristus':'praesens'} van ${p[0]} (${p[1]})`;
+  return {q:`Wat is <span class="gr">${f}</span>?`,a:goed,opts:[goed,`participium ${ao?'praesens':'aoristus'} van ${p[0]} (${p[1]})`,`participium praesens van ${ander[0]} (${ander[1]})`,`participium aoristus van ${ander[0]} (${ander[1]})`],
+   w:`${p[0]}: praesens <b>${p[2]}</b> (praesensstam), aoristus <b>${p[3]}</b> (aoristusstam, zonder augment). ${ao?'Dit is de aoristusstam.':'Dit is de praesensstam.'}`,hint:'Haal de uitgang eraf en kijk naar de stam. Lijkt hij op het praesens (λαμβαν-) of is hij korter of anders (λαβ-, met σ)? Een participium aoristus heeft nooit een augment.'}}
+ const id=pick(ALLETABS),T=TABS[id],g0=pick(['m','v','o']),k0=R(0,7),f=T[g0][k0];const m=plekken(id,f),goed=plekTekst(m);const bezet=new Set(m.flatMap(([k,g])=>g.map(x=>x+k)));
+ const fout=[];let n=0;while(fout.length<3&&n++<200){const g=pick(['m','v','o']),k=R(0,7),mm=plekken(id,T[g][k]);if(mm.some(([kk,gg])=>gg.some(x=>bezet.has(x+kk))))continue;const t=plekTekst(mm);if(!fout.includes(t)&&t!==goed)fout.push(t)}
+ const dub=/σι\(ν\)$/.test(f)&&['luon','poion','nikon'].includes(id)?` Let op: een vorm op <b>-σι(ν)</b> kan ook een persoonsvorm zijn (λύουσι = zij maken los).`:'';
+ return {q:`Wat is <span class="gr">${f}</span>?`,fig:`<p class="sub" style="margin:0 0 6px">uit het rijtje van ${T.w} (${T.s})</p>`,a:goed,opts:[goed,...fout],w:`${m.length>1||m[0][1].length>1?'Deze vorm komt vaker voor in het rijtje. ':''}${T.tip}${dub}${rijTabel(id,{hl:[g0,k0]})}`,hint:VORMHINT+lwTabel()}}
+function maakVraag(){const id=pick(ALLETABS),T=TABS[id],z=pick(ZNW),g=z[0],k=R(0,7),f=T[g][k];
+ const fout=shuffle([...new Set(['m','v','o'].flatMap(x=>T[x]).filter(x=>x!==f))]).slice(0,3);
+ return {q:`Welke vorm van <span class="gr">${T.m[0]}</span> past bij <span class="gr">${LW[g][k]} ${z[3][k]}</span>?`,fig:`<p class="sub" style="margin:0 0 6px">${z[1]} = ${z[2]} · ${T.s}</p>`,a:f,opts:[f,...fout],
+  w:`<span class="gr">${LW[g][k]} ${z[3][k]}</span> is <b>${nvLabel(k)}, ${GSL[g]}</b>. Het participium congrueert: zelfde naamval, getal en geslacht.${rijTabel(id,{hl:[g,k]})}`,hint:'Stap 1: bepaal met het lidwoord de naamval, het getal en het geslacht. Stap 2: zoek die plek in het rijtje (denk aan λύων, λύουσα, λῦον). Het lidwoord:'+lwTabel()}}
+const ZINHINT='Zoek eerst de persoonsvorm. Kijk dan naar het onderstreepte: staat het binnen een lidwoord-sandwich (bijvoeglijk)? In de genitivus, los van de zin (genitivus absolutus)? Na zien of horen in de accusativus (acp)? Na blij of boos (gemoedsaandoening)? Met ἅτε of καίπερ? Of lidwoord + participium zonder znw?';
+function zinVraag(){const z=pick(ZIN);const extra=z[6]?`<p class="sub" style="margin:6px 0 0">${z[6]}</p>`:'';
+ if(Math.random()<.5){const goed=SOORT[z[2]];const fout=shuffle(Object.keys(SOORT).filter(k=>k!==z[2]&&!(k==='pred'&&z[2]!=='bijv'))).slice(0,3).map(k=>SOORT[k]);
+  return {q:`Wat voor participium is het onderstreepte?<div class="gk">${z[1]}</div>${extra}`,a:goed,opts:[goed,...fout],w:`${z[5]} Vertaling: <i>${z[3]}</i>`,hint:ZINHINT,sec:z[0]}}
+ return {q:`Wat is de beste vertaling?<div class="gk">${z[1]}</div>${extra}`,a:z[3],opts:[z[3],...z[4].split('|')],w:z[5],hint:ZINHINT+' Praesens = terwijl (tegelijk), aoristus = nadat (eerder).',sec:z[0]}}
+const SYNA=[['βαίνω','ἔρχομαι','διαβαίνω'],['γιγνώσκω','μανθάνω','ἀναγιγνώσκω'],['ἄγω','φέρω','ἀνάγω'],['ὁράω','βλέπω'],['κατέχω','λαμβάνω']];
+const SYNB=[['αὐτίκα','εὐθύς','τάχα','ὡς τάχιστα'],['μάλα','σφόδρα','μάλιστα','καὶ δὴ καί'],['ἤδη','νῦν','τότε'],['ἔπειτα','τέλος']];
+const zelfde=(G,a,b)=>G.some(g=>g.includes(a)&&g.includes(b));
+const AORHINT='Denk aan de tabel: praesens – aoristus – betekenis – participium. Het augment staat bij een samengesteld werkwoord ná het voorvoegsel (ἀπ-έ-φηνα, κατ-έ-σχον); in het participium valt het weg (ἀποφήνας, κατασχών).';
+function aorVraag(){const a=Math.random()<.8?pick(AOR.filter(x=>x[5])):pick(AOR.filter(x=>!x[5]));const t=R(0,a[5]?3:2),ander=shuffle(AOR.filter(x=>x!==a&&!zelfde(SYNA,a[0],x[0])));
+ const w=`<span class="gr">${a[0]}</span> – <span class="gr">${a[1]}</span> = ${a[2]}; participium aoristus <span class="gr">${a[3]}</span> (${a[4]}).`;
+ if(t===0)return {q:`Wat is de aoristus van <span class="gr">${a[0]}</span>?`,a:a[1],opts:[a[1],...ander.slice(0,3).map(x=>x[1])],w,hint:AORHINT};
+ if(t===1){const fout=[...new Set(ander.map(x=>x[2]))].filter(x=>x!==a[2]).slice(0,3);return {q:`Wat betekent <span class="gr">${a[0]}</span> (aoristus ${a[1]})?`,a:a[2],opts:[a[2],...fout],w,hint:AORHINT}}
+ if(t===2)return {q:`Van welk werkwoord is <span class="gr">${a[3]}</span> het participium aoristus?`,a:a[0],opts:[a[0],...ander.slice(0,3).map(x=>x[0])],w,hint:AORHINT};
+ return {q:`Wat voor aoristus is <span class="gr">${a[1]}</span> (van ${a[0]})?`,a:a[4],opts:['sigmatisch','pseudosigmatisch','thematisch','stamaoristus'],w:w+' Sigmatisch = met σ (-σα); pseudosigmatisch = -α zonder σ (stam op λ, μ, ν, ρ); thematisch = -ον; stamaoristus = uitgang direct aan de stam (-ην, -ων).',hint:'Kijk naar het eind van de aoristus: -σα (ook ψα, ξα), -α zonder σ, -ον of -ην/-ων.'}}
+function bijwVraag(){const b=pick(BIJW),rev=Math.random()<.35,ander=shuffle(BIJW.filter(x=>x!==b&&!zelfde(SYNB,b[0],x[0]))).slice(0,3);
+ return rev?{q:`Hoe zeg je in het Grieks: <b>${b[1]}</b>?`,a:b[0],opts:[b[0],...ander.map(x=>x[0])],w:`<span class="gr">${b[0]}</span> = ${b[1]}.`,hint:'Zeg het Griekse woord hardop. Lijkt het op iets wat je kent? (ἀεί → ‘eeuwig’, πολλάκις → ‘poly’, veel).'}
+  :{q:`Wat betekent <span class="gr">${b[0]}</span>?`,a:b[1],opts:[b[1],...ander.map(x=>x[1])],w:`<span class="gr">${b[0]}</span> = ${b[1]}.`,hint:'Zeg het woord hardop. Lijkt het op iets wat je kent? (ἀεί → ‘eeuwig’, πολλάκις → ‘poly’, veel, πρῶτον → ‘prototype’).'}}
+
+/* ---------- de berg: omhoog uit de Hades (alle vragen, één stop per deel, vrij te kiezen; 100% = alles één keer goed) ---------- */
+const KCAMPS=[['0','Tartaros','#3B2F4A'],['6.1','Asfodelosweide','#4A3A5C'],['6.2','Paleis van Hades','#58466B'],['6.3','De Lethe','#66537A'],['6.4','De Styx','#755F88'],['6.5','Poort van Kerberos','#856C95'],['6.6','Charon aan de Acheron','#967AA1'],['6.7','Grot van Tainaron','#A889AC'],['6.8','Het pad naar boven','#C9A46A'],['6.9','Het daglicht','#E8C25A']];
+const KL=()=>S.klim||(S.klim={});
+const klimIds=sec=>(MCQ[sec]||[]).map(v=>v[0]);
+const klimPct=sec=>{const ids=klimIds(sec);return ids.length?ids.filter(i=>KL()[i]).length/ids.length:0};
+const klimTot=()=>{let a=0,b=0;KCAMPS.forEach(([s])=>{const ids=klimIds(s);b+=ids.length;a+=ids.filter(i=>KL()[i]).length});return b?a/b:0};
+function torenSVG(){const W=300,H=450,x0=20,w=96;let s='';
+ KCAMPS.forEach(([sec,nm,kl],i)=>{const y=408-i*40,p=klimPct(sec);s+=`<rect x="${x0+6}" y="${y}" width="${(w-12)*p}" height="32" rx="6" fill="${kl}"/><rect x="${x0+6}" y="${y}" width="${w-12}" height="32" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35"/><text x="${x0+w/2}" y="${y+21}" text-anchor="middle" font-size="12" font-weight="800" fill="${p>.5?(i>7?'#1E2230':'#fff'):'currentColor'}">${Math.round(p*100)}%</text><line x1="${x0+w}" y1="${y+16}" x2="${x0+w+14}" y2="${y+16}" stroke="currentColor" stroke-width="2"/><text x="${x0+w+18}" y="${y+13}" font-size="11.5" font-weight="700" fill="currentColor">${nm}</text><text x="${x0+w+18}" y="${y+27}" font-size="10.5" fill="currentColor" opacity=".75">${sec==='0'?'Herhaling':sec+' · '+(SECN[sec].t.length>22?SECN[sec].t.slice(0,21)+'…':SECN[sec].t)}</text>`});
+ s+=`<text x="${x0+w/2}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">☀️ boven: de aarde</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="De weg omhoog uit de Hades">${s}</svg>`}
+function klimHome(){show('play');const t=klimTot();
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">‹ Terug</button><span class="stap">⛰️ Omhoog uit de Hades</span><span class="teller">${Math.round(t*100)}%</span></div>
+ <div class="kaart"><p class="sub" style="margin:0">Je zit diep in de onderwereld en moet terug naar het daglicht. Elke stop is een deel van de stof; je mag beginnen waar je wilt. Een stop is gehaald als je <b>alle</b> vragen ervan één keer goed hebt.</p>${torenSVG()}</div>
+ ${KCAMPS.map(([sec,nm],i)=>{const p=klimPct(sec);return `<button class="mode${p>=1?' gehaald':''}" data-k="${i}" style="width:100%;margin:8px 0"><h3>${nm} · ${SECN[sec].t}</h3><p>${Math.round(p*100)}% · ${klimIds(sec).filter(x=>!KL()[x]).length} vragen te gaan</p></button>`}).join('')}`;
+ $('#stop').onclick=goHome;P.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>klimPlay(KCAMPS[+b.dataset.k][0]))}
+function klimPlay(sec){const todo=shuffle(MCQ[sec].filter(v=>!KL()[v[0]]));const set=(todo.length?todo:shuffle(MCQ[sec])).slice(0,10).map(v=>mcItem(v,sec));const nm=KCAMPS.find(c=>c[0]===sec)[1];
+ quiz(set,{titel:'⛰️ '+nm,geenHer:1,opGoed:q=>{KL()[q.id]=1;save()},klaar:()=>{const p=klimPct(sec);return `<p>${p>=1?`${nm}: gehaald! Weer een stukje dichter bij het licht. 🎉`:`${nm}: ${Math.round(p*100)}%`}</p><div class="acts" style="justify-content:center">${p<1?'<button class="btn" id="opn">Verder klimmen</button>':''}<button class="btn licht" id="tor">Naar de klim</button>${terugKnop()}</div>`},
+  na:()=>{const o=$('#opn');if(o)o.onclick=()=>klimPlay(sec);$('#tor').onclick=klimHome;$('#hm').onclick=goHome}})}
+
+/* ---------- opslag en algemeen ---------- */
+const KEY='grieks-h6-v1';
+const $=s=>document.querySelector(s);
+const leeg=()=>({lp:{},klim:{},b:{},sp:{},rij:{},open:{a:{},best:0,per:{}},toets:0,blitz:0,mis:{},samen:0});
+let S=leeg();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const nf=(x,d=1)=>String(Math.round(x*10**d)/10**d).replace('.',',');
+const P=$('#play');let G=null;
+function show(id){$('#home').hidden=id!=='home';P.hidden=id!=='play';scrollTo(0,0)}
+function stilte(){}
+const mcItem=(v,sec)=>({q:v[0],a:v[1],opts:[v[1],...v[2].split('|')],w:v[3],hint:v[4]||SECHINT[sec],sec,id:v[0]});
+const SPEL={vorm:{t:'🔎 Vormendetective',doel:.8,f:vormVraag,u:'Welke naamval, welk getal, welk geslacht? En praesens of aoristus?'},maak:{t:'🧩 Maak de vorm',doel:.8,f:maakVraag,u:'Een znw met lidwoord: kies het participium dat erbij past.'},zin:{t:'🧪 Zinnenlab',doel:.8,f:zinVraag,u:'Welke constructie is het, en wat is de beste vertaling?'},aor:{t:'🗝️ Aoristus-kenner',doel:.8,f:aorVraag,u:'De werkwoorden met een onregelmatige aoristus (6.9) en de herhaling.'},bijw:{t:'⏩ Bijwoorden',doel:.8,f:bijwVraag,u:'De bijwoorden uit het kader (herhaling).'}};
+const SECN={};H.forEach(h=>SECN[h.id]=h);
+const RIJD=22/24-1e-9;
+
+/* ---------- leerroute ---------- */
+const ROUTE=[];
+H.forEach(h=>{const id=h.id,o=id==='0';
+ ROUTE.push([`lp${id}`,id,`📖 Leerpad: ${h.t}`,'Kaartjes met uitleg, steeds een checkvraag.',o?2:3,'lp',id]);
+ if(o)ROUTE.push(['bijw',id,SPEL.bijw.t,'De bijwoorden even opfrissen. Doel: 8 van de 10.',1,'sp','bijw']);
+ const rij=id==='6.2'?RIJ_PR:id==='6.5'?RIJ_AO:[];rij.forEach(r=>ROUTE.push([`rij${r}`,id,`📚 Rijtje: ${TABS[r].m[0]} (${TABS[r].w})`,'Eerst bekijken, dan zelf bouwen. Doel: 22 van de 24 vakjes in één keer goed.',2,'rij',r]));
+ if(id==='6.5')ROUTE.push(['vorm',id,SPEL.vorm.t,'Vormen herkennen in alle rijtjes. Doel: 8 van de 10.',3,'sp','vorm'],['maak',id,SPEL.maak.t,'De goede vorm kiezen bij een znw. Doel: 8 van de 10.',3,'sp','maak']);
+ ROUTE.push([`pr${id}`,id,`✅ Oefenronde: ${h.t}`,'10 vragen, haal er 8 in één keer goed. Met 💡 tips als je vastloopt.',o?1:2,'pr',id]);
+ if(id==='6.8')ROUTE.push(['zin',id,SPEL.zin.t,'Alle constructies door elkaar. Doel: 8 van de 10.',3,'sp','zin']);
+ if(id==='6.9')ROUTE.push(['aor',id,SPEL.aor.t,'De tabel van 6.9 instampen. Doel: 8 van de 10.',3,'sp','aor']);
+ ROUTE.push([`kamp${id}`,id,`⛰️ Klim: ${KCAMPS.find(c=>c[0]===id)[1]}`,'Alle vragen van dit deel één keer goed: dan ben je een stuk hoger.',1,'kamp',id])});
+ROUTE.push(['blitz','eind','⚡ Begrippenblitz: 15 punten','60 seconden alle begrippen door elkaar.',2,'blitz'],['open','eind','✍️ Vertaalzinnen: 60% van de punten','Zelf vertalen, dan nakijken met de goede vertaling.',4,'open'],['toets','eind','🎯 Proeftoets: een 7','20 vragen door elkaar: rijtjes, herkennen en vertalen.',5,'toets'],['samen','eind','📄 Alles nog eens lezen','Alle uitleg en rijtjes onder elkaar, voor de avond vóór de toets.',0,'samen']);
+const HNAAM={eind:'Eindsprint'};H.forEach(h=>HNAAM[h.id]=`${h.ic} ${h.id==='0'?'':h.id+' '}${h.t}`);
+const OS=()=>S.open||(S.open={a:{},best:0,per:{}});
+const RS=()=>S.rij||(S.rij={});
+const rDone=r=>{const t=r[5];return t==='kamp'?klimPct(r[6])>=1:t==='lp'?!!S.lp[r[6]]:t==='pr'?(S.b[r[6]]||0)>=.8:t==='sp'?(S.sp[r[6]]||0)>=SPEL[r[6]].doel:t==='rij'?(RS()[r[6]]||0)>=RIJD:t==='blitz'?S.blitz>=15:t==='open'?(OS().best||0)>=.6:t==='toets'?S.toets>=7:!!S.samen};
+const rDeel=r=>{if(rDone(r))return 1;const t=r[5],v=t==='kamp'?klimPct(r[6]):t==='pr'?(S.b[r[6]]||0)/.8:t==='sp'?(S.sp[r[6]]||0)/SPEL[r[6]].doel:t==='rij'?(RS()[r[6]]||0)/RIJD:t==='blitz'?(S.blitz||0)/15:t==='open'?(OS().best||0)/.6:t==='toets'?Math.max(0,(S.toets||0)-1)/6:0;return Math.min(.99,v||0)};
+const pct=()=>{const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*rDeel(r),0));return ROUTE.every(rDone)?100:Math.min(99,p)};window.leerVoortgang=pct;
+const RT={on:false,p0:0};
+function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;const t=r[5];if(t==='kamp')klimPlay(r[6]);else if(t==='lp')leerpad(r[6]);else if(t==='pr')ronde(r[6]);else if(t==='sp')spel(r[6]);else if(t==='rij')rijStart(r[6]);else if(t==='blitz')blitz();else if(t==='open')openProefwerk();else if(t==='toets')toets();else samen()}
+function routeScreen(){show('play');const p=pct(),nxt=ROUTE.find(r=>!rDone(r)),win=RT.on&&p>RT.p0?p-RT.p0:0;RT.on=false;let deel='';
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">Leerroute</span><span class="teller ok">${p}%</span></div>
+ ${win?`<div class="kaart" style="border-color:var(--good);background:var(--good-bg)"><b class="goed-t">${ROUTE.filter(rDone).length>(RT.d0||0)?'Gehaald!':'Goed bezig:'} +${win}%</b></div>`:''}
+ <div class="kaart"><div class="balk"><i style="width:${p}%"></i></div><p class="sub" style="margin:4px 0 0">Per paragraaf: eerst het leerpad (uitleg), dan oefenen en een stukje klimmen uit de Hades. Bij 6.2 en 6.5 leer je de rijtjes. Een stap is pas groen als het doel gehaald is.</p>
+ ${nxt?`<div class="acts"><button class="btn" id="rtgo">Ga verder: ${nxt[2]} →</button></div>`:'<p><b>Alles gehaald. Klaar voor de toets! 🎉</b></p>'}</div>
+ ${ROUTE.map((r,i)=>{const kop=r[1]!==deel?(deel=r[1],`<h2>${HNAAM[r[1]]}</h2>`):'';return kop+`<button class="mode${rDone(r)?' gehaald':''}" data-r="${i}" style="width:100%;margin:8px 0"><h3>${r[2]}</h3><p>${r[3]}${r[4]?` · ${r[4]}%`:' · telt niet mee'}</p></button>`}).join('')}`;
+ $('#terug').onclick=()=>{RT.on=false;goHome()};P.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rGo(ROUTE[+b.dataset.r]));const g=$('#rtgo');if(g){g.onclick=()=>rGo(nxt);g.focus()}}
+
+/* ---------- hoofdscherm ---------- */
+const rijAlles=()=>ALLETABS.every(r=>(RS()[r]||0)>=RIJD);
+function renderHome(){const nx=ROUTE.find(r=>!rDone(r));
+ $('#stand').innerHTML=`<button class="mode main" id="rtbox" style="width:100%"><h3>${nx?(pct()?'Ga verder: ':'Begin: ')+nx[2]:'Leerroute klaar. Herhalen?'}</h3><p>🧭 Leerroute · ${pct()}%${S.toets?` · beste proeftoets ${nf(S.toets)}`:''}</p><div class="balk" style="background:rgba(127,127,127,.35)"><i style="width:${pct()}%"></i></div></button>`;
+ $('#rtbox').onclick=routeScreen;
+ $('#hst').innerHTML=H.map(h=>{const no=OPEN.filter(q=>q[0]===h.id).length,rij=h.id==='6.2'||h.id==='6.5';return `<div class="kaart hk"><h3>${h.ic} ${h.id==='0'?'':h.id+' '}${h.t}</h3><p class="sub" style="margin:2px 0 0">${h.kort}</p><div class="acts" style="margin-top:8px"><button class="btn klein${S.lp[h.id]?' ok':' licht'}" data-lp="${h.id}">📖 Leerpad${S.lp[h.id]?' ✓':''}</button><button class="btn klein${(S.b[h.id]||0)>=.8?' ok':' licht'}" data-pr="${h.id}">✅ Oefenen${S.b[h.id]!=null?' '+Math.round(S.b[h.id]*10)+'/10':''}</button>${rij?`<button class="btn klein licht" data-rij="1">📚 Rijtjes</button>`:''}${no?`<button class="btn klein${(OS().per[h.id]||0)>=.6?' ok':' licht'}" data-os="${h.id}">✍️ Vertalen (${no})</button>`:''}</div></div>`}).join('');
+ const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};Object.keys(SPEL).forEach(k=>g('p'+k,(S.sp[k]||0)>=SPEL[k].doel));g('prij',rijAlles());g('pblitz',S.blitz>=15);g('popen',(OS().best||0)>=.6);g('ptoets',S.toets>=7);g('psamen',!!S.samen);g('pberg',klimTot()>=1);
+ const fm=Object.keys(S.mis).length;$('#fouten').hidden=!fm;$('#fouten p').textContent=`${fm} vraag${fm===1?'':'en'} die je eerder fout had.`;P.innerHTML=''}
+function goHome(){clearInterval(window.__klok);if(RT.on)return routeScreen();show('home');renderHome()}
+document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-lp],[data-pr],[data-os],[data-rij]');if(!b)return;const d=b.dataset;if(d.lp)leerpad(d.lp);else if(d.pr)ronde(d.pr);else if(d.rij)rijMenu();else openSet(OPEN.filter(q=>q[0]===d.os),'Vertaalzinnen '+d.os,d.os)});
+Object.keys(SPEL).forEach(k=>$('#p'+k).onclick=()=>spel(k));$('#prij').onclick=()=>rijMenu();$('#pblitz').onclick=()=>blitz();$('#popen').onclick=()=>openMenu();$('#ptoets').onclick=()=>toets();$('#psamen').onclick=()=>samen();$('#fouten').onclick=()=>foutRonde();$('#pberg').onclick=()=>klimHome();
+$('#wis').onclick=()=>{if(confirm('Al je voortgang bij Grieks H6 wissen?')){S=leeg();save();renderHome()}};
+
+/* ---------- rijtjestrainer: bekijken (met afdekken) en zelf bouwen ---------- */
+function rijMenu(){show('play');const knop=r=>{const s=RS()[r]||0,T=TABS[r];return `<button class="mode${s>=RIJD?' gehaald':''}" data-rj="${r}" style="width:100%;margin:6px 0"><h3><span class="gr">${T.m[0]}, ${T.v[0]}, ${T.o[0]}</span></h3><p>${T.w} · ${T.b} · ${T.s}${s?` · beste ${Math.round(s*24)}/24`:''}</p></button>`};
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">‹ Terug</button><span class="stap">📚 Rijtjestrainer</span><span class="teller">${ALLETABS.filter(r=>(RS()[r]||0)>=RIJD).length}/9</span></div>
+ <div class="kaart"><p style="margin:0">Goed nieuws: het zijn minder rijtjes dan het lijkt. <b>Ken je λύων, λύουσα, λῦον, dan ken je ook ὤν en λαβών, en bijna ποιῶν en νικῶν</b>: die hebben dezelfde uitgangen. En λύσας is het tweede patroon; ἀγγείλας en βάς lijken daar weer op.</p>
+ <p class="sub" style="margin:8px 0 0">Per rijtje: eerst <b>bekijken</b> (de uitgangen zijn gekleurd, dek een kolom af en zeg hem op), dan <b>zelf bouwen</b> met tegels. Doel: 22 van de 24 vakjes in één keer goed.</p></div>
+ <h2>Participium praesens (6.2)</h2>${RIJ_PR.map(knop).join('')}<h2>Participium aoristus (6.5)</h2>${RIJ_AO.map(knop).join('')}`;
+ $('#stop').onclick=goHome;P.querySelectorAll('[data-rj]').forEach(b=>b.onclick=()=>rijStart(b.dataset.rj))}
+function rijStart(id){show('play');const T=TABS[id],dek={};
+ const teken=()=>{P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">‹ Terug</button><span class="stap">📚 ${T.m[0]}</span><span class="teller">${RS()[id]?Math.round(RS()[id]*24)+'/24':''}</span></div>
+  <div class="kaart"><div class="label">Bekijken</div>${rijTabel(id,{dek})}${TIP('💡 Zo onthoud je het',T.tip)}
+  <p class="sub" style="margin:6px 0">Dek een kolom af en zeg hem hardop op, van boven naar beneden. Daarna weer open om te controleren.</p>
+  <div class="acts" style="margin-top:4px">${['m','v','o'].map(g=>`<button class="btn klein${dek[g]?'':' licht'}" data-dk="${g}">${dek[g]?'👁 Toon':'🙈 Dek af:'} ${GSL[g]}</button>`).join('')}</div>
+  <div class="acts"><button class="btn" id="bouw">🧱 Nu zelf bouwen →</button></div></div>`;
+  $('#stop').onclick=()=>RT.on?goHome():rijMenu();$('#bouw').onclick=()=>rijBouw(id);P.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{dek[b.dataset.dk]=!dek[b.dataset.dk];teken()})};
+ teken()}
+function rijBouw(id){const T=TABS[id],cols=['m','v','o'];let ci=0,k=0,fout=0,fc=0;const ingevuld={m:[],v:[],o:[]};let tegels=[];
+ const nieuweKolom=()=>{const g=cols[ci],eigen=T[g],ander=shuffle([...new Set(cols.filter(x=>x!==g).flatMap(x=>T[x]).filter(f=>!eigen.includes(f)))]).slice(0,2);tegels=shuffle([...eigen,...ander]).map(f=>({f,weg:false}));k=0;fc=0};
+ const teken=()=>{const g=cols[ci];
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">🧱 ${T.m[0]} bouwen</span><span class="teller">${GSL[g]} · ${ci+1}/3</span></div>
+  <div class="kaart"><div class="label" style="text-transform:none">${T.w} · ${T.s}</div><p class="sub" style="margin:2px 0 8px">Tik de vormen van de kolom <b>${GSL[g]}</b> aan, van boven naar beneden. Er zitten twee tegels tussen die niet in deze kolom horen.</p>
+  <div class="rtw"><table class="rt bouw"><tr><th></th>${cols.map(x=>`<th>${GSL[x].slice(0,3)}.</th>`).join('')}</tr>${[0,1,2,3,4,5,6,7].map(r=>`<tr${r===4?' class="mvr"':''}><th>${r===0?'ev ':r===4?'mv ':''}${NVK[r%4]}</th>${cols.map((x,xi)=>{const v=ingevuld[x][r];return xi===ci&&r===k?'<td class="mk">?</td>':`<td>${v?`<span class="gr">${v}</span>`:'<span class="leeg">·</span>'}</td>`}).join('')}</tr>`).join('')}</table></div>
+  <div class="tegels">${tegels.map((t,i)=>`<button class="tegel gr${t.weg?' weg':''}" data-t="${i}">${t.f}</button>`).join('')}</div>
+  <p class="sub" style="margin:0">Fouten: <b id="nf">${fout}</b></p></div>`;
+  $('#stop').onclick=()=>RT.on?goHome():rijMenu();
+  P.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=tegels[+b.dataset.t];if(t.weg)return;
+   if(t.f===T[g][k]){t.weg=true;ingevuld[g][k]=t.f;k++;if(k>=8){ci++;if(ci>=3)return klaar();nieuweKolom()}teken()}
+   else{fout++;fc++;$('#nf').textContent=fout;b.classList.remove('shake','fout');void b.offsetWidth;b.classList.add('shake','fout');setTimeout(()=>b.classList.remove('fout'),600);
+    if(fc>=3){const td=P.querySelector('td.mk');if(td)td.innerHTML=`<span class="gr" style="opacity:.55">${T[g][k]}</span>`}}})};
+ const klaar=()=>{const f=Math.max(0,24-fout)/24;if(f>(RS()[id]||0))RS()[id]=f;save();const ok=f>=RIJD;
+  P.innerHTML=`<div class="kaart" style="text-align:center"><div class="label">${T.m[0]}, ${T.v[0]}, ${T.o[0]}</div><div class="groot">${Math.max(0,24-fout)}<span> / 24</span></div><p>${ok?'Gehaald! 🎉 Dit rijtje zit erin.':fout?`${fout} fout${fout>1?'en':''}. Kijk nog even naar de tabel en probeer het opnieuw: doel 22 van de 24.`:''}</p>${rijTabel(id)}
+  <div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een keer bouwen</button><button class="btn licht" id="bek">Bekijken</button><button class="btn licht" id="men">Alle rijtjes</button>${terugKnop()}</div></div>`;
+  $('#opn').onclick=()=>rijBouw(id);$('#bek').onclick=()=>rijStart(id);$('#men').onclick=()=>{RT.on=false;rijMenu()};$('#hm').onclick=goHome};
+ show('play');nieuweKolom();teken()}
+
+/* ---------- leerpad ---------- */
+function leerpad(id){const h=SECN[id];let i=0;show('play');
+ const teken=()=>{const c=h.lp[i];const opts=c[2]?shuffle([c[2][1],...c[2][2].split('|')]):[];
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">Leerpad ${id==='0'?'herhaling':id} · ${h.t}</span><span class="teller">${i+1}/${h.lp.length}</span></div>
+  <div class="balk"><i style="width:${i/h.lp.length*100}%"></i></div>
+  <div class="kaart"><h2 style="margin-top:0">${c[0]}</h2>${c[1]}${c[2]?`<div class="check"><div class="label">Even checken</div><h3 style="margin:6px 0 0;font-family:inherit">${c[2][0]}</h3><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`:''}
+  <div class="acts" id="nav" ${c[2]?'hidden':''}>${i?'<button class="btn licht" id="vor">← Terug</button>':''}<button class="btn" id="vd">${i<h.lp.length-1?'Verder →':'Klaar ✓'}</button></div></div>`;
+  $('#stop').onclick=goHome;const vd=()=>{i++;if(i>=h.lp.length){S.lp[id]=1;save();klaar()}else teken()};
+  const nav=()=>{$('#nav').hidden=false;$('#vd').onclick=vd;const v=$('#vor');if(v)v.onclick=()=>{i--;teken()};$('#vd').focus()};
+  if(c[2])P.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(P.querySelector('.opt.goed'))return;const ok=opts[+b.dataset.k]===c[2][1];
+   P.querySelectorAll('.opt').forEach((x,k)=>{if(opts[k]===c[2][1])x.classList.add('goed');else if(x===b)x.classList.add('fout')});
+   $('#fb').innerHTML=`<div class="uitleg"><b class="${ok?'goed-t':'fout-t'}">${ok?'Goed!':'Niet goed.'}</b> ${c[2][3]}</div>`;nav()});else nav()};
+ const klaar=()=>{const rij=id==='6.2'||id==='6.5';P.innerHTML=`<div class="kaart" style="text-align:center"><div class="label">Leerpad klaar</div><h2>${h.ic} ${h.t}</h2><p>${rij?'Tijd voor de rijtjes! Of eerst oefenen: 10 vragen, haal er 8.':'Nu oefenen: 10 vragen, haal er 8.'}</p><div class="acts" style="justify-content:center">${rij?'<button class="btn" id="rjn">📚 Rijtjes</button>':''}<button class="btn${rij?' licht':''}" id="opn">✅ Oefenronde</button>${terugKnop()}</div></div>`;
+  $('#opn').onclick=()=>ronde(id);const rj=$('#rjn');if(rj)rj.onclick=()=>{RT.on?goHome():rijMenu()};$('#hm').onclick=goHome;(rj||$('#opn')).focus()};
+ teken()}
+
+/* ---------- 💡 Hoe pak ik dit aan? De aanpak (q.hint) en het kaartje uit het leerpad waar de vraag over gaat; niet in de proeftoets ---------- */
+const STOPW=new Set('deze die dat wat welke hoeveel waarom wordt worden niet zijn heeft hebben kunnen moet maar ook door naar voor over onder tussen bij zonder iets meer minder alle elke steeds daarna eerst juist goed fout klopt antwoord beste vertaling participium'.split(' '));
+const woorden=t=>(String(t).replace(/<[^>]+>/g,' ').toLowerCase().match(/[a-zà-ÿ]{4,}/g)||[]).filter(x=>!STOPW.has(x));
+function kaartVoor(q){const h=q.sec&&SECN[q.sec];if(!h)return null;const w=new Set(woorden(q.q+' '+q.a));let best=null,bs=0;h.lp.forEach(l=>{const n=new Set(woorden(l[0]+' '+l[1]).filter(x=>w.has(x))).size;if(n>bs){bs=n;best=l}});return bs>=2?best:null}
+function hintVan(q){const k=kaartVoor(q);if(!q.hint&&!k)return '';return `<div>${q.hint||'Zoek de kernwoorden in de vraag. Weet je het niet meer? Lees het kaartje hieronder nog eens.'}</div>${k?`<details class="hkaart"><summary>📖 Kaartje uit het leerpad: ${k[0]}</summary>${k[1]}</details>`:''}`}
+/* ---------- vragen: meerkeuze; fout = herkansing aan het eind ---------- */
+const terugKnop=()=>`<button class="btn licht" id="hm">${RT.on?'Terug naar de route':'Naar het overzicht'}</button>`;
+function quiz(qs,o){let i=0,goed=0,opnieuw=[];const n=qs.length;
+ const volgende=()=>{if(i>=qs.length){if(opnieuw.length&&!o.geenHer){qs=qs.concat(opnieuw);opnieuw=[]}else return einde()}
+  const q=qs[i],her=i>=n;const opts=shuffle(q.opts);
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">${o.titel}</span><span class="teller">${Math.min(i+1,n)}/${n}${her?' · herkansing':''}</span></div>
+  <div class="kaart">${her?'<div class="label" style="color:var(--gold)">Herkansing: deze ging eerder fout</div>':''}${q.sec&&SECN[q.sec]?`<div class="label">${SECN[q.sec].ic} ${q.sec==='0'?'herhaling':q.sec} ${SECN[q.sec].t}</div>`:''}${q.fig||''}<div class="vraag">${q.q}</div>
+  ${o.titel!=='Proeftoets'&&hintVan(q)?`<div class="hintrij"><button class="btn licht klein" type="button" id="hintb">💡 Hoe pak ik dit aan?</button><div id="hintbox" class="hintbox" hidden>${hintVan(q)}</div></div>`:''}
+  <div class="opts">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')}</div><div id="fb"></div></div>`;
+  $('#stop').onclick=()=>{if(i>0&&i<n&&!confirm(`Je bent bij ${i+1} van de ${n}. Toch stoppen?`))return;goHome()};const hb=$('#hintb');if(hb)hb.onclick=()=>{$('#hintbox').hidden=false;hb.hidden=true};
+  const af=ok=>{const hr=P.querySelector('.hintrij');if(hr)hr.hidden=true;if(ok&&o.opGoed)o.opGoed(q);if(!her&&ok)goed++;if(ok){if(q.id)delete S.mis[q.id]}else{if(q.id&&q.sec&&!o.geenMis)S.mis[q.id]=q.sec;if(!her)opnieuw.push(q)}save();
+   $('#fb').innerHTML=`<div class="uitleg"><b class="${ok?'goed-t':'fout-t'}">${ok?'Goed!':'Niet goed.'}</b> ${ok?'':`Het goede antwoord: <b>${q.a}</b>. `}${q.w||''}</div><div class="acts"><button class="btn" id="vd">Verder ↵</button></div>`;
+   i++;$('#vd').onclick=volgende;$('#vd').focus()};
+  P.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(P.querySelector('.opt.goed'))return;const ok=opts[+b.dataset.k]===q.a;P.querySelectorAll('.opt').forEach((x,k)=>{if(opts[k]===q.a)x.classList.add('goed');else if(x===b)x.classList.add('fout')});af(ok)})};
+ const einde=()=>{P.innerHTML=`<div class="kaart" style="text-align:center"><div class="label">${o.titel}</div><div class="groot">${goed}<span> / ${n}</span></div>${o.klaar(goed,n)}</div>`;o.na&&o.na()};
+ show('play');volgende()}
+function ronde(id){const qs=shuffle(MCQ[id]).slice(0,10).map(v=>mcItem(v,id));
+ quiz(qs,{titel:'Oefenronde: '+SECN[id].t,klaar:(goed,n)=>{const f=goed/n;if(f>(S.b[id]||0))S.b[id]=f;save();
+  return `<p>${f>=.8?'Gehaald! 🎉':'Nog niet: 8 van de 10 in één keer goed is het doel.'}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een ronde</button><button class="btn licht" id="lp">Leerpad nalezen</button>${terugKnop()}</div>`},
+  na:()=>{$('#opn').onclick=()=>ronde(id);$('#lp').onclick=()=>leerpad(id);$('#hm').onclick=goHome}})}
+function spelKlaar(k,goed,n){const f=goed/n,d=SPEL[k].doel;if(f>(S.sp[k]||0))S.sp[k]=f;save();
+ return `<p>${f>=d?'Gehaald! 🎉':`Doel: ${Math.ceil(d*n)} van de ${n} in één keer goed.`}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een keer</button>${terugKnop()}</div>`}
+function uniek(f,n){const l=[],gez=new Set();let t=0;while(l.length<n&&t++<200){const q=f();const key=q.q+'|'+q.a;if(gez.has(key))continue;gez.add(key);l.push(q)}return l}
+function spel(k){quiz(uniek(SPEL[k].f,10),{titel:SPEL[k].t,geenHer:1,geenMis:1,klaar:(g,n)=>spelKlaar(k,g,n),na:()=>{$('#opn').onclick=()=>spel(k);$('#hm').onclick=goHome}})}
+function toets(){const mc=H.map(h=>mcItem(pick(MCQ[h.id]),h.id));
+ const qs=shuffle([...mc,...uniek(vormVraag,3),...uniek(maakVraag,3),...uniek(zinVraag,2),...uniek(aorVraag,2)]);
+ quiz(qs,{titel:'Proeftoets',geenHer:1,geenMis:1,klaar:(goed,n)=>{const c=Math.round((1+9*goed/n)*10)/10;if(c>S.toets)S.toets=c;save();
+  return `<p>Cijfer: <b style="font-size:22px">${nf(c)}</b>${c>=7?' 🎉':''}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een proeftoets</button>${terugKnop()}</div>`},na:()=>{$('#opn').onclick=toets;$('#hm').onclick=goHome}})}
+function foutRonde(){const lijst=Object.entries(S.mis).map(([id,sec])=>{const v=(MCQ[sec]||[]).find(v=>v[0]===id);return v?mcItem(v,sec):null}).filter(Boolean);
+ if(!lijst.length){S.mis={};save();return goHome()}quiz(shuffle(lijst).slice(0,15),{titel:'Mijn fouten',klaar:()=>`<p>${Object.keys(S.mis).length?`Nog ${Object.keys(S.mis).length} in je foutenlijst.`:'Foutenlijst leeg. Top!'}</p><div class="acts" style="justify-content:center">${terugKnop()}</div>`,na:()=>{$('#hm').onclick=goHome}})}
+
+/* ---------- vertaalzinnen: zelf typen en nakijken ---------- */
+const oId=q=>q[0]+'|'+q[1];
+function openMenu(){show('play');const o=OS();
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Terug</button><span class="stap">Vertaalzinnen</span><span></span></div>
+ <div class="kaart"><p style="margin:0">Vertaal de zin in goed Nederlands, zoals op de toets. Tik daarna op <b>Nakijken</b>: je ziet jouw vertaling en daaronder een goede vertaling, en je vinkt aan welke punten je had. Andere woorden mogen, als de betekenis klopt.</p></div>
+ <button class="mode main" id="opw" style="width:100%;margin:8px 0"><h3>✍️ Proefwerk: 6 zinnen</h3><p>Door elkaar uit alle paragrafen.${o.best?` Beste: ${Math.round(o.best*100)}%.`:''}</p></button>
+ ${H.map(h=>{const n=OPEN.filter(q=>q[0]===h.id).length;return n?`<button class="mode${(o.per[h.id]||0)>=.6?' gehaald':''}" data-os="${h.id}" style="width:100%;margin:8px 0"><h3>${h.ic} ${h.id} ${h.t}</h3><p>${n} zin${n>1?'nen':''}.${o.per[h.id]?` Beste: ${Math.round(o.per[h.id]*100)}%.`:''}</p></button>`:''}).join('')}`;
+ $('#stop').onclick=goHome;$('#opw').onclick=openProefwerk;P.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>openSet(OPEN.filter(q=>q[0]===b.dataset.os),'Vertaalzinnen '+b.dataset.os,b.dataset.os))}
+function openProefwerk(){const per={};shuffle(OPEN).forEach(q=>(per[q[0]]=per[q[0]]||[]).push(q));const qs=[];let r=0;while(qs.length<6&&r<5){Object.values(per).forEach(l=>{if(l[r]&&qs.length<6)qs.push(l[r])});r++}openSet(shuffle(qs),'Proefwerk vertalen',null)}
+function openSet(qs,titel,sec){show('play');G={m:'open',qs,titel,sec};const o=OS();
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">${titel}</span><span class="teller">${qs.length} zinnen</span></div>
+ <p class="src">Je vertalingen worden bewaard, ook als je even weggaat.</p>
+ ${qs.map((q,i)=>`<div class="kaart ovraag"><div class="label">Zin ${i+1} · ${q[0]} · ${q[3].length} punten</div><div class="vraag">${q[1].replace(/^Vertaal: ([^(]*)/,(m,g)=>`Vertaal:<div class="gk">${g.trim()}</div>`)}</div><textarea data-i="${i}" rows="3" placeholder="Jouw vertaling…">${esc(o.a[oId(q)]||'')}</textarea></div>`).join('')}
+ <div class="acts"><button class="btn" id="nakijk">Nakijken →</button><button class="btn licht" id="leeg">Vertalingen wissen</button></div>`;
+ P.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{o.a[oId(qs[+t.dataset.i])]=t.value;save()});
+ $('#stop').onclick=()=>RT.on?goHome():openMenu();$('#leeg').onclick=()=>{if(!confirm('Alle vertalingen van deze zinnen wissen?'))return;qs.forEach(q=>delete o.a[oId(q)]);save();openSet(qs,titel,sec)};
+ $('#nakijk').onclick=()=>{const l=qs.filter(q=>!(o.a[oId(q)]||'').trim()).length;if(l&&!confirm(`${l} zin${l>1?'nen zijn':' is'} nog leeg. Toch nakijken?`))return;openNakijk()}}
+function oMarkeer(tekst,q){if(!(tekst||'').trim())return '<i class="src">(niet ingevuld)</i>';const iv=[];
+ q[3].forEach(p=>{try{const r=new RegExp(p[1],'gi');let m;while((m=r.exec(tekst))){if(!m[0].length){r.lastIndex++;continue}iv.push([m.index,m.index+m[0].length])}}catch(e){}});
+ iv.sort((a,b)=>a[0]-b[0]);const mg=[];iv.forEach(x=>{const l=mg[mg.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else mg.push(x.slice())});
+ let h='',k=0;mg.forEach(([a,b])=>{h+=esc(tekst.slice(k,a))+'<mark>'+esc(tekst.slice(a,b))+'</mark>';k=b});h+=esc(tekst.slice(k));return h.replace(/\n/g,'<br>')}
+function openNakijk(){const {qs,titel,sec}=G,o=OS();show('play');
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">← Vertalingen</button><span class="stap">Nakijken</span><span class="teller" id="osc"></span></div>
+ <p class="src">Vergelijk je vertaling met de goede vertaling. Woorden die al lijken te kloppen zijn <mark>gemarkeerd</mark> en dat punt staat al aangevinkt. Klopt het niet? Haal het vinkje weg. Had je het in andere woorden? Vink het aan.</p>
+ ${qs.map((q,i)=>{const t=o.a[oId(q)]||'';return `<div class="kaart ovraag"><div class="label">Zin ${i+1} · ${q[0]}</div><div class="vraag">${q[1]}</div>
+  <div class="oantw"><div class="label">Jouw vertaling</div>${oMarkeer(t,q)}</div><div class="omodel"><div class="label">Goede vertaling</div>${q[2]}</div>
+  <div class="opunt"><div class="label">Had jij dit? (1 punt per vinkje)</div>${q[3].map((p,k)=>{let ok=false;try{ok=new RegExp(p[1],'i').test(t)}catch(e){}return `<label><input type="checkbox" data-p="${i}-${k}"${ok?' checked':''}> ${p[0]}</label>`}).join('')}</div></div>`}).join('')}
+ <div class="kaart" id="ouit"></div>`;
+ const tel=()=>{const c=P.querySelectorAll('[data-p]'),g=[...c].filter(x=>x.checked).length,f=c.length?g/c.length:0,cijfer=Math.round((1+9*f)*10)/10;$('#osc').textContent=`${g}/${c.length} punten`;
+  $('#ouit').innerHTML=`<h3>Score: ${g} van de ${c.length} punten · cijfer ${nf(cijfer)}</h3><p class="sub">${f>=.8?'Super! Dit kun je op de toets ook.':f>=.6?'Goed bezig. Kijk nog even naar de punten die je miste.':'Lees de goede vertalingen nog eens rustig door, en probeer het daarna opnieuw.'}</p><div class="acts"><button class="btn" id="obew">Score bewaren</button><button class="btn licht" id="oopn">Opnieuw</button></div>`;
+  $('#obew').onclick=()=>{if(sec)o.per[sec]=Math.max(o.per[sec]||0,f);else o.best=Math.max(o.best||0,f);save();$('#obew').textContent='Bewaard ✓';$('#obew').disabled=true;const n=document.createElement('button');n.className='btn licht';n.textContent=RT.on?'Terug naar de route':'Naar het menu';n.onclick=()=>RT.on?goHome():openMenu();$('#obew').after(n)};
+  $('#oopn').onclick=()=>sec?openSet(qs,titel,sec):openProefwerk()};
+ P.querySelectorAll('[data-p]').forEach(x=>x.onchange=tel);tel();$('#terug').onclick=()=>openSet(qs,titel,sec)}
+
+/* ---------- begrippenblitz ---------- */
+function blitz(){let punten=0,eind=Date.now()+60000;show('play');
+ const vraag=()=>{if(Date.now()>=eind)return stop();const b=pick(BEGR),rev=Math.random()<.5;const fout=shuffle(BEGR.filter(x=>x!==b)).slice(0,2);const goedT=rev?b[0]:b[1];const opts=shuffle([goedT,...fout.map(x=>rev?x[0]:x[1])]);
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="teller ok">${punten} punten</span><span class="teller" id="tijd">60 s</span></div>
+  <div class="kaart"><div class="label">${rev?'Welk begrip hoort hierbij?':'Wat betekent dit begrip?'}</div><div class="vraag">${rev?b[1]:b[0]}</div><div class="opts">${opts.map((x,k)=>`<button class="opt" data-k="${k}">${x}</button>`).join('')}</div><div id="fb"></div></div>`;
+  tik();$('#stop').onclick=goHome;
+  P.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(P.querySelector('.opt.goed'))return;const ok=opts[+x.dataset.k]===goedT;P.querySelectorAll('.opt').forEach((y,k)=>{if(opts[k]===goedT)y.classList.add('goed');else if(y===x)y.classList.add('fout')});
+   if(ok){punten++;setTimeout(vraag,350)}else{$('#fb').innerHTML=`<div class="uitleg"><b class="fout-t">Fout.</b> <b>${b[0]}</b> = ${b[1]}.</div><div class="acts"><button class="btn" id="vd">Verder ↵</button></div>`;$('#vd').onclick=vraag;$('#vd').focus()}})};
+ const tik=()=>{const e=$('#tijd');if(e)e.textContent=Math.max(0,Math.ceil((eind-Date.now())/1000))+' s'};
+ const stop=()=>{clearInterval(window.__klok);const rec=punten>S.blitz;if(rec)S.blitz=punten;save();
+  P.innerHTML=`<div class="kaart" style="text-align:center"><div class="label">Begrippenblitz</div><div class="groot">${punten}</div><p>${rec?'Nieuw record! 🎉':`Record: ${S.blitz}`}${S.blitz>=15?'':' · doel: 15'}</p><div class="acts" style="justify-content:center"><button class="btn" id="opn">Nog een keer</button>${terugKnop()}</div></div>`;
+  $('#opn').onclick=blitz;$('#hm').onclick=goHome};
+ window.__klok=setInterval(()=>{tik();if(Date.now()>=eind&&!P.querySelector('#vd'))stop()},250);vraag()}
+
+/* ---------- alles nalezen ---------- */
+function samen(){S.samen=1;save();show('play');
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Terug</button><span class="stap">Alles nog eens lezen</span><span></span></div>
+ <div class="kaart"><p style="margin:0"><b>Grieks thema 6 (Hades): het participium.</b> Een participium is een werkwoord dat zich gedraagt als een bijvoeglijk naamwoord. Je leert het maken (praesens en aoristus), herkennen in de zin (bijvoeglijk, predicatief, genitivus absolutus, acp …) en vertalen (terwijl of nadat). Plus de werkwoorden met een onregelmatige aoristus van 6.9 (in het boek § 6.13).</p></div>
+ ${H.map(h=>`<h2>${h.ic} ${h.id==='0'?'Herhaling':h.id} ${h.t}</h2>${h.lp.map(c=>`<div class="kaart"><h3>${c[0]}</h3>${c[1]}</div>`).join('')}`).join('')}
+ <h2>📚 Alle rijtjes</h2><div class="kaart">${ALLETABS.map(r=>rijTabel(r)).join('')}</div>
+ <h2>🗝️ De aoristi van 6.9</h2><div class="kaart">${AORTAB(true)}<h3>Herhaling: onregelmatige aoristi</h3>${AORTAB(false)}</div>
+ <h2>⏩ Bijwoorden</h2><div class="kaart"><dl class="begr">${BIJW.map(b=>`<dt class="gr">${b[0]}</dt><dd>${b[1]}</dd>`).join('')}</dl></div>
+ <h2>Begrippen</h2><div class="kaart"><dl class="begr">${BEGR.map(b=>`<dt>${b[0]}</dt><dd>${b[1]}</dd>`).join('')}</dl></div>
+ <div class="acts"><button class="btn licht" id="terug2">‹ Terug</button></div>`;$('#terug').onclick=goHome;$('#terug2').onclick=goHome}
+
+renderHome();
+
+</script>
+</body>
+</html>
