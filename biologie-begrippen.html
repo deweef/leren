@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>Biologie · Begrippentoets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* iPad: twee keer snel tikken mag niet inzoomen (knijpen om te zoomen blijft werken) */
+*{touch-action:manipulation}
+:root{--bg:#F5F2EC;--surface:#fff;--ink:#1E2230;--muted:#5D6375;--line:#DDD6CB;--chip:#EEE8DE;--accent:#2E7D5B;--gold:#B8860B;--good:#1E8E5A;--good-bg:#E3F4EA;--bad:#C0392B;--bad-bg:#FBE9E7;--tip:#FFF6DA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#5FC596;--gold:#E8B84A;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;--tip:#2E2A1C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161D;--surface:#1D2029;--ink:#E9EAF0;--muted:#A0A5B5;--line:#30343F;--chip:#272A35;--accent:#5FC596;--gold:#E8B84A;--good:#4CD68A;--good-bg:#173226;--bad:#FF7B6B;--bad-bg:#3A1E1B;--tip:#2E2A1C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font:800 clamp(30px,7vw,44px)/1.05 Archivo,system-ui,sans-serif;font-stretch:90%;margin:4px 0 6px}
+h2{font:800 22px/1.2 Archivo,system-ui,sans-serif;margin:22px 0 8px}
+h3{font:800 18px/1.25 Archivo,system-ui,sans-serif;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.terug{display:inline-block;margin:0 0 10px;color:inherit;opacity:.7;text-decoration:none;font:700 14px system-ui,sans-serif}
+.vlag{display:inline-flex;height:10px;width:44px;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.vlag i{flex:1}.vlag i:nth-child(1){background:#111}.vlag i:nth-child(2){background:#DD0000}.vlag i:nth-child(3){background:#FFCE00}
+.kaart{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.opdracht{border-color:var(--ink)}
+.opdracht ol{padding-left:22px;margin:8px 0}.opdracht li{margin:4px 0}
+.label{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.mode{display:block;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;font:inherit;position:relative}
+.mode h3{margin:0 0 4px}.mode p{margin:0;color:var(--muted);font-size:15px}
+.mode.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mode.main p{color:var(--bg);opacity:.8}
+.mode.gehaald{background:var(--good-bg);border-color:var(--good)}
+.mode.gehaald::after{content:"✓ gehaald";position:absolute;top:8px;right:10px;font:700 11px "JetBrains Mono",monospace;color:var(--good)}
+.balk{height:10px;background:var(--chip);border-radius:6px;overflow:hidden;margin:8px 0 4px}.balk i{display:block;height:100%;background:var(--good);transition:width .3s}
+.btn{font:700 16px system-ui,sans-serif;padding:11px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.licht{background:none;color:var(--ink)}
+.btn.klein{font-size:14px;padding:7px 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top>*{white-space:nowrap}
+.teller{font:700 14px "JetBrains Mono",monospace;padding:6px 10px;border-radius:10px;background:var(--chip)}
+.teller.ok{background:var(--good-bg);color:var(--good)}.teller.te{background:var(--bad-bg);color:var(--bad)}
+.stap{font:700 13px "JetBrains Mono",monospace;color:var(--muted)}
+textarea{width:100%;min-height:120px;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.tip{background:var(--tip);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+.stenen{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.steen{font:15px "Atkinson Hyperlegible",system-ui,sans-serif;padding:7px 11px;border-radius:10px;border:1.5px dashed var(--muted);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.steen small{display:block;color:var(--muted);font-size:12.5px}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--line)}
+.check li::before{position:absolute;left:4px;top:7px;font-weight:800}
+.check li.ja::before{content:"✓";color:var(--good)}.check li.nee::before{content:"✗";color:var(--bad)}.check li.let::before{content:"!";color:var(--gold)}
+.check li small{display:block;color:var(--muted);font-size:14px}
+label.zelf{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.zelf input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--good)}
+.brief{white-space:pre-wrap;font:17px/1.6 Georgia,"Times New Roman",serif;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:16px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.opt.goed{border-color:var(--good);background:var(--good-bg)}.opt.fout{border-color:var(--bad);background:var(--bad-bg)}
+.uitleg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--chip)}
+.tegels{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:12px;border:2px dashed var(--line);margin:10px 0}
+.tegel{font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.tegel.weg{visibility:hidden}
+.goed-t{color:var(--good);font-weight:700}.fout-t{color:var(--bad);font-weight:700}
+[hidden]{display:none!important}
+.kaart ul{padding-left:20px;margin:6px 0}.kaart li{margin:4px 0}
+.opt{font-size:17px;overflow-wrap:anywhere}
+.top .stap{white-space:normal;text-align:center;flex:1;min-width:0}
+.vraag{margin:6px 0 0;font:700 19px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+.groot{font:800 54px Archivo,system-ui;margin:8px 0}.groot span{font-size:.45em;color:var(--muted)}
+.ex{background:var(--chip);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;margin:10px 0}
+.src{color:var(--muted);font-size:14px}
+.gt{display:block;overflow-x:auto;border-collapse:collapse;font-size:14.5px;margin:8px 0}.gt th,.gt td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:normal}.gt th{background:var(--chip)}
+.fig{display:block;width:100%;max-width:240px;margin:6px auto;color:var(--ink)}
+.figrij{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0;text-align:center}.figrij small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.check{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.typerow{display:flex;gap:10px;margin-top:12px}.typerow input{flex:1;min-width:0;font:700 18px "Atkinson Hyperlegible",system-ui;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn.ok{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.hk h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+dl.begr{margin:0}.begr dt{font-weight:700;margin-top:8px}.begr dd{margin:0 0 0 12px;color:var(--muted)}
+.fig.breed{max-width:440px}.fig.veld{max-width:360px}
+.volgrij{min-height:40px;margin:10px 0;padding-left:26px}.volgrij li{font-weight:700;margin:4px 0}
+.gt td,.gt th{overflow-wrap:normal}
+.lijnleg{padding-left:24px;font-size:15.5px}.lijnleg li{margin:4px 0}
+
+.vb{background:var(--tip);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15.5px}
+.vraag{margin:6px 0 0;font:700 18px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}.vraag .gt{font-weight:400}
+.podmode,.speler,.tempo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.speler{background:var(--chip);border-radius:12px;padding:10px}
+.transcript{display:grid;gap:4px;margin-top:10px}.vl{margin:0 0 6px;line-height:1.6}.vkop{margin:14px 0 4px;font-size:16px;color:var(--accent)}
+.wie{display:inline-block;font-size:12px;letter-spacing:.03em;padding:1px 8px;border-radius:999px;margin-right:4px;color:#fff;vertical-align:1px}.wie.E{background:#C2417A}.wie.D{background:#2F6BD8}
+.transcript.luis .z{cursor:pointer;border-radius:4px}.z.nu{background:#FFE88A;color:#1E2230}
+.stemkies{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}.stemkies label{display:flex;gap:6px;align-items:center;min-width:0}
+.stemkies select{min-width:0;flex:1;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.stemdet{background:var(--chip);border-radius:12px;padding:10px 12px;margin-top:8px}.stemdet summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}.stemdet summary::-webkit-details-marker{display:none}.stemdet summary u{color:var(--accent);white-space:nowrap}
+.ovraag{display:grid;gap:8px}.ovraag textarea{width:100%;min-height:110px}
+.oantw,.omodel{border-radius:10px;padding:10px 12px;line-height:1.55}.oantw{background:var(--chip)}.omodel{background:var(--good-bg);border-left:4px solid var(--good)}
+.oantw mark{background:#FFE58A;color:#1E2230;border-radius:3px;padding:0 2px}
+.opunt{display:grid;gap:6px}.opunt label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.opunt input{width:20px;height:20px;flex:none;margin-top:2px}
+.fig{max-width:460px}.fig.breed{max-width:460px}.volgrij{min-height:40px;margin:10px 0;padding-left:26px}.volgrij li{font-weight:700;margin:4px 0}
+.gt td,.gt th{overflow-wrap:normal}.typerow{display:flex;gap:10px;margin-top:12px}
+.hintrij{margin-top:12px}.hintbox{background:var(--chip);border-left:4px solid #e0b100;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:15.5px;line-height:1.5}.hkaart{margin-top:8px}.hkaart summary{cursor:pointer;font-weight:700;color:var(--accent)}.hkaart[open]{background:var(--surface);border-radius:8px;padding:6px 10px}
+
+.paar{margin-top:8px;padding:10px 12px;background:var(--chip);border-radius:10px;font-weight:400;line-height:1.5}
+.noot{background:var(--tip);border-left:4px solid var(--gold);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}
+.flip{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer}
+.flip .bg{font:800 30px/1.2 Archivo,system-ui,sans-serif;overflow-wrap:anywhere}.flip .om{font-size:19px;line-height:1.5}.flip hr{width:60%;border:0;border-top:2px dashed var(--line);margin:14px auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip.sel{background:var(--ink);color:var(--bg)}.chip.klaar{opacity:.3;border-style:dashed;cursor:default}
+.olijst{display:grid;gap:8px}.oitem{font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.oitem.klaar{border-color:var(--good);background:var(--good-bg);cursor:default}
+.slots{font:800 26px/1.3 "JetBrains Mono",monospace;letter-spacing:.06em;margin:14px 0;overflow-wrap:anywhere}.slots .leeg{color:var(--muted)}
+.tegel.hint{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.thkeuze{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.bt{border-collapse:collapse;width:100%;font-size:15px}.bt td{border-top:1px solid var(--line);padding:6px 6px;vertical-align:top}.bt td:first-child{width:38%;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main id="home">
+  <a href="index.html" class="terug">‹ Alle vakken</a>
+  <h1>Biologie · Begrippentoets</h1>
+  <p class="sub">Alleen de begrippen van de lijst van school, niet het hele hoofdstuk. Elk begrip komt voorbij: bekijken, inprenten, koppelen en spelletjes. Volg de leerroute tot 100%.</p>
+  <div class="thkeuze" id="thkeuze"></div>
+  <div id="stand"></div>
+  <h2>Spelletjes en toets</h2>
+  <div class="modes">
+    <button class="mode" id="phus"><h3>🔤 Husselwoord</h3><p>Lees de omschrijving en tik de letters van het begrip.</p></button>
+    <button class="mode" id="pblitz"><h3>⚡ Blitz</h3><p>60 seconden, alle begrippen door elkaar.</p></button>
+    <button class="mode" id="ptoets"><h3>🎯 Proeftoets</h3><p>25 vragen met een cijfer. Doel: een 7.</p></button>
+    <button class="mode" id="plastig" hidden><h3>🔁 Lastige begrippen</h3><p></p></button>
+    <button class="mode" id="plijst"><h3>📄 De hele lijst</h3><p>Alle begrippen onder elkaar.</p></button>
+  </div>
+  <div id="blokken"></div>
+  <div class="acts"><button class="btn licht klein" id="wis">Voortgang wissen</button></div>
+</main>
+<main id="play" hidden></main>
+<script>
+const LIJST=[ /* precies de begrippenlijsten van school (thema 2: 62, thema 3: 30), gekopieerd uit biologie-t2/t3.html */
+["2", "2.1", "ongeslachtelijke voortplanting", "Door celdeling ontstaan nakomelingen met dezelfde erfelijke eigenschappen als de ouder"],
+["2", "2.1", "eencellige", "Een organisme dat bestaat uit één cel"],
+["2", "2.1", "meercellige", "Een organisme dat bestaat uit meerdere cellen"],
+["2", "2.1", "ethische argumenten", "Argumenten gebaseerd op wat goed of kwaad is"],
+["2", "2.1", "biologische argumenten", "Argumenten gebaseerd op biologie"],
+["2", "2.1", "chromosomen", "Lange moleculen DNA"],
+["2", "2.1", "mitose", "Het delen van de celkern"],
+["2", "2.2", "geslachtelijke voortplanting", "Door celfusie ontstaan nakomelingen met erfelijke eigenschappen van beide ouders"],
+["2", "2.2", "geslachtscellen", "Cellen met chromosomen in enkelvoud"],
+["2", "2.2", "haploïde cellen", "Cellen met één volledige set chromosomen (n)"],
+["2", "2.2", "lichaamscellen", "Cellen met chromosomen in tweevoud"],
+["2", "2.2", "diploïde cellen", "Cellen met twee volledige sets chromosomen (2n)"],
+["2", "2.2", "bevruchting", "Het versmelten van een vrouwelijke en mannelijke geslachtscel, waarbij een zygote ontstaat (2n)"],
+["2", "2.2", "zygote", "Een bevruchte eicel"],
+["2", "2.2", "reductiedeling (meiose)", "Proces waarbij het aantal chromosomen van een cel wordt gereduceerd"],
+["2", "2.2", "meiose I", "Celdeling waarin één diploïde cel zich in twee haploïde cellen deelt"],
+["2", "2.2", "meiose II", "Celdeling waarin uit twee haploïde cellen vier haploïde dochtercellen ontstaan"],
+["2", "2.2", "meeldraad", "Mannelijk voortplantingsorgaan van een plant"],
+["2", "2.2", "stamper", "Vrouwelijk voortplantingsorgaan van een plant"],
+["2", "2.2", "voortplantingsorganen", "Organen die een rol spelen bij de voortplanting"],
+["2", "2.2", "plantenveredeling", "Kruisen van geselecteerde gewassen om nakomelingen met gewenste eigenschappen te verkrijgen"],
+["2", "2.2", "eierstokken", "Orgaan waar eicellen ontstaan"],
+["2", "2.2", "teelballen", "Orgaan waar zaadcellen worden gevormd"],
+["2", "2.2", "eicel", "Vrouwelijke geslachtscel"],
+["2", "2.2", "follikel", "Blaasje om de eicel in het ovarium"],
+["2", "2.2", "spermacellen", "Mannelijke geslachtscellen"],
+["2", "2.3", "hormonen", "Signaalstoffen die de werking van processen in het lichaam regelen"],
+["2", "2.3", "hormoonklieren", "Klieren die hormonen afgeven aan het bloed"],
+["2", "2.3", "geslachtshormonen", "Signaalstoffen die verschillende aspecten van de voortplanting regelen"],
+["2", "2.3", "hormoonconcentraties", "De concentraties van hormonen in het lichaam"],
+["2", "2.3", "hypofyse", "Hormoonklier direct onder de hersenen"],
+["2", "2.3", "hypothalamus", "Deel van de hersenen dat de hormoonproductie door de hypofyse regelt"],
+["2", "2.3", "follikelstimulerend hormoon (FSH)", "Hypofysehormoon, regelt onder andere de productie van geslachtshormonen"],
+["2", "2.3", "luteïniserend hormoon (LH)", "Hypofysehormoon, regelt onder andere de productie van geslachtshormonen"],
+["2", "2.3", "testosteron", "Mannelijk geslachtshormoon"],
+["2", "2.3", "menstruatiecyclus", "Vrouwelijke voortplantingscyclus"],
+["2", "2.3", "oestrogeen", "Vrouwelijk geslachtshormoon"],
+["2", "2.3", "gele lichaam", "Ook wel corpus luteum: deel dat achterblijft in de eierstok na de eisprong"],
+["2", "2.3", "progesteron", "Hormoon gevormd door het gele lichaam"],
+["2", "2.4", "klievingsdelingen", "Eerste delingen van de zygote waarbij geen celgroei plaatsvindt"],
+["2", "2.4", "HCG", "Hormoon dat onder andere het gele lichaam in stand houdt"],
+["2", "2.4", "embryo", "Een ongeboren baby in de eerste acht weken van de ontwikkeling"],
+["2", "2.4", "embryonale ontwikkeling", "Veranderingsproces van een ongeboren baby in de eerste weken na de bevruchting"],
+["2", "2.4", "placenta", "Orgaan waarin uitwisseling van stoffen plaatsvindt tussen moeder en embryo"],
+["2", "2.4", "navelstreng", "Bloedvaten die het embryo met de placenta verbinden"],
+["2", "2.4", "foetus", "Een ongeboren baby vanaf acht weken na de bevruchting tot de geboorte"],
+["2", "2.4", "stamcellen", "Cellen die nog niet gespecialiseerd zijn"],
+["2", "2.4", "celdifferentiatie", "Proces waarbij cellen zich specialiseren en gaan verschillen in vorm en functie"],
+["2", "2.5", "levensfase", "Periode in de levensloop"],
+["2", "2.5", "adolescentie", "De periode waarin een mens geestelijk volwassen wordt"],
+["2", "2.5", "seksualiteit", "Alle gevoelens, gedachten en handelingen die te maken hebben met seks"],
+["2", "2.5", "orgasme", "Seksuele ontlading, klaarkomen"],
+["2", "2.5", "heteroseksueel", "Iemand die zich aangetrokken voelt tot het andere geslacht"],
+["2", "2.5", "homoseksueel", "Iemand die zich aangetrokken voelt tot hetzelfde geslacht"],
+["2", "2.5", "biseksueel", "Iemand die zich aangetrokken voelt tot beide geslachten"],
+["2", "2.5", "gender", "Geheel van psychologische, culturele en sociale kenmerken van een sekse"],
+["2", "2.6", "seksueel overdraagbare aandoening (soa)", "Infectieziekte waarbij de ziekteverwekker via seksueel contact wordt overgedragen"],
+["2", "2.6", "aids", "Ziekte die voortkomt uit een besmetting met het hiv-virus"],
+["2", "2.6", "voorbehoedsmiddelen", "Middelen om zwangerschap te voorkomen"],
+["2", "2.6", "anticonceptie", "Voorkomen van zwangerschap"],
+["2", "2.6", "hormonale regulatie", "Beïnvloeden van lichaamsprocessen door toediening van hormonen"],
+["2", "2.6", "in-vitrofertilisatie (ivf)", "Vruchtbaarheidsbehandeling waarbij de bevruchting buiten het lichaam plaatsvindt"],
+["3", "3.1", "fenotype", "Alle waarneembare eigenschappen van een individu"],
+["3", "3.1", "genotype", "De informatie voor alle erfelijke eigenschappen van een individu"],
+["3", "3.1", "genetische informatie (genetische code)", "De informatie voor alle erfelijke eigenschappen van een individu"],
+["3", "3.1", "chromosomen", "Langgerekte dunne draden in de celkern die bestaan uit opgerold DNA"],
+["3", "3.1", "autosomen", "Chromosomen die chromosomenparen vormen, dus geen geslachtschromosomen"],
+["3", "3.1", "homologe chromosomen", "Chromosomen van een paar die gelijk van vorm en lengte zijn"],
+["3", "3.1", "geslachtschromosomen", "Chromosomen die het geslacht bepalen; bij een vrouw gelijk in lengte en vorm en bij een man ongelijk in lengte en vorm"],
+["3", "3.1", "X-chromosoom", "Geslachtschromosoom, grootste van de geslachtschromosomen"],
+["3", "3.1", "Y-chromosoom", "Geslachtschromosoom, kleinste van de geslachtschromosomen, alleen bij mannen aanwezig"],
+["3", "3.1", "gen", "Een deel van een chromosoom dat de informatie bevat voor een of meer erfelijke eigenschappen of een deel van een erfelijke eigenschap"],
+["3", "3.1", "allel", "Verschillende varianten van een gen voor een bepaalde eigenschap in homologe chromosomen"],
+["3", "3.1", "genoom", "Alle DNA-moleculen in een cel"],
+["3", "3.1", "milieufactoren", "Factoren vanuit de omgeving die het fenotype beïnvloeden, bijvoorbeeld licht, temperatuur en opvoeding"],
+["3", "3.2", "homozygoot", "Het genenpaar voor een eigenschap bestaat uit twee gelijke allelen"],
+["3", "3.2", "heterozygoot", "Het genenpaar voor een eigenschap bestaat uit twee ongelijke allelen"],
+["3", "3.2", "dominant allel", "Allel dat altijd tot uiting komt in het fenotype"],
+["3", "3.2", "recessief allel", "Allel dat alleen tot uiting komt in het fenotype als er geen dominant allel aanwezig is"],
+["3", "3.2", "drager", "Iemand die een recessief allel in het genotype heeft, maar waarbij dit niet te zien is aan het fenotype"],
+["3", "3.2", "onvolledig dominant allel", "Recessief allel komt een beetje tot uiting in het fenotype bij een heterozygoot organisme"],
+["3", "3.2", "intermediair", "Fenotype waarbij twee onvolledig dominante allelen als mengvorm tot uiting komen"],
+["3", "3.2", "codominant", "Fenotype waarbij beide allelen volledig tot uiting komen"],
+["3", "3.2", "recombinatie", "Herverdeling van erfelijke eigenschappen door meiose en geslachtelijke voortplanting"],
+["3", "3.2", "genetische variatie", "Verscheidenheid in genotypen binnen een soort"],
+["3", "3.3", "monohybride kruising", "Kruising waarbij je let op de overerving van één eigenschap waarbij slechts één allelenpaar betrokken is"],
+["3", "3.3", "kruisingsschema", "Een schematisch overzicht van een kruising tussen twee organismen, waarin de allelen van de eicellen en zaadcellen en de mogelijke genotypen van de nakomelingen staan"],
+["3", "3.3", "stamboom", "Een schematische weergave van erfelijke familiegegevens"],
+["3", "3.4", "X-chromosomaal", "Genen die alleen in het X-chromosoom voorkomen"],
+["3", "3.5", "multipele allelen", "Voor één erfelijke eigenschap bestaan drie of meer verschillende allelen"],
+["3", "3.5", "letale factoren", "Allel dat in homozygote toestand geen levensvatbare cel of individu oplevert"],
+["3", "3.5", "gekoppelde genen", "Genen die in hetzelfde chromosomenpaar liggen"]
+];
+
+/* ---------- opslag en algemeen ---------- */
+const KEY='bio-begr-v1';
+const $=s=>document.querySelector(s);
+const leeg=()=>({w:{},f:{},zien:{},kop:{},hus:0,blitz:0,bestToets:0,done:0,th:{'2':1,'3':1},lijst:0,andersom:0});
+let S=leeg();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const nf=(x,d=1)=>String(Math.round(x*10**d)/10**d).replace('.',',');
+const P=$('#play');
+function show(id){$('#home').hidden=id!=='home';P.hidden=id!=='play';scrollTo(0,0)}
+
+/* ---------- de begrippen en de blokjes ---------- */
+const THN={'2':'Thema 2 Voortplanting en seksualiteit','3':'Thema 3 Genetica'};
+const PAR={'2.1':'Ongeslachtelijke voortplanting','2.2':'Geslachtelijke voortplanting','2.3':'Hormonen','2.4':'Zwanger','2.5':'Seksualiteit','2.6':'Soa’s en geboorteregeling',
+ '3.1':'Fenotype en genotype','3.2':'Genenparen','3.3':'Kruisingen en geslachtschromosomen (3.3-3.4)','3.5':'Speciale manieren van overerven'};
+const ALLE=LIJST.map(([t,p,b,o])=>({id:t+':'+b,t,p:p==='3.4'?'3.3':p,b,o}));
+const norm=s=>s.toLowerCase().replace(/\s*\(.*?\)/g,'').trim();
+/* twee begrippen 'botsen' als ze allebei goed zouden zijn: dezelfde omschrijving (FSH/LH, genotype/genetische informatie) of hetzelfde woord (chromosomen in thema 2 en 3) */
+const botst=(a,x)=>a===x||a.o===x.o||norm(a.b)===norm(x.b);
+const BLOKKEN=[];
+{const groep={};ALLE.forEach(x=>{(groep[x.p]=groep[x.p]||[]).push(x)});
+ Object.keys(groep).forEach(p=>{const it=groep[p],k=Math.ceil(it.length/10),m=Math.ceil(it.length/k);
+  for(let i=0;i<k;i++){const items=it.slice(i*m,(i+1)*m);const x=items[0];
+   BLOKKEN.push({id:p+(k>1?'abc'[i]:''),t:x.t,p,items,naam:`${p.replace('3.3','3.3-3.4')} ${PAR[p].replace(' (3.3-3.4)','')}${k>1?` (deel ${i+1})`:''}`});
+   items.forEach(y=>y.k=BLOKKEN[BLOKKEN.length-1].id)}})}
+const BLOK={};BLOKKEN.forEach(k=>BLOK[k.id]=k);
+const SEL=()=>BLOKKEN.filter(k=>S.th[k.t]);
+const ACT=()=>ALLE.filter(x=>S.th[x.t]);
+/* even opletten: staat er in de omschrijving van de school iets wat verwarrend is */
+const NOOT={
+ 'follikelstimulerend hormoon (FSH)':'Op de lijst hebben FSH en LH precies dezelfde omschrijving. Leer ze als setje: allebei hormonen van de hypofyse. F = Follikel: FSH laat de follikel groeien. LH geeft het seintje voor de eisprong.',
+ 'luteïniserend hormoon (LH)':'Op de lijst hebben FSH en LH precies dezelfde omschrijving. Leer ze als setje: allebei hormonen van de hypofyse. LH geeft het seintje voor de eisprong (en het gele lichaam = corpus luteum, vandaar ‘lute’).',
+ 'genotype':'Genotype en genetische informatie hebben op de lijst dezelfde omschrijving. Allebei goed bij die omschrijving.',
+ 'genetische informatie (genetische code)':'Genetische informatie en genotype hebben op de lijst dezelfde omschrijving. Allebei goed bij die omschrijving.',
+ 'chromosomen':'Chromosomen staat op beide lijsten, met een andere omschrijving. Thema 2: lange moleculen DNA. Thema 3: draden in de celkern van opgerold DNA. Allebei goed.',
+ 'geslachtscellen':'Geslachtscellen = enkelvoud = haploïde (n). Lichaamscellen = tweevoud = diploïde (2n).',
+ 'haploïde cellen':'Haploïde = één set (n), net als geslachtscellen. Diploïde = twee sets (2n), net als lichaamscellen. Di = twee.',
+ 'lichaamscellen':'Lichaamscellen = tweevoud = diploïde (2n). Geslachtscellen = enkelvoud = haploïde (n).',
+ 'diploïde cellen':'Di = twee: diploïde = twee sets (2n). Haploïde = één set (n).',
+ 'embryo':'Embryo = de eerste acht weken, foetus = vanaf acht weken tot de geboorte.',
+ 'foetus':'Foetus = vanaf acht weken tot de geboorte, embryo = de eerste acht weken.',
+ 'meiose I':'Meiose I: van één diploïde cel naar twee haploïde cellen. Meiose II: van twee naar vier.',
+ 'meiose II':'Meiose II: van twee haploïde cellen naar vier. Meiose I: van één diploïde cel naar twee.',
+ 'intermediair':'Intermediair = een mengvorm (rood × wit = roze). Codominant = allebei helemaal te zien (bloedgroep AB).',
+ 'codominant':'Codominant = allebei helemaal te zien (bloedgroep AB). Intermediair = een mengvorm (roze).',
+ 'homozygoot':'Homo = gelijk: twee gelijke allelen. Hetero = anders: twee ongelijke.',
+ 'heterozygoot':'Hetero = anders: twee ongelijke allelen. Homo = gelijk.',
+ 'anticonceptie':'Anticonceptie = het voorkómen van zwangerschap; voorbehoedsmiddelen = de middelen waarmee je dat doet.',
+ 'voorbehoedsmiddelen':'Voorbehoedsmiddelen = de middelen; anticonceptie = het voorkómen van zwangerschap zelf.'};
+
+/* ---------- niveaus: 0 nieuw, 1, 2, 3 = gekend (3 keer goed, steeds lastiger) ---------- */
+const W=x=>S.w[x.id]||(S.w[x.id]={l:0,b:0});
+const best=x=>(S.w[x.id]&&S.w[x.id].b)||0;
+const blokPct=k=>k.items.reduce((a,x)=>a+Math.min(3,best(x)),0)/(3*k.items.length);
+const nGekend=items=>items.filter(x=>best(x)>=3).length;
+const zienPct=k=>k.items.filter(x=>S.zien[x.id]).length/k.items.length;
+const kopKlaar=k=>S.kop[k.id]!==undefined&&S.kop[k.id]<=2;
+const HUSD=7,BLITZD=15;
+
+/* ---------- vragen maken ---------- */
+function lokkers(x,n,veld,hard){const pool=ACT().filter(y=>!botst(x,y)),zelf=shuffle(pool.filter(y=>y.k===x.k)),rest=shuffle(pool.filter(y=>y.k!==x.k&&y.t===x.t)),ver=shuffle(pool.filter(y=>y.t!==x.t));
+ const uit=[],zie=new Set([x[veld]]);for(const y of [...zelf.slice(0,hard?n:Math.min(2,n)),...rest,...zelf,...ver]){if(uit.length>=n)break;if(zie.has(y[veld])||uit.some(z=>botst(z,y)))continue;zie.add(y[veld]);uit.push(y)}return uit}
+function vraag(x,soort,n=3,hard=false){
+ if(soort==='wn'){const echt=Math.random()<.5,y=echt?x:lokkers(x,1,'o',true)[0]||x;
+  return {x,soort,y,q:`Klopt dit?<div class="paar"><b>${esc(x.b)}</b><br>${esc(y.o)}</div>`,a:y===x?'✓ Klopt':'✗ Klopt niet',opts:['✓ Klopt','✗ Klopt niet']}}
+ const veld=soort==='bo'?'o':'b',d=lokkers(x,n,veld,hard);
+ return {x,soort,q:soort==='bo'?`Wat betekent <b>${esc(x.b)}</b>?`:`Welk begrip hoort hierbij?<div class="paar">${esc(x.o)}</div>`,a:x[veld],opts:shuffle([x,...d]).map(y=>y[veld])}}
+const opnieuw=q=>Object.assign(vraag(q.x,q.soort,q.opts.length-1,true),{herh:1});
+const paar=x=>`<b>${esc(x.b)}</b> = ${esc(x.o)}`;
+function uitleg(q,keuze,ok){const x=q.x;let s=`<b class="${ok?'goed-t':'fout-t'}">${ok?'Goed!':'Niet goed.'}</b> `;
+ if(q.soort==='wn'){s+=q.y===x?`Het klopt: ${paar(x)}`:`Het klopt niet. ${paar(x)}<br><span class="src">Wat er stond hoort bij <b>${esc(q.y.b)}</b>.</span>`}
+ else{s+=paar(x);if(!ok){const y=ALLE.find(z=>(q.soort==='bo'?z.o:z.b)===keuze&&S.th[z.t]);if(y)s+=`<br><span class="src">Jij koos ${q.soort==='bo'?`de omschrijving van <b>${esc(y.b)}</b>`:`<b>${esc(y.b)}</b>: dat is ${esc(y.o.charAt(0).toLowerCase()+y.o.slice(1))}`}.</span>`}}
+ if(NOOT[x.b])s+=`<div class="noot">💡 ${esc(NOOT[x.b])}</div>`;return s}
+
+/* ---------- één ronde vragen (inprenten, lastige begrippen, proeftoets) ---------- */
+let QZ=null;
+function quiz(o){const qs=o.qs.slice();let i=0,goed=0,klaar=false;const fout=[];
+ const teken=()=>{const q=qs[i];klaar=false;
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">${o.titel}</span><span class="teller">${i+1}/${qs.length}</span></div>
+  <div class="kaart"><div class="vraag">${q.q}</div><div class="opts">${q.opts.map((t,j)=>`<button class="opt" data-j="${j}">${esc(t)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  $('#stop').onclick=()=>{if(i>0&&i<qs.length&&!confirm(`Je bent bij ${i+1} van de ${qs.length}. Toch stoppen?`))return;QZ=null;o.terug()};
+  P.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>kies(+b.dataset.j))};
+ const kies=j=>{if(klaar)return;klaar=true;const q=qs[i],keuze=q.opts[j],ok=keuze===q.a;S.done=(S.done||0)+1;
+  if(ok){if(!q.herh)goed++;o.opGoed&&o.opGoed(q)}else{fout.push([q,keuze]);o.opFout&&o.opFout(q);if(o.herkans&&!q.herh)qs.push(opnieuw(q))}
+  save();
+  if(o.stil){i++;return i<qs.length?teken():eind()}
+  P.querySelectorAll('[data-j]').forEach(b=>{const t=q.opts[+b.dataset.j];b.disabled=true;if(t===q.a)b.classList.add('goed');else if(+b.dataset.j===j)b.classList.add('fout')});
+  $('#fb').innerHTML=`<div class="uitleg">${uitleg(q,keuze,ok)}</div><div class="acts"><button class="btn" id="verder">Verder ↵</button></div>`;
+  $('#verder').onclick=()=>{i++;i<qs.length?teken():eind()};$('#verder').focus({preventScroll:true})};
+ const eind=()=>{QZ=null;o.klaar({goed,n:o.qs.length,fout})};
+ QZ={kies,aantal:()=>qs[i]&&qs[i].opts.length};teken()}
+document.addEventListener('keydown',e=>{if(P.hidden||e.target.tagName==='INPUT')return;const v=$('#verder');if(e.key==='Enter'&&v){e.preventDefault();v.click();return}
+ const n=+e.key;if(QZ&&n>=1&&n<=(QZ.aantal()||0)&&!v)QZ.kies(n-1)});
+
+/* ---------- 👀 bekijken: kaartjes omdraaien ---------- */
+function bekijk(k,start=0){let i=start,om=false;const it=k.items;
+ const teken=()=>{const x=it[i],voor=S.andersom?`<div class="om">${esc(x.o)}</div>`:`<div class="bg">${esc(x.b)}</div>`,achter=S.andersom?`<div class="bg">${esc(x.b)}</div>`:`<div class="om">${esc(x.o)}</div>`;
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">‹ Terug</button><span class="stap">👀 ${esc(k.naam)}</span><span class="teller">${i+1}/${it.length}</span></div>
+  <div class="kaart flip" id="flip">${voor}${om?`<hr>${achter}${NOOT[x.b]?`<div class="noot">💡 ${esc(NOOT[x.b])}</div>`:''}`:`<p class="src" style="margin:14px 0 0">Zeg eerst hardop wat je denkt. Tik dan om om te draaien.</p>`}</div>
+  <div class="acts"><button class="btn licht" id="vor"${i?'':' disabled'}>← Vorige</button>${om?`<button class="btn" id="vol">${i<it.length-1?'Volgende →':'Klaar ✓'}</button>`:`<button class="btn" id="draai">Draai om ↵</button>`}</div>
+  <div class="acts"><button class="btn licht klein" id="anders">${S.andersom?'Begrip eerst':'Omschrijving eerst'}</button></div>`;
+  $('#stop').onclick=()=>goHome();$('#vor').onclick=()=>{i--;om=false;teken()};
+  $('#anders').onclick=()=>{S.andersom=S.andersom?0:1;save();om=false;teken()};
+  const draai=()=>{om=true;S.zien[x.id]=1;save();teken()};$('#flip').onclick=()=>{if(!om)draai()};
+  if(om){$('#vol').onclick=()=>{if(i<it.length-1){i++;om=false;teken()}else klaarZien()};$('#vol').id='verder'}else{$('#draai').onclick=draai;$('#draai').id='verder'}};
+ const klaarZien=()=>{P.innerHTML=`<div class="kaart"><h3>Alle ${it.length} kaartjes bekeken 👀</h3><p>Nu inprenten: elk begrip komt drie keer terug, steeds een beetje lastiger.</p>
+  <div class="acts"><button class="btn" id="verder">🧠 Inprenten →</button><button class="btn licht" id="stop">Terug</button></div></div>`;
+  $('#verder').onclick=()=>{RT.on?goHome():leer(k)};$('#stop').onclick=()=>goHome()};
+ show('play');teken()}
+
+/* ---------- 🧠 inprenten ---------- */
+function leerVraag(x){const l=W(x).l;return l===0?vraag(x,'bo',3):l===1?vraag(x,'ob',3):Math.random()<.5?vraag(x,'ob',4,true):vraag(x,'bo',4,true)}
+function leer(k,lastig){const items=lastig?ACT().filter(x=>S.f[x.id]):k.items;let pool=items.filter(x=>W(x).l<3).sort((a,b)=>W(a).l-W(b).l||Math.random()-.5);
+ const herhaal=!pool.length;if(herhaal)pool=shuffle(items).slice(0,8);pool=pool.slice(0,8);if(!pool.length)return goHome();
+ const titel=lastig?'🔁 Lastige begrippen':`🧠 ${k.naam}`;show('play');
+ quiz({titel,qs:shuffle(pool).map(leerVraag),herkans:true,terug:goHome,
+  opGoed:q=>{if(q.herh)return;const w=W(q.x);w.l=Math.min(3,w.l+1);w.b=Math.max(w.b,w.l);if(S.f[q.x.id]&&--S.f[q.x.id]<=0)delete S.f[q.x.id]},
+  opFout:q=>{const w=W(q.x);w.l=Math.max(0,w.l-1);S.f[q.x.id]=(S.f[q.x.id]||0)+1},
+  klaar:({goed,n})=>{const gk=nGekend(items),af=gk===items.length;
+   P.innerHTML=`<div class="kaart"><h3>${goed} van de ${n} in één keer goed</h3><p>Gekend${lastig?'':' in dit blokje'}: <b>${gk} van de ${items.length}</b>${af&&!lastig?' 🎉':` · stapjes gezet: ${items.reduce((s,x)=>s+Math.min(3,best(x)),0)} van de ${3*items.length}`}</p><div class="balk"><i style="width:${Math.round(100*(lastig?gk/items.length:blokPct(k)))}%"></i></div>
+   <p class="src">${af?(lastig?'':'Alles gekend. Nu koppelen: alle begrippen van het blokje tegelijk.'):'Een begrip is gekend als je het drie keer goed hebt, steeds een beetje lastiger. Fout = een stapje terug.'}</p>
+   <div class="acts">${af&&!lastig?`<button class="btn" id="verder">🔗 Koppelen →</button>`:items.some(x=>W(x).l<3)?`<button class="btn" id="verder">Nog een rondje ↵</button>`:''}<button class="btn licht" id="stop">Terug</button></div></div>`;
+   const v=$('#verder');if(v)v.onclick=()=>af&&!lastig?(RT.on?goHome():koppel(k)):leer(k,lastig);$('#stop').onclick=goHome}})}
+
+/* ---------- 🔗 koppelen: alle begrippen van het blokje tegelijk ---------- */
+function koppel(k){const it=k.items,t0=Date.now();let sel=null,fout=0,klaar=0;
+ show('play');P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">🔗 ${esc(k.naam)}</span><span class="teller" id="kf">0 fouten</span></div>
+ <div class="kaart"><p class="sub" style="margin:0">Tik een begrip, dan de omschrijving die erbij hoort. Doel: hooguit 2 fouten.</p>
+ <div class="chips">${shuffle(it).map(x=>`<button class="chip" data-b="${esc(x.id)}">${esc(x.b)}</button>`).join('')}</div>
+ <div class="olijst">${shuffle(it).map(x=>`<button class="oitem" data-o="${esc(x.id)}">${esc(x.o)}</button>`).join('')}</div></div>`;
+ $('#stop').onclick=()=>goHome();
+ const byId=id=>ALLE.find(x=>x.id===id);
+ P.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(b.disabled)return;P.querySelectorAll('.chip.sel').forEach(c=>c.classList.remove('sel'));sel=b;b.classList.add('sel')});
+ P.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(!sel){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),300);return}
+  const x=byId(sel.dataset.b),y=byId(b.dataset.o);
+  if(x.o===y.o){b.disabled=true;b.classList.add('klaar');b.innerHTML=`<b>${esc(x.b)}</b><br>${esc(y.o)}`;sel.disabled=true;sel.classList.remove('sel');sel.classList.add('klaar');sel=null;klaar++;b.parentNode.appendChild(b);
+   if(klaar===it.length){const sec=Math.round((Date.now()-t0)/1000);S.kop[k.id]=Math.min(S.kop[k.id]??99,fout);save();
+    setTimeout(()=>{P.innerHTML=`<div class="kaart"><h3>${fout<=2?'Gelukt! 🎉':'Alles gekoppeld'}</h3><p>${fout} fout${fout===1?'':'en'} in ${sec} seconden.${fout>2?' Doel: hooguit 2 fouten. Nog een keer?':''}</p>
+     <div class="acts">${fout>2?'<button class="btn" id="verder">Nog een keer ↵</button>':'<button class="btn" id="verder">Verder ↵</button>'}<button class="btn licht" id="nog">${fout>2?'Terug':'Nog een keer'}</button></div></div>`;
+     $('#verder').onclick=()=>fout>2?koppel(k):goHome();$('#nog').onclick=()=>fout>2?goHome():koppel(k)},500)}}
+  else{fout++;W(x);S.f[x.id]=(S.f[x.id]||0)+1;save();$('#kf').textContent=`${fout} fout${fout===1?'':'en'}`;$('#kf').className='teller te';[b,sel].forEach(e=>{e.classList.add('shake');setTimeout(()=>e.classList.remove('shake'),300)})}})}
+
+/* ---------- 🔤 husselwoord: letters in de goede volgorde tikken ---------- */
+function hussel(){const kand=shuffle(ACT().filter(x=>{const w=norm(x.b);return w.replace(/[^a-zà-ÿ]/gi,'').length<=14&&w.length>=4})).slice(0,10);let i=0,goed=0;
+ const woord=()=>{const x=kand[i],w=x.b.replace(/\s*\(.*?\)/g,'').trim(),tekens=[...w],nodig=tekens.map((c,j)=>/[\s-]/.test(c)?null:j).filter(j=>j!==null);
+  let pos=0,fout=0,ffw=0;const tiles=shuffle(nodig.map(j=>tekens[j]));
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">🔤 Husselwoord</span><span class="teller">${i+1}/${kand.length}</span></div>
+  <div class="kaart"><p class="sub" style="margin:0 0 6px">Welk begrip is dit? Tik de letters in de goede volgorde.</p><div class="paar" style="margin:0">${esc(x.o)}</div>
+  <div class="slots" id="sl"></div><div class="stenen">${tiles.map((c,j)=>`<button class="tegel" data-t="${j}">${esc(c)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  const slots=()=>{$('#sl').innerHTML=tekens.map((c,j)=>/[\s-]/.test(c)?(c==='-'?'-':'&nbsp;'):j<nodig[pos]||pos>=nodig.length?`<span>${esc(c)}</span>`:'<span class="leeg">_</span>').join('')};slots();
+  $('#stop').onclick=()=>{if(i>0&&!confirm(`Je bent bij ${i+1} van de ${kand.length}. Toch stoppen?`))return;goHome()};
+  P.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(pos>=nodig.length||b.classList.contains('weg'))return;const c=tiles[+b.dataset.t];
+   if(c.toLowerCase()===tekens[nodig[pos]].toLowerCase()){b.classList.add('weg');pos++;ffw=0;P.querySelectorAll('.tegel.hint').forEach(e=>e.classList.remove('hint'));slots();
+    if(pos>=nodig.length){S.done=(S.done||0)+1;const ok=fout<=1;if(ok)goed++;else S.f[x.id]=(S.f[x.id]||0)+1;save();
+     $('#fb').innerHTML=`<div class="uitleg"><b class="${ok?'goed-t':'fout-t'}">${ok?'Goed!':`${fout} keer mis getikt.`}</b> ${paar(x)}${NOOT[x.b]?`<div class="noot">💡 ${esc(NOOT[x.b])}</div>`:''}</div><div class="acts"><button class="btn" id="verder">Verder ↵</button></div>`;
+     $('#verder').onclick=()=>{i++;i<kand.length?woord():eind()};$('#verder').focus({preventScroll:true})}}
+   else{fout++;ffw++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),300);
+    if(ffw>=3){const h=[...P.querySelectorAll('.tegel:not(.weg)')].find(e=>tiles[+e.dataset.t].toLowerCase()===tekens[nodig[pos]].toLowerCase());if(h)h.classList.add('hint')}}})};
+ const eind=()=>{S.hus=Math.max(S.hus||0,goed);save();P.innerHTML=`<div class="kaart"><h3>${goed} van de ${kand.length} goed</h3><p>${goed>=HUSD?'Gehaald! 🎉':`Doel: ${HUSD} van de 10 met hooguit één keer mis tikken.`}</p>
+  <div class="acts"><button class="btn" id="verder">Nog een keer ↵</button><button class="btn licht" id="stop">Terug</button></div></div>`;$('#verder').onclick=hussel;$('#stop').onclick=goHome};
+ show('play');woord()}
+
+/* ---------- ⚡ blitz: 60 seconden ---------- */
+function blitz(){let pt=0,mis=0,t=60,bezig=true,laatste=null;show('play');
+ const volgende=()=>{if(!bezig)return;let x;do{x=ACT()[Math.random()*ACT().length|0]}while(x===laatste&&ACT().length>1);laatste=x;const s=['bo','ob','wn'][Math.random()*3|0],q=vraag(x,s,2);
+  $('#bv').innerHTML=`<div class="vraag">${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>`;
+  QZ={aantal:()=>q.opts.length,kies:j=>{if(!bezig||QZ.klaar)return;QZ.klaar=1;const ok=q.opts[j]===q.a;S.done=(S.done||0)+1;
+   P.querySelectorAll('[data-j]').forEach(b=>{const o=q.opts[+b.dataset.j];if(o===q.a)b.classList.add('goed');else if(+b.dataset.j===j)b.classList.add('fout')});
+   if(ok)pt++;else{mis++;S.f[x.id]=(S.f[x.id]||0)+1}save();$('#bp').textContent=`${pt} punten`;setTimeout(volgende,ok?350:1400)}};
+  P.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>QZ.kies(+b.dataset.j))};
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="teller" id="bt">60 s</span><span class="teller ok" id="bp">0 punten</span></div><div class="kaart" id="bv"></div>`;
+ $('#stop').onclick=()=>{bezig=false;QZ=null;goHome()};clearInterval(window.__klok);
+ window.__klok=setInterval(()=>{t--;const e=$('#bt');if(e)e.textContent=t+' s';if(t<=0){clearInterval(window.__klok);bezig=false;QZ=null;S.blitz=Math.max(S.blitz||0,pt);save();
+  P.innerHTML=`<div class="kaart"><h3>⚡ ${pt} punten</h3><p>${mis} fout. Je record: ${S.blitz}. ${pt>=BLITZD?'Gehaald! 🎉':`Doel: ${BLITZD} punten.`}</p><div class="acts"><button class="btn" id="verder">Nog een keer ↵</button><button class="btn licht" id="stop">Terug</button></div></div>`;
+  $('#verder').onclick=blitz;$('#stop').onclick=goHome}},1000);volgende()}
+
+/* ---------- 🎯 proeftoets ---------- */
+function toets(){const xs=shuffle(ACT()).slice(0,25),n=xs.length,soort=i=>i<n*.4?'bo':i<n*.8?'ob':'wn';show('play');
+ quiz({titel:'🎯 Proeftoets',stil:true,qs:shuffle(xs.map((x,i)=>vraag(x,soort(i),3,true))),terug:goHome,opFout:q=>{S.f[q.x.id]=(S.f[q.x.id]||0)+1},
+  klaar:({goed,fout})=>{const c=Math.round((1+9*goed/n)*10)/10;S.bestToets=Math.max(S.bestToets||0,c);save();
+   P.innerHTML=`<div class="kaart"><div class="label">Proeftoets</div><div class="groot">${nf(c)}<span> · ${goed} van de ${n} goed</span></div><p>${c>=7?'Gehaald! 🎉':'Doel: een 7.'} Je beste: ${nf(S.bestToets)}.</p>
+   ${fout.length?`<h3>Deze had je fout</h3>${fout.map(([q])=>`<div class="uitleg" style="margin:8px 0">${paar(q.x)}${NOOT[q.x.b]?`<div class="noot">💡 ${esc(NOOT[q.x.b])}</div>`:''}</div>`).join('')}<p class="src">Ze staan nu ook bij 🔁 Lastige begrippen.</p>`:''}
+   <div class="acts"><button class="btn" id="verder">Klaar ↵</button><button class="btn licht" id="nog">Nog een toets</button></div></div>`;
+   $('#verder').onclick=goHome;$('#nog').onclick=toets}})}
+
+/* ---------- 📄 de hele lijst ---------- */
+function lijst(){S.lijst=1;save();show('play');
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">‹ Terug</button><span class="stap">📄 De hele lijst</span><span></span></div>
+ ${['2','3'].filter(t=>S.th[t]).map(t=>`<h2>${THN[t]}</h2>${SEL().filter(k=>k.t===t).map(k=>`<div class="kaart"><h3>${esc(k.naam)}</h3><table class="bt">${k.items.map(x=>`<tr><td><b>${esc(x.b)}</b>${best(x)>=3?' <span class="goed-t">✓</span>':''}</td><td>${esc(x.o)}</td></tr>`).join('')}</table></div>`).join('')}`).join('')}
+ <div class="acts"><button class="btn" id="verder">Terug ↵</button></div>`;$('#stop').onclick=goHome;$('#verder').onclick=goHome}
+
+/* ---------- leerroute: per blokje bekijken, inprenten, koppelen; dan de spelletjes en de proeftoets ---------- */
+let ROUTE=[];
+function bouwRoute(){const ks=SEL(),eind=[['hus','eind',`🔤 Husselwoord: ${HUSD} van de 10`,'Welk begrip is dit? Tik de letters in de goede volgorde.',4,'hus'],['blitz','eind',`⚡ Blitz: ${BLITZD} punten`,'60 seconden, alle begrippen door elkaar.',5,'blitz'],['toets','eind','🎯 Proeftoets: een 7','25 vragen zoals op een begrippentoets, met een cijfer.',8,'toets'],['lijst','eind','📄 De hele lijst nog eens lezen','Alles onder elkaar, met ✓ bij wat je al kent.',0,'lijst']];
+ const vast=17+2*ks.length,rest=100-vast,N=ks.reduce((a,k)=>a+k.items.length,0),ruw=ks.map(k=>rest*k.items.length/N),w=ruw.map(Math.floor);
+ let over=rest-w.reduce((a,b)=>a+b,0);ruw.map((r,i)=>[r-w[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(over>0){w[i]++;over--}});
+ ROUTE=[];ks.forEach((k,i)=>ROUTE.push(['zien'+k.id,k.id,`👀 Bekijken: ${k.naam}`,'Draai de kaartjes om. Zeg eerst hardop wat je denkt.',1,'zien',k],['leer'+k.id,k.id,`🧠 Inprenten: ${k.naam}`,'Elk begrip drie keer goed, steeds een beetje lastiger.',w[i],'leer',k],['kop'+k.id,k.id,`🔗 Koppelen: ${k.naam}`,'Alle begrippen van het blokje tegelijk koppelen, hooguit 2 fouten.',1,'kop',k]));
+ ROUTE.push(...eind)}
+const rDone=r=>{const t=r[5],k=r[6];return t==='zien'?zienPct(k)===1:t==='leer'?blokPct(k)===1:t==='kop'?kopKlaar(k):t==='hus'?S.hus>=HUSD:t==='blitz'?S.blitz>=BLITZD:t==='toets'?S.bestToets>=7:!!S.lijst};
+const rDeel=r=>{if(rDone(r))return 1;const t=r[5],k=r[6],v=t==='zien'?zienPct(k):t==='leer'?blokPct(k):t==='hus'?(S.hus||0)/HUSD:t==='blitz'?(S.blitz||0)/BLITZD:t==='toets'?Math.max(0,(S.bestToets||0)-1)/6:0;return Math.min(.99,v||0)};
+const pct=()=>{const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*rDeel(r),0));return ROUTE.every(rDone)?100:Math.min(99,p)};window.leerVoortgang=pct;
+const RT={on:false,p0:0,d0:0};
+function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;const t=r[5],k=r[6];
+ if(t==='zien')bekijk(k,Math.max(0,k.items.findIndex(x=>!S.zien[x.id])));else if(t==='leer')leer(k);else if(t==='kop')koppel(k);else if(t==='hus')hussel();else if(t==='blitz')blitz();else if(t==='toets')toets();else lijst()}
+const HNAAM=id=>id==='eind'?'🏁 Eindsprint':`${BLOK[id].t==='2'?'🌸':'🧬'} ${BLOK[id].naam}`;
+function routeScreen(){show('play');const p=pct(),nxt=ROUTE.find(r=>!rDone(r)),win=RT.on&&p>RT.p0?p-RT.p0:0;RT.on=false;let deel='';
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">Leerroute</span><span class="teller ok">${p}%</span></div>
+ ${win?`<div class="kaart" style="border-color:var(--good);background:var(--good-bg)"><b class="goed-t">${ROUTE.filter(rDone).length>RT.d0?'Gehaald!':'Goed bezig:'} +${win}%</b></div>`:''}
+ <div class="kaart"><div class="balk"><i style="width:${p}%"></i></div><p class="sub" style="margin:4px 0 0">Per blokje: bekijken, inprenten, koppelen. Een stap is pas groen als het doel gehaald is.</p>
+ ${nxt?`<div class="acts"><button class="btn" id="rtgo">Ga verder: ${esc(nxt[2])} →</button></div>`:'<p><b>Alles gehaald. Klaar voor de begrippentoets! 🎉</b></p>'}</div>
+ ${ROUTE.map((r,i)=>{const kop=r[1]!==deel?(deel=r[1],`<h2>${esc(HNAAM(r[1]))}</h2>`):'';return kop+`<button class="mode${rDone(r)?' gehaald':''}" data-r="${i}" style="width:100%;margin:8px 0"><h3>${esc(r[2])}</h3><p>${r[3]}${r[4]?` · ${r[4]}%`:' · telt niet mee'}</p></button>`}).join('')}`;
+ $('#terug').onclick=()=>{RT.on=false;goHome()};P.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rGo(ROUTE[+b.dataset.r]));const g=$('#rtgo');if(g){g.onclick=()=>rGo(nxt);g.focus({preventScroll:true})}}
+
+/* ---------- hoofdscherm ---------- */
+function renderHome(){bouwRoute();const nx=ROUTE.find(r=>!rDone(r)),p=pct(),act=ACT();
+ $('#thkeuze').innerHTML=`<span class="src">De toets gaat over:</span>${['2','3'].map(t=>`<button class="btn klein${S.th[t]?' ok':' licht'}" data-th="${t}">${S.th[t]?'✓ ':''}Thema ${t} (${ALLE.filter(x=>x.t===t).length})</button>`).join('')}`;
+ $('#stand').innerHTML=`<button class="mode main" id="rtbox" style="width:100%"><h3>${nx?(p?'Ga verder: ':'Begin: ')+esc(nx[2]):'Leerroute klaar. Herhalen?'}</h3><p>🧭 Leerroute · ${p}% · ${nGekend(act)} van de ${act.length} begrippen gekend${S.bestToets?` · beste proeftoets ${nf(S.bestToets)}`:''}</p><div class="balk" style="background:rgba(127,127,127,.35)"><i style="width:${p}%"></i></div></button>`;
+ $('#rtbox').onclick=routeScreen;
+ $('#blokken').innerHTML=['2','3'].filter(t=>S.th[t]).map(t=>`<h2>${THN[t]}</h2>`+SEL().filter(k=>k.t===t).map(k=>{const gk=nGekend(k.items),n=k.items.length;
+  return `<div class="kaart hk"><h3><span>${esc(k.naam)}</span><span class="src">${gk}/${n}</span></h3><div class="balk"><i style="width:${Math.round(100*blokPct(k))}%"></i></div>
+  <div class="acts" style="margin-top:8px"><button class="btn klein${zienPct(k)===1?' ok':' licht'}" data-zien="${k.id}">👀 Bekijken</button><button class="btn klein${gk===n?' ok':' licht'}" data-leer="${k.id}">🧠 Inprenten ${gk}/${n}</button><button class="btn klein${kopKlaar(k)?' ok':' licht'}" data-kop="${k.id}">🔗 Koppelen${kopKlaar(k)?' ✓':''}</button></div></div>`}).join('')).join('');
+ const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};g('phus',S.hus>=HUSD);g('pblitz',S.blitz>=BLITZD);g('ptoets',S.bestToets>=7);g('plijst',!!S.lijst);
+ const fl=act.filter(x=>S.f[x.id]).length;$('#plastig').hidden=!fl;$('#plastig p').textContent=`${fl} begrip${fl===1?'':'pen'} waar je eerder een fout bij had.`;P.innerHTML=''}
+function goHome(){clearInterval(window.__klok);QZ=null;if(RT.on)return routeScreen();show('home');renderHome()}
+document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-zien],[data-leer],[data-kop],[data-th]');if(!b)return;const d=b.dataset;
+ if(d.th){const t=d.th,ander=t==='2'?'3':'2';if(S.th[t]&&!S.th[ander])return alert('Kies minstens één thema.');S.th[t]=S.th[t]?0:1;save();return renderHome()}
+ const k=BLOK[d.zien||d.leer||d.kop];if(d.zien)bekijk(k);else if(d.leer)leer(k);else koppel(k)});
+$('#phus').onclick=hussel;$('#pblitz').onclick=blitz;$('#ptoets').onclick=toets;$('#plijst').onclick=lijst;$('#plastig').onclick=()=>leer(null,true);
+$('#wis').onclick=()=>{if(confirm('Al je voortgang bij de begrippentoets wissen?')){S=leeg();save();renderHome()}};
+renderHome();
+</script>
+</body>
+</html>

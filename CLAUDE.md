@@ -240,6 +240,15 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   bloedgroepen, letaal manx 2/3; uitleg in 3 stappen met schema), **Stamboom-detective** (`SB` stambomen + `STAM` vragen), Tel de chromosomen (`telVraag()`, 2ⁿ, syndromen),
   Op volgorde (`VOLG`). Route: per basisstof 3 podcastdelen × 1% + leerpad 4% + oefenronde 5%; tel 2, volg 2 (na 3.2), kruis 6, stam 4 (na 3.3); blitz 2, examen 5, open 3, toets 4.
 
+- **Biologie Begrippentoets (A)** (`biologie-begrippen.html`, Ben, `bio-begr-v1`, 13 dec; Bens begrippentoets: hij wilde niet het hele hoofdstuk, alleen de begrippen): `LIJST` =
+  **kopie** van `BEGR` uit biologie-t2 (62) en -t3 (30), dus wijzig je een begrip, doe het op alle plekken. Keuze ‘De toets gaat over’ thema 2/3 (`S.th`, minstens één; route en %
+  gaan alleen over de gekozen thema's). Blokjes ≤ 10 per paragraaf (`BLOKKEN`, 3.4 zit bij 3.3). Per blokje: 👀 Bekijken (kaartjes omdraaien, `S.zien`, ook ‘omschrijving eerst’),
+  🧠 Inprenten (`leer`: niveau `S.w[id].l` 0→3, l0 begrip→omschrijving, l1 omschrijving→begrip, l2 lastig met lokkers uit hetzelfde blokje; fout = −1 en later opnieuw; voor het %
+  telt het beste niveau `.b`), 🔗 Koppelen (`koppel`: alle begrippen van het blokje tegelijk, doel ≤ 2 fouten, `S.kop`). Spellen: 🔤 Husselwoord (letters tikken, 7/10 met ≤ 1 mis),
+  ⚡ Blitz (60 s, ook ‘klopt dit?’, doel 15), 🎯 Proeftoets (25 vragen, `S.bestToets`), 🔁 Lastige begrippen (`S.f`), 📄 lijst. **Nooit twee goede opties**: `botst()` = zelfde
+  omschrijving (FSH/LH, genotype/genetische informatie) of zelfde woord (chromosomen in T2 én T3); `NOOT` = ezelsbruggetjes bij verwarrende paren. Route: per blokje zien 1 + koppelen 1 +
+  inprenten naar rato van het aantal begrippen (rest), eind husselwoord 4, blitz 5, toets 8, lijst 0; som altijd 100.
+
 - **Hintknop biologie** (`biologie-t2.html`, `biologie-t3.html`): onder elke vraag (niet in de proeftoets) "💡 Hoe pak ik dit aan?" = `hintVan(q)`: `q.hint` (de aanpak, bij
   spellen/generatoren) of een algemene tip, plus het best passende leerpad-kaartje (`kaartVoor(q)`: woorden van vraag + antwoord vergeleken met de kaartjes van die basisstof)
   in een uitklapper `.hkaart`. Verdwijnt na het antwoord.
