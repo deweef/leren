@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<script src="leerlog.js"></script><script src="duel.js?v=1"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
 <title>Wiskunde · Google Spreadsheets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -114,6 +114,21 @@ ol.taken{padding-left:22px;margin:6px 0}.taken li{margin:6px 0}.taken li.af{colo
 .opt.code{font-family:"JetBrains Mono",monospace;font-size:15.5px}
 .typerow{display:flex;gap:10px;margin-top:12px}.typerow input{flex:1;min-width:0;font:700 18px "Atkinson Hyperlegible",system-ui;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* groepschat De penningmeester */
+.chat{background:var(--surface);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.chathead{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--accent);color:#fff}.chathead small{display:block;opacity:.9;font-size:12px}
+.cav{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:18px}
+.chatbody{padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--chip);min-height:220px}
+.cb{max-width:85%;padding:7px 11px 8px;border-radius:14px;border-top-left-radius:4px;background:var(--surface);border:1px solid var(--line);align-self:flex-start;font-size:16px;line-height:1.4}
+.cb .cn{display:block;font-size:12px;margin-bottom:2px}.cb small{color:var(--muted)}
+.cb.mij{align-self:flex-end;background:var(--good-bg);border-radius:14px;border-top-right-radius:4px}
+.cb.nieuw{animation:cbIn .25s ease-out}@keyframes cbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cb.nieuw{animation:none}}
+.chatonder{padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+.chatnext{flex:1;min-width:160px}
+#klussen .mode h3{padding-right:64px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cb .cn{filter:brightness(1.5)}}
+:root[data-theme="dark"] .cb .cn{filter:brightness(1.5)}
 </style>
 </head>
 <body>
@@ -122,6 +137,9 @@ ol.taken{padding-left:22px;margin:6px 0}.taken li{margin:6px 0}.taken li.af{colo
   <h1>Wiskunde · Google Spreadsheets</h1>
   <p class="sub">Mini-cursus rekenblad: formules, SOM, gemiddelde, mediaan en modus, frequentietabellen, kwartielen, vastzetten met $ en grafieken. Je typt de formules zelf in een echt oefenblad, dat meteen nakijkt.</p>
   <div id="stand"></div>
+  <h2>💬 De penningmeester</h2>
+  <p class="sub" style="margin:0">De groepsapp van het padeltoernooi heeft een rekenaar nodig. Na elke les een klus: jij rekent het uit in hun blad.</p>
+  <div class="modes" id="klussen"></div>
   <h2>Oefenen</h2>
   <div class="modes">
     <button class="mode" id="pvrij"><h3>🧾 Vrij rekenblad</h3><p>Zelf proberen, zonder opdrachten.</p></button>
@@ -129,6 +147,7 @@ ol.taken{padding-left:22px;margin:6px 0}.taken li{margin:6px 0}.taken li.af{colo
     <button class="mode" id="pwelke"><h3>🔍 Welke formule is goed?</h3><p>Kies de formule zonder fout.</p></button>
     <button class="mode" id="ptoets"><h3>🎯 Proeftoets</h3><p>16 vragen met een cijfer. Doel: een 7.</p></button>
     <button class="mode" id="psamen"><h3>📄 Spiekbrief</h3><p>Alle functies op één pagina.</p></button>
+    <button class="mode" id="pduel"><h3>⚔️ Duel tegen Marcel</h3><p>Elke week 10 vragen, voor jullie allebei dezelfde. Wie wint?</p></button>
   </div>
   <h2>Lessen</h2>
   <div id="lessen"></div>
@@ -339,7 +358,7 @@ function watKomtEruit(){const n=5,vals=Array.from({length:n},()=>rnd(1,9));const
  const opts=[['=SOM(A1:A5)','Alles van A1 t/m A5 opgeteld.'],['=SOM(A1;A5)','Alleen A1 en A5 (puntkomma!).'],['=A1+A2/2','Eerst A2 ÷ 2, dan plus A1.'],['=(A1+A2)/2','Eerst de haakjes, dan delen door 2.'],
   ['=MAX(A1:A5)-MIN(A1:A5)','Grootste min kleinste.'],['=MEDIAAN(A1:A5)','Op volgorde zetten en het middelste nemen.'],['=A3*B1','A3 keer B1.'],['=A1^2','A1 in het kwadraat.'],['=AANTAL.ALS(A1:A5;">5")','Tel hoeveel getallen groter dan 5 zijn.'],['=GEMIDDELDE(A1:A4)','A1 t/m A4 optellen en delen door 4.'],['=SOM(A2:A4)*B1','Eerst A2 t/m A4 optellen, dan keer B1.'],['=A5-A4+A3','Van links naar rechts.']];
  const [f,w]=opts[Math.random()*opts.length|0];const b=new Blad(5,2,cel);b.c.C1=f;const v=b.waarde('C1');
- return {fig:mini(cel,5,2),q:`Wat komt eruit bij ${F(f)}?`,a:v,num:1,w:`${w} Uitkomst: <b>${mooi(v)}</b>.`}}
+ return {fig:mini(cel,5,2),q:`Wat komt eruit bij ${F(f)}?`,a:v,num:1,w:`${w} Uitkomst: <b>${mooi(v)}</b>.`,alle:opts.map(([g])=>{const bb=new Blad(5,2,cel);bb.c.C1=g;return bb.waarde('C1')})}}
 /* ---------- spel 2: welke formule is goed? ---------- */
 const WELKE=[
  ['Het gemiddelde van A2 t/m A10.','=GEMIDDELDE(A2:A10)','=GEMIDDELDE(A2;A10)|GEMIDDELDE(A2:A10)|=GEMIDDELDE(A2-A10)','Bereik met een dubbele punt, en het =-teken vooraan.'],
@@ -358,7 +377,7 @@ const WELKE=[
 /* ---------- opslag en algemeen ---------- */
 const KEY='spreadsheet-v1';
 const $=s=>document.querySelector(s);
-const leeg=()=>({lp:{},blad:{},cel:{},b:{},sp:{},toets:0,samen:0,mis:{}});
+const leeg=()=>({lp:{},blad:{},cel:{},b:{},sp:{},klus:{},toets:0,samen:0,mis:{}});
 let S=leeg();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -369,21 +388,110 @@ function show(id){$('#home').hidden=id!=='home';P.hidden=id!=='play';scrollTo(0,
 const fijn=matchMedia('(any-pointer:fine)').matches||matchMedia('(hover:hover)').matches;
 const SPEL={uit:{t:'🔮 Wat komt eruit?',doel:.8},welke:{t:'🔍 Welke formule is goed?',doel:.8}};
 
+/* ---------- De penningmeester: groepschat van het padeltoernooi (verzonnen personen). Ben rekent de vragen van de groep uit
+   in hun blad (zelfde blad-engine, met B.start = foute formules die hij moet verbeteren). Per les één klus, S.klus[id] = 1. ---------- */
+const WIE={R:['Ricardo','#1A73E8'],N:['Noor','#C2417A'],S:['Sem','#B8741A'],L:['Lotte','#8A4FC7']};
+const eur=v=>'€ '+(Math.round(v*100)/100).toFixed(2).replace('.',',');
+const g1=v=>String(Math.round(v*10)/10).replace('.',',');
+const KLUS=[
+{id:'cel',les:'cel',t:'De bestelling',ic:'👕',
+ voor:[['R','Hoi allemaal! Over drie weken is ons padeltoernooi 🎾 Ben, jij kunt toch goed met spreadsheets? Jij wordt onze penningmeester 😎'],['B','Haha oké, ik doe het'],
+  ['N','Ik heb de bestelling in een blad gezet: shirts, ballen en grips. Maar de totalen staan er nog niet in.'],['L','En wat moet iedereen dan betalen? We zijn met z’n twaalven.'],['R','Ben, reken jij het uit? Dan bestel ik morgen 👍']],
+ B:{rij:9,kol:4,data:{A1:'wat',B1:'prijs',C1:'aantal',D1:'totaal',A2:'shirt',B2:'14,5',C2:'12',A3:'ballen (3 st)',B3:'6,25',C3:'8',A4:'grip',B4:'3,5',C4:'12',A6:'totaal',A8:'spelers',B8:'12',A9:'per speler'},
+  taken:[{cel:'D2:D4',t:'<b>Noor:</b> wat kost elke regel? Prijs keer aantal in <b>D2 t/m D4</b>.',opl:'=B2*C2, dan ⤓ Doortrekken',hint:'Typ in D2 =B2*C2. Daarna D3 en D4 (of trek door).'},
+   {cel:'D6',t:'<b>Ricardo:</b> wat kost alles samen? Zet het in <b>D6</b>.',opl:'=D2+D3+D4',hint:'Tel de drie totalen op: =D2+D3+D4.'},
+   {cel:'D9',t:'<b>Lotte:</b> en hoeveel is dat per speler? In <b>D9</b>.',opl:'=D6/B8',hint:'Het totaal gedeeld door het aantal spelers. Delen is /.'}]},
+ na:[['R',o=>`Top Ben! ${eur(o.toon('D6'))} in totaal, dus ${eur(o.toon('D9'))} per persoon. Ik bestel de 12 shirts 👍`],['L','Ik maak er € 25 per persoon van, dan houden we wat over voor de prijzen 🏆'],['N','Penningmeester Ben 💰😂']]},
+{id:'som',les:'som',t:'Wie heeft betaald?',ic:'💶',
+ voor:[['L','Iedereen heeft € 25 betaald, toch? 😇'],['S','Ehm… ik heb er 15 overgemaakt. De rest komt nog!'],['R','Ik houd per team bij wat er binnen is. Maar mijn totaal klopt niet, het is veel te laag.'],['N','Ben, kijk jij even? 🙏']],
+ B:{rij:10,kol:4,data:{A1:'team',B1:'speler 1',C1:'speler 2',D1:'samen',A2:'De Smashers',B2:'25',C2:'25',A3:'Net Niet',B3:'25',C3:'15',A4:'Lob & Co',B4:'25',C4:'25',A5:'Glas Kapot',B5:'20',C5:'25',A6:'Vibora’s',B6:'25',C6:'25',A7:'Bandeja Boys',B7:'25',C7:'25',A9:'binnen',A10:'nog te gaan'},
+  start:{D9:'=SOM(D2;D7)'},
+  taken:[{cel:'D2:D7',t:'<b>Ricardo:</b> zet per team in <b>D2 t/m D7</b> wat de twee spelers samen betaald hebben.',opl:'=B2+C2, dan ⤓ Doortrekken',hint:'Typ in D2 =B2+C2 en trek door tot D7.'},
+   {cel:'D9',t:'<b>Ricardo:</b> en mijn totaal in <b>D9</b>? Daar klopt iets niet…',opl:'=SOM(D2:D7)',fn:/SOM|SUM/,hint:'Kijk naar het teken tussen D2 en D7. Met ; telt hij alleen die twee cellen. Een bereik schrijf je met een dubbele punt.'},
+   {cel:'D10',t:'<b>Lotte:</b> 12 spelers × € 25 = € 300. Hoeveel moet er nog binnenkomen? In <b>D10</b>.',opl:'=300-D9',hint:'Trek af wat er binnen is: =300-D9.'}]},
+ na:[['R',o=>`Aaah, een puntkomma in plaats van een dubbele punt 🙈 Er is dus ${eur(o.toon('D9'))} binnen.`],['L',o=>`Nog ${eur(o.toon('D10'))} te gaan: Sem nog een tientje en Glas Kapot nog een vijfje 👀`],['S','Jaja, ik maak het vanavond over 😅']]},
+{id:'gmm',les:'gmm',t:'Wie is de beste?',ic:'🏅',
+ voor:[['S','Ik had 9 punten in de oefenronde. Ver boven het gemiddelde 💪'],['N','Nou nou. Ik kom op een gemiddelde van 6,5. Dus ja, je zit erboven.'],['L','Noor, je bent de onderste speler vergeten in je formule 😂 En dat is net Yara.'],['R','Ben, reken jij het goed uit? Gemiddelde, mediaan en de hoogste score.']],
+ B:{rij:13,kol:4,data:{A1:'speler',B1:'punten',A2:'Noor',B2:'7',A3:'Sem',B3:'9',A4:'Lotte',B4:'8',A5:'Ricardo',B5:'6',A6:'Ben',B6:'8',A7:'Fleur',B7:'5',A8:'Mo',B8:'7',A9:'Jesse',B9:'4',A10:'Sanne',B10:'6',A11:'Mila',B11:'7',A12:'Bram',B12:'5',A13:'Yara',B13:'12',C1:'wat',D1:'uitkomst',C2:'gemiddelde',C3:'mediaan',C4:'hoogste'},
+  start:{D2:'=GEMIDDELDE(B2:B12)'},
+  taken:[{cel:'D2',t:'<b>Noor:</b> mijn gemiddelde in <b>D2</b> klopt niet. Verbeter jij het?',opl:'=GEMIDDELDE(B2:B13)',fn:/GEMIDDELDE|AVERAGE/,hint:'Er staan 12 spelers: van B2 tot en met B13. Kijk waar Noors bereik stopt.'},
+   {cel:'D3',t:'<b>Lotte:</b> de <b>mediaan</b> in <b>D3</b>.',opl:'=MEDIAAN(B2:B13)',fn:/MEDIAAN|MEDIAN/,hint:'=MEDIAAN(bereik), hetzelfde bereik als het gemiddelde.'},
+   {cel:'D4',t:'<b>Ricardo:</b> de <b>hoogste</b> score in <b>D4</b>.',opl:'=MAX(B2:B13)',fn:/MAX/,hint:'=MAX(bereik) geeft het grootste getal.'}]},
+ na:[['N',o=>`Oeps 🙈 Met Yara erbij is het gemiddelde ${g1(o.toon('D2'))}.`],['S',o=>`De mediaan is ${g1(o.toon('D3'))} en ik heb 9. Ik zit in de bovenste helft 😎`],['L',o=>`Maar de hoogste is ${g1(o.toon('D4'))}, en dat is Yara. Rustig maar, Sem 😂`]]},
+{id:'freq',les:'freq',t:'Hoe lang duurt een wedstrijd?',ic:'⏱️',
+ voor:[['R','De oefenwedstrijden duurden 20 minuten, op tijd. Ik heb bijgehouden hoeveel games het winnende team pakte. Het staat in een frequentietabel.'],['L','Hoeveel games is het gemiddeld? Dan weet ik of we in 20 minuten een hele set van 6 games halen ⏱️'],['R','Ik heb het geprobeerd, maar ik krijg #DEEL/0! 🤷']],
+ B:{rij:9,kol:3,data:{A1:'games',B1:'wedstrijden',C1:'games × wedstr.',A2:'3',B2:'2',A3:'4',B3:'5',A4:'5',B4:'9',A5:'6',B5:'7',A6:'7',B6:'4',A7:'8',B7:'1',A8:'totaal',B8:'=SOM(B2:B7)',A9:'gemiddelde'},
+  start:{C9:'=C8/B9'},
+  taken:[{cel:'C2:C7',t:'<b>Lotte:</b> reken per rij uit: games × aantal wedstrijden, in <b>C2 t/m C7</b>.',opl:'=A2*B2, dan ⤓ Doortrekken',hint:'Typ in C2 =A2*B2 en trek door.'},
+   {cel:'C8',t:'<b>Ricardo:</b> alle games samen in <b>C8</b>.',opl:'=SOM(C2:C7)',fn:/SOM|SUM/,hint:'=SOM(C2:C7).'},
+   {cel:'C9',t:'<b>Ricardo:</b> en mijn gemiddelde in <b>C9</b>? Waarom geeft hij #DEEL/0!?',opl:'=C8/B8',hint:'Hij deelt door B9, en die is leeg. Het aantal wedstrijden staat in B8.'}]},
+ na:[['R',o=>`Ik deelde door een lege cel 🙈 Gemiddeld ${g1(o.toon('C9'))} games per wedstrijd.`],['L','Dus meestal geen hele set. Dan spelen we in het toernooi ook op tijd. Ben, je bent een held 🙌']]},
+{id:'spr',les:'spr',t:'De smashmeter',ic:'🚀',
+ voor:[['S','Ik heb met een app gemeten hoe hard iedereen smasht 🚀'],['N','Ricardo wil twee groepen maken: de harde slagers en de rest.'],['R','Klopt. Ben, kun jij Q1 en Q3 uitrekenen? En hoe ver de middelste helft uit elkaar ligt?']],
+ B:{rij:12,kol:4,data:{A1:'km/u',A2:'72',A3:'85',A4:'64',A5:'91',A6:'78',A7:'69',A8:'88',A9:'75',A10:'81',A11:'95',A12:'70',C1:'wat',D1:'uitkomst',C2:'Q1',C3:'Q3',C4:'Q3 − Q1'},
+  taken:[{cel:'D2',t:'<b>Ricardo:</b> <b>Q1</b> in <b>D2</b>.',opl:'=KWARTIEL(A2:A12;1)',fn:/KWARTIEL|QUARTILE/,hint:'=KWARTIEL(bereik;1)'},
+   {cel:'D3',t:'<b>Ricardo:</b> <b>Q3</b> in <b>D3</b>.',opl:'=KWARTIEL(A2:A12;3)',fn:/KWARTIEL|QUARTILE/,hint:'=KWARTIEL(bereik;3)'},
+   {cel:'D4',t:'<b>Noor:</b> hoe ver ligt de middelste helft uit elkaar? Q3 − Q1 in <b>D4</b>.',opl:'=D3-D2',hint:'Gebruik de cellen waarin Q3 en Q1 al staan: =D3-D2.'}]},
+ na:[['R',o=>`Iedereen boven de ${g1(o.toon('D3'))} km/u gaat in groep A 💥`],['S','Ik zit erin 😎'],['N','Ik deed het met de hand en kwam op Q1 = 70 en Q3 = 88. Fout?'],['B','Nee hoor, het blad rekent kwartielen net iets anders dan wij met de hand. Allebei goed.'],['N',o=>`Oké! En de middelste helft ligt maar ${g1(o.toon('D4'))} km/u uit elkaar. Best eerlijk dus.`]]},
+{id:'vast',les:'vast',t:'Waar gaat het geld heen?',ic:'📌',
+ voor:[['R','Laatste klus! Het inschrijfgeld is binnen: € 300. Ik wil laten zien waar het naartoe gaat, in procenten. De zaal krijgen we gratis van de club 🙌'],['R','Ik heb de formule in C2 doorgetrokken, maar daaronder staat overal #DEEL/0! 😩'],['L','Klassieke fout, Ricardo 😏 Ben?']],
+ B:{rij:8,kol:3,data:{A1:'post',B1:'bedrag',C1:'procent',A2:'shirts',B2:'174',A3:'ballen',B3:'50',A4:'grips',B4:'42',A5:'prijzen',B5:'24',A6:'drinken',B6:'10',A7:'totaal',B7:'=SOM(B2:B6)',A8:'shirts + ballen'},
+  start:{C2:'=B2/B7*100',C3:'=B3/B8*100',C4:'=B4/B9*100',C5:'=B5/B10*100',C6:'=B6/B11*100'},
+  taken:[{cel:'C2:C6',t:'<b>Ricardo:</b> repareer de procenten (bedrag ÷ totaal × 100) in <b>C2 t/m C6</b>, zodat je ze kunt doortrekken.',opl:'=B2/$B$7*100, dan ⤓ Doortrekken',dollar:1,hint:'Bij doortrekken schuift B7 mee naar B8, B9… en die zijn leeg. Zet het totaal vast: $B$7. Typ het in C2 en trek door.'},
+   {cel:'C8',t:'<b>Lotte:</b> hoeveel procent gaat er samen naar shirts en ballen? In <b>C8</b>.',opl:'=C2+C3',hint:'Tel de twee procenten op die al in kolom C staan.'}]},
+ na:[['R','Yes, alles klopt weer! Dank je, Ben 🙏'],['L',o=>`${g1(o.toon('C8'))}% gaat naar shirts en ballen. Volgend jaar zoeken we een sponsor voor de shirts 😅`],['N','Penningmeester van het jaar 🏆']]}];
+
+function klusTekst(m,o){return typeof m[1]==='function'?m[1](o):m[1]}
+function klusBubbel(m,o){if(m[0]==='B')return `<div class="cb mij"><div class="ct">${esc(klusTekst(m,o))}</div></div>`;
+ const [n,k]=WIE[m[0]];return `<div class="cb"><b class="cn" style="color:${k}">${n}</b><div class="ct">${esc(klusTekst(m,o))}</div></div>`}
+function klusStart(id,fase){const k=KLUS.find(x=>x.id===id);if(!S.klus)S.klus={};const o=oplossing(k.B);
+ let n=fase==='na'?k.voor.length:1,f=fase||'voor',m=0;show('play');
+ const teken=()=>{let body=k.voor.slice(0,n).map(x=>klusBubbel(x,o)).join('');let onder='';
+  if(f==='voor'&&n>=k.voor.length)body+=`<div class="cb"><b class="cn" style="color:${WIE.R[1]}">Ricardo</b><div class="ct">📊 <b>blad: ${esc(k.t)}</b><br><small>${k.B.taken.length} vragen voor jou</small></div></div>`;
+  if(f==='na'){body+=`<div class="cb mij"><div class="ct">✅ Klaar, kijk maar in het blad</div></div>`+k.na.slice(0,m).map(x=>klusBubbel(x,o)).join('')}
+  if(f==='voor')onder=n<k.voor.length?`<button class="btn chatnext" id="cnext">Verder ▼</button><button class="btn licht klein" id="call">Alles tonen</button>`:`<button class="btn chatnext" id="copen">📊 Open het blad</button>`;
+  else if(m<k.na.length)onder=`<button class="btn chatnext" id="cnext">Verder ▼</button><button class="btn licht klein" id="call">Alles tonen</button>`;
+  else{const vlg=KLUS[KLUS.indexOf(k)+1];onder=`<div style="width:100%"><b class="goed-t">Klus klaar ✓</b><div class="acts">${RT.on?'<button class="btn" id="crt">Verder in de leerroute →</button>':vlg?`<button class="btn" id="cvlg">Volgende klus: ${vlg.ic} ${esc(vlg.t)} →</button>`:''}<button class="btn licht" id="chm">Naar het overzicht</button></div></div>`}
+  P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">💬 Klus: ${esc(k.t)}</span><span class="teller">${KLUS.indexOf(k)+1}/${KLUS.length}</span></div>
+  <div class="chat"><div class="chathead"><span class="cav">🎾</span><div><b>Padeltoernooi</b><small>Ricardo, Noor, Sem, Lotte en jij</small></div></div><div class="chatbody">${body}</div><div class="chatonder">${onder}</div></div>`;
+  const last=P.querySelector('.chatbody').lastElementChild;if(last)last.classList.add('nieuw');
+  $('#stop').onclick=goHome;const nx=$('#cnext');if(nx){nx.onclick=()=>{if(f==='voor')n++;else m++;teken()};nx.focus({preventScroll:true})}
+  const al=$('#call');if(al)al.onclick=()=>{if(f==='voor')n=k.voor.length;else m=k.na.length;teken()};
+  const op=$('#copen');if(op){op.onclick=openBlad;op.focus({preventScroll:true})}
+  const rt=$('#crt');if(rt)rt.onclick=goHome;const vl=$('#cvlg');if(vl)vl.onclick=()=>klusStart(KLUS[KLUS.indexOf(k)+1].id);const hm=$('#chm');if(hm)hm.onclick=()=>{RT.on=false;goHome()};
+  requestAnimationFrame(()=>{const e=P.querySelector('.chatonder');if(e)e.scrollIntoView({block:'end',behavior:'smooth'})})};
+ const openBlad=()=>blad(id,{sid:'k-'+id,B:k.B,titel:'Blad · '+k.t,chips:['SOM(','GEMIDDELDE(','MEDIAAN(','MAX(','MIN(','KWARTIEL('],stop:()=>klusStart(id),
+  klaar:box=>{const nieuw=!S.klus[id];S.klus[id]=1;save();box.innerHTML=`<div class="kaart" style="border-color:var(--good);background:var(--good-bg);text-align:center"><b class="goed-t" style="font-size:20px">Alles klopt! ${nieuw?'🎉':'✓'}</b><p>Laat het de groep weten.</p><div class="acts" style="justify-content:center"><button class="btn" id="cterug">💬 Terug naar de groep</button></div></div>`;
+   $('#cterug').onclick=()=>klusStart(id,'na')}});
+ teken()}
+
+/* ---------- Duel tegen Marcel (duel.js): elke week 10 vragen, voor allebei dezelfde ---------- */
+function duelVragen(){const uit=[];
+ shuffle(L.flatMap(l=>l.q)).slice(0,4).forEach(v=>uit.push({q:esc(v[0]),o:[v[1],...v[2].split('|')].map(esc),g:0,u:esc(v[3])}));
+ for(let i=0;i<3;i++){const w=watKomtEruit();const fout=[...new Set(w.alle.filter(x=>typeof x==='number'&&Math.abs(x-w.a)>1e-9).map(x=>Math.round(x*1e6)/1e6))];
+  [w.a+1,w.a-1,w.a*2,w.a+2].forEach(x=>{if(fout.length<6&&!fout.some(y=>Math.abs(y-x)<1e-9)&&Math.abs(x-w.a)>1e-9)fout.push(x)});
+  uit.push({q:w.fig+w.q,o:[mooi(w.a),...shuffle(fout).slice(0,3).map(mooi)],g:0,u:w.w})}
+ shuffle(WELKE).slice(0,3).forEach(v=>uit.push({q:'Welke formule is goed? '+esc(v[0]),o:[v[1],...v[2].split('|')].map(x=>`<code class="f">${esc(x)}</code>`),g:0,u:esc(v[3])}));
+ return shuffle(uit)}
+function duel(){show('play');Duel.open({vak:'spreadsheet',el:P,titel:'Spreadsheets',vragen:duelVragen,terug:goHome})}
+
 /* ---------- leerroute ---------- */
 const ROUTE=[];
-L.forEach(l=>{ROUTE.push([l.id+'-lp',l.id,`📖 Leerpad: ${l.t}`,'Uitleg in kaartjes, met een checkvraag.',4,'lp',l.id]);
- if(l.blad)ROUTE.push([l.id+'-bl',l.id,`🧪 Oefenblad: ${l.t}`,'Typ zelf de formules. Klaar als alle opdrachten groen zijn.',6,'blad',l.id]);
- else ROUTE.push([l.id+'-pr',l.id,`✅ Vragen: ${l.t}`,'8 vragen, haal er 7 in één keer goed.',6,'pr',l.id]);
- if(l.id==='som')ROUTE.push(['uit','som',SPEL.uit.t,'Voorspel wat een formule uitrekent. Doel: 8 van de 10.',8,'sp','uit']);
- if(l.id==='vast')ROUTE.push(['welke','vast',SPEL.welke.t,'Kies de formule die klopt. Doel: 8 van de 10.',8,'sp','welke'])});
-ROUTE.push(['toets','eind','🎯 Proeftoets: een 7','16 vragen door elkaar, ook voorspellen wat eruit komt.',14,'toets'],['samen','eind','📄 Spiekbrief','Alle functies en uitleg op één pagina.',0,'samen']);
+L.forEach(l=>{ROUTE.push([l.id+'-lp',l.id,`📖 Leerpad: ${l.t}`,'Uitleg in kaartjes, met een checkvraag.',3,'lp',l.id]);
+ if(l.blad)ROUTE.push([l.id+'-bl',l.id,`🧪 Oefenblad: ${l.t}`,'Typ zelf de formules. Klaar als alle opdrachten groen zijn.',4,'blad',l.id]);
+ else ROUTE.push([l.id+'-pr',l.id,`✅ Vragen: ${l.t}`,'8 vragen, haal er 7 in één keer goed.',4,'pr',l.id]);
+ KLUS.filter(k=>k.les===l.id).forEach(k=>ROUTE.push(['k-'+k.id,l.id,`💬 Klus: ${k.ic} ${k.t}`,'De groep van het padeltoernooi vraagt iets. Reken het uit in hun blad.',4,'klus',k.id]));
+ if(l.id==='som')ROUTE.push(['uit','som',SPEL.uit.t,'Voorspel wat een formule uitrekent. Doel: 8 van de 10.',6,'sp','uit']);
+ if(l.id==='vast')ROUTE.push(['welke','vast',SPEL.welke.t,'Kies de formule die klopt. Doel: 8 van de 10.',6,'sp','welke'])});
+ROUTE.push(['toets','eind','🎯 Proeftoets: een 7','16 vragen door elkaar, ook voorspellen wat eruit komt.',15,'toets'],['samen','eind','📄 Spiekbrief','Alle functies en uitleg op één pagina.',0,'samen']);
+if(ROUTE.reduce((a,r)=>a+r[4],0)!==100)console.error('ROUTE telt niet op tot 100');
 const LNAAM={eind:'Eindsprint'};L.forEach((l,i)=>LNAAM[l.id]=`${l.ic} Les ${i+1}: ${l.t}`);
-const rDone=r=>r[5]==='lp'?!!S.lp[r[6]]:r[5]==='blad'?!!S.blad[r[6]]:r[5]==='pr'?(S.b[r[6]]||0)>=7/8:r[5]==='sp'?(S.sp[r[6]]||0)>=SPEL[r[6]].doel:r[5]==='toets'?S.toets>=7:!!S.samen;
+const rDone=r=>r[5]==='klus'?!!(S.klus||{})[r[6]]:r[5]==='lp'?!!S.lp[r[6]]:r[5]==='blad'?!!S.blad[r[6]]:r[5]==='pr'?(S.b[r[6]]||0)>=7/8:r[5]==='sp'?(S.sp[r[6]]||0)>=SPEL[r[6]].doel:r[5]==='toets'?S.toets>=7:!!S.samen;
 const rDeel=r=>{if(rDone(r))return 1;const t=r[5],v=t==='pr'?(S.b[r[6]]||0)/(7/8):t==='sp'?(S.sp[r[6]]||0)/SPEL[r[6]].doel:t==='toets'?Math.max(0,(S.toets||0)-1)/6:0;return Math.min(.99,v||0)};
 /* halve stappen tellen naar rato mee (Bens wens, dec); 100 pas als alles gehaald */
 const pct=()=>{const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*rDeel(r),0));return ROUTE.every(rDone)?100:Math.min(99,p)};window.leerVoortgang=pct;
 const RT={on:false,p0:0};
-function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;const t=r[5];if(t==='lp')leerpad(r[6]);else if(t==='blad')blad(r[6]);else if(t==='pr')ronde(r[6]);else if(t==='sp')spel(r[6]);else if(t==='toets')toets();else samen()}
+function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;const t=r[5];if(t==='lp')leerpad(r[6]);else if(t==='blad')blad(r[6]);else if(t==='klus')klusStart(r[6]);else if(t==='pr')ronde(r[6]);else if(t==='sp')spel(r[6]);else if(t==='toets')toets();else samen()}
 function routeScreen(){show('play');const p=pct(),nxt=ROUTE.find(r=>!rDone(r)),win=RT.on&&p>RT.p0?p-RT.p0:0;RT.on=false;let deel='';
  P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">Leerroute</span><span class="teller ok">${p}%</span></div>
  ${win?`<div class="kaart" style="border-color:var(--good);background:var(--good-bg)"><b class="goed-t">${ROUTE.filter(rDone).length>(RT.d0||0)?'Gehaald!':'Goed bezig:'} +${win}%</b></div>`:''}
@@ -397,10 +505,12 @@ function renderHome(){const nx=ROUTE.find(r=>!rDone(r));
  $('#stand').innerHTML=`<button class="mode main" id="rtbox" style="width:100%"><h3>${nx?(pct()?'Ga verder: ':'Begin: ')+nx[2]:'Leerroute klaar. Herhalen?'}</h3><p>🧭 Leerroute · ${pct()}%${S.toets?` · beste proeftoets ${String(S.toets).replace('.',',')}`:''}</p><div class="balk" style="background:rgba(127,127,127,.35)"><i style="width:${pct()}%"></i></div></button>`;
  $('#rtbox').onclick=routeScreen;
  $('#lessen').innerHTML=L.map((l,i)=>`<div class="kaart hk"><h3>${l.ic} ${l.t} <span class="stap">les ${i+1}</span></h3><div class="acts" style="margin-top:8px"><button class="btn klein${S.lp[l.id]?' ok':' licht'}" data-lp="${l.id}">📖 Leerpad${S.lp[l.id]?' ✓':''}</button>${l.blad?`<button class="btn klein${S.blad[l.id]?' ok':' licht'}" data-bl="${l.id}">🧪 Oefenblad${S.blad[l.id]?' ✓':''}</button>`:`<button class="btn klein${(S.b[l.id]||0)>=7/8?' ok':' licht'}" data-pr="${l.id}">✅ Vragen</button>`}</div></div>`).join('');
- const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};g('puit',(S.sp.uit||0)>=.8);g('pwelke',(S.sp.welke||0)>=.8);g('ptoets',S.toets>=7);g('psamen',!!S.samen);P.innerHTML=''}
+ const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};g('puit',(S.sp.uit||0)>=.8);g('pwelke',(S.sp.welke||0)>=.8);g('ptoets',S.toets>=7);g('psamen',!!S.samen);
+ $('#klussen').innerHTML=KLUS.map((k,i)=>`<button class="mode${(S.klus||{})[k.id]?' gehaald':''}" data-klus="${k.id}"><h3>${k.ic} ${k.t}</h3><p>Na les ${L.findIndex(l=>l.id===k.les)+1} · ${k.B.taken.length} vragen</p></button>`).join('');
+ $('#pduel').querySelector('h3').textContent=(/^(marcel|alle)$/.test(localStorage.getItem('leren-wie')||'')?'⚔️ Duel tegen Ben':'⚔️ Duel tegen Marcel');P.innerHTML=''}
 function goHome(){if(RT.on)return routeScreen();show('home');renderHome()}
-document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-lp],[data-bl],[data-pr]');if(!b)return;if(b.dataset.lp)leerpad(b.dataset.lp);else if(b.dataset.bl)blad(b.dataset.bl);else ronde(b.dataset.pr)});
-$('#puit').onclick=()=>spel('uit');$('#pwelke').onclick=()=>spel('welke');$('#pvrij').onclick=()=>blad('vrij');$('#ptoets').onclick=()=>toets();$('#psamen').onclick=()=>samen();
+document.addEventListener('click',e=>{if($('#home').hidden)return;const b=e.target.closest('[data-lp],[data-bl],[data-pr],[data-klus]');if(!b)return;if(b.dataset.klus)klusStart(b.dataset.klus);else if(b.dataset.lp)leerpad(b.dataset.lp);else if(b.dataset.bl)blad(b.dataset.bl);else ronde(b.dataset.pr)});
+$('#puit').onclick=()=>spel('uit');$('#pwelke').onclick=()=>spel('welke');$('#pvrij').onclick=()=>blad('vrij');$('#ptoets').onclick=()=>toets();$('#psamen').onclick=()=>samen();$('#pduel').onclick=duel;
 $('#wis').onclick=()=>{if(confirm('Al je voortgang bij Spreadsheets wissen?')){S=leeg();save();renderHome()}};
 
 /* ---------- leerpad ---------- */
@@ -436,16 +546,16 @@ function controleer(b,B,t,sol){const uit=[];for(const n of cellenVan(t.cel)){con
   if(!ok&&t.alt){const o2=new Blad(sol.rij,sol.kol,sol.c);o2.c[n]=t.alt;const e2=o2.toon(n);ok=typeof v==='number'&&typeof e2==='number'&&Math.abs(v-e2)<=1e-9*Math.max(1,Math.abs(e2))}
   uit.push({n,ok,w:ok?'':`${n}: de uitkomst klopt nog niet. Kijk naar het bereik en de rekentekens.`})}
  return uit}
-function blad(id){const vrij=id==='vrij';const l=vrij?null:L.find(x=>x.id===id);
- const B=vrij?{rij:15,kol:6,data:{},taken:[]}:l.blad;S.cel[id]=S.cel[id]||{};
- const b=new Blad(B.rij,B.kol,Object.assign({},B.data,S.cel[id]));const vast=new Set(Object.keys(B.data));
+function blad(id,K){const vrij=!K&&id==='vrij';const l=vrij||K?null:L.find(x=>x.id===id);const sid=K?K.sid:id;
+ const B=K?K.B:vrij?{rij:15,kol:6,data:{},taken:[]}:l.blad;S.cel[sid]=S.cel[sid]||{};
+ const b=new Blad(B.rij,B.kol,Object.assign({},B.data,B.start||{},S.cel[sid]));const vast=new Set(Object.keys(B.data));
  const sol=vrij?null:oplossing(B);const doelen=new Set(B.taken.flatMap(t=>cellenVan(t.cel)));
  let sel=B.taken.length?cellenVan(B.taken[0].cel)[0]:'A1',melding='',hints={};
  show('play');
- P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">${vrij?'Vrij rekenblad':'Oefenblad · '+l.t}</span><span class="teller" id="score"></span></div>
- ${vrij?'<div class="kaart"><p style="margin:0">Probeer alles uit wat je wilt. Wat je typt wordt bewaard.</p></div>':`<div class="kaart"><div class="label">Opdrachten</div><ol class="taken" id="taken"></ol></div>`}
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">${K?K.titel:vrij?'Vrij rekenblad':'Oefenblad · '+l.t}</span><span class="teller" id="score"></span></div>
+ ${vrij?'<div class="kaart"><p style="margin:0">Probeer alles uit wat je wilt. Wat je typt wordt bewaard.</p></div>':`<div class="kaart"><div class="label">${K?'Vragen uit de groep':'Opdrachten'}</div><ol class="taken" id="taken"></ol></div>`}
  <div class="kaart blad"><div class="fbar"><span id="naam"></span><span class="fx">fx</span><input id="fx" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Inhoud van de cel"></div>
- <div class="chips">${['=','(',')',':',';','$','"','*','/','+','-',...CHIPS[id]].map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="chips">${['=','(',')',':',';','$','"','*','/','+','-',...(K?K.chips:CHIPS[id])].map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="ws" id="ws"></div>
  <div class="acts"><button class="btn klein" id="ok">✓ Invoeren</button><button class="btn licht klein" id="trek">⤓ Doortrekken</button><button class="btn licht klein" id="wiscel">✕ Cel leeg</button></div><div id="mld"></div></div>
  <div id="klaarbox"></div>`;
@@ -459,11 +569,12 @@ function blad(id){const vrij=id==='vrij';const l=vrij?null:L.find(x=>x.id===id);
    $('#taken').innerHTML=B.taken.map((t,i)=>{const fout=res[i].find(x=>!x.ok&&x.w);return `<li class="${af[i]?'af':''}">${t.t}${af[i]?' <b class="goed-t">✓</b>':''}${!af[i]&&fout?`<div class="tw-fb">${fout.w}</div>`:''}${!af[i]?` <button class="hintk" data-h="${i}">💡${hints[i]>=1?' antwoord':''}</button>${hints[i]?`<div class="tip">${hints[i]>=2?`Zo kan het: <code class="f">${esc(t.opl)}</code>`:esc(t.hint)}</div>`:''}`:''}</li>`}).join('');
    $('#score').textContent=`${af.filter(Boolean).length}/${B.taken.length} ✓`;
    P.querySelectorAll('.hintk').forEach(k=>k.onclick=()=>{const i=+k.dataset.h;hints[i]=(hints[i]||0)+1;tekenGrid()});
-   if(af.every(Boolean)){const nieuw=!S.blad[id];S.blad[id]=1;save();$('#klaarbox').innerHTML=`<div class="kaart" style="border-color:var(--good);background:var(--good-bg);text-align:center"><b class="goed-t" style="font-size:20px">Blad af! ${nieuw?'🎉':'✓'}</b><p>Alle opdrachten kloppen.</p><div class="acts" style="justify-content:center">${terugKnop()}</div></div>`;$('#hm').onclick=goHome}}
+   if(af.every(Boolean)&&K){K.klaar($('#klaarbox'))}
+   else if(af.every(Boolean)){const nieuw=!S.blad[id];S.blad[id]=1;save();$('#klaarbox').innerHTML=`<div class="kaart" style="border-color:var(--good);background:var(--good-bg);text-align:center"><b class="goed-t" style="font-size:20px">Blad af! ${nieuw?'🎉':'✓'}</b><p>Alle opdrachten kloppen.</p><div class="acts" style="justify-content:center">${terugKnop()}</div></div>`;$('#hm').onclick=goHome}}
   $('#mld').innerHTML=melding?`<div class="uitleg">${melding}</div>`:''};
  const kies=n=>{sel=n;fx.value=b.ruw(n);melding='';tekenGrid();if(fijn)fx.focus()};
  const invoer=()=>{const v=fx.value.trim();if(vast.has(sel)){if(v===String(b.ruw(sel)))return true;if(true){melding='Deze cel hoort bij de gegevens: die laat je staan. Kies een lege cel.';fx.value=b.ruw(sel)}tekenGrid();return false}
-  if(v)b.c[sel]=v;else delete b.c[sel];if(v)S.cel[id][sel]=v;else delete S.cel[id][sel];save();melding='';return true};
+  if(v)b.c[sel]=v;else delete b.c[sel];if(v)S.cel[sid][sel]=v;else delete S.cel[sid][sel];save();melding='';return true};
  const verplaats=(dc,dr)=>{const p=celPos(sel);const c=Math.max(0,Math.min(B.kol-1,p[0]+dc)),r=Math.max(0,Math.min(B.rij-1,p[1]+dr));kies(celNaam(c,r))};
  const plakRef=()=>{const v=fx.value,pos=fx.selectionStart??v.length;return document.activeElement===fx&&v[0]==='='&&/[=+\-*/^(;:,<>&]$/.test(v.slice(0,pos))};
  $('#ws').addEventListener('pointerdown',e=>{const td=e.target.closest('td[data-n]');if(!td)return;
@@ -481,9 +592,9 @@ function blad(id){const vrij=id==='vrij';const l=vrij?null:L.find(x=>x.id===id);
   let r=p[1];const links=rr=>p[0]>0&&vast.has(celNaam(p[0]-1,rr))&&b.ruw(celNaam(p[0]-1,rr))!=='';
   while(r+1<B.rij&&links(r+1)&&!vast.has(celNaam(p[0],r+1)))r++;
   if(r===p[1]){melding='Hier valt niets door te trekken: links van de cellen eronder staan geen gegevens.';return tekenGrid()}
-  for(let rr=p[1]+1;rr<=r;rr++){const n=celNaam(p[0],rr),f=schuif(raw,rr-p[1]);b.c[n]=f;S.cel[id][n]=f}save();
+  for(let rr=p[1]+1;rr<=r;rr++){const n=celNaam(p[0],rr),f=schuif(raw,rr-p[1]);b.c[n]=f;S.cel[sid][n]=f}save();
   melding=`Doorgetrokken tot ${celNaam(p[0],r)}. Kijk maar: in ${celNaam(p[0],p[1]+1)} staat nu <code class="f">${esc(b.ruw(celNaam(p[0],p[1]+1)))}</code>.`;tekenGrid()};
- $('#stop').onclick=goHome;
+ $('#stop').onclick=K?K.stop:goHome;
  kies(sel)}
 
 /* ---------- vragen: meerkeuze of een getal ---------- */

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<script src="leerlog.js"></script><script src="rekenmachine.js?v=3" defer></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<script src="leerlog.js"></script><script src="duel.js?v=1"></script><script src="rekenmachine.js?v=3" defer></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
 <title>Scheikunde · H3 Organische chemie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -109,6 +109,29 @@ dl.begr{margin:0}.begr dt{font-weight:700;margin-top:8px}.begr dd{margin:0 0 0 1
 .vgl{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--chip);font-weight:700;overflow-wrap:anywhere}
 .terug{background:var(--chip);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15.5px}
 .hintrij{margin-top:12px}.hintbox{background:var(--chip);border-left:4px solid #e0b100;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:15.5px;line-height:1.5}.hkaart{margin-top:8px}.hkaart summary{cursor:pointer;font-weight:700;color:var(--accent)}.hkaart[open]{background:var(--surface);border-radius:8px;padding:6px 10px}
+
+/* lab-mysterie: chat */
+.chat{background:var(--surface);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;margin-top:12px}
+.chathead{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#2B3A55;color:#fff}
+.chathead small{display:block;opacity:.85;font-size:12px}
+.cav{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px}
+.chatbody{padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--chip);min-height:220px}
+.cb{max-width:88%;padding:7px 11px 8px;border-radius:14px;border-top-left-radius:4px;background:var(--surface);border:1px solid var(--line);align-self:flex-start;font-size:16px;line-height:1.4}
+.cb .cn{display:block;font-size:12px;font-weight:700;margin-bottom:2px}
+.cb.Y .cn{color:#8A4FC7}.cb.V .cn{color:#B8741A}
+.cb.mij{align-self:flex-end;background:var(--good-bg);border-color:var(--good);border-radius:14px;border-top-right-radius:4px}
+.cb.mij.svg{width:62%}.cb.mij.svg .mol{width:100%;height:auto;max-height:90px;margin:0}
+#zaken .mode.gehaald h3{padding-right:62px}
+.cb .cfig .mol{max-height:120px;margin:4px 0}.cb .cfig .skrx{margin:4px 0}
+.cb .vgl{margin:6px 0;font-weight:700}
+.cb.nieuw{animation:cbIn .25s ease-out}
+@keyframes cbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.cb.nieuw{animation:none}}
+.chatonder{padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+.chatonder .nextbox{width:100%;margin:0}.chatnext{flex:1;min-width:160px}
+.antw{width:100%;display:grid;gap:8px}.antw small{color:var(--muted);font-size:12px;text-align:right}
+.antw .opt{font-size:16px;border-radius:14px 14px 4px 14px;justify-self:end;max-width:92%}
+.antw.svgopts{grid-template-columns:1fr 1fr}.antw.svgopts small{grid-column:1/-1}.antw.svgopts .opt{justify-self:stretch;max-width:none}
 </style>
 </head>
 <body>
@@ -117,6 +140,10 @@ dl.begr{margin:0}.begr dt{font-weight:700;margin-top:8px}.begr dd{margin:0 0 0 1
   <h1>Scheikunde · H3 Organische chemie</h1>
   <p class="sub">Per paragraaf: eerst het leerpad (met 🔙 uitstapjes naar wat je eerder leerde), dan spelletjes en oefenen, dan een verdieping van de destillatietoren. Bij elke vraag een 💡 tip. Volg de leerroute, dan heb je alles gehad.</p>
   <div id="stand"></div>
+  <h2>🔬 Het lab-mysterie</h2>
+  <p class="sub" style="margin:0 0 8px">Het forensisch lab appt je: help Yara en rechercheur De Vries een zaak op te lossen. Eén zaak per paragraaf.</p>
+  <div class="modes" id="zaken"></div>
+  <div class="modes" style="margin-top:12px"><button class="mode" id="pduel"><h3 id="duelt">⚔️ Duel tegen Marcel</h3><p>Elke week 10 vragen, voor jullie allebei dezelfde. Wie wint?</p></button></div>
   <h2>Oefenen en spellen</h2>
   <div class="modes">
     <button class="mode" id="pnaam"><h3>🏷️ Naamgever</h3><p>Structuurformule gegeven: wat is de naam?</p></button>
@@ -903,7 +930,7 @@ function naamVraag(){const m=randMol();const [a,f]=opties(m,naam);return {fig:mo
 function uitlegNaam(m){const d=[`${m.n} C-atomen in de keten: stam <b>${STAM[m.n]}</b>`];
  if(m.dub)d.push(`dubbele binding tussen C${m.dub} en C${m.dub+1}: <b>-een</b>${m.n>3?`, nummer ${m.dub}`:''}`);
  if(m.main)d.push(m.main.t==='zuur'?'COOH-groep: <b>-zuur</b> (dat C-atoom is nummer 1)':`${m.main.t==='ol'?'OH':'NH<sub>2</sub>'} op C${m.main.p}: <b>-${m.main.t}</b>`);
- if(m.hal.length)d.push('halogeen vooraan: '+m.hal.map(([p,x])=>`${HALN[x]} op C${p}`).join(', '));
+ if(m.hal.length){const per={};m.hal.forEach(([p,x])=>(per[x]=per[x]||[]).push(p));d.push('halogeen vooraan: '+Object.entries(per).map(([x,ps])=>ps.length>1?`${ps.length}× ${HALN[x]} (op C${ps.slice(0,-1).join(', C')} en C${ps[ps.length-1]}): <b>${MULT[ps.length]}${HALN[x]}</b>, nummers ${ps.join(',')}`:`${HALN[x]} op C${ps[0]}`).join('; '))}
  if(!m.dub&&!m.main)d.push('alleen enkele bindingen: <b>-aan</b>');
  return 'Stappen: '+d.join('; ')+'.'}
 function tekenVraag(){const m=randMol();const goed=naam(m);const [,f]=opties(m,naam);
@@ -975,24 +1002,142 @@ const mcItem=(v,sec)=>({q:v[0],a:v[1],opts:[v[1],...v[2].split('|')],w:v[3],hint
 const SPEL={naam:{t:'🏷️ Naamgever',doel:.8},teken:{t:'✏️ Welke structuur?',doel:.8},reactie:{t:'⚗️ Reactiedetective',doel:.8},kloppend:{t:'⚖️ Verbranding kloppend',doel:.8}};
 const SECN={};H.forEach(h=>SECN[h.id]=h);
 
+/* ---------- Het lab-mysterie: groepschat met het forensisch lab (Yara = analist, De Vries = rechercheur), Ben helpt ----------
+   Per deel één zaak. s() = berichten ['Y'|'V', tekst] en vragen {w, v, o:[...], g, u, fig?, svg?} (o[g] = goed).
+   Ben antwoordt door een antwoord aan te tikken; fout = korte uitleg, het foute antwoord valt af en hij mag nog een keer.
+   Gehaald = hooguit één vraag niet in één keer goed (S.zaak[id] = beste fractie in één keer goed). */
+const LABN={Y:'Yara · lab',V:'De Vries · recherche'};
+const zNaamQ=(m,w,v,fig,uitleg)=>{const [a,f]=opties(m,naam);return {w,v,fig:fig||molSVG(m),o:[a,...f],g:0,u:(uitleg||'')+' '+uitlegNaam(nummer(m))}};
+const zTekenQ=(m,w,v,uitleg)=>{const goed=naam(m),specs=[m],namen=new Set([goed]);shuffle(varianten(m)).forEach(x=>{const t=naam(x);if(!namen.has(t)&&specs.length<4){namen.add(t);specs.push(x)}});
+ while(specs.length<4){const x=randMol();const t=naam(x);if(!namen.has(t)){namen.add(t);specs.push(x)}}
+ return {w,v,o:specs.map(x=>molSVG(x,{klein:1})),g:0,svg:1,u:(uitleg||'')+' '+uitlegNaam(nummer(m))}};
+const ZAAK=[
+ {id:'z0',deel:'0',ic:'🧴',t:'Twee flessen zonder etiket',kort:'Formule tellen, water of geen water, kookpunt',s:()=>[
+  ['V','Ben, ben je er? In een schuur vonden we twee flessen zonder etiket. De eigenaar is spoorloos. 🕵️'],
+  ['Y','Ik heb ze in het lab. Van fles A heb ik de structuurformule al:'],
+  {w:'Y',fig:molSVG(skS(2,0,{t:'ol',p:1})),v:'Wat is de molecuulformule van stof A?',o:['C<sub>2</sub>H<sub>6</sub>O','C<sub>2</sub>H<sub>5</sub>O','C<sub>2</sub>H<sub>6</sub>O<sub>2</sub>','CH<sub>3</sub>O'],g:0,
+   u:'Tel per atoomsoort: 2 C, 6 H (5 aan de C’s en 1 aan de O) en 1 O. Dat is ethanol.'},
+  ['Y','Dat is ethanol, de alcohol uit bier. Fles B blijkt hexaan te zijn: C<sub>6</sub>H<sub>14</sub>.'],
+  ['Y','Nu giet ik van allebei een scheutje in een glas water. 💧'],
+  {w:'Y',v:'Welke stof blijft als een laagje op het water drijven?',o:['hexaan','ethanol','allebei','geen van beide, ze mengen allebei'],g:0,
+   u:'Hexaan heeft alleen C en H: hydrofoob, het mengt niet met water en drijft erop. Ethanol heeft een OH-groep en maakt waterstofbruggen met water: het mengt.'},
+  ['V','En er stond een kookplaatje naast. Wat zegt het kookpunt?'],
+  {w:'V',v:'Ethanol (46 u) kookt bij 78 °C, propaan (44 u) al bij −42 °C. Ze zijn bijna even zwaar. Waarom kookt ethanol zoveel hoger?',o:['ethanol vormt waterstofbruggen door de OH-groep','ethanol heeft een dubbele binding','ethanol heeft meer C-atomen','propaan kookt nooit, het is een gas'],g:0,
+   u:'Door de O–H maakt ethanol waterstofbruggen. Die moet je eerst losmaken, dus een hoger kookpunt. Ethanol heeft geen dubbele binding en juist minder C-atomen (2) dan propaan (3).'},
+  ['Y','✅ Opgelost: fles A = ethanol (schoonmaakalcohol), fles B = hexaan (een oplosmiddel). Niks engs, gewoon een rommelige schuur.'],
+  ['V','Mooi werk, Ben. Dossier dicht. 📁']]},
+ {id:'z1',deel:'3.1',ic:'🔥',t:'Brand in de garage',kort:'Fracties, verbranding kloppend, onvolledige verbranding',s:()=>[
+  ['V','Nieuwe zaak. Brand in een garage. De eigenaar zweert: in die jerrycan zat alleen diesel. ⛽'],
+  ['Y','Ik heb het restje uit de jerrycan gedestilleerd. Kooktraject: 40 tot 150 °C.'],
+  {w:'Y',v:'Welke fractie past bij een kooktraject van 40 tot 150 °C?',o:['benzine','gasolie (daar komt diesel uit)','kerosine','residu'],g:0,
+   u:'Benzine kookt tussen 20 en 150 °C. Gasolie (diesel) pas tussen 230 en 330 °C, kerosine tussen 180 en 230 °C, residu boven 370 °C.'},
+  ['V','Dus geen diesel. 🤨'],
+  ['Y','In benzine zit onder andere heptaan, C<sub>7</sub>H<sub>16</sub>. Even kijken hoeveel zuurstof er bij die brand nodig was.'],
+  {w:'Y',v:'<div class="vgl">… C<sub>7</sub>H<sub>16</sub> + … O<sub>2</sub> → … CO<sub>2</sub> + … H<sub>2</sub>O</div>Welk getal komt vóór O<sub>2</sub>? (kleinste hele getallen)',o:['11','22','8','7'],g:0,
+   u:'C: 7 CO<sub>2</sub>. H: 16 H, dus 8 H<sub>2</sub>O. O rechts: 7 × 2 + 8 = 22 O-atomen = 11 O<sub>2</sub>. Dus C<sub>7</sub>H<sub>16</sub> + 11 O<sub>2</sub> → 7 CO<sub>2</sub> + 8 H<sub>2</sub>O.'},
+  ['V','De buurman stond in de rook bij de dichte garagedeur en werd duizelig en misselijk. 🤢'],
+  {w:'V',v:'Welk giftig gas ontstaat bij onvolledige verbranding (te weinig zuurstof)?',o:['koolstofmono-oxide (CO)','koolstofdioxide (CO<sub>2</sub>)','waterdamp (H<sub>2</sub>O)','zuurstof (O<sub>2</sub>)'],g:0,
+   u:'Te weinig zuurstof: C wordt CO in plaats van CO<sub>2</sub> (of roet). CO is giftig en je ruikt het niet.'},
+  ['Y','✅ Opgelost: het was benzine, geen diesel. Benzine verdampt veel sneller en vat veel makkelijker vlam.'],
+  ['V','De eigenaar heeft gelogen over wat erin zat. Die heeft wat uit te leggen. 🚓']]},
+ {id:'z2',deel:'3.2',ic:'🛢️',t:'Het stinkende vat',kort:'Naam geven, structuur kiezen, isomeren',s:()=>[
+  ['V','Klachten bij een fabriek: het stinkt er naar ranzige boter. 🤢 Er staan drie vaten, alle drie met een verkeerd etiket.'],
+  ['Y','Vat 1. Dit molecuul vond ik in de lucht erboven:'],
+  zNaamQ(skS(4,0,{t:'zuur',p:1}),'Y','Wat is de systematische naam van deze stof?',null,'Butaanzuur ruikt naar ranzige boter: dit is de stank!'),
+  ['Y','Vat 2 heeft volgens de vrachtbrief 2-chloorpropaan. Ik heb vier kandidaten getekend.'],
+  zTekenQ(skS(3,0,null,[[2,'Cl']]),'Y','Welke structuurformule is 2-chloorpropaan?'),
+  ['Y','Vat 3 is C<sub>4</sub>H<sub>10</sub>, maar het kookt bij −12 °C. Butaan kookt bij −0,5 °C.'],
+  {w:'V',v:'Welke stof zit er dan in vat 3?',o:['methylpropaan','butaan','propaan','buteen'],g:0,
+   u:'Methylpropaan is een isomeer van butaan: ook C<sub>4</sub>H<sub>10</sub>, maar vertakt. Een bolletje heeft minder contact met de buren, dus een lager kookpunt. Propaan is C<sub>3</sub>H<sub>8</sub> en buteen C<sub>4</sub>H<sub>8</sub>.'},
+  ['Y','✅ Opgelost: de stank kwam uit vat 1, butaanzuur. Het deksel lekte.'],
+  ['V','Deksel dicht, klacht opgelost. 👃']]},
+ {id:'z3',deel:'3.3',ic:'🏎️',t:'De nep-octaan',kort:'Broomwatertest, kraken, additie',s:()=>[
+  ['V','Een handelaar verkoopt ‘100% pure octaan’ voor racewagens. Een klant vertrouwt het niet. 🏎️'],
+  ['Y','Ik schud een beetje met broomwater. Het oranjebruine broomwater wordt kleurloos!'],
+  {w:'Y',v:'Wat zegt dat over de vloeistof?',o:['er zitten moleculen met een dubbele binding (C=C) in','het is pure octaan','er zit water in','er zit een alcohol in'],g:0,
+   u:'Broomwater ontkleurt bij een C=C: broom doet een additie aan de dubbele binding. Octaan is een alkaan zonder dubbele binding, dus pure octaan ontkleurt broomwater niet.'},
+  ['Y','Ik denk dat zijn ‘octaan’ uit een kraakinstallatie komt. Kraken geeft altijd ook een alkeen.'],
+  {w:'Y',v:'Kraken: C<sub>14</sub>H<sub>30</sub> → C<sub>8</sub>H<sub>18</sub> + ?',o:['C<sub>6</sub>H<sub>12</sub>','C<sub>6</sub>H<sub>14</sub>','C<sub>6</sub>H<sub>10</sub>','C<sub>7</sub>H<sub>14</sub>'],g:0,
+   u:'C: 14 − 8 = 6. H: 30 − 18 = 12. C<sub>6</sub>H<sub>12</sub> is een hexeen, een alkeen (C<sub>n</sub>H<sub>2n</sub>) en net als octaan vloeibaar. Octaan komt er zelf ook uit: daarom leek het op octaan. Het hexeen ontkleurde het broomwater.'},
+  ['Y','Bij de test reageerde dat hexeen met het broom (Br<sub>2</sub>). Neem <span style="white-space:nowrap">hex-1-een</span>:'],
+  zNaamQ(skS(6,0,null,[[1,'Br'],[2,'Br']]),'Y','Wat is de naam van het product?',molSVG(skS(6,1))+'<div class="vgl">hex-1-een + Br<sub>2</sub> → ?</div>','Additie: de dubbele binding tussen C1 en C2 klapt open en op elk van die C’s komt een Br.'),
+  ['V','✅ Opgelost: geen pure octaan, maar een kraakproduct: octaan met hexeen erin. De handelaar krijgt een boete. 💸']]},
+ {id:'z4',deel:'3.4',ic:'🍍',t:'De ananassnoepjes',kort:'Esters, condensatie, hydrolyse',s:()=>[
+  ['V','Een snoepfabriek zegt: ‘onze ananassnoepjes zitten vol échte ananas’. Klopt dat? 🍬'],
+  ['Y','Ik vond geen ananas, maar wel één stof die naar ananas ruikt: een ester. Dit is hem:<div class="vgl">CH<sub>3</sub>–CH<sub>2</sub>–O–C(=O)–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub></div>'],
+  {w:'Y',v:'Van welke twee soorten stoffen maak je een ester?',o:['een alkanol en een alkaanzuur','een alkaan en een halogeen','een alkeen en water','een alkaanamine en een alkaanzuur'],g:0,
+   u:'Ester = alkanol + alkaanzuur (met een katalysator). Amine + zuur geeft een amide, alkeen + water een alkanol, alkaan + halogeen is substitutie.'},
+  {w:'V',v:'Bij het maken van die ester komt water vrij. Hoe heet zo’n reactie?',o:['condensatie','hydrolyse','additie','kraken'],g:0,
+   u:'Twee moleculen koppelen en er komt water vrij: condensatie. Hydrolyse is het omgekeerde: water erbij en het molecuul valt uit elkaar.'},
+  ['Y','Om zeker te zijn doe ik het omgekeerde: ik laat de ester met water reageren (hydrolyse).'],
+  {w:'Y',v:'<div class="vgl">CH<sub>3</sub>–CH<sub>2</sub>–O–C(=O)–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub> + H<sub>2</sub>O → ?</div>Wat krijg ik terug na de hydrolyse?',o:['ethanol en butaanzuur','butaan-1-ol en ethaanzuur','ethaan en butaanzuur','propaan-1-ol en propaanzuur'],g:0,
+   u:'Knip tussen de O en de C=O. De kant met de O (CH<sub>3</sub>–CH<sub>2</sub>–O) krijgt een H terug: ethanol. De kant met de C=O krijgt een OH: CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–COOH, butaanzuur (het C van C=O telt mee: 4 C). Andersom (butaan-1-ol en ethaanzuur) zou de O aan de verkeerde kant zitten.'},
+  ['Y','Grappig: butaanzuur stinkt naar ranzige boter (weet je nog, het vat?), maar deze ester ervan (ethylbutanoaat) ruikt naar ananas. 🍍'],
+  ['Y','✅ Opgelost: geen echte ananas, maar een nagemaakte geurstof.'],
+  ['V','Mag best, maar dan niet ‘échte ananas’ op de zak zetten. Dossier dicht! 📁']]}
+];
+const ZN=id=>ZAAK.find(z=>z.id===id);
+const zaakN=z=>3; /* elke zaak heeft drie vragen */
+const ZS=()=>S.zaak||(S.zaak={});
+const zaakOk=id=>(ZS()[id]||0)>=(zaakN(ZN(id))-1)/zaakN(ZN(id))-1e-9;
+function zaakStart(id){stilte();show('play');const z=ZN(id);const msgs=z.s().map(x=>Array.isArray(x)?{w:x[0],t:x[1]}:Object.assign({q:1,log:[],uit:[],af:false,fout:0},x));
+ const n=msgs.filter(m=>m.q).length;
+ /* opties husselen: per vraag een volgorde, g blijft de index in o */
+ msgs.forEach(m=>{if(m.q)m.volg=shuffle(m.o.map((_,i)=>i))});
+ G={m:'zaak',id,msgs,k:1,n,fout:0};zaakDraw()}
+function zaakBubble(m){if(!m.q)return `<div class="cb ${m.w}"><b class="cn">${LABN[m.w]}</b><div class="ct">${m.t}</div></div>`;
+ return `<div class="cb ${m.w}"><b class="cn">${LABN[m.w]}</b>${m.fig?`<div class="cfig">${m.fig}</div>`:''}<div class="ct"><b>${m.v}</b></div></div>`+m.log.map(l=>l.mij?`<div class="cb mij${m.svg?' svg':''}"><div class="ct">${l.t}</div></div>`:`<div class="cb ${l.w}"><b class="cn">${LABN[l.w]}</b><div class="ct">${l.t}</div></div>`).join('')}
+function zaakDraw(){const {msgs,id}=G,z=ZN(id),zi=ZAAK.indexOf(z);const last=msgs[G.k-1],open=last&&last.q&&!last.af;
+ let onder;
+ if(open)onder=`<div class="antw${last.svg?' svgopts':''}"><small>Jouw antwoord:</small>${last.volg.filter(i=>!last.uit.includes(i)).map(i=>`<button class="opt" data-a="${i}">${last.o[i]}</button>`).join('')}</div>`;
+ else if(G.k<msgs.length)onder=`<button class="btn chatnext" id="cnext">Verder ▼</button><button class="btn licht klein" id="call">Alles tonen</button>`;
+ else{const f=(G.n-G.fout)/G.n,best=Math.max(ZS()[id]||0,f);const nieuw=!zaakOk(id)&&f>=(G.n-1)/G.n-1e-9;ZS()[id]=best;save();
+  const ok=f>=(G.n-1)/G.n-1e-9,vz=ZAAK[zi+1];
+  onder=`<div class="nextbox"><h3>${ok?'Zaak opgelost ✓':'Zaak opgelost, maar…'}</h3><p class="sub" style="margin:0 0 8px">${G.n-G.fout} van de ${G.n} vragen in één keer goed.${ok?'':' Haal er minstens '+(G.n-1)+' in één keer goed voor het vinkje: doe hem nog eens.'}</p>
+   ${RT.on?'<div class="acts"><button class="btn" id="zrt">Verder in de leerroute →</button></div>':''}
+   <div class="acts">${ok?'':`<button class="btn${RT.on?' licht':''}" id="zopn">Nog een keer</button>`}${vz&&!RT.on?`<button class="btn${ok?'':' licht'}" id="zvolg">Volgende zaak: ${vz.t} →</button>`:''}<button class="btn licht" id="zhome">Naar het overzicht</button></div></div>`;
+  if(nieuw&&typeof confetti==='function')confetti()}
+ P.innerHTML=`<div class="top"><button class="btn licht klein" id="stop">Stoppen</button><span class="stap">🔬 Zaak ${zi+1}</span><span class="teller">${G.msgs.filter((m,i)=>m.q&&i<G.k&&m.af).length}/${G.n}</span></div>
+ <div class="chat"><div class="chathead"><span class="cav">🔬</span><div><b>Forensisch lab</b><small>Yara, rechercheur De Vries en jij · ${z.ic} ${z.t}</small></div></div>
+ <div class="chatbody" id="cbody">${msgs.slice(0,G.k).map(zaakBubble).join('')}</div><div class="chatonder">${onder}</div></div>`;
+ $('#stop').onclick=()=>{if(G.k<msgs.length&&!confirm('Stoppen? Dan begint de zaak de volgende keer opnieuw.'))return;goHome()};
+ const nb=$('#cnext');if(nb){nb.onclick=()=>{G.k++;zaakDraw()};nb.focus({preventScroll:true})}
+ const al=$('#call');if(al)al.onclick=()=>{while(G.k<msgs.length){G.k++;const m=msgs[G.k-1];if(m.q&&!m.af)break}zaakDraw()};
+ P.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const m=msgs[G.k-1],i=+b.dataset.a;m.log.push({mij:1,t:m.o[i]});
+  if(i===m.g){m.af=true;m.log.push({w:m.w,t:(m.uit.length?'Ja, nu wel. ':pick(['✅ Klopt! ','✅ Precies. ','✅ Goed gezien. ']))+m.u})}
+  else{if(!m.uit.length){G.fout++}m.uit.push(i);
+   if(m.uit.length>=2){m.af=true;m.log.push({w:m.w,t:`Nee. Het is: <b>${m.o[m.g]}</b>. ${m.u}`})}
+   else m.log.push({w:m.w,t:'Hmm, niet helemaal. Kijk nog eens: probeer opnieuw. 🔎'})}
+  zaakDraw()});
+ const r=$('#zrt');if(r){r.onclick=goHome;r.focus()}const o=$('#zopn');if(o)o.onclick=()=>zaakStart(id);const v=$('#zvolg');if(v)v.onclick=()=>zaakStart(ZAAK[zi+1].id);const h=$('#zhome');if(h)h.onclick=()=>{RT.on=false;goHome()};
+ const cb=$('#cbody');const lc=cb.lastElementChild;if(lc)lc.classList.add('nieuw');requestAnimationFrame(()=>{const e=P.querySelector('.chatonder');if(e)e.scrollIntoView({block:'end',behavior:'smooth'})})}
+function zaakMenu(){/* knoppen staan op het hoofdscherm (#zaken) */}
+/* ---------- duel tegen Marcel (duel.js): 10 vragen, elke week dezelfde voor allebei ---------- */
+function duelVragen(){const reken=q=>/bereken|hoeveel (gram|mol|kg)|massa|\bmol\b/i.test(q.q)||q.opts.every(o=>/^[\s\d.,−-]+\s*\S{0,4}$/.test(String(o).replace(/<[^>]+>/g,'')));
+ const mc=shuffle(H.flatMap(h=>MCQ[h.id].map(v=>mcItem(v,h.id))).filter(q=>!reken(q))).slice(0,4); // geen rekensommen: een duel moet snel gaan
+ const gen=[naamVraag(),naamVraag(),tekenVraag(),tekenVraag(),reactieVraag(),reactieVraag()];
+ return shuffle(mc.concat(gen)).map(q=>({q:(q.fig||'')+q.q,o:q.opts,g:q.opts.indexOf(q.a),u:q.w||''}))}
+function duel(){stilte();show('play');Duel.open({vak:'chem-h3',el:P,titel:'Scheikunde H3',vragen:duelVragen,terug:goHome})}
+
 /* ---------- leerroute ---------- */
 const ROUTE=[];
 H.forEach(h=>{const id=h.id,nul=id==='0';
- ROUTE.push([`lp${id}`,id,`📖 Leerpad ${nul?'0: Voorkennis':id+': '+h.t}`,nul?'Het ‘hoofdstuk 0’: atomen, armpjes, kloppend maken, kookpunten en rekenen met de mol. Heb je dit al paraat? Dan gaat het snel.':'Kaartjes met uitleg en plaatjes, steeds een checkvraag. Met 🔙 uitstapjes naar wat je eerder leerde.',nul?5:6,'lp',id]);
- if(id==='3.2')ROUTE.push(['naam','3.2',SPEL.naam.t,'Structuurformule gegeven: kies de goede naam. Doel: 8 van de 10.',6,'sp','naam'],['teken','3.2',SPEL.teken.t,'Naam gegeven: kies de goede structuurformule. Doel: 8 van de 10.',4,'sp','teken']);
- if(id==='3.3')ROUTE.push(['reactie','3.3',SPEL.reactie.t,'Additie, substitutie, kraken, condensatie, hydrolyse of verbranding? En wat ontstaat er? Doel: 8 van de 10.',5,'sp','reactie']);
- ROUTE.push([`pr${id}`,id,`✅ Oefenronde ${nul?'voorkennis':id}`,'10 vragen, haal er 8 in één keer goed. Met 💡 tips als je vastloopt.',nul?4:6,'pr',id]);
+ ROUTE.push([`lp${id}`,id,`📖 Leerpad ${nul?'0: Voorkennis':id+': '+h.t}`,nul?'Het ‘hoofdstuk 0’: atomen, armpjes, kloppend maken, kookpunten en rekenen met de mol. Heb je dit al paraat? Dan gaat het snel.':'Kaartjes met uitleg en plaatjes, steeds een checkvraag. Met 🔙 uitstapjes naar wat je eerder leerde.',5,'lp',id]);
+ if(id==='3.2')ROUTE.push(['naam','3.2',SPEL.naam.t,'Structuurformule gegeven: kies de goede naam. Doel: 8 van de 10.',5,'sp','naam'],['teken','3.2',SPEL.teken.t,'Naam gegeven: kies de goede structuurformule. Doel: 8 van de 10.',4,'sp','teken']);
+ if(id==='3.3')ROUTE.push(['reactie','3.3',SPEL.reactie.t,'Additie, substitutie, kraken, condensatie, hydrolyse of verbranding? En wat ontstaat er? Doel: 8 van de 10.',4,'sp','reactie']);
+ ROUTE.push([`pr${id}`,id,`✅ Oefenronde ${nul?'voorkennis':id}`,'10 vragen, haal er 8 in één keer goed. Met 💡 tips als je vastloopt.',nul?4:5,'pr',id]);
+ ZAAK.filter(z=>z.deel===id).forEach(z=>ROUTE.push([z.id,id,`🔬 Lab-mysterie: ${z.t}`,`Help het forensisch lab in de groepschat: ${z.kort.toLowerCase()}. Doel: minstens 2 van de 3 vragen in één keer goed.`,2,'zaak',z.id]));
  if(id==='3.1')ROUTE.push(['kloppend','3.1',SPEL.kloppend.t,'Verbrandingen van alkanen en alcoholen kloppend maken. Doel: 8 van de 10.',4,'sp','kloppend']);
  ROUTE.push([`kamp${id}`,id,`🏭 Toren: verdieping ${KCAMPS.find(c=>c[0]===id)[1]}`,'Alle vragen van dit stuk één keer goed: dan is de verdieping vol.',nul?1:3,'kamp',id])});
 ROUTE.push(['blitz','eind','⚡ Begrippenblitz: 15 punten','60 seconden alle begrippen door elkaar.',2,'blitz'],['exam','eind','🎓 Toetsvragen: 70%','Vragen met een gegeven: een tabel, een structuur of een reactievergelijking.',3,'exam'],['open','eind','✍️ Open vragen: 60% van de punten','Zelf typen (namen, reactievergelijkingen, uitleggen), dan nakijken met het goede antwoord.',3,'open'],['toets','eind','🎯 Proeftoets: een 7','20 vragen door elkaar, ook naamgeving en reacties.',3,'toets'],['samen','eind','📄 Alles nog eens lezen','Alle leerpaden onder elkaar, voor de avond vóór de toets.',0,'samen']);
 const HNAAM={eind:'Eindsprint'};H.forEach(h=>HNAAM[h.id]=h.id==='0'?`${h.ic} 0 · Voorkennis`:`${h.ic} § ${h.id} ${h.t}`);
 const OS=()=>S.open||(S.open={a:{},best:0,per:{}});
-const rDone=r=>{const t=r[5];return t==='kamp'?klimPct(r[6])>=1:t==='lp'?!!S.lp[r[6]]:t==='pr'?(S.b[r[6]]||0)>=.8:t==='sp'?(S.sp[r[6]]||0)>=SPEL[r[6]].doel:t==='blitz'?S.blitz>=15:t==='exam'?S.ex>=.7:t==='open'?(OS().best||0)>=.6:t==='toets'?S.toets>=7:!!S.samen};
-const rDeel=r=>{if(rDone(r))return 1;const t=r[5],v=t==='kamp'?klimPct(r[6]):t==='pr'?(S.b[r[6]]||0)/.8:t==='sp'?(S.sp[r[6]]||0)/SPEL[r[6]].doel:t==='blitz'?(S.blitz||0)/15:t==='exam'?(S.ex||0)/.7:t==='open'?(OS().best||0)/.6:t==='toets'?Math.max(0,(S.toets||0)-1)/6:0;return Math.min(.99,v||0)};
+const rDone=r=>{const t=r[5];return t==='kamp'?klimPct(r[6])>=1:t==='lp'?!!S.lp[r[6]]:t==='pr'?(S.b[r[6]]||0)>=.8:t==='sp'?(S.sp[r[6]]||0)>=SPEL[r[6]].doel:t==='blitz'?S.blitz>=15:t==='exam'?S.ex>=.7:t==='open'?(OS().best||0)>=.6:t==='toets'?S.toets>=7:t==='zaak'?zaakOk(r[6]):!!S.samen};
+const rDeel=r=>{if(rDone(r))return 1;const t=r[5],v=t==='kamp'?klimPct(r[6]):t==='pr'?(S.b[r[6]]||0)/.8:t==='sp'?(S.sp[r[6]]||0)/SPEL[r[6]].doel:t==='blitz'?(S.blitz||0)/15:t==='exam'?(S.ex||0)/.7:t==='open'?(OS().best||0)/.6:t==='toets'?Math.max(0,(S.toets||0)-1)/6:t==='zaak'?(ZS()[r[6]]||0)/(2/3):0;return Math.min(.99,v||0)};
 /* halve stappen tellen naar rato mee (Bens wens, dec); 100 pas als alles gehaald */
 const pct=()=>{const p=Math.round(ROUTE.reduce((a,r)=>a+r[4]*rDeel(r),0));return ROUTE.every(rDone)?100:Math.min(99,p)};window.leerVoortgang=pct;
 const RT={on:false,p0:0};
-function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;const t=r[5];if(t==='kamp')klimPlay(r[6]);else if(t==='lp')leerpad(r[6]);else if(t==='pr')ronde(r[6]);else if(t==='sp')spel(r[6]);else if(t==='blitz')blitz();else if(t==='exam')examen();else if(t==='open')openProefwerk();else if(t==='toets')toets();else samen()}
+function rGo(r){RT.on=true;RT.p0=pct();RT.d0=ROUTE.filter(rDone).length;const t=r[5];if(t==='kamp')klimPlay(r[6]);else if(t==='lp')leerpad(r[6]);else if(t==='pr')ronde(r[6]);else if(t==='sp')spel(r[6]);else if(t==='blitz')blitz();else if(t==='exam')examen();else if(t==='open')openProefwerk();else if(t==='toets')toets();else if(t==='zaak')zaakStart(r[6]);else samen()}
 function routeScreen(){stilte();show('play');const p=pct(),nxt=ROUTE.find(r=>!rDone(r)),win=RT.on&&p>RT.p0?p-RT.p0:0;RT.on=false;let deel='';
  P.innerHTML=`<div class="top"><button class="btn licht klein" id="terug">‹ Overzicht</button><span class="stap">Leerroute</span><span class="teller ok">${p}%</span></div>
  ${win?`<div class="kaart" style="border-color:var(--good);background:var(--good-bg)"><b class="goed-t">${ROUTE.filter(rDone).length>(RT.d0||0)?'Gehaald!':'Goed bezig:'} +${win}%</b></div>`:''}
@@ -1005,6 +1150,9 @@ function routeScreen(){stilte();show('play');const p=pct(),nxt=ROUTE.find(r=>!rD
 function renderHome(){const nx=ROUTE.find(r=>!rDone(r));
  $('#stand').innerHTML=`<button class="mode main" id="rtbox" style="width:100%"><h3>${nx?(pct()?'Ga verder: ':'Begin: ')+nx[2]:'Leerroute klaar. Herhalen?'}</h3><p>🧭 Leerroute · ${pct()}%${S.toets?` · beste proeftoets ${nf(S.toets)}`:''}</p><div class="balk" style="background:rgba(127,127,127,.35)"><i style="width:${pct()}%"></i></div></button>`;
  $('#rtbox').onclick=routeScreen;
+ $('#zaken').innerHTML=ZAAK.map(z=>`<button class="mode${zaakOk(z.id)?' gehaald':''}" data-zaak="${z.id}"><h3>${z.ic} ${z.deel==='0'?'0':'§ '+z.deel} · ${z.t}</h3><p>${z.kort}</p></button>`).join('');
+ $('#zaken').querySelectorAll('[data-zaak]').forEach(b=>b.onclick=()=>zaakStart(b.dataset.zaak));
+ let wieNu='';try{wieNu=localStorage.getItem('leren-wie')}catch(e){}$('#duelt').textContent=wieNu==='marcel'||wieNu==='alle'?'⚔️ Duel tegen Ben':'⚔️ Duel tegen Marcel';$('#pduel').onclick=duel;
  $('#hst').innerHTML=H.map(h=>{const no=OPEN.filter(q=>q[0]===h.id).length;return `<div class="kaart hk"><h3>${h.ic} ${h.id==='0'?'0 Voorkennis':'§ '+h.id+' '+h.t}</h3><p class="sub" style="margin:2px 0 0">${h.kort}</p><div class="acts" style="margin-top:8px"><button class="btn klein${S.lp[h.id]?' ok':' licht'}" data-lp="${h.id}">📖 Leerpad${S.lp[h.id]?' ✓':''}</button><button class="btn klein${(S.b[h.id]||0)>=.8?' ok':' licht'}" data-pr="${h.id}">✅ Oefenen${S.b[h.id]!=null?' '+Math.round(S.b[h.id]*10)+'/10':''}</button>${no?`<button class="btn klein${(OS().per[h.id]||0)>=.6?' ok':' licht'}" data-os="${h.id}">✍️ Open (${no})</button>`:''}</div></div>`}).join('');
  const g=(id,ok)=>{const e=$('#'+id);if(e)e.classList.toggle('gehaald',ok)};Object.keys(SPEL).forEach(k=>g('p'+k,(S.sp[k]||0)>=SPEL[k].doel));g('pblitz',S.blitz>=15);g('pexam',S.ex>=.7);g('popen',(OS().best||0)>=.6);g('ptoets',S.toets>=7);g('psamen',!!S.samen);g('pberg',klimTot()>=1);
  const fm=Object.keys(S.mis).length;$('#fouten').hidden=!fm;$('#fouten p').textContent=`${fm} vraag${fm===1?'':'en'} die je eerder fout had.`;P.innerHTML=''}
