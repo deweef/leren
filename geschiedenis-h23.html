@@ -333,6 +333,8 @@ ol.steps li{animation:fadein .3s ease}
 .bronbox small{display:block;font:700 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin-bottom:4px}
 .bronbox .gt{margin-top:6px}
 .wbnr{display:inline-block;background:var(--amber-soft);color:var(--amber);font:700 12px var(--f-mono);padding:1px 6px;border-radius:6px;margin-right:4px}
+.cb.S .cn{color:#8A4FC7}.cb.P .cn{color:#B8741A}.cb.S,.cb.P{border-top-left-radius:4px}
+.wie.S{background:#8A4FC7}.wie.P{background:#B8741A}
 
 </style>
 
@@ -418,18 +420,19 @@ const SECS=[
  {id:'2.3',t:'Duitsland van democratie naar dictatuur',s:'Weimarrepubliek, dolkstootlegende, inflatie, crisis, Hitler, Rijksdagbrand, machtigingswet, SA en SS',jaar:'1918-1939'},
  {id:'3.4',t:'De Holocaust',s:'Antisemitisme, vervolging vanaf 1933, Kristallnacht, getto’s, volkenmoord, joden in Nederland, Anne Frank',jaar:'1933-1945'}
 ];
-/* De podcast: per paragraaf vier delen. Eva (E, vrouw) en Daan (D, man) vertellen om de beurt.
-   Woorden die Dana moet snappen komen in het verhaal voor, met de uitleg er meteen achteraan (geen aparte begrippenlijst: Dana's wens).
+/* Het verhaal als groepschat: per paragraaf vier delen. Eva (E) en Daan (D) vertellen deel 1 en 3, Sara (S) en Philip (P) deel 2 en 4;
+   de andere twee doen af en toe mee met een vraag of reactie. Woorden die Dana moet snappen komen in het verhaal voor (geen begrippenlijst: Dana's wens).
    q = checkvragen na het deel: [vraag, goed, 'fout|fout', uitleg] */
 const POD={
 '2.3':[
  {t:'Een wankele republiek',s:[
-  ['E','Welkom terug bij Tijdreis. Ik ben Eva.'],
-  ['D','En ik ben Daan. Vandaag gaan we naar Duitsland, van 1918 tot ongeveer 1939. Het verhaal van hoe een democratie in een paar jaar een dictatuur werd.'],
+  ['E','Hoi allemaal! Groepsopdracht geschiedenis: hoe werd Duitsland van een democratie een dictatuur? Ik begin.'],
+  ['D','Top. Van 1918 tot ongeveer 1939, toch? Dat is maar twintig jaar.'],
   ['E','We beginnen in november 1918. De Eerste Wereldoorlog is bijna voorbij en Duitsland gaat verliezen. Soldaten en matrozen weigeren nog te vechten, ze muiten. Arbeiders gaan in staking.'],
   ['D','En de keizer? Die pakt zijn koffers en vlucht naar het neutrale Nederland. Hij komt nooit meer terug.'],
   ['E','In Berlijn roepen de socialisten de republiek uit. Duitsland wordt een parlementaire democratie: het volk kiest een parlement, en dat parlement controleert de regering. Het Duitse parlement heet de Rijksdag.'],
   ['D','Maar die Rijksdag vergadert eerst niet in Berlijn, want daar wordt gevochten. Ze gaan naar het rustige stadje Weimar. Daarom heet deze eerste Duitse democratie de Weimarrepubliek.'],
+  ['S','Dus de Weimarrepubliek is gewoon vernoemd naar een stadje? 😄'],
   ['E','Rustig wordt het niet. Op 5 januari 1919 beginnen communisten een opstand in Berlijn. Ze willen een revolutie, net als Lenin in Rusland.'],
   ['D','De socialistische regering zet het leger in om de opstand neer te slaan, en er vechten ook gewelddadige bendes mee. Meer dan 1200 mensen komen om.'],
   ['E','Je hoort vaak links en rechts in dit verhaal. Weet je waar dat vandaan komt?'],
@@ -438,41 +441,47 @@ const POD={
   ['D','Het probleem: de regering krijgt het niet onder controle. Ze kan de orde en de veiligheid niet bewaren. Als jij elke dag leest over schietpartijen, ga je dan geloven dat die democratie werkt?'],
   ['E','Nee. En dan is er nog de Vrede van Versailles. Duitsland moet land inleveren, een klein leger houden en enorme herstelbetalingen doen. Veel Duitsers noemen het een schandvrede.'],
   ['D','En wie heeft die vrede getekend? De nieuwe democratische politici. Dus krijgen zij de schuld.'],
+  ['P','Oneerlijk. Die politici konden er toch niks aan doen dat de oorlog verloren was?'],
   ['E','Daar maken antidemocratische generaals en politici handig gebruik van. Ze vertellen een verhaal: het Duitse leger is helemaal niet verslagen door de geallieerden.'],
   ['D','Het leger zou in de rug gestoken zijn, met een dolk. Door de democraten, die om de wapenstilstand vroegen en de vrede tekenden. Dat heet de dolkstootlegende.'],
   ['E','Een legende, want het klopt niet: het leger was wel degelijk verslagen. Maar veel Duitsers geloofden het en voelden zich verraden door de democratie.'],
   ['D','Onthoud dus twee oorzaken voor het lage vertrouwen in de Weimarrepubliek: het politieke geweld, dat de regering niet kon stoppen, en de Vrede van Versailles, waar de democraten de schuld van kregen.']],
- q:[['Wat voor politiek systeem kreeg Duitsland eind 1918?','een republiek met een parlementaire democratie','een keizerrijk met een sterke keizer|een communistische eenpartijstaat','De keizer vluchtte naar Nederland. Het gekozen parlement, de Rijksdag, controleerde de regering.'],
+ q:[
+  ['Wat voor politiek systeem kreeg Duitsland eind 1918?','een republiek met een parlementaire democratie','een keizerrijk met een sterke keizer|een communistische eenpartijstaat','De keizer vluchtte naar Nederland. Het gekozen parlement, de Rijksdag, controleerde de regering.'],
   ['Waarom heet de eerste Duitse democratie de Weimarrepubliek?','het nieuwe parlement vergaderde eerst in Weimar, omdat er in Berlijn gevochten werd','Weimar was de naam van de eerste president|Weimar was de hoofdstad van Duitsland','Berlijn bleef de hoofdstad, maar daar was het te onrustig.'],
   ['Een partij die vooruitstrevend is en veel wil veranderen, noem je…','links','rechts|neutraal','Links = vooruitstrevend. Rechts = conservatief, voor sterke leiders. Het komt van de plaatsen in de parlementszaal.'],
   ['Wat beweerde de dolkstootlegende?','het Duitse leger was niet verslagen, maar verraden door de democraten','het Duitse leger was verslagen door de Amerikanen|de keizer had de oorlog met opzet verloren','Volgens de legende staken de democraten het leger in de rug door om een wapenstilstand te vragen en de vrede te tekenen. Het klopt niet.'],
   ['Waarom was het politieke geweld slecht voor het vertrouwen in de democratie?','de regering lukte het niet om de orde en veiligheid te bewaren','de regering zelf vermoordde politici|de democraten wilden het geweld juist','Er waren knokploegen, moorden en staatsgrepen, en de regering kreeg het niet onder controle. Dan ga je twijfelen of de democratie werkt.']]},
  {t:'Geld dat smelt',s:[
-  ['D','Deel twee. We gaan naar 1923. Stel je voor, Eva: je krijgt ’s ochtends je loon.'],
-  ['E','Dan ren ik meteen naar de bakker. Want ’s middags is mijn geld al veel minder waard.'],
-  ['D','Precies. Dat heet inflatie: geld wordt minder waard, dus alles wordt duurder. In 1923 ging dat zo snel dat de prijzen per uur stegen.'],
-  ['E','Er waren lange rijen voor de winkels die nog iets te koop hadden. Er waren voedseltekorten en er gingen mensen dood van de honger.'],
-  ['D','En wie spaargeld had, was het in een paar weken kwijt. Een heel spaarboekje was genoeg voor één brood.'],
-  ['E','Eind 1923 grijpt de regering in: er komt een nieuwe mark. Eén nieuwe mark is duizend miljard oude mark waard.'],
-  ['D','Dat is de oplossing binnen Duitsland zelf. Daarna helpen twee dingen uit het buitenland. Duitse banken krijgen leningen uit Amerika, en de geallieerden verlagen de herstelbetalingen.'],
-  ['E','Vanaf 1924 gaat het goed: vijf jaar groeit de welvaart. Fabrieken draaien, mensen hebben werk.'],
-  ['D','Tot 1929. Dan komt de beurskrach in New York en begint de economische wereldcrisis.'],
-  ['E','En Duitsland wordt extra hard geraakt. Snap je waarom?'],
-  ['D','Omdat het afhankelijk was van die Amerikaanse leningen. De Amerikaanse banken hadden zelf geen geld meer en vroegen hun leningen terug. Dat geld viel dus ineens weg.'],
-  ['E','Eind 1932 is 30 procent van de Duitse beroepsbevolking werkloos. Bijna één op de drie mensen die kunnen werken.'],
-  ['D','Veel mensen zijn wanhopig. Ze zoeken iemand die belooft het weer goed te maken. Iemand die zegt: ik maak Duitsland weer welvarend en machtig, en ik scheur het dictaat van Versailles kapot.'],
-  ['E','En die man is er al. Hij heet Adolf Hitler.']],
- q:[['Wat is inflatie?','geld wordt minder waard, dus alles wordt duurder','alles wordt goedkoper|er is geen geld meer gedrukt','In 1923 stegen de prijzen zo snel dat mensen hun loon meteen uitgaven.'],
+  ['P','Sara en ik doen het volgende stuk. We gaan naar 1923. Stel je voor, Sara: je krijgt ’s ochtends je loon.'],
+  ['S','Dan ren ik meteen naar de bakker. Want ’s middags is mijn geld al veel minder waard.'],
+  ['P','Precies. Dat heet inflatie: geld wordt minder waard, dus alles wordt duurder. In 1923 ging dat zo snel dat de prijzen per uur stegen.'],
+  ['S','Er waren lange rijen voor de winkels die nog iets te koop hadden. Er waren voedseltekorten en er gingen mensen dood van de honger.'],
+  ['P','En wie spaargeld had, was het in een paar weken kwijt. Een heel spaarboekje was genoeg voor één brood.'],
+  ['D','Wacht. Een heel spaarboekje voor één brood?! 😳'],
+  ['S','Eind 1923 grijpt de regering in: er komt een nieuwe mark. Eén nieuwe mark is duizend miljard oude mark waard.'],
+  ['P','Dat is de oplossing binnen Duitsland zelf. Daarna helpen twee dingen uit het buitenland. Duitse banken krijgen leningen uit Amerika, en de geallieerden verlagen de herstelbetalingen.'],
+  ['S','Vanaf 1924 gaat het goed: vijf jaar groeit de welvaart. Fabrieken draaien, mensen hebben werk.'],
+  ['P','Tot 1929. Dan komt de beurskrach in New York en begint de economische wereldcrisis.'],
+  ['S','En Duitsland wordt extra hard geraakt. Snap je waarom?'],
+  ['P','Omdat het afhankelijk was van die Amerikaanse leningen. De Amerikaanse banken hadden zelf geen geld meer en vroegen hun leningen terug. Dat geld viel dus ineens weg.'],
+  ['E','Dus als het in Amerika misgaat, gaat het in Duitsland ook mis.'],
+  ['S','Eind 1932 is 30 procent van de Duitse beroepsbevolking werkloos. Bijna één op de drie mensen die kunnen werken.'],
+  ['P','Veel mensen zijn wanhopig. Ze zoeken iemand die belooft het weer goed te maken. Iemand die zegt: ik maak Duitsland weer welvarend en machtig, en ik scheur het dictaat van Versailles kapot.'],
+  ['S','En die man is er al. Hij heet Adolf Hitler.']],
+ q:[
+  ['Wat is inflatie?','geld wordt minder waard, dus alles wordt duurder','alles wordt goedkoper|er is geen geld meer gedrukt','In 1923 stegen de prijzen zo snel dat mensen hun loon meteen uitgaven.'],
   ['Waarom gaven mensen in 1923 hun loon meteen uit?','een paar uur later was het geld al veel minder waard','er was een wet die sparen verbood|de banken waren gesloten','Door de inflatie stegen de prijzen per uur. Gevolg: rijen bij de winkels, tekorten en zelfs hongerdoden.'],
   ['Welke twee oorzaken uit het buitenland hielpen het herstel vanaf 1924?','Amerikaanse leningen en lagere herstelbetalingen','een nieuwe mark en lagere belastingen|Engelse soldaten en Franse kolen','De nieuwe mark (eind 1923) was de oorzaak binnen Duitsland zelf. Uit het buitenland: leningen uit de VS en de geallieerden vroegen minder herstelbetalingen.'],
   ['Waarom werd Duitsland extra hard getroffen door de crisis van 1929?','het was afhankelijk van Amerikaanse leningen, en die vielen weg','Duitsland had geen fabrieken|de Duitse beurs was als eerste ingestort','Toen de Amerikaanse banken zelf in de problemen kwamen, kreeg Duitsland geen geld meer.'],
   ['Hoeveel procent van de Duitse beroepsbevolking was eind 1932 werkloos?','30 procent','3 procent|80 procent','Bijna één op de drie. Veel wanhopige mensen gingen op Hitler stemmen.']]},
  {t:'Hitler en zijn ideeën',s:[
-  ['E','Deel drie: wie was die Hitler eigenlijk?'],
+  ['E','Wij weer. Wie was die Hitler eigenlijk?'],
   ['D','Hij was geen Duitser, maar een Oostenrijker. In 1913 verhuisde hij naar München. Toen in augustus 1914 de oorlog begon, was hij enthousiast en meldde hij zich als vrijwilliger in het Duitse leger.'],
   ['E','Hij vocht bijna de hele oorlog aan het westfront. In 1919 ging hij in München bij een klein rechts-nationalistisch partijtje.'],
   ['D','Daar ontdekte hij dat hij kon speechen. Hij kon zichzelf en zijn publiek helemaal opzwepen. Al snel was hij de leider, en hij noemde de partij de Nationaalsocialistische Duitse Arbeiderspartij: de NSDAP.'],
-  ['E','Nazi is dus gewoon een afkorting van nationaalsocialist.'],
+  ['P','Dus nazi is een soort bijnaam?'],
+  ['E','Ja, nazi is gewoon een afkorting van nationaalsocialist.'],
   ['D','Hitler gaf de joden de schuld van de nederlaag in de oorlog. Hij beweerde dat joden het socialisme gebruikten om arbeiders van hun vaderland af te pakken. Daarom wilde hij een nationaal socialisme. Haat tegen joden heet antisemitisme.'],
   ['E','Het nationaalsocialisme leek op het fascisme van Mussolini, dat we in 2.2 hebben gezien. Tegen de democratie, gewelddadig, extreem nationalistisch en totalitair: de staat wil alles in de samenleving beheersen.'],
   ['D','Hitler nam ook de titel van Mussolini over. Mussolini was de duce, Hitler werd de Führer: de leider.'],
@@ -481,36 +490,42 @@ const POD={
   ['E','Onzin dus, maar wel gevaarlijke onzin. Het Germaanse ras moest volgens hen sterker worden, en zwak leven moest verdwijnen. Daarmee bedoelden ze joden, maar ook bijvoorbeeld homo’s en mensen met een geestelijke handicap.'],
   ['D','En Duitsland zou meer leefruimte nodig hebben, in Oost-Europa. De Polen, Russen en andere Slavische volken die daar woonden, wilden de nazi’s verdrijven, vermoorden of als slaven laten werken.'],
   ['E','Lange tijd was de NSDAP een klein partijtje. Maar door de crisis groeide ze enorm. Bij de verkiezingen van juli 1932 werd ze met 37 procent de grootste partij.'],
-  ['D','37 procent is geen absolute meerderheid, want dan moet je meer dan de helft hebben. De andere partijen wilden eerst niet met de nazi’s regeren, maar ze kregen zelf ook geen stabiele regering.'],
+  ['S','Dus de NSDAP had gewoon de meerderheid?'],
+  ['D','Nee! 37 procent is geen absolute meerderheid, want dan moet je meer dan de helft hebben. De andere partijen wilden eerst niet met de nazi’s regeren, maar ze kregen zelf ook geen stabiele regering.'],
   ['E','Daarom benoemde president Hindenburg Hitler op 30 januari 1933 tot rijkskanselier: de leider van de regering.']],
- q:[['Waar kwam Hitler vandaan?','uit Oostenrijk','uit Berlijn|uit Weimar','Hij was een Oostenrijker die in 1913 naar München verhuisde.'],
+ q:[
+  ['Waar kwam Hitler vandaan?','uit Oostenrijk','uit Berlijn|uit Weimar','Hij was een Oostenrijker die in 1913 naar München verhuisde.'],
   ['Waarin ging het nationaalsocialisme verder dan het fascisme?','het was ook racistisch','het was ook democratisch|het was tegen geweld','Allebei antidemocratisch, gewelddadig, extreem nationalistisch en totalitair. Het nazisme had daarbij een rassenleer.'],
   ['Wat is de rassenleer?','een onjuiste theorie dat er mensenrassen zijn die een strijd op leven en dood voeren','een wetenschappelijk bewezen theorie over volken|een les over sport op school','Volgens de nazi’s was het joodse ras de grootste vijand van het Germaanse ras. Dat klopt helemaal niet.'],
   ['Wat bedoelden de nazi’s met leefruimte?','meer land in Oost-Europa voor de Duitsers','meer parken in Duitse steden|grotere huizen voor arbeiders','De Slavische volken die daar woonden wilden ze verdrijven, vermoorden of als slaven laten werken.'],
   ['De NSDAP kreeg in juli 1932 37 procent. Was dat een absolute meerderheid?','nee, daarvoor heb je meer dan de helft nodig','ja, want het was de grootste partij|ja, want 37 is meer dan een derde','De grootste partij zijn is iets anders dan een absolute meerderheid (meer dan 50%).']]},
  {t:'De dictatuur',s:[
-  ['D','Het laatste deel. Hitler is rijkskanselier. Wat doet hij als eerste?'],
-  ['E','Hij schrijft meteen nieuwe verkiezingen uit. Hij wil een absolute meerderheid.'],
-  ['D','Drie weken later, op 27 februari 1933, staat het Rijksdaggebouw in brand. De brand is gesticht door een Nederlander, Marinus van der Lubbe. Hij deed het helemaal alleen.'],
-  ['E','Maar Hitler zegt: dit is het bewijs dat het joodse bolsjewisme Duitsland wil overnemen. Hij laat communisten oppakken en verbiedt hun partij. Die kan dus niet meedoen aan de verkiezingen.'],
-  ['D','En dan, in maart 1933: de NSDAP krijgt 44 procent. Meer dan eerst, maar nog steeds geen absolute meerderheid. Niet genoeg voor alle macht.'],
-  ['E','Dus doet hij het anders. Met valse beloftes aan andere partijen krijgen de nazi’s een meerderheid van de Rijksdag zover dat ze voor de machtigingswet stemmen.'],
-  ['D','Die wet gaf Hitler vier jaar lang alle macht. Hij mocht zelf wetten maken, zonder het parlement.'],
-  ['E','Dat is een keerpunt: een belangrijke, snelle verandering. Het einde van de Weimarrepubliek en het begin van de dictatuur van nazi-Duitsland.'],
-  ['D','Duitsland wordt een totalitaire eenpartijstaat. Veel burgerrechten worden afgeschaft. Hoe houdt het regime, die ondemocratische regering, iedereen in het gareel?'],
-  ['E','Met de SA: het partijleger van de nazi’s, honderdduizenden mannen in bruine uniformen. Die bruinhemden intimideren mensen op straat. Intimideren betekent bang maken.'],
-  ['D','Ze slaan joden, socialisten en communisten in elkaar. Zogenaamd om de orde te herstellen.'],
-  ['E','En met de SS, de elitetroepen van Hitler. Tegenstanders van het regime worden opgesloten in concentratiekampen, onder leiding van de SS.'],
-  ['D','Dan de propaganda. Joseph Goebbels wordt minister van Propaganda. Hij controleert alle kranten, films en de radio. Ook op school moet de nazi-ideologie worden geleerd.'],
-  ['E','En de jeugd krijgt de Hitlerjugend: een jeugdbeweging, met aparte afdelingen voor jongens en meisjes. Veel sport, en ondertussen de nazi-ideeën leren.'],
-  ['D','Jongens leren marcheren en met wapens omgaan. Meisjes leren over het huishouden en de opvoeding van kinderen: zij moeten de volgende generatie soldaten opvoeden.'],
-  ['E','Vanaf 1939 is de Hitlerjugend verplicht vanaf 17 jaar, en vanaf 1941 zelfs al vanaf tien jaar.'],
-  ['D','Hitler laat zich vereren als de Führer. Op massabijeenkomsten brengen honderdduizenden mensen de Hitlergroet en zwaaien met vlaggen met het hakenkruis.'],
-  ['E','Ondertussen bereidt hij een nieuwe oorlog voor. Hij breidt het leger uit, voert de dienstplicht weer in, laat autowegen aanleggen en geeft opdrachten aan de oorlogsindustrie: fabrieken die wapens en andere militaire spullen maken.'],
-  ['D','Precies wat het Verdrag van Versailles verbood. En het gevolg? De werkloosheid verdwijnt.'],
-  ['E','Daardoor wordt Hitler populair, ook bij Duitsers die eerst niets in hem zagen.'],
-  ['D','Dat was het verhaal van 2.3: van democratie naar dictatuur, in vijftien jaar. Tot de volgende keer!']],
- q:[['Wie stak op 27 februari 1933 de Rijksdag in brand?','de Nederlander Marinus van der Lubbe, in zijn eentje','de communistische partij|de SA, op bevel van Hitler','Hitler gebruikte de brand als excuus om communisten op te pakken en hun partij te verbieden.'],
+  ['P','Het laatste stuk is voor Sara en mij. Hitler is rijkskanselier. Wat doet hij als eerste?'],
+  ['S','Hij schrijft meteen nieuwe verkiezingen uit. Hij wil een absolute meerderheid.'],
+  ['P','Drie weken later, op 27 februari 1933, staat het Rijksdaggebouw in brand. De brand is gesticht door een Nederlander, Marinus van der Lubbe. Hij deed het helemaal alleen.'],
+  ['D','Echt? Eén Nederlander?'],
+  ['S','Ja, echt. Maar Hitler zegt: dit is het bewijs dat het joodse bolsjewisme Duitsland wil overnemen. Hij laat communisten oppakken en verbiedt hun partij. Die kan dus niet meedoen aan de verkiezingen.'],
+  ['P','En dan, in maart 1933: de NSDAP krijgt 44 procent. Meer dan eerst, maar nog steeds geen absolute meerderheid. Niet genoeg voor alle macht.'],
+  ['S','Dus doet hij het anders. Met valse beloftes aan andere partijen krijgen de nazi’s een meerderheid van de Rijksdag zover dat ze voor de machtigingswet stemmen.'],
+  ['P','Die wet gaf Hitler vier jaar lang alle macht. Hij mocht zelf wetten maken, zonder het parlement.'],
+  ['E','Dus het parlement stemde zelf voor zijn eigen einde?'],
+  ['S','Zo ongeveer, ja. Dat is een keerpunt: een belangrijke, snelle verandering. Het einde van de Weimarrepubliek en het begin van de dictatuur van nazi-Duitsland.'],
+  ['P','Duitsland wordt een totalitaire eenpartijstaat. Veel burgerrechten worden afgeschaft. Hoe houdt het regime, die ondemocratische regering, iedereen in het gareel?'],
+  ['S','Met de SA: het partijleger van de nazi’s, honderdduizenden mannen in bruine uniformen. Die bruinhemden intimideren mensen op straat. Intimideren betekent bang maken.'],
+  ['P','Ze slaan joden, socialisten en communisten in elkaar. Zogenaamd om de orde te herstellen.'],
+  ['S','En met de SS, de elitetroepen van Hitler. Tegenstanders van het regime worden opgesloten in concentratiekampen, onder leiding van de SS.'],
+  ['P','Dan de propaganda. Joseph Goebbels wordt minister van Propaganda. Hij controleert alle kranten, films en de radio. Ook op school moet de nazi-ideologie worden geleerd.'],
+  ['S','En de jeugd krijgt de Hitlerjugend: een jeugdbeweging, met aparte afdelingen voor jongens en meisjes. Veel sport, en ondertussen de nazi-ideeën leren.'],
+  ['P','Jongens leren marcheren en met wapens omgaan. Meisjes leren over het huishouden en de opvoeding van kinderen: zij moeten de volgende generatie soldaten opvoeden.'],
+  ['S','Vanaf 1939 is de Hitlerjugend verplicht vanaf 17 jaar, en vanaf 1941 zelfs al vanaf tien jaar.'],
+  ['D','Tien jaar. Dat is jonger dan wij nu.'],
+  ['P','Hitler laat zich vereren als de Führer. Op massabijeenkomsten brengen honderdduizenden mensen de Hitlergroet en zwaaien met vlaggen met het hakenkruis.'],
+  ['S','Ondertussen bereidt hij een nieuwe oorlog voor. Hij breidt het leger uit, voert de dienstplicht weer in, laat autowegen aanleggen en geeft opdrachten aan de oorlogsindustrie: fabrieken die wapens en andere militaire spullen maken.'],
+  ['P','Precies wat het Verdrag van Versailles verbood. En het gevolg? De werkloosheid verdwijnt.'],
+  ['S','Daardoor wordt Hitler populair, ook bij Duitsers die eerst niets in hem zagen.'],
+  ['P','Dat was 2.3: van democratie naar dictatuur, in vijftien jaar. Op naar de volgende!']],
+ q:[
+  ['Wie stak op 27 februari 1933 de Rijksdag in brand?','de Nederlander Marinus van der Lubbe, in zijn eentje','de communistische partij|de SA, op bevel van Hitler','Hitler gebruikte de brand als excuus om communisten op te pakken en hun partij te verbieden.'],
   ['Hoe kreeg Hitler toch alle macht, terwijl hij in maart 1933 maar 44 procent had?','met valse beloftes kreeg hij een meerderheid voor de machtigingswet','hij won de verkiezingen met 51 procent|de president gaf hem de macht via een decreet','De machtigingswet gaf hem vier jaar alle macht. Dat was het einde van de Weimarrepubliek.'],
   ['Wat deed de SA?','het partijleger in bruine uniformen intimideerde mensen op straat','het leidde de concentratiekampen|het maakte propagandafilms','De concentratiekampen waren van de SS. De propaganda was van Goebbels.'],
   ['Wat deed Joseph Goebbels?','hij was minister van Propaganda en controleerde kranten, films en radio','hij was de leider van de SS|hij stak de Rijksdag in brand','Ook het onderwijs moest de nazi-ideologie volgen.'],
@@ -518,47 +533,54 @@ const POD={
 ],
 '3.4':[
  {t:'Oude haat, nieuwe haat',s:[
-  ['E','Welkom bij Tijdreis. Vandaag een moeilijk onderwerp: de Holocaust. We vertellen het rustig, stap voor stap.'],
+  ['E','Nu 3.4. Een moeilijk onderwerp: de Holocaust. Zullen we het rustig doen, stap voor stap?'],
   ['D','We beginnen in Duitsland, vóór 1933. Daar wonen ongeveer een half miljoen joodse Duitsers. Minder dan één procent van de bevolking.'],
   ['E','Het zijn gewone burgers: dokters, winkeliers, leraren, arbeiders. Het enige verschil is hun godsdienst en tradities. Of, als ze niet gelovig zijn, de godsdienst van hun voorouders.'],
   ['D','Eeuwenlang hadden joden in Europa minder rechten. Na de democratische revoluties rond 1800 werden ze gelijkberechtigde burgers, ook in Duitsland.'],
   ['E','En ze voelden zich Duitser. In de Eerste Wereldoorlog vochten ze net zo hard mee. Tegen Rusland zelfs extra fel, want daar waren vaak pogroms: aanvallen op joden waarbij mensen werden vermoord.'],
+  ['S','Dat wist ik niet, dat ze in de oorlog gewoon in het Duitse leger vochten.'],
   ['D','Toch was er ook in Duitsland antisemitisme, net als in de rest van Europa. Oude vooroordelen.'],
   ['E','Bijvoorbeeld dat joden woekeraars zouden zijn, die te veel rente vragen. Dat kwam uit de middeleeuwen: christenen mochten toen geen rente vragen, en daarom waren bankiers vaak joods.'],
   ['D','Of dat joden geen eerlijk werk met hun handen zouden doen. Maar vroeger mochten joden geen boer worden en niet bij een gilde. Dus werden veel joden handelaar.'],
   ['E','Zie je het? De vooroordelen kwamen voort uit regels die joden zelf waren opgelegd.'],
+  ['P','Dus eerst verbieden ze iets, en daarna verwijten ze het je.'],
   ['D','De nazi’s maakten er iets nieuws en veel gevaarlijkers van: racistisch antisemitisme. Volgens Hitler was het jodendom geen godsdienst maar een ras. Een jood kon dus nooit een Duitser zijn, ook niet als hij zich liet dopen.'],
   ['E','Dat is de rassenleer uit 2.3 weer. Het joodse ras zou het Duitse, arische ras willen verzwakken en vernietigen. Joden zouden achter alles zitten wat slecht was.'],
   ['D','Allemaal leugens. Maar de nazipropaganda herhaalde ze eindeloos, op de radio, in kranten, in films en op school.'],
   ['E','En veel Duitsers gingen het echt geloven.']],
- q:[['Hoeveel joodse Duitsers woonden er vóór 1933 in Duitsland?','ongeveer een half miljoen, minder dan 1 procent','ongeveer 6 miljoen, de helft van de bevolking|ongeveer 50.000, vooral in Berlijn','Een kleine groep gewone burgers.'],
+ q:[
+  ['Hoeveel joodse Duitsers woonden er vóór 1933 in Duitsland?','ongeveer een half miljoen, minder dan 1 procent','ongeveer 6 miljoen, de helft van de bevolking|ongeveer 50.000, vooral in Berlijn','Een kleine groep gewone burgers.'],
   ['Wat is een pogrom?','een gewelddadige aanval op joden','een joodse feestdag|een wet tegen joden','In Rusland waren er voor 1914 geregeld pogroms. De Kristallnacht van 1938 was ook een pogrom.'],
   ['Waarom waren veel bankiers in de middeleeuwen joods?','christenen mochten toen geen rente vragen op leningen','joden waren rijker dan christenen|de koning wilde alleen joodse bankiers','Zo ontstond het oude vooroordeel dat joden woekeraars zouden zijn.'],
   ['Wat was er nieuw aan het antisemitisme van de nazi’s?','het was racistisch: joden zouden een ras zijn en dus nooit Duitser kunnen worden','het ging over godsdienst|het was alleen in Duitsland','Eerst ging de haat over geloof. De nazi’s maakten er een ras van: je kon er niets aan veranderen.']]},
  {t:'Stap voor stap: vervolging',s:[
-  ['D','Deel twee. In 1933 komen de nazi’s aan de macht. Vanaf dat moment worden joodse Duitsers systematisch getreiterd, gediscrimineerd en geïsoleerd.'],
-  ['E','Systematisch betekent: volgens een plan, stap voor stap. Niet in één keer, maar steeds een beetje meer.'],
-  ['D','Duitsers krijgen te horen dat ze geen joden in dienst moeten nemen en niets bij joden moeten kopen. SA’ers gaan voor joodse winkels staan om klanten tegen te houden.'],
-  ['E','Joden en mensen die met joden bevriend zijn, worden op straat vernederd. Ze moeten bijvoorbeeld rondlopen met een bord om hun nek.'],
-  ['D','Alle joodse ambtenaren worden ontslagen. Joden mogen niet meer in parken, zwembaden en cafés komen.'],
-  ['E','In 1935 komen de rassenwetten: joden zijn voortaan geen Duitser meer, en ze mogen niet trouwen met een niet-joodse Duitser.'],
-  ['D','Dan, op 9 november 1938: de Kristallnacht. De nazi’s organiseren in heel Duitsland een grote pogrom.'],
-  ['E','Honderden synagogen gaan in brand. Duizenden joodse winkels worden geplunderd. Tientallen joden worden vermoord. De naam komt van al het glas dat op straat lag.'],
-  ['D','Daarna sluit de SS 30.000 joodse mannen op in concentratiekampen. Ze komen alleen vrij als ze emigreren en hun bezittingen achterlaten.'],
-  ['E','In 1939 begint de oorlog. Duitsland verovert Polen, en daar wonen 3,5 miljoen joden. Meer dan in welk ander land ook.'],
-  ['D','Duitse soldaten schieten er bij hun opmars meteen tienduizenden joden dood. De joden uit West-Polen moeten naar getto’s.'],
-  ['E','Een getto is een woonwijk voor één bevolkingsgroep. Hier waren het afgesloten, overvolle wijken. Veel mensen stierven er al snel door gebrek aan eten en door ziektes.'],
-  ['D','En vanaf 1941 moeten joden in Duitsland en Polen een zespuntige davidster op hun kleren dragen. Zo kan iedereen zien wie joods is.']],
- q:[['Wat betekent ‘systematisch’ vervolgen?','volgens een plan, stap voor stap steeds meer','per ongeluk, zonder plan|alleen in één stad','Na 1933 werden de regels tegen joden steeds strenger.'],
+  ['P','Sara en ik doen het volgende stuk. In 1933 komen de nazi’s aan de macht. Vanaf dat moment worden joodse Duitsers systematisch getreiterd, gediscrimineerd en geïsoleerd.'],
+  ['S','Systematisch betekent: volgens een plan, stap voor stap. Niet in één keer, maar steeds een beetje meer.'],
+  ['P','Duitsers krijgen te horen dat ze geen joden in dienst moeten nemen en niets bij joden moeten kopen. SA’ers gaan voor joodse winkels staan om klanten tegen te houden.'],
+  ['S','Joden en mensen die met joden bevriend zijn, worden op straat vernederd. Ze moeten bijvoorbeeld rondlopen met een bord om hun nek.'],
+  ['P','Alle joodse ambtenaren worden ontslagen. Joden mogen niet meer in parken, zwembaden en cafés komen.'],
+  ['D','Niet eens meer naar het zwembad. Alleen omdat je joods bent.'],
+  ['S','In 1935 komen de rassenwetten: joden zijn voortaan geen Duitser meer, en ze mogen niet trouwen met een niet-joodse Duitser.'],
+  ['P','Dan, op 9 november 1938: de Kristallnacht. De nazi’s organiseren in heel Duitsland een grote pogrom.'],
+  ['S','Honderden synagogen gaan in brand. Duizenden joodse winkels worden geplunderd. Tientallen joden worden vermoord. De naam komt van al het glas dat op straat lag.'],
+  ['P','Daarna sluit de SS 30.000 joodse mannen op in concentratiekampen. Ze komen alleen vrij als ze emigreren en hun bezittingen achterlaten.'],
+  ['E','Dus wie weg kon, moest wel alles achterlaten.'],
+  ['S','In 1939 begint de oorlog. Duitsland verovert Polen, en daar wonen 3,5 miljoen joden. Meer dan in welk ander land ook.'],
+  ['P','Duitse soldaten schieten er bij hun opmars meteen tienduizenden joden dood. De joden uit West-Polen moeten naar getto’s.'],
+  ['S','Een getto is een woonwijk voor één bevolkingsgroep. Hier waren het afgesloten, overvolle wijken. Veel mensen stierven er al snel door gebrek aan eten en door ziektes.'],
+  ['P','En vanaf 1941 moeten joden in Duitsland en Polen een zespuntige davidster op hun kleren dragen. Zo kan iedereen zien wie joods is.']],
+ q:[
+  ['Wat betekent ‘systematisch’ vervolgen?','volgens een plan, stap voor stap steeds meer','per ongeluk, zonder plan|alleen in één stad','Na 1933 werden de regels tegen joden steeds strenger.'],
   ['Wat regelden de rassenwetten van 1935?','joden waren geen Duitser meer en mochten niet trouwen met niet-joodse Duitsers','joden moesten een ster dragen|joden moesten naar een getto','De ster kwam in 1941, de getto’s vanaf 1939 in Polen.'],
   ['Wat gebeurde er tijdens de Kristallnacht (9 november 1938)?','synagogen werden in brand gestoken en joodse winkels geplunderd','joden werden naar Westerbork gebracht|de Rijksdag brandde af','Een pogrom in heel Duitsland, georganiseerd door de nazi’s. Daarna 30.000 joden opgesloten in concentratiekampen.'],
   ['Wat is een getto?','een woonwijk voor één bevolkingsgroep; hier afgesloten en overvol','een kamp om mensen te vermoorden|een joodse school','In de getto’s in Polen stierven velen door gebrek en ziekte.']]},
  {t:'De volkenmoord',s:[
-  ['E','Deel drie. Het zwaarste deel.'],
+  ['E','Het volgende stuk is het zwaarste.'],
   ['D','De nazi’s willen Europa jodenvrij maken. Ze praten over een definitieve oplossing van wat zij het joodse vraagstuk noemen.'],
   ['E','Eerst is er nog een plan om alle joden naar Madagaskar te sturen, een eiland voor Afrika dat toen van Frankrijk was.'],
   ['D','Maar na de inval in de Sovjet-Unie, in 1941, besluiten de nazi’s tot genocide: alle joden vermoorden. Genocide betekent volkenmoord.'],
-  ['E','Meteen na de inval trekken moordcommando’s van de SS door Oost-Polen, de Baltische staten, Wit-Rusland en Oekraïne. Het Duitse leger helpt, en ook plaatselijke antisemieten.'],
+  ['S','Genocide is dus niet alleen heel veel doden, maar een heel volk willen uitroeien?'],
+  ['E','Ja. Meteen na de inval trekken moordcommando’s van de SS door Oost-Polen, de Baltische staten, Wit-Rusland en Oekraïne. Het Duitse leger helpt, en ook plaatselijke antisemieten.'],
   ['D','In dorpen en steden drijven ze alle joden bij elkaar. Jong en oud. Ze moeten hun eigen graf graven en worden rij na rij doodgeschoten.'],
   ['E','Om nog meer mensen te vermoorden, bouwen de nazi’s vernietigingskampen in Polen. Een vernietigingskamp is een kamp dat speciaal gemaakt is om mensen te vermoorden.'],
   ['D','Vanaf het voorjaar van 1942 worden overal in Europa joden opgepakt. Eerst gaan ze naar een doorgangskamp: een kamp van waaruit mensen verder worden weggevoerd. Dat heet deporteren.'],
@@ -567,44 +589,51 @@ const POD={
   ['E','In totaal vermoorden de nazi’s 6 miljoen van de 11 miljoen joden in Europa.'],
   ['D','Deze grootste volkenmoord uit de geschiedenis heet de Holocaust. Dat komt van een Grieks woord voor brandoffer. Joden zelf zeggen liever Shoah: Hebreeuws voor ramp.'],
   ['E','De nazi’s vermoordden ook veel Roma en Sinti, homo’s, Jehova’s getuigen en mensen met een handicap.'],
-  ['D','Zes miljoen. Het is een getal dat je bijna niet kunt bevatten. Daarom vertellen we in het volgende deel over gewone mensen in Nederland.']],
- q:[['Wanneer besloten de nazi’s tot genocide op alle joden?','na de inval in de Sovjet-Unie in 1941','direct in 1933|na de Kristallnacht in 1938','Eerst waren er andere plannen, zoals Madagaskar. Meteen na de inval begonnen de massa-executies.'],
+  ['D','Zes miljoen. Het is een getal dat je bijna niet kunt bevatten. Daarom vertellen we in het volgende deel over gewone mensen in Nederland.'],
+  ['P','Oké. Dat moet ik even laten bezinken.']],
+ q:[
+  ['Wanneer besloten de nazi’s tot genocide op alle joden?','na de inval in de Sovjet-Unie in 1941','direct in 1933|na de Kristallnacht in 1938','Eerst waren er andere plannen, zoals Madagaskar. Meteen na de inval begonnen de massa-executies.'],
   ['Wat is het verschil tussen een doorgangskamp en een vernietigingskamp?','vanuit een doorgangskamp werden mensen weggevoerd; een vernietigingskamp was gemaakt om mensen te vermoorden','er is geen verschil|in een doorgangskamp werd gewerkt, in een vernietigingskamp gewoond','Westerbork was een doorgangskamp. Auschwitz en Sobibor waren vernietigingskampen.'],
   ['Hoeveel joden vermoordden de nazi’s?','6 miljoen van de 11 miljoen Europese joden','1 miljoen van de 11 miljoen|11 miljoen, alle joden van Europa','Meer dan de helft van alle joden in Europa.'],
   ['Wat betekent het woord Shoah?','ramp (Hebreeuws)','brandoffer (Grieks)|bevrijding (Duits)','Holocaust komt van het Griekse woord voor brandoffer. Joden spreken van de Shoah.']]},
  {t:'Nederland en Anne Frank',s:[
-  ['E','Het laatste deel speelt in Nederland. Voor de oorlog was hier ook antisemitisme, maar minder dan in veel andere landen. Vooral bij aanhangers van de NSB.'],
-  ['D','In Nederland woonden ongeveer 140.000 joden, zo’n 60 procent in Amsterdam. En in 1940 waren er nog 20.000 joodse vluchtelingen uit Duitsland.'],
-  ['E','In mei 1940 bezet Duitsland Nederland. En dan gebeurt hier precies hetzelfde als in Duitsland: stap voor stap.'],
-  ['D','31 juli 1940: de eerste maatregel. Ritueel slachten wordt verboden, terwijl de joodse godsdienst dat voorschrijft.'],
-  ['E','Oktober 1940: alle ambtenaren en leraren moeten een ariërverklaring invullen. Dat ze geen joodse voorouders hebben. Bijna iedereen doet het gewoon. Daarna worden de joodse ambtenaren ontslagen.'],
-  ['D','In februari 1941 wordt de joodse buurt bij het Waterlooplein in Amsterdam afgezet. Later komen er borden: Joodsche wijk.'],
-  ['E','Na de Februaristaking van 1941 worden de regels strenger. Joden moeten hun radio’s en hun geld boven 250 gulden inleveren. Ze mogen niet meer naar de bioscoop, het café, het strand of het zwembad.'],
-  ['D','Na de zomervakantie van 1941 moeten joodse kinderen naar aparte joodse scholen.'],
-  ['E','En vanaf mei 1942 moeten joden op straat een gele ster dragen, met het woord Jood erop.'],
-  ['D','Vanaf de zomer van 1942 krijgen joden een oproep: ze moeten zich melden, zogenaamd om in het oosten te werken. Ze gaan eerst naar doorgangskamp Westerbork in Drenthe. Van daaruit rijden de treinen naar Auschwitz en Sobibor.'],
-  ['E','Wie zich niet meldt, wordt opgejaagd. Er zijn Nederlandse politiemannen die kopgeld krijgen: een beloning voor elke jood die ze oppakken. Die jodenjagers gebruiken veel geweld.'],
-  ['D','Je kon ook onderduiken: je verstoppen, met hulp van anderen. Het beroemdste voorbeeld is Anne Frank.'],
-  ['E','Anne werd in 1929 geboren in Frankfurt, in een joods-Duits gezin. Toen Hitler aan de macht kwam, verhuisde het gezin naar Amsterdam.'],
-  ['D','In 1942 duikt ze onder met haar ouders, haar zus Margot en vier anderen, in het achterhuis van het bedrijf van haar vader aan de Prinsengracht. Twee jaar lang, met de gordijnen dicht.'],
-  ['E','Helpers brengen eten en nieuws. Een van hen is Miep Gies. Ze wist dat er zware straffen stonden op het helpen van joden, en ze zei toch meteen ja.'],
-  ['D','Op 4 augustus 1944 worden ze verraden. Door wie, weten we nog steeds niet. Anne sterft in 1945 in een kamp. Alleen haar vader komt terug.'],
-  ['E','Miep had Annes dagboek gevonden en bewaard. Na de oorlog gaf ze het aan Annes vader. In 1947 verscheen het als Het Achterhuis. Het is in 70 talen vertaald.'],
-  ['D','Nu de cijfers. Uit Nederland werden 107.000 joden weggevoerd. Er kwamen er maar 5.000 terug. Minder dan 20.000 joden overleefden door onder te duiken.'],
-  ['E','Dat is ongeveer drie op de vier joden uit Nederland die vermoord zijn. Veel meer dan in België of Frankrijk. Hoe kan dat?'],
-  ['D','Historici noemen een paar verklaringen. Eén: Nederland is plat en dichtbevolkt. Er was veel minder ruimte om je te verstoppen dan in het ruige binnenland van Frankrijk.'],
-  ['E','Twee: vanuit Nederland kon je nergens heen. Geen grens met een land dat niet bezet was, terwijl je vanuit Denemarken naar Zweden kon vluchten.'],
-  ['D','Drie: Nederland kreeg geen militair bestuur, maar een burgerlijk nazibestuur. Daardoor kon de fanatieke SS hier bijna ongehinderd zijn gang gaan.'],
-  ['E','En vier: Nederlanders waren gewend om te doen wat de overheid zei. Politie en ambtenaren werkten vaak gewoon mee. Dat heet gezagsgetrouw.'],
-  ['D','Daarom zijn mensen als Miep Gies zo bijzonder. Zij zei zelf trouwens: ik ben geen held, ik ben maar een gewoon mens.'],
-  ['E','Dat was het verhaal van 3.4. Dank je wel voor het luisteren.']],
- q:[['Wat was een ariërverklaring?','een formulier waarop ambtenaren verklaarden dat ze geen joodse voorouders hadden','een identiteitsbewijs voor joden|een verklaring van verzet tegen de Duitsers','Bijna alle ambtenaren vulden hem in. Daarna werden de joodse ambtenaren ontslagen.'],
+  ['S','Het laatste stuk speelt in Nederland. Voor de oorlog was hier ook antisemitisme, maar minder dan in veel andere landen. Vooral bij aanhangers van de NSB.'],
+  ['P','In Nederland woonden ongeveer 140.000 joden, zo’n 60 procent in Amsterdam. En in 1940 waren er nog 20.000 joodse vluchtelingen uit Duitsland.'],
+  ['E','Dus de meeste joden woonden in Amsterdam.'],
+  ['S','In mei 1940 bezet Duitsland Nederland. En dan gebeurt hier precies hetzelfde als in Duitsland: stap voor stap.'],
+  ['P','31 juli 1940: de eerste maatregel. Ritueel slachten wordt verboden, terwijl de joodse godsdienst dat voorschrijft.'],
+  ['S','Oktober 1940: alle ambtenaren en leraren moeten een ariërverklaring invullen. Dat ze geen joodse voorouders hebben. Bijna iedereen doet het gewoon. Daarna worden de joodse ambtenaren ontslagen.'],
+  ['P','In februari 1941 wordt de joodse buurt bij het Waterlooplein in Amsterdam afgezet. Later komen er borden: Joodsche wijk.'],
+  ['S','Na de Februaristaking van 1941 worden de regels strenger. Joden moeten hun radio’s en hun geld boven 250 gulden inleveren. Ze mogen niet meer naar de bioscoop, het café, het strand of het zwembad.'],
+  ['P','Na de zomervakantie van 1941 moeten joodse kinderen naar aparte joodse scholen.'],
+  ['S','En vanaf mei 1942 moeten joden op straat een gele ster dragen, met het woord Jood erop.'],
+  ['P','Vanaf de zomer van 1942 krijgen joden een oproep: ze moeten zich melden, zogenaamd om in het oosten te werken. Ze gaan eerst naar doorgangskamp Westerbork in Drenthe. Van daaruit rijden de treinen naar Auschwitz en Sobibor.'],
+  ['S','Wie zich niet meldt, wordt opgejaagd. Er zijn Nederlandse politiemannen die kopgeld krijgen: een beloning voor elke jood die ze oppakken. Die jodenjagers gebruiken veel geweld.'],
+  ['D','Nederlandse politie? Dus niet alleen Duitsers.'],
+  ['P','Helaas niet. Je kon ook onderduiken: je verstoppen, met hulp van anderen. Het beroemdste voorbeeld is Anne Frank.'],
+  ['S','Anne werd in 1929 geboren in Frankfurt, in een joods-Duits gezin. Toen Hitler aan de macht kwam, verhuisde het gezin naar Amsterdam.'],
+  ['P','In 1942 duikt ze onder met haar ouders, haar zus Margot en vier anderen, in het achterhuis van het bedrijf van haar vader aan de Prinsengracht. Twee jaar lang, met de gordijnen dicht.'],
+  ['S','Helpers brengen eten en nieuws. Een van hen is Miep Gies. Ze wist dat er zware straffen stonden op het helpen van joden, en ze zei toch meteen ja.'],
+  ['P','Op 4 augustus 1944 worden ze verraden. Door wie, weten we nog steeds niet. Anne sterft in 1945 in een kamp. Alleen haar vader komt terug.'],
+  ['S','Miep had Annes dagboek gevonden en bewaard. Na de oorlog gaf ze het aan Annes vader. In 1947 verscheen het als Het Achterhuis. Het is in 70 talen vertaald.'],
+  ['P','Nu de cijfers. Uit Nederland werden 107.000 joden weggevoerd. Er kwamen er maar 5.000 terug. Minder dan 20.000 joden overleefden door onder te duiken.'],
+  ['S','Dat is ongeveer drie op de vier joden uit Nederland die vermoord zijn. Veel meer dan in België of Frankrijk.'],
+  ['E','Hoe kan dat? Waarom zoveel meer?'],
+  ['P','Historici noemen een paar verklaringen. Eén: Nederland is plat en dichtbevolkt. Er was veel minder ruimte om je te verstoppen dan in het ruige binnenland van Frankrijk.'],
+  ['S','Twee: vanuit Nederland kon je nergens heen. Geen grens met een land dat niet bezet was, terwijl je vanuit Denemarken naar Zweden kon vluchten.'],
+  ['P','Drie: Nederland kreeg geen militair bestuur, maar een burgerlijk nazibestuur. Daardoor kon de fanatieke SS hier bijna ongehinderd zijn gang gaan.'],
+  ['S','En vier: Nederlanders waren gewend om te doen wat de overheid zei. Politie en ambtenaren werkten vaak gewoon mee. Dat heet gezagsgetrouw.'],
+  ['P','Daarom zijn mensen als Miep Gies zo bijzonder. Zij zei zelf trouwens: ik ben geen held, ik ben maar een gewoon mens.'],
+  ['S','Dat was 3.4. Bedankt allemaal.']],
+ q:[
+  ['Wat was een ariërverklaring?','een formulier waarop ambtenaren verklaarden dat ze geen joodse voorouders hadden','een identiteitsbewijs voor joden|een verklaring van verzet tegen de Duitsers','Bijna alle ambtenaren vulden hem in. Daarna werden de joodse ambtenaren ontslagen.'],
   ['Welke maatregel tegen joden kwam als láátste?','de oproep om je te melden voor ‘werk in het oosten’ (zomer 1942)','het verbod op ritueel slachten|de ariërverklaring','Volgorde: ritueel slachten (juli 1940), ariërverklaring (oktober 1940), inleveren en verboden (1941), aparte scholen (1941), gele ster (mei 1942), oproepen (zomer 1942).'],
   ['Wat was Westerbork?','een doorgangskamp in Drenthe','een vernietigingskamp in Polen|een onderduikadres in Amsterdam','Vanuit Westerbork reden de treinen naar Auschwitz en Sobibor.'],
   ['Waardoor overleefden in Nederland zo weinig joden?','Nederland was dichtbevolkt, je kon nergens heen en er was een burgerlijk nazibestuur','de Nederlanders waren antisemitischer dan de Fransen|er waren in Nederland geen onderduikers','In Frankrijk was het antisemitisme zelfs feller. Het lag aan de plek, het bestuur en de gezagsgetrouwheid.'],
   ['Wie bewaarde het dagboek van Anne Frank?','Miep Gies, een van de helpers','Margot Frank|een Duitse soldaat','Ze gaf het na de oorlog aan Annes vader, die het in 1947 uitgaf als Het Achterhuis.']]}
 ]
 };
+
 /* extra meerkeuzevragen: [sec, vraag, goed, 'fout|fout', uitleg, deel (0-3) voor het nalezen] */
 const MCX=[
 ['2.3','Wat deed de keizer van Duitsland in november 1918?','hij vluchtte naar het neutrale Nederland','hij werd president van de republiek|hij werd gevangengenomen door de geallieerden','In Berlijn riepen de socialisten daarna de republiek uit.',0],
@@ -835,7 +864,7 @@ const R=(a,b)=>a+Math.floor(RNG()*(b-a+1));
 const nf=(x,d=1)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(r).replace('.',',')};
 const sum=a=>a.reduce((s,x)=>s+x,0);
 function seeded(seed,fn){const old=RNG;let a=seed>>>0;RNG=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return fn()}finally{RNG=old}}
-const SPK={E:'Eva',D:'Daan'};
+const SPK={E:'Eva',D:'Daan',S:'Sara',P:'Philip'};
 
 /* alle meerkeuzevragen: de checkvragen uit het verhaal + de extra vragen. th = deel van het verhaal (voor het nalezen) */
 const MC=[];
@@ -1195,9 +1224,9 @@ function chatMenu(sec){stilte();show('play');const s=SECS.find(x=>x.id===sec);if
  </div></div>`;
  $('#quit').onclick=goHome;P.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>chatStart(sec,+b.dataset.pi));$('#pstrip').onclick=()=>stripStart(sec)}
 function chatStart(sec,i){stilte();show('play');if(!S.pod)S.pod={};const p=POD[sec][i];const msgs=[];const fotos=(CHATFOTO[sec]||[])[i]||[];const panelen=STRIP[sec]();
- p.s.forEach(([w,t])=>msgs.push({w,t}));fotos.forEach((f,j)=>msgs.push({w:j%2?'E':'D',foto:paneel(panelen[f])}));
- msgs.push({w:'E',t:sec==='3.4'?'Een paar vragen over dit deel.':'Even checken of je het snapt 👇'});
- G={m:'chat',sec,i,msgs,k:1,queue:shuffle(p.q.map(q=>({q:q[0],a:q[1],f:q[2].split('|'),w:q[3]}))),log:[],ok:0,fase:'lees'};chatDraw()}
+ p.s.forEach(([w,t])=>msgs.push({w,t}));const AB=i%2?['S','P']:['E','D'];fotos.forEach((f,j)=>msgs.push({w:AB[(j+1)%2],foto:paneel(panelen[f])}));
+ msgs.push({w:AB[0],t:sec==='3.4'?'Een paar vragen over dit deel.':'Even checken of je het snapt 👇'});
+ G={m:'chat',sec,i,msgs,AB,k:1,queue:shuffle(p.q.map(q=>({q:q[0],a:q[1],f:q[2].split('|'),w:q[3]}))),log:[],ok:0,fase:'lees'};chatDraw()}
 function chatBubble(m){if(m.mij)return `<div class="cb mij"><div class="ct">${m.t}</div></div>`;
  return `<div class="cb ${m.w}"><b class="cn">${SPK[m.w]}</b>${m.foto?`<div class="cf">${m.foto}</div>`:`<div class="ct">${m.t}</div>`}</div>`}
 function chatDraw(){const {sec,i,msgs}=G;const n=POD[sec].length;
@@ -1205,19 +1234,19 @@ function chatDraw(){const {sec,i,msgs}=G;const n=POD[sec].length;
  let onder='';
  if(G.fase==='lees')onder=`<button class="btn primary chatnext" id="cnext">${G.k<msgs.length?'Verder ▼':'Naar de vragen ▼'}</button><button class="btn ghost small" id="call">Alles tonen</button>`;
  else if(G.fase==='poll'){const q=G.queue[0];G.opts=G.opts||shuffle([q.a,...q.f]);
-  body+=`<div class="cb E"><b class="cn">Eva</b><div class="ct"><b>${esc(q.q)}</b></div><div class="poll">${G.opts.map((o,j)=>`<button class="opt" data-o="${j}"><span>${esc(o)}</span></button>`).join('')}</div></div>`}
+  body+=`<div class="cb ${G.AB[0]}"><b class="cn">${SPK[G.AB[0]]}</b><div class="ct"><b>${esc(q.q)}</b></div><div class="poll">${G.opts.map((o,j)=>`<button class="opt" data-o="${j}"><span>${esc(o)}</span></button>`).join('')}</div></div>`}
  else onder=`<div class="nextbox"><h3>Deel ${i+1} klaar ✓</h3>${RT.on?'<div class="choice"><button class="btn primary" id="prt">Verder in de leerroute →</button></div>':''}
    ${i<n-1?`<div class="choice"><button class="btn ${RT.on?'ghost':'primary'}" id="pnext">Deel ${i+2}: ${POD[sec][i+1].t} →</button></div>`:`<div class="choice"><button class="btn ${RT.on?'ghost':'primary'}" id="pstr">Bekijk de strip van ${sec} →</button></div>`}
    <div class="choice"><button class="btn ghost" id="phome">Naar start</button></div></div>`;
  P.innerHTML=`<div class="playbar"><button class="btn small ghost" id="quit">Stoppen</button><span class="bar"><i style="width:${Math.round(Math.min(G.k,msgs.length)/msgs.length*100)}%"></i></span><span class="count">deel ${i+1}/${n}</span></div>
- <div class="chat"><div class="chathead"><span class="cav">⏳</span><div><b>Tijdreis ${sec}</b><small>Eva, Daan en jij · ${esc(POD[sec][i].t)}</small></div></div><div class="chatbody" id="cbody">${body}</div><div class="chatonder">${onder}</div></div>`;
+ <div class="chat"><div class="chathead"><span class="cav">⏳</span><div><b>Tijdreis ${sec}</b><small>Eva, Daan, Sara, Philip en jij · ${esc(POD[sec][i].t)}</small></div></div><div class="chatbody" id="cbody">${body}</div><div class="chatonder">${onder}</div></div>`;
  $('#quit').onclick=()=>RT.on?goHome():chatMenu(sec);
  const nb=$('#cnext');if(nb){nb.onclick=()=>{if(G.k<msgs.length){G.k++;chatDraw()}else{G.fase='poll';chatDraw()}};nb.focus({preventScroll:true})}
  const al=$('#call');if(al)al.onclick=()=>{G.k=msgs.length;chatDraw()};
  P.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const q=G.queue.shift(),keuze=G.opts[+b.dataset.o],ok=keuze===q.a;G.opts=null;rec(sec,ok);
-  G.log.push({w:'E',t:'<b>'+esc(q.q)+'</b>'},{mij:1,t:esc(keuze)},{w:'D',t:(ok?(sec==='3.4'?'Klopt. ':pick(['Klopt! ','Ja, precies. ','Goed zo! '])):'Bijna. Het is: <b>'+esc(q.a)+'</b>. ')+esc(q.w)});
+  G.log.push({w:G.AB[0],t:'<b>'+esc(q.q)+'</b>'},{mij:1,t:esc(keuze)},{w:G.AB[1],t:(ok?(sec==='3.4'?'Klopt. ':pick(['Klopt! ','Ja, precies. ','Goed zo! '])):'Bijna. Het is: <b>'+esc(q.a)+'</b>. ')+esc(q.w)});
   if(ok)G.ok++;else G.queue.push(q);
-  if(!G.queue.length){G.fase='klaar';const nieuw=!S.pod[podKey(sec,i)];S.pod[podKey(sec,i)]=1;markDay();save();if(nieuw)confetti();G.log.push({w:'E',t:sec==='3.4'?'Je hebt alle vragen goed.':'Top, alles goed! Tot het volgende deel 👋'})}
+  if(!G.queue.length){G.fase='klaar';const nieuw=!S.pod[podKey(sec,i)];S.pod[podKey(sec,i)]=1;markDay();save();if(nieuw)confetti();G.log.push({w:G.AB[0],t:sec==='3.4'?'Je hebt alle vragen goed.':'Top, alles goed! Tot het volgende deel 👋'})}
   save();chatDraw()});
  const r=$('#prt');if(r){r.onclick=goHome;r.focus({preventScroll:true})}const nx=$('#pnext');if(nx)nx.onclick=()=>chatStart(sec,i+1);const ps=$('#pstr');if(ps)ps.onclick=()=>stripStart(sec);const ph=$('#phome');if(ph)ph.onclick=()=>{RT.on=false;goHome()};
  const cb=$('#cbody');const last=cb.lastElementChild;if(last)last.classList.add('nieuw');requestAnimationFrame(()=>{const el=P.querySelector('.chatonder');if(el)el.scrollIntoView({block:'end',behavior:'smooth'})})}
