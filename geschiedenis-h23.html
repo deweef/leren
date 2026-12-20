@@ -335,6 +335,7 @@ ol.steps li{animation:fadein .3s ease}
 .wbnr{display:inline-block;background:var(--amber-soft);color:var(--amber);font:700 12px var(--f-mono);padding:1px 6px;border-radius:6px;margin-right:4px}
 .cb.S .cn{color:#8A4FC7}.cb.P .cn{color:#B8741A}.cb.S,.cb.P{border-top-left-radius:4px}
 .wie.S{background:#8A4FC7}.wie.P{background:#B8741A}
+.antw{width:100%;display:grid;gap:6px;justify-items:end}.antw small{color:var(--muted);font-size:12px}.antw .opt{max-width:85%;text-align:left;font-size:15px;border-radius:14px 14px 4px 14px;background:var(--green-soft)}
 
 </style>
 
@@ -1213,6 +1214,29 @@ function openNakijk(){const {qs,titel,sec}=G,o=OS();show('play');G.nk=true;
   $('#oopn').onclick=()=>sec?openSet(qs,titel,sec):openProefwerk()};
  P.querySelectorAll('[data-p]').forEach(x=>x.onchange=tel);tel();$('#terug').onclick=()=>openSet(qs,titel,sec)}
 
+/* Dana doet mee in de chat: na het bericht met tekst `na` stelt `w` (of de vraag stond al in dat bericht: v leeg) een vraag aan haar.
+   Ze kiest een van drie antwoorden; dat verschijnt als haar eigen berichtje, daarna reageert `rw` (standaard w).
+   g = index van het goede antwoord, -1 = mening (alles mag). Telt niet mee voor de score. */
+const DANA={
+'2.3':[
+ [{na:'Weet je waar dat vandaan komt?',w:'E',o:['Uit het parlement: waar de partijen in de zaal zaten','Van de landkaart: West- en Oost-Duitsland','Van de hand waarmee je zwaaide bij een groet'],g:0,r:['Ja! Precies 👍','Logisch gedacht, maar nee.','Haha, nee 😄']},
+  {na:'ga je dan geloven dat die democratie werkt?',w:'D',o:['Nee, ik zou het niet vertrouwen','Ja hoor, het komt vanzelf goed','Ik zou iemand willen die keihard ingrijpt'],g:-1,r:['Snap ik. Zo dachten heel veel Duitsers.','Optimist! Maar de meeste Duitsers dachten daar anders over.','Dat wilden veel Duitsers ook. Daar maakte Hitler later handig gebruik van.']},
+  {na:'Een legende, want',w:'S',v:'Waarom geloofden zoveel Duitsers dat verhaal, denk jij?',o:['Ze wilden liever niet horen dat hun leger gewoon verloren had','Omdat het echt zo gebeurd was','Omdat de keizer het op de radio vertelde'],g:0,r:['Ja. Een fijne leugen klinkt beter dan een pijnlijke waarheid.','Nee, het leger was echt verslagen. Daarom heet het een legende.','Nee, de keizer zat toen al in Nederland 😉']}],
+ [{na:'Stel je voor, Sara',w:'P',v:'En jij? Wat doe jij met je loon als alles elk uur duurder wordt?',o:['Meteen uitgeven, aan alles wat ik kan krijgen','Sparen voor later','Naar de bank brengen voor de rente'],g:0,r:['Slim. Zo deden de meeste mensen het.','Dan is het straks niks meer waard 😬','De rente kon de prijzen niet bijhouden. Je geld smolt toch.']},
+  {na:'Snap je waarom?',w:'S',o:['Duitsland had veel geld geleend van Amerikaanse banken','Duitsland had zelf de beurskrach veroorzaakt','Duitsland moest opnieuw oorlog voeren'],g:0,r:['Goed! Precies dat.','Nee, de krach begon in New York.','Nee, er was toen geen oorlog.']}],
+ [{na:'Het was ook racistisch.',w:'D',v:'Wat betekent dat hier, denk jij?',o:['Ze deelden mensen in rassen in, waarvan sommige ‘beter’ zouden zijn','Ze waren alleen tegen buitenlanders','Ze waren tegen de kerk'],g:0,r:['Ja, precies.','Het ging nog veel verder.','Nee, dat was het niet.']},
+  {na:'Dus de NSDAP had gewoon de meerderheid?',w:'E',v:'Wat denk jij?',o:['Nee, 37 procent is minder dan de helft','Ja, ze waren de grootste, dus de meerderheid','Ja, want Hitler won de verkiezingen'],g:0,r:['Precies!','De grootste is nog geen meerderheid.','De grootste partij, maar geen meerderheid.'],rw:'D'}],
+ [{na:'Wat doet hij als eerste?',w:'P',o:['Nieuwe verkiezingen uitschrijven','Meteen de Rijksdag sluiten','De oorlog verklaren aan Frankrijk'],g:0,r:['Goed gegokt!','Nog niet. Eerst iets slimmers.','Nee, zover is het nog lang niet.']},
+  {na:'Daardoor wordt Hitler populair',w:'S',v:'Stel: jij had jaren geen werk en nu wel. Wat zou jij van Hitler vinden?',o:['Ik zou blij zijn, ook al ben ik tegen zijn ideeën','Ik zou meteen zien hoe gevaarlijk hij is','Maakt me niks uit, als ik maar werk heb'],g:-1,r:['Eerlijk antwoord. Zo voelden veel Duitsers het.','Knap. Dat zagen toen maar weinig mensen.','Zo dachten veel mensen. Precies daardoor kon Hitler zo ver komen.']}]],
+'3.4':[
+ [{na:'Of dat joden geen eerlijk werk',w:'E',v:'Zie jij wat er niet klopt aan zo’n vooroordeel?',o:['Joden mochten die andere beroepen juist niet doen','Het klopt wel: joden wilden geen boer worden','Joden woonden alleen in steden'],g:0,r:['Ja. Dat zag je goed.','Nee. Ze mochten het niet.','Dat was niet de reden.']},
+  {na:'De nazi’s maakten er iets nieuws',w:'E',v:'Dus: kon een joodse Duitser volgens de nazi’s gewoon Duitser worden?',o:['Nee, nooit: volgens hen was het een ras, geen geloof','Ja, als hij zich liet dopen','Ja, als hij in het leger had gevochten'],g:0,r:['Ja, zo zagen de nazi’s het. Daardoor kon niemand ontsnappen.','Nee. Juist dat was nieuw: dopen hielp niet meer.','Nee, ook dat telde voor de nazi’s niet.']}],
+ [{na:'Systematisch betekent',w:'P',v:'Waarom zouden de nazi’s het stap voor stap doen, en niet in één keer?',o:['Zo wennen mensen eraan en komen ze minder snel in verzet','Omdat ze nog geen plan hadden','Omdat het van de wet moest'],g:0,r:['Ja. Elke stap leek klein, maar samen werd het enorm.','Er was wel degelijk een plan.','De nazi’s maakten de wetten zelf.'],rw:'S'},
+  {na:'davidster op hun kleren',w:'S',v:'Waarom wilden de nazi’s dat iedereen joden kon herkennen?',o:['Zodat ze hen makkelijker konden uitsluiten en oppakken','Zodat joden elkaar konden vinden','Voor een volkstelling'],g:0,r:['Ja. Dat was de volgende stap.','Nee, het was bedoeld om hen apart te zetten.','Nee, het was bedoeld om hen apart te zetten.']}],
+ [{na:'Vanaf het voorjaar van 1942',w:'E',v:'Weet jij een doorgangskamp in Nederland?',o:['Westerbork','Auschwitz','Dachau'],g:0,r:['Ja, Westerbork, in Drenthe.','Auschwitz is het vernietigingskamp zelf, in Polen.','Dachau is een concentratiekamp in Duitsland.']}],
+ [{na:'Hoe kan dat? Waarom zoveel meer?',w:'S',v:'Wat denk jij?',o:['Nederland is plat en vol: moeilijk om je te verstoppen','Er woonden in Nederland bijna geen joden','De Duitsers kwamen in Nederland pas in 1944'],g:0,r:['Dat is één van de verklaringen. Er zijn er nog meer.','Nee, er woonden 140.000 joden.','Nee, Nederland was al in 1940 bezet.'],rw:'P'},
+  {na:'ik ben geen held',w:'S',v:'Wat vind jij: was Miep Gies een held?',o:['Ja, ze zette haar leven op het spel voor anderen','Nee, ze deed gewoon wat normaal is','Allebei een beetje'],g:-1,r:['Veel mensen vinden dat. Zelf vond ze het gewoon.','Dat zei ze zelf ook. Maar heel veel mensen deden het niet.','Mooi gezegd. Misschien is dat precies het punt.']}]]
+};
 /* ---------- De groepschat: het verhaal van Eva en Daan als chatberichten (Dana vond de podcast niet leuk).
    Tik = volgend bericht. Tussendoor foto’s (stripplaatjes), aan het eind de checkvragen als poll in de chat. ---------- */
 const CHATFOTO={'2.3':[[0,1],[2],[3],[4]],'3.4':[[],[0,1],[],[2,3,4,5]]};
@@ -1224,15 +1248,20 @@ function chatMenu(sec){stilte();show('play');const s=SECS.find(x=>x.id===sec);if
  </div></div>`;
  $('#quit').onclick=goHome;P.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>chatStart(sec,+b.dataset.pi));$('#pstrip').onclick=()=>stripStart(sec)}
 function chatStart(sec,i){stilte();show('play');if(!S.pod)S.pod={};const p=POD[sec][i];const msgs=[];const fotos=(CHATFOTO[sec]||[])[i]||[];const panelen=STRIP[sec]();
- p.s.forEach(([w,t])=>msgs.push({w,t}));const AB=i%2?['S','P']:['E','D'];fotos.forEach((f,j)=>msgs.push({w:AB[(j+1)%2],foto:paneel(panelen[f])}));
+ const dq=((DANA[sec]||[])[i]||[]);p.s.forEach(([w,t])=>{msgs.push({w,t});dq.filter(d=>t.includes(d.na)).forEach(d=>msgs.push({dana:d,ant:null,opts:shuffle(d.o.map((o,j)=>j))}))});const AB=i%2?['S','P']:['E','D'];fotos.forEach((f,j)=>msgs.push({w:AB[(j+1)%2],foto:paneel(panelen[f])}));
  msgs.push({w:AB[0],t:sec==='3.4'?'Een paar vragen over dit deel.':'Even checken of je het snapt 👇'});
  G={m:'chat',sec,i,msgs,AB,k:1,queue:shuffle(p.q.map(q=>({q:q[0],a:q[1],f:q[2].split('|'),w:q[3]}))),log:[],ok:0,fase:'lees'};chatDraw()}
-function chatBubble(m){if(m.mij)return `<div class="cb mij"><div class="ct">${m.t}</div></div>`;
+function chatBubble(m){if(m.dana){const d=m.dana;let h=d.v?`<div class="cb ${d.w}"><b class="cn">${SPK[d.w]}</b><div class="ct">${d.v}</div></div>`:'';
+  if(m.ant!==null){const rw=d.rw||d.w,goed=d.g<0||m.ant===d.g;h+=`<div class="cb mij"><div class="ct">${d.o[m.ant]}</div></div><div class="cb ${rw}"><b class="cn">${SPK[rw]}</b><div class="ct">${d.r[m.ant]}${goed||d.g<0?'':` Het is: <b>${d.o[d.g]}</b>`}</div></div>`}
+  return h}
+ if(m.mij)return `<div class="cb mij"><div class="ct">${m.t}</div></div>`;
  return `<div class="cb ${m.w}"><b class="cn">${SPK[m.w]}</b>${m.foto?`<div class="cf">${m.foto}</div>`:`<div class="ct">${m.t}</div>`}</div>`}
 function chatDraw(){const {sec,i,msgs}=G;const n=POD[sec].length;
  let body=msgs.slice(0,G.k).map(chatBubble).join('')+G.log.map(chatBubble).join('');
  let onder='';
- if(G.fase==='lees')onder=`<button class="btn primary chatnext" id="cnext">${G.k<msgs.length?'Verder ▼':'Naar de vragen ▼'}</button><button class="btn ghost small" id="call">Alles tonen</button>`;
+ const open=G.fase==='lees'&&msgs[G.k-1]&&msgs[G.k-1].dana&&msgs[G.k-1].ant===null;
+ if(open){const m=msgs[G.k-1];onder=`<div class="antw"><small>Jouw antwoord:</small>${m.opts.map(j=>`<button class="opt" data-a="${j}"><span>${m.dana.o[j]}</span></button>`).join('')}</div>`}
+ else if(G.fase==='lees')onder=`<button class="btn primary chatnext" id="cnext">${G.k<msgs.length?'Verder ▼':'Naar de vragen ▼'}</button><button class="btn ghost small" id="call">Alles tonen</button>`;
  else if(G.fase==='poll'){const q=G.queue[0];G.opts=G.opts||shuffle([q.a,...q.f]);
   body+=`<div class="cb ${G.AB[0]}"><b class="cn">${SPK[G.AB[0]]}</b><div class="ct"><b>${esc(q.q)}</b></div><div class="poll">${G.opts.map((o,j)=>`<button class="opt" data-o="${j}"><span>${esc(o)}</span></button>`).join('')}</div></div>`}
  else onder=`<div class="nextbox"><h3>Deel ${i+1} klaar ✓</h3>${RT.on?'<div class="choice"><button class="btn primary" id="prt">Verder in de leerroute →</button></div>':''}
@@ -1242,7 +1271,8 @@ function chatDraw(){const {sec,i,msgs}=G;const n=POD[sec].length;
  <div class="chat"><div class="chathead"><span class="cav">⏳</span><div><b>Tijdreis ${sec}</b><small>Eva, Daan, Sara, Philip en jij · ${esc(POD[sec][i].t)}</small></div></div><div class="chatbody" id="cbody">${body}</div><div class="chatonder">${onder}</div></div>`;
  $('#quit').onclick=()=>RT.on?goHome():chatMenu(sec);
  const nb=$('#cnext');if(nb){nb.onclick=()=>{if(G.k<msgs.length){G.k++;chatDraw()}else{G.fase='poll';chatDraw()}};nb.focus({preventScroll:true})}
- const al=$('#call');if(al)al.onclick=()=>{G.k=msgs.length;chatDraw()};
+ const al=$('#call');if(al)al.onclick=()=>{while(G.k<msgs.length){G.k++;if(msgs[G.k-1].dana&&msgs[G.k-1].ant===null)break}chatDraw()};
+ P.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{msgs[G.k-1].ant=+b.dataset.a;chatDraw()});
  P.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const q=G.queue.shift(),keuze=G.opts[+b.dataset.o],ok=keuze===q.a;G.opts=null;rec(sec,ok);
   G.log.push({w:G.AB[0],t:'<b>'+esc(q.q)+'</b>'},{mij:1,t:esc(keuze)},{w:G.AB[1],t:(ok?(sec==='3.4'?'Klopt. ':pick(['Klopt! ','Ja, precies. ','Goed zo! '])):'Bijna. Het is: <b>'+esc(q.a)+'</b>. ')+esc(q.w)});
   if(ok)G.ok++;else G.queue.push(q);
