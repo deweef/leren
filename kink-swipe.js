@@ -118,27 +118,35 @@ async function apparaat(){
   dev=(d.find(x=>x.is_active&&x.type==='Smartphone')||d.find(x=>x.type==='Smartphone')||d.find(x=>x.is_active)||d[0])?.id||null;
   if(!dev)throw {s:404,reden:'NO_ACTIVE_DEVICE'};
 }
+let zoekenMag=true;
 async function speel(vanaf){
   if(modus!=='A')return;const a=Q[pos];if(!a)return;const my=++gen;const t=tracks(a)[ti];
   try{
-    if(!t.s){const f=await zoekId(a,t);if(my!==gen)return;if(!f){melding('Dit nummer staat niet op Spotify. Swipe verder.');return}
-      t.s=f.id;dur[f.id]=f.d;if(!t.t){t.t=f.n;const so=document.querySelector('.swc:not(.back) .song');if(so)so.textContent=f.n}}
-    const d=await duur(t.s);if(my!==gen)return;
+    if(!t.s){
+      let f=null;
+      if(zoekenMag){try{f=await zoekId(a,t)}catch(e){if(e?.s===403){zoekenMag=false}else throw e}}
+      if(my!==gen)return;
+      if(!f){melding(zoekenMag?'Dit nummer staat niet op Spotify. Swipe verder.':'Van dit nummer heb ik nog geen Spotify-link, dus het speelt niet af. Swipe op de titel of tik op Klaar met band.');speelt=false;return}
+      t.s=f.id;if(!t.t){t.t=f.n;const so=document.querySelector('.swc:not(.back) .song');if(so)so.textContent=f.n}}
     if(!dev)await apparaat();
-    const ms=vanaf==='begin'||d<60000?0:Math.floor(d*0.45);
-    await api('/me/player/play?device_id='+encodeURIComponent(dev),{method:'PUT',body:JSON.stringify({uris:['spotify:track:'+t.s],position_ms:ms})});
+    await api('/me/player/play?device_id='+encodeURIComponent(dev),{method:'PUT',body:JSON.stringify({uris:['spotify:track:'+t.s],position_ms:0})});
     speelt=true;$('swPauze').textContent='❚❚';document.querySelector('.swc:not(.back)')?.classList.add('playing');melding('');
-    vooruit();
+    if(vanaf!=='begin'){
+      // de lengte lezen we uit de speler zelf (geen catalogus-opvraag nodig), dan naar 45%
+      for(const w of [700,1200]){await new Promise(r=>setTimeout(r,w));if(my!==gen)return;
+        let p=null;try{p=await api('/me/player/currently-playing')}catch(e){}
+        const d=p?.item?.duration_ms;if(d&&p.item.id===t.s){if(d>60000)await api('/me/player/seek?position_ms='+Math.floor(d*0.45)+'&device_id='+encodeURIComponent(dev),{method:'PUT'});break}}
+    }
   }catch(e){
     if(my!==gen)return;speelt=false;
     if(e?.s==='login')melding('Log in bij Spotify om af te spelen.','Inloggen bij Spotify');
     else if(e?.s===404){dev=null;melding('Je iPhone is niet bereikbaar voor Spotify. Open Spotify, laat iets spelen en tik dan hieronder.','Opnieuw verbinden')}
-    else if(e?.s===403&&/scope/i.test(e.reden||''))melding('Spotify gaf bij het inloggen niet genoeg toestemming (bij '+e.pad+'; gekregen: '+(tok()?.sc||'geen')+'). Log opnieuw in en tik op Akkoord.','Inloggen bij Spotify');
-    else if(e?.s===403)melding('Spotify weigert het afspelen'+(e.reden?' ('+e.reden+')':'')+'. Mogelijk is hiervoor Spotify Premium nodig.');
-    else melding('Spotify gaf een fout ('+(e?.s||e?.message||'onbekend')+'). Probeer opnieuw of swipe verder.','Opnieuw verbinden');
+    else if(e?.s===403&&/scope/i.test(e.reden||''))melding('Spotify weigert '+e.pad+' (gekregen: '+(tok()?.sc||'geen')+'). Stuur Claude een screenshot.','Opnieuw verbinden');
+    else if(e?.s===403)melding('Spotify weigert het afspelen'+(e.reden?' ('+e.reden+')':'')+' bij '+e.pad+'. Stuur Claude een screenshot.','Opnieuw verbinden');
+    else melding('Spotify gaf een fout ('+(e?.s||e?.message||'onbekend')+(e?.pad?' bij '+e.pad:'')+'). Probeer opnieuw of swipe verder.','Opnieuw verbinden');
   }
 }
-function vooruit(){for(let i=pos+1;i<Math.min(Q.length,pos+4);i++){const t=tracks(Q[i])[0];if(t.s)duur(t.s).catch(()=>{})}}
+function vooruit(){}
 
 // ---------- B: Spotify-speler in de pagina ----------
 let ifApi=null,ctl=null,ctlKlaar=false,wilUri=null;

@@ -398,7 +398,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   **Swipe-modus** (knop 🎧 Swipen, `kink-swipe.js?v=N`, scherm `#sw`; Dana's idee): per band alle nummers langs (rechts = nummer bewaren, links = niet, ‘Klaar met band ⏭’ = door naar de volgende band; voortgang binnen een band in `i`),
   keuzes in dezelfde `kink-keuzes-v1` (st 'ja'/'nee', titel in `tr`; album-artiest: gevonden titel in `e`). A = Spotify Web API met Marcels eigen
   Spotify-app (`SPOTIFY_ID` bovenin kink-swipe.js, PKCE-login, redirect = kink.html, tokens in `leren-spotify` zodat ze niet synchroniseren):
-  `PUT /me/player/play` met `position_ms` = 45% (duur via `/tracks/{id}`), apparaat = iPhone uit `/me/player/devices`, ontbrekend id via `/search`.
+  `PUT /me/player/play`, dan duur uit `/me/player/currently-playing` en `PUT /me/player/seek` naar 45% (eigen dev-app krijgt 403 op `/search`, dus geen catalogus-opvragen; ontbrekende id's vult Claude vooraf in de data), apparaat = iPhone uit `/me/player/devices`.
   B = reserve zonder inloggen: Spotify Embed IFrame API (iPhone: zelf op ▶ tikken, 30 s-fragment). ‘Keuzes kopiëren’ geeft tekst om in de chat te plakken (reserve). Claude leest de keuzes zelf via `?actie=stand&naam=marcel` (sleutel `v2-kink-keuzes-v1`; script.google.com en script.googleusercontent.com staan sinds 21 dec in het netwerk van de cloudsessie) en maakt de lijst via de Spotify-connector.
 
 ## Valkuilen (uit eerdere fouten)
