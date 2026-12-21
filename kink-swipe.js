@@ -4,7 +4,7 @@
    B: reserve zonder inloggen: de Spotify-speler in de pagina (iPhone: tik op ▶ in de speler, 30 s-fragment).
    Keuzes gaan in dezelfde opslag als de vinkjes (KINK.S.c), dus leerlog synchroniseert ze. */
 (function(){
-const SPOTIFY_ID=''; // Client ID van Marcels Spotify-app (developer.spotify.com); leeg = alleen B
+const SPOTIFY_ID='89ec06d74c5444a3810a096fe075d5c4'; // Client ID van Marcels Spotify-app (developer.spotify.com); leeg = alleen B
 const REDIR=location.origin+location.pathname;
 const SCOPES='user-modify-playback-state user-read-playback-state';
 const TK='leren-spotify';
