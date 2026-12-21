@@ -58,12 +58,12 @@ const tracks=a=>a._t||(a._t=a.tr.length?a.tr.map(t=>({...t,s:okId(t.s)?t.s:null}
 const bewaard=a=>{const k=K().S.c[a.k];return (k?.tr?.length||0)+(k?.e?1:0)};
 const lists=b=>Object.entries(b).map(([l,p])=>l+' #'+p).join(' · ');
 function tel(){const c=K().S.c;let j=0,n=0;for(const v of Object.values(c)){if(v.st==='ja')j++;if(v.st==='nee')n++}
-  $('swJa').textContent=j;$('swNee').textContent=n;$('swTe').textContent=K().A.filter(a=>!c[a.k]?.st).length}
+  $('swJa').textContent=j;$('swNee').textContent=n;$('swTe').textContent=K().A.filter(a=>!c[a.k]?.st&&(modus!=='A'||a.tr.length)).length}
 function kaart(a,back){const t=tracks(a)[back?0:ti]||tracks(a)[0],n=tracks(a).length;
   return `<div class="swc${back?' back':''}"><span class="stamp ja">BEWAREN</span><span class="stamp nee">NIET</span>
 <div class="rk">#${a.rank} van ${K().A.length}${n>1?` · nummer ${(back?0:ti)+1} van ${n}`:''}${!back&&bewaard(a)?` · ${bewaard(a)} bewaard`:''}</div><h2>${esc(a.a)}</h2>
 <div class="song">${t.t?esc(t.t):'Populair nummer…'}</div>
-<div class="mt">${t.pop?'Staat alleen met albums in de lijsten'+(a.al.length?': '+esc(a.al.slice(0,2).map(x=>x.t).join(', ')):''):esc(lists(t.b))+(t.n>1?` · ${t.n}× genoteerd`:'')+' · '+(t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1])}</div>
+<div class="mt">${t.pop?'Staat alleen met albums in de lijsten'+(a.al.length?': '+esc(a.al.slice(0,2).map(x=>x.t).join(', ')):''):esc(lists(t.b))+(t.n>1?` · ${t.n}× genoteerd`:'')+(!t.y?'':' · '+(t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1]))}</div>
 ${!back&&modus==='B'?'<div class="emb" id="swEmb"></div>':''}
 <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="hint"><span class="hn">← niet</span><span class="hj">bewaren →</span></div></div>`}
@@ -99,7 +99,7 @@ function bandKlaar(metHist){
   const k={tr:[],e:'',...(c[a.k]||{})};delete k.i;k.st=(k.tr?.length||k.e)?'ja':'nee';c[a.k]=k;K().save();
   pos++;volgende();teken();speel();
 }
-function volgende(){const c=K().S.c;while(Q[pos]&&c[Q[pos].k]?.st)pos++;ti=Q[pos]?Math.min(c[Q[pos].k]?.i||0,tracks(Q[pos]).length-1):0}
+function volgende(){const c=K().S.c;while(Q[pos]&&(c[Q[pos].k]?.st||(modus==='A'&&!Q[pos].tr.length)))pos++;ti=Q[pos]?Math.min(c[Q[pos].k]?.i||0,tracks(Q[pos]).length-1):0}
 
 // ---------- A: afspelen via de Web API ----------
 function melding(t,knop){const m=$('swMsg');m.innerHTML=t?esc(t)+(knop?`<br><button id="swOpn">${esc(knop)}</button>`:''):'';m.hidden=!t;

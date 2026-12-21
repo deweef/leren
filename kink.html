@@ -162,7 +162,7 @@ function counts(a){const [k,al,j,f,sn,ij]=a.c,o=[];if(k)o.push(k+'× KINK 1500')
 const spArt=a=>'https://open.spotify.com/search/'+encodeURIComponent(a)+'/artists';
 function card(a){
   const k=S.c[a.k]||{},sel=new Set(k.tr||[]),s=k.st||'',all=open.has(a.k),show=all?a.tr:a.tr.slice(0,6);
-  const tr=show.map(t=>`<li><label><input type="checkbox" data-a="${esc(a.k)}" data-t="${esc(t.t)}" ${sel.has(t.t)?'checked':''}><span class="t">${esc(t.t)}${t.w?` <span class="m">(${esc(t.w)})</span>`:''}<span class="d">${esc(lists(t.b))}${t.n>1?` · ${t.n}× genoteerd`:''} · ${t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1]}</span></span></label>${t.s&&/^[A-Za-z0-9]+$/.test(t.s)?`<a href="https://open.spotify.com/track/${t.s}" target="_blank" rel="noopener" aria-label="${esc(t.t)} beluisteren">▶</a>`:''}</li>`).join('');
+  const tr=show.map(t=>`<li><label><input type="checkbox" data-a="${esc(a.k)}" data-t="${esc(t.t)}" ${sel.has(t.t)?'checked':''}><span class="t">${esc(t.t)}${t.w?` <span class="m">(${esc(t.w)})</span>`:''}<span class="d">${esc(lists(t.b))}${t.n>1?` · ${t.n}× genoteerd`:''}${!t.y?'':' · '+(t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1])}</span></span></label>${t.s&&/^[A-Za-z0-9]+$/.test(t.s)?`<a href="https://open.spotify.com/track/${t.s}" target="_blank" rel="noopener" aria-label="${esc(t.t)} beluisteren">▶</a>`:''}</li>`).join('');
   const al=a.al.length?`<div class="al"><span>Albums:</span> ${a.al.slice(0,4).map(x=>esc(x.t)+` <span>(#${x.b})</span>`).join(', ')}${a.al.length>4?` <span>+${a.al.length-4}</span>`:''}</div>`:'';
   return `<article class="c ${s}" data-k="${esc(a.k)}"><div class="h"><span class="r">#${a.rank}</span><h2>${esc(a.a)}</h2>${s?`<span class="st ${s}">${s==='ja'?'gekozen':s==='nee'?'niet opnemen':'bekeken'}</span>`:''}</div>
 <div class="m">${esc(counts(a))}</div>
@@ -221,7 +221,7 @@ const hash=s=>{let h=2166136261;for(const c of s+'kink1')h=Math.imul(h^c.charCod
 function hussel(L){const n=10,z=Math.ceil(L.length/n),B=[];for(let i=0;i<n;i++)B.push(L.slice(i*z,i*z+z).sort((x,y)=>hash(x.k)-hash(y.k)));
   const out=[];for(let r=0;r<z;r++){const pg=[];B.forEach(b=>{if(b[r])pg.push(b[r])});pg.sort((x,y)=>hash(x.k+r)-hash(y.k+r));out.push(...pg)}return out}
 window.KINK={get A(){return A},get S(){return S},save,render};
-fetch('kink-artiesten.json?v=2').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)=>({...a,rank:i+1})));render()}).catch(()=>{$('list').innerHTML='<p class="m">Kon de artiestenlijst niet laden. Probeer het opnieuw.</p>'});
+fetch('kink-artiesten.json?v=3').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)=>({...a,rank:i+1})));render()}).catch(()=>{$('list').innerHTML='<p class="m">Kon de artiestenlijst niet laden. Probeer het opnieuw.</p>'});
 }
 </script>
 <div id="sw" hidden>
@@ -242,6 +242,6 @@ fetch('kink-artiesten.json?v=2').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)
 <div class="swb"><span class="lb">Niet<button class="rnd" id="swNeeB" aria-label="Dit nummer niet">✕</button></span><span class="lb"><button class="rnd" id="swJaB" aria-label="Dit nummer bewaren">♥</button>Bewaren</span></div>
 </div>
 </div>
-<script src="kink-swipe.js?v=5"></script>
+<script src="kink-swipe.js?v=6"></script>
 </body>
 </html>
