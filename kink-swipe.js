@@ -21,12 +21,12 @@ async function login(){
   const v=b64(crypto.getRandomValues(new Uint8Array(48)));
   const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
   try{sessionStorage.setItem('leren-sp-v',v)}catch(e){}
-  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:SPOTIFY_ID,scope:SCOPES,redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:ch,state:'kink'});
+  zetTok(null);location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:SPOTIFY_ID,scope:SCOPES,redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:ch,state:'kink',show_dialog:'true'});
 }
 async function tokenAanvraag(body){
   const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:SPOTIFY_ID,...body})});
   const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||'inloggen mislukt');
-  const old=tok()||{};zetTok({a:j.access_token,r:j.refresh_token||old.r,t:Date.now()+(j.expires_in-60)*1000});
+  const old=tok()||{};zetTok({a:j.access_token,r:j.refresh_token||old.r,t:Date.now()+(j.expires_in-60)*1000,sc:j.scope??old.sc??''});
 }
 async function terugVanSpotify(){
   const p=new URLSearchParams(location.search);if(p.get('state')!=='kink')return false;
@@ -48,7 +48,7 @@ async function api(path,opt={}){
   if(r.status===204)return null;
   let j=null;try{j=await r.json()}catch(e){}
   if(r.status===401){zetTok(null);throw {s:'login'}}
-  if(!r.ok)throw {s:r.status,reden:j?.error?.reason||j?.error?.message||''};
+  if(!r.ok)throw {s:r.status,reden:j?.error?.reason||j?.error?.message||'',pad:path.split('?')[0]};
   return j;
 }
 
@@ -133,7 +133,8 @@ async function speel(vanaf){
     if(my!==gen)return;speelt=false;
     if(e?.s==='login')melding('Log in bij Spotify om af te spelen.','Inloggen bij Spotify');
     else if(e?.s===404){dev=null;melding('Je iPhone is niet bereikbaar voor Spotify. Open Spotify, laat iets spelen en tik dan hieronder.','Opnieuw verbinden')}
-    else if(e?.s===403)melding('Spotify weigert het afspelen'+(e.reden?' ('+e.reden+')':'')+'. Afspelen bedienen kan alleen met Premium.');
+    else if(e?.s===403&&/scope/i.test(e.reden||''))melding('Spotify gaf bij het inloggen niet genoeg toestemming (bij '+e.pad+'; gekregen: '+(tok()?.sc||'geen')+'). Log opnieuw in en tik op Akkoord.','Inloggen bij Spotify');
+    else if(e?.s===403)melding('Spotify weigert het afspelen'+(e.reden?' ('+e.reden+')':'')+'. Mogelijk is hiervoor Spotify Premium nodig.');
     else melding('Spotify gaf een fout ('+(e?.s||e?.message||'onbekend')+'). Probeer opnieuw of swipe verder.','Opnieuw verbinden');
   }
 }
