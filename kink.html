@@ -229,7 +229,7 @@ fetch('kink-artiesten.json?v=2').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)
 <div id="swMsg" hidden></div>
 <div id="swKies">
 <h3>Swipe je afspeellijst bij elkaar</h3>
-<p><b style="color:#2fbf71">Naar rechts = bewaren ♥</b>, <b style="color:#e0173a">naar links = weg ✕</b>. Je keuzes komen bij je vinkjes.</p>
+<p>Je loopt per band de nummers langs. <b style="color:#2fbf71">Naar rechts = nummer bewaren ♥</b>, <b style="color:#e0173a">naar links = nummer niet ✕</b>. Geen zin in deze band? Tik op <b>Klaar met band ⏭</b>. Je keuzes komen bij je vinkjes.</p>
 <button class="gr" id="swA">Inloggen bij Spotify en starten</button><p id="swAuit"></p>
 <button id="swB">Zonder inloggen: met de speler in de pagina</button><p>Reserve: op de iPhone tik je per nummer zelf op ▶, en je hoort een fragment van 30 seconden.</p>
 <button id="swUit" hidden>Uitloggen bij Spotify</button>
@@ -238,10 +238,10 @@ fetch('kink-artiesten.json?v=2').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)
 <div id="swSpel" hidden>
 <p class="swn" id="swMode" style="margin:0 16px"></p>
 <div id="swStage"></div>
-<div class="swt"><button id="swTerug">↶ Terug</button><button id="swHeel">Heel nummer</button><button id="swAnder">Ander nummer</button><button id="swPauze">❚❚</button></div>
-<div class="swb"><span class="lb">Weg<button class="rnd" id="swNeeB" aria-label="Weg">✕</button></span><span class="lb"><button class="rnd" id="swJaB" aria-label="Bewaren">♥</button>Bewaren</span></div>
+<div class="swt"><button id="swTerug">↶ Terug</button><button id="swHeel">Heel nummer</button><button id="swKlaar">Klaar met band ⏭</button><button id="swPauze">❚❚</button></div>
+<div class="swb"><span class="lb">Niet<button class="rnd" id="swNeeB" aria-label="Dit nummer niet">✕</button></span><span class="lb"><button class="rnd" id="swJaB" aria-label="Dit nummer bewaren">♥</button>Bewaren</span></div>
 </div>
 </div>
-<script src="kink-swipe.js?v=1"></script>
+<script src="kink-swipe.js?v=2"></script>
 </body>
 </html>

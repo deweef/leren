@@ -55,17 +55,18 @@ async function api(path,opt={}){
 // ---------- kaarten ----------
 const K=()=>window.KINK;
 const tracks=a=>a._t||(a._t=a.tr.length?a.tr.map(t=>({...t,s:okId(t.s)?t.s:null})):[{t:'',pop:1,b:{},n:0,y:['','']}]);
+const bewaard=a=>{const k=K().S.c[a.k];return (k?.tr?.length||0)+(k?.e?1:0)};
 const lists=b=>Object.entries(b).map(([l,p])=>l+' #'+p).join(' · ');
 function tel(){const c=K().S.c;let j=0,n=0;for(const v of Object.values(c)){if(v.st==='ja')j++;if(v.st==='nee')n++}
   $('swJa').textContent=j;$('swNee').textContent=n;$('swTe').textContent=K().A.filter(a=>!c[a.k]?.st).length}
 function kaart(a,back){const t=tracks(a)[back?0:ti]||tracks(a)[0],n=tracks(a).length;
-  return `<div class="swc${back?' back':''}"><span class="stamp ja">BEWAREN</span><span class="stamp nee">WEG</span>
-<div class="rk">#${a.rank} van ${K().A.length}${n>1?` · nummer ${(back?0:ti)+1} van ${n}`:''}</div><h2>${esc(a.a)}</h2>
+  return `<div class="swc${back?' back':''}"><span class="stamp ja">BEWAREN</span><span class="stamp nee">NIET</span>
+<div class="rk">#${a.rank} van ${K().A.length}${n>1?` · nummer ${(back?0:ti)+1} van ${n}`:''}${!back&&bewaard(a)?` · ${bewaard(a)} bewaard`:''}</div><h2>${esc(a.a)}</h2>
 <div class="song">${t.t?esc(t.t):'Populair nummer…'}</div>
 <div class="mt">${t.pop?'Staat alleen met albums in de lijsten'+(a.al.length?': '+esc(a.al.slice(0,2).map(x=>x.t).join(', ')):''):esc(lists(t.b))+(t.n>1?` · ${t.n}× genoteerd`:'')+' · '+(t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1])}</div>
 ${!back&&modus==='B'?'<div class="emb" id="swEmb"></div>':''}
 <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="hint"><span class="hn">← weg</span><span class="hj">bewaren →</span></div></div>`}
+<div class="hint"><span class="hn">← niet</span><span class="hj">bewaren →</span></div></div>`}
 function teken(){
   const a=Q[pos],b=Q[pos+1],st=$('swStage');
   if(!a){st.innerHTML='<div class="swc"><h2>Klaar!</h2><p>Alle artiesten zijn langs geweest. Zeg tegen Claude dat je klaar bent, dan maakt Claude de afspeellijst.</p></div>';tel();return}
@@ -83,12 +84,22 @@ function veeg(c){
   c.addEventListener('pointerup',los);c.addEventListener('pointercancel',los);
 }
 function kies(keuze){
+  // per nummer: rechts = dit nummer bewaren, links = dit nummer niet; daarna het volgende nummer van dezelfde band
   const a=Q[pos];if(!a||bezig)return;const t=tracks(a)[ti];const c=K().S.c;
   hist.push({pos,ti,oud:c[a.k]?JSON.parse(JSON.stringify(c[a.k])):null});
-  c[a.k]=keuze==='ja'?{...(c[a.k]||{}),tr:[...new Set([...(c[a.k]?.tr||[]),...(t.t?[t.t]:[])])],e:c[a.k]?.e||(t.t?'':'(Claude kiest)'),st:'ja'}:{...(c[a.k]||{}),st:'nee',tr:[],e:''};
-  if(t.pop&&t.t&&keuze==='ja'){c[a.k].tr=[];c[a.k].e=t.t}
-  K().save();pos++;ti=0;while(Q[pos]&&c[Q[pos].k]?.st)pos++;teken();speel();
+  const k={tr:[],e:'',...(c[a.k]||{})};k.tr=[...(k.tr||[])];
+  if(keuze==='ja'&&t.t){if(t.pop)k.e=t.t;else if(!k.tr.includes(t.t))k.tr.push(t.t)}
+  c[a.k]=k;
+  if(ti+1<tracks(a).length){k.i=ti+1;K().save();ti++;teken();speel();return}
+  bandKlaar();
 }
+function bandKlaar(metHist){
+  const a=Q[pos];if(!a)return;const c=K().S.c;
+  if(metHist)hist.push({pos,ti,oud:c[a.k]?JSON.parse(JSON.stringify(c[a.k])):null});
+  const k={tr:[],e:'',...(c[a.k]||{})};delete k.i;k.st=(k.tr?.length||k.e)?'ja':'nee';c[a.k]=k;K().save();
+  pos++;volgende();teken();speel();
+}
+function volgende(){const c=K().S.c;while(Q[pos]&&c[Q[pos].k]?.st)pos++;ti=Q[pos]?Math.min(c[Q[pos].k]?.i||0,tracks(Q[pos]).length-1):0}
 
 // ---------- A: afspelen via de Web API ----------
 function melding(t,knop){const m=$('swMsg');m.innerHTML=t?esc(t)+(knop?`<br><button id="swOpn">${esc(knop)}</button>`:''):'';m.hidden=!t;
@@ -110,7 +121,7 @@ async function apparaat(){
 async function speel(vanaf){
   if(modus!=='A')return;const a=Q[pos];if(!a)return;const my=++gen;const t=tracks(a)[ti];
   try{
-    if(!t.s){const f=await zoekId(a,t);if(my!==gen)return;if(!f){melding('Dit nummer staat niet op Spotify. Kies een ander nummer of swipe verder.');return}
+    if(!t.s){const f=await zoekId(a,t);if(my!==gen)return;if(!f){melding('Dit nummer staat niet op Spotify. Swipe verder.');return}
       t.s=f.id;dur[f.id]=f.d;if(!t.t){t.t=f.n;const so=document.querySelector('.swc:not(.back) .song');if(so)so.textContent=f.n}}
     const d=await duur(t.s);if(my!==gen)return;
     if(!dev)await apparaat();
@@ -142,7 +153,7 @@ function embed(){
 // ---------- scherm ----------
 function alertje(t){const m=$('swMsg');if(m){m.textContent=t;m.hidden=false}}
 function open(m){
-  modus=m;const c=K().S.c;Q=K().A.slice();pos=0;ti=0;hist=[];while(Q[pos]&&c[Q[pos].k]?.st)pos++;
+  modus=m;Q=K().A.slice();pos=0;hist=[];volgende();
   $('sw').hidden=false;document.body.style.overflow='hidden';$('swKies').hidden=true;$('swSpel').hidden=false;
   $('swMode').textContent=m==='A'?'Speelt via je Spotify-app':'Tik op ▶ in de speler';
   $('swPauze').hidden=$('swHeel').hidden=m!=='A';
@@ -163,7 +174,7 @@ function init(){
   $('swUit').onclick=()=>{zetTok(null);kiesScherm()};
   $('swJaB').onclick=()=>kies('ja');$('swNeeB').onclick=()=>kies('nee');
   $('swHeel').onclick=()=>speel('begin');
-  $('swAnder').onclick=()=>{const a=Q[pos];if(!a)return;const n=tracks(a).length;if(n<2)return melding('Van deze artiest is er maar één nummer.');ti=(ti+1)%n;teken();speel()};
+  $('swKlaar').onclick=()=>bandKlaar(true);
   $('swPauze').onclick=async()=>{try{if(speelt){await api('/me/player/pause',{method:'PUT'});speelt=false;$('swPauze').textContent='▶';document.querySelector('.swc:not(.back)')?.classList.remove('playing')}else speel()}catch(e){}};
   $('swTerug').onclick=()=>{const h=hist.pop();if(!h)return;const a=Q[h.pos];const c=K().S.c;if(h.oud)c[a.k]=h.oud;else delete c[a.k];K().save();pos=h.pos;ti=h.ti;teken();speel()};
   document.addEventListener('keydown',e=>{if($('sw').hidden||$('swSpel').hidden)return;if(e.key==='ArrowRight')kies('ja');if(e.key==='ArrowLeft')kies('nee');if(e.key==='Escape')dicht()});
