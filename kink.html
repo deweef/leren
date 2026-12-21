@@ -81,14 +81,15 @@ section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
 <option value="ja">Gekozen</option>
 <option value="nee">Niet opnemen</option>
 </select>
-<button id="prev" aria-label="Vorige 10">‹</button>
+<select id="per" aria-label="Artiesten per keer"><option value="5">5 per keer</option><option value="10">10 per keer</option></select>
+<button id="prev" aria-label="Vorige">‹</button>
 <span class="pg" id="pg"></span>
-<button id="next" class="p">Volgende 10 ›</button>
+<button id="next" class="p">Volgende ›</button>
 </div></div>
 <main class="w" id="list"><p class="m">Artiesten laden…</p></main>
 <div class="w foot">
-<span class="m">Bij ‘Volgende 10’ tellen artiesten zonder keuze als bekeken. Je kunt altijd terug.</span>
-<button id="next2" class="p">Volgende 10 ›</button>
+<span class="m">Bij ‘Volgende’ tellen artiesten zonder keuze als bekeken. Je kunt altijd terug.</span>
+<button id="next2" class="p">Volgende ›</button>
 </div>
 <div class="w"><section class="add">
 <h2>Zelf toevoegen</h2>
@@ -102,13 +103,13 @@ section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
 </section></div>
 <script>
 {
-const KEY='kink-keuzes-v1',PER=10;
+const KEY='kink-keuzes-v1';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let A=[],open=new Set();
 // Opslag: c = {sleutel: {tr:[titels], e:'eigen nummers', st:'ja'|'nee'|'gezien'}}, own = eigen artiesten, p = pagina
-let S={c:{},own:[],p:0};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S={c:o.c||{},own:o.own||[],p:o.p|0}}catch(e){}
+let S={c:{},own:[],p:0,per:10};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S={c:o.c||{},own:o.own||[],p:o.p|0,per:o.per===5?5:10}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const st=a=>S.c[a.k]?.st||'';
 function filtered(){
@@ -133,7 +134,7 @@ ${al}
 <button class="nee-b" data-nee="${esc(a.k)}" aria-pressed="${s==='nee'}">Niet opnemen</button></div></article>`;
 }
 function render(){
-  const L=filtered(),pages=Math.max(1,Math.ceil(L.length/PER));
+  const PER=S.per,L=filtered(),pages=Math.max(1,Math.ceil(L.length/PER));
   S.p=Math.min(Math.max(S.p,0),pages-1);
   const cur=L.slice(S.p*PER,S.p*PER+PER);
   $('list').innerHTML=cur.length?cur.map(card).join(''):'<p class="m">Geen artiesten gevonden.</p>';
@@ -161,10 +162,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.del!==undefined){S.own.splice(+b.dataset.del,1);save();stats()}
 });
 function go(d){
-  if(d>0)for(const a of filtered().slice(S.p*PER,S.p*PER+PER))if(!st(a))zet(a.k);
+  const PER=S.per;if(d>0)for(const a of filtered().slice(S.p*PER,S.p*PER+PER))if(!st(a))zet(a.k);
   S.p+=d;if($('f').value==='open'&&d>0)S.p-=1;save();render();scrollTo(0,0);
 }
 $('next').onclick=$('next2').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('per').value=S.per;$('per').onchange=()=>{const eerst=S.p*S.per;S.per=+$('per').value;S.p=Math.floor(eerst/S.per);save();render()};
 $('q').oninput=()=>{S.p=0;render()};$('f').onchange=()=>{S.p=0;render()};
 $('addB').onclick=()=>{const a=$('addA').value.trim();if(!a)return;S.own.push({a,tr:$('addT').value.split(';').map(x=>x.trim()).filter(Boolean)});$('addA').value='';$('addT').value='';save();stats()};
 $('copy').onclick=async()=>{
