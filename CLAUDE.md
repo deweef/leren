@@ -394,7 +394,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
 - **KINK-afspeellijst** (`kink.html`, alleen Marcel (en Anja), blok `<section data-who="marcel">`, dec 2026): keuzetool voor een Spotify-afspeellijst. Data `kink-artiesten.json`
   (± 1000 artiesten uit KINK 1500 2010/2019-2025, Album Top 1000, KINK 500, Playlist of the Year; gebouwd in de repo deweef/Muziek, `spotify/kink/scripts/keuzedata.py`).
   Per 5 of 10 artiesten (keuze `per`, door elkaar: elke pagina één per tiende van de ranglijst, vaste hash-hussel) nummers aanvinken, eigen nummer, ‘Niet opnemen’, artiest op Spotify (zoeklink), ▶ per nummer. Opslag `kink-keuzes-v1` = {c:{sleutel:{tr,e,st}}, own, p}
-  (leerlog synchroniseert hem). ‘Keuzes kopiëren’ geeft tekst om in de chat te plakken; Claude maakt dan de lijst via de Spotify-connector.
+  (leerlog synchroniseert hem). ‘Keuzes kopiëren’ geeft tekst om in de chat te plakken (reserve). Claude leest de keuzes zelf via `?actie=stand&naam=marcel` (sleutel `v2-kink-keuzes-v1`; script.google.com en script.googleusercontent.com staan sinds 21 dec in het netwerk van de cloudsessie) en maakt de lijst via de Spotify-connector.
 
 ## Valkuilen (uit eerdere fouten)
 - Meerkeuze-opties altijd husselen. `opt4()` zet het goede antwoord vooraan; `ask()` husselt zelf, maar wie opties
