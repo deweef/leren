@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>Muziek · KINK-afspeellijst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap">
+<style>
+*{touch-action:manipulation}
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1a1718;--mut:#6b6466;--line:#e3dedb;--red:#c8102e;--red2:#9e0c24;--ok:#0b7a43;--hov:#f4efee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141213;--card:#1f1c1d;--ink:#f2eeee;--mut:#a89fa1;--line:#34302f;--red2:#ff5a6e;--ok:#4ad08a;--hov:#2a2627;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:14px 16px 16px}
+.w{max-width:1240px;margin:0 auto}
+.terug{display:inline-block;color:#fff;opacity:.85;text-decoration:none;font:700 14px system-ui,sans-serif;margin-bottom:6px}
+h1{font:400 clamp(28px,6vw,44px)/1.05 "Archivo Black",Archivo,sans-serif;margin:0 0 6px}
+header p{margin:0;opacity:.92;max-width:70ch;font-size:15px}
+.prog{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-weight:600;font-size:15px}
+.prog b{font:400 22px/1 "Archivo Black",sans-serif;margin-right:3px}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input[type=search],input[type=text],select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px}
+input[type=search]{flex:1 1 160px}
+button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button.p{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+.pg{font-weight:600;color:var(--mut);white-space:nowrap}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px;padding:14px 12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.c.ja{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.c.nee{opacity:.6}
+.h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.h .r{color:var(--mut);font-weight:600;font-size:14px}
+.h h2{font:400 20px/1.15 "Archivo Black",sans-serif;margin:0;flex:1}
+.st{font-size:13px;font-weight:700;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.st.ja{background:var(--ok);color:#fff}.st.nee,.st.gezien{background:var(--line);color:var(--mut)}
+.m{font-size:14px;color:var(--mut)}
+.art{align-self:flex-start;font-size:14px;font-weight:700;color:#fff;background:#1DB954;text-decoration:none;border-radius:20px;padding:7px 14px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:6px}
+li label{flex:1;display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:6px;cursor:pointer}
+li label:hover{background:var(--hov)}
+li input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--red);flex:none}
+li .t{flex:1}
+li .d{display:block;font-size:13px;color:var(--mut)}
+li a{flex:none;font-size:13px;font-weight:700;color:var(--red2);text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:18px}
+.more{background:none;border:0;color:var(--red2);padding:4px;min-height:36px;font-size:14px;align-self:flex-start}
+.al{font-size:14px}.al span{color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 170px}
+.nee-b[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:0 12px 20px}
+section.add{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 12px 40px}
+section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
+#own li{padding:4px 0}
+@media (max-width:600px){header p{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a href="index.html" class="terug">‹ Alle vakken</a>
+<h1>KINK-afspeellijst</h1>
+<p>Alle artiesten uit de KINK 1500 (2010 en 2019–2025), de Album Top 1000, de KINK 500 en de jaarlijsten. Vink per artiest de nummers aan die op de Spotify-lijst moeten. Alles wordt bewaard en gaat mee naar je andere apparaten.</p>
+<div class="prog"><span><b id="pBek">0</b>van <span id="pTot">…</span> bekeken</span><span><b id="pArt">0</b>artiesten</span><span><b id="pNr">0</b>nummers</span></div>
+<div class="bar"><i id="pBar"></i></div>
+</div></header>
+<div class="tools"><div class="w">
+<input type="search" id="q" placeholder="Zoek artiest of nummer" aria-label="Zoek artiest of nummer">
+<select id="f" aria-label="Filter">
+<option value="all">Alle artiesten</option>
+<option value="open">Nog niet bekeken</option>
+<option value="ja">Gekozen</option>
+<option value="nee">Niet opnemen</option>
+</select>
+<button id="prev" aria-label="Vorige 10">‹</button>
+<span class="pg" id="pg"></span>
+<button id="next" class="p">Volgende 10 ›</button>
+</div></div>
+<main class="w" id="list"><p class="m">Artiesten laden…</p></main>
+<div class="w foot">
+<span class="m">Bij ‘Volgende 10’ tellen artiesten zonder keuze als bekeken. Je kunt altijd terug.</span>
+<button id="next2" class="p">Volgende 10 ›</button>
+</div>
+<div class="w"><section class="add">
+<h2>Zelf toevoegen</h2>
+<p class="m">Een artiest die in geen KINK-lijst staat, zoals Shaka Ponk.</p>
+<div class="row"><input type="text" id="addA" placeholder="Artiest" aria-label="Artiest"><input type="text" id="addT" placeholder="Nummer(s), met ; ertussen" aria-label="Nummers"><button id="addB" class="p">Toevoegen</button></div>
+<ul id="own"></ul>
+<h2 style="margin-top:16px">Klaar? Naar Claude</h2>
+<p class="m">Kopieer je keuzes en plak ze in de chat met Claude. Dan maakt Claude de afspeellijst op Spotify.</p>
+<p><button id="copy">Keuzes kopiëren</button> <span class="m" id="copyMsg"></span></p>
+<textarea id="copyTxt" hidden readonly style="width:100%;height:160px;font:13px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
+</section></div>
+<script>
+{
+const KEY='kink-keuzes-v1',PER=10;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let A=[],open=new Set();
+// Opslag: c = {sleutel: {tr:[titels], e:'eigen nummers', st:'ja'|'nee'|'gezien'}}, own = eigen artiesten, p = pagina
+let S={c:{},own:[],p:0};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S={c:o.c||{},own:o.own||[],p:o.p|0}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const st=a=>S.c[a.k]?.st||'';
+function filtered(){
+  const q=$('q').value.trim().toLowerCase(),f=$('f').value;
+  return A.filter(a=>{const s=st(a);
+    if(f==='open'&&s)return false;if(f==='ja'&&s!=='ja')return false;if(f==='nee'&&s!=='nee')return false;
+    if(q&&!a.a.toLowerCase().includes(q)&&!a.tr.some(t=>t.t.toLowerCase().includes(q)))return false;return true});
+}
+const lists=b=>Object.entries(b).map(([l,p])=>(l==='Album'?'':'KINK ')+l+' #'+p).join(', ');
+function counts(a){const [k,al,j,f]=a.c,o=[];if(k)o.push(k+'× KINK 1500');if(f)o.push(f+'× KINK 500');if(al)o.push(al+'× Album Top 1000');if(j)o.push(j+'× jaarlijst');return o.join(' · ')||'Staat in geen KINK-lijst'}
+const spArt=a=>'https://open.spotify.com/search/'+encodeURIComponent(a)+'/artists';
+function card(a){
+  const k=S.c[a.k]||{},sel=new Set(k.tr||[]),s=k.st||'',all=open.has(a.k),show=all?a.tr:a.tr.slice(0,6);
+  const tr=show.map(t=>`<li><label><input type="checkbox" data-a="${esc(a.k)}" data-t="${esc(t.t)}" ${sel.has(t.t)?'checked':''}><span class="t">${esc(t.t)}${t.w?` <span class="m">(${esc(t.w)})</span>`:''}<span class="d">${esc(lists(t.b))}${t.n>1?` · ${t.n}× genoteerd`:''} · ${t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1]}</span></span></label>${t.s&&/^[A-Za-z0-9]+$/.test(t.s)?`<a href="https://open.spotify.com/track/${t.s}" target="_blank" rel="noopener" aria-label="${esc(t.t)} beluisteren">▶</a>`:''}</li>`).join('');
+  const al=a.al.length?`<div class="al"><span>Albums:</span> ${a.al.slice(0,4).map(x=>esc(x.t)+` <span>(#${x.b})</span>`).join(', ')}${a.al.length>4?` <span>+${a.al.length-4}</span>`:''}</div>`:'';
+  return `<article class="c ${s}" data-k="${esc(a.k)}"><div class="h"><span class="r">#${a.rank}</span><h2>${esc(a.a)}</h2>${s?`<span class="st ${s}">${s==='ja'?'gekozen':s==='nee'?'niet opnemen':'bekeken'}</span>`:''}</div>
+<div class="m">${esc(counts(a))}</div>
+<a class="art" href="${spArt(a.a)}" target="_blank" rel="noopener">${esc(a.a)} op Spotify</a>
+${tr?`<ul>${tr}</ul>`:''}${a.tr.length>6?`<button class="more" data-more="${esc(a.k)}">${all?'Minder tonen':'Nog '+(a.tr.length-6)+' nummers'}</button>`:''}
+${al}
+<div class="row"><input type="text" data-eigen="${esc(a.k)}" value="${esc(k.e||'')}" placeholder="${a.tr.length?'Ander nummer (optioneel)':'Welk nummer? Leeg = Claude kiest'}" aria-label="Ander nummer voor ${esc(a.a)}">
+<button class="nee-b" data-nee="${esc(a.k)}" aria-pressed="${s==='nee'}">Niet opnemen</button></div></article>`;
+}
+function render(){
+  const L=filtered(),pages=Math.max(1,Math.ceil(L.length/PER));
+  S.p=Math.min(Math.max(S.p,0),pages-1);
+  const cur=L.slice(S.p*PER,S.p*PER+PER);
+  $('list').innerHTML=cur.length?cur.map(card).join(''):'<p class="m">Geen artiesten gevonden.</p>';
+  $('pg').textContent=`${S.p+1} / ${pages}`;$('prev').disabled=S.p===0;$('next').disabled=$('next2').disabled=S.p>=pages-1&&!cur.some(a=>!st(a));
+  stats();
+}
+function nrs(k){return (k.tr?.length||0)+(k.e?k.e.split(';').filter(x=>x.trim()).length:0)}
+function stats(){
+  const v=Object.values(S.c),bek=v.filter(k=>k.st).length;
+  $('pBek').textContent=bek;$('pTot').textContent=A.length;
+  $('pArt').textContent=v.filter(k=>k.st==='ja').length+S.own.length;
+  $('pNr').textContent=v.reduce((s,k)=>s+(k.st==='ja'?nrs(k):0),0)+S.own.reduce((s,o)=>s+o.tr.length,0);
+  $('pBar').style.width=(A.length?bek/A.length*100:0)+'%';
+  $('own').innerHTML=S.own.map((o,i)=>`<li><span style="flex:1"><b>${esc(o.a)}</b> – ${o.tr.length?esc(o.tr.join('; ')):'<span class="m">Claude kiest</span>'}</span><button data-del="${i}">Weg</button></li>`).join('');
+}
+function zet(key){const k=S.c[key]||{};k.st=k.st==='nee'?'nee':(k.tr?.length||k.e)?'ja':'gezien';S.c[key]=k;save()}
+function refresh(key){const el=document.querySelector(`article[data-k="${CSS.escape(key)}"]`),a=A.find(x=>x.k===key);if(el&&a){const d=document.createElement('div');d.innerHTML=card(a);el.replaceWith(d.firstElementChild)}stats()}
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('input[type=checkbox][data-a]')){const key=t.dataset.a,k=S.c[key]||{},s=new Set(k.tr||[]);t.checked?s.add(t.dataset.t):s.delete(t.dataset.t);k.tr=[...s];if(t.checked&&k.st==='nee')k.st='';S.c[key]=k;zet(key);refresh(key)}
+  if(t.matches('input[data-eigen]')){const key=t.dataset.eigen,k=S.c[key]||{};k.e=t.value.trim();if(k.e&&k.st==='nee')k.st='';S.c[key]=k;zet(key);refresh(key)}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.more){const k=b.dataset.more;open.has(k)?open.delete(k):open.add(k);refresh(k)}
+  if(b.dataset.nee){const key=b.dataset.nee,k=S.c[key]||{};k.st=k.st==='nee'?'':'nee';if(k.st==='nee'){k.tr=[];k.e=''}S.c[key]=k;zet(key);refresh(key)}
+  if(b.dataset.del!==undefined){S.own.splice(+b.dataset.del,1);save();stats()}
+});
+function go(d){
+  if(d>0)for(const a of filtered().slice(S.p*PER,S.p*PER+PER))if(!st(a))zet(a.k);
+  S.p+=d;if($('f').value==='open'&&d>0)S.p-=1;save();render();scrollTo(0,0);
+}
+$('next').onclick=$('next2').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('q').oninput=()=>{S.p=0;render()};$('f').onchange=()=>{S.p=0;render()};
+$('addB').onclick=()=>{const a=$('addA').value.trim();if(!a)return;S.own.push({a,tr:$('addT').value.split(';').map(x=>x.trim()).filter(Boolean)});$('addA').value='';$('addT').value='';save();stats()};
+$('copy').onclick=async()=>{
+  const L=[];for(const a of A){const k=S.c[a.k];if(k?.st==='ja'){const t=[...(k.tr||[]),...(k.e?k.e.split(';').map(x=>x.trim()).filter(Boolean):[])];L.push(a.a+': '+(t.join('; ')||'(Claude kiest)'))}}
+  for(const o of S.own)L.push(o.a+': '+(o.tr.join('; ')||'(Claude kiest)'));
+  const txt='KINK-keuzes ('+L.length+' artiesten)\n'+L.join('\n');
+  $('copyTxt').value=txt;$('copyTxt').hidden=false;
+  try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='Gekopieerd: '+L.length+' artiesten.'}catch(e){$('copyTxt').select();$('copyMsg').textContent='Selecteer de tekst hieronder en kopieer.'}
+};
+fetch('kink-artiesten.json?v=1').then(r=>r.json()).then(j=>{A=j.map((a,i)=>({...a,rank:i+1}));render()}).catch(()=>{$('list').innerHTML='<p class="m">Kon de artiestenlijst niet laden. Probeer het opnieuw.</p>'});
+}
+</script>
+</body>
+</html>

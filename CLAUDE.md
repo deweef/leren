@@ -391,6 +391,11 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   `Documenten/Claude Code/Leren/<vak>/`. Haal ze daar zelf op met de Microsoft 365-connector
   (`sharepoint_folder_search` / `read_resource`) in plaats van om uploads te vragen.
 
+- **KINK-afspeellijst** (`kink.html`, alleen Marcel (en Anja), blok `<section data-who="marcel">`, dec 2026): keuzetool voor een Spotify-afspeellijst. Data `kink-artiesten.json`
+  (± 1000 artiesten uit KINK 1500 2010/2019-2025, Album Top 1000, KINK 500, Playlist of the Year; gebouwd in de repo deweef/Muziek, `spotify/kink/scripts/keuzedata.py`).
+  Per 10 artiesten nummers aanvinken, eigen nummer, ‘Niet opnemen’, artiest op Spotify (zoeklink), ▶ per nummer. Opslag `kink-keuzes-v1` = {c:{sleutel:{tr,e,st}}, own, p}
+  (leerlog synchroniseert hem). ‘Keuzes kopiëren’ geeft tekst om in de chat te plakken; Claude maakt dan de lijst via de Spotify-connector.
+
 ## Valkuilen (uit eerdere fouten)
 - Meerkeuze-opties altijd husselen. `opt4()` zet het goede antwoord vooraan; `ask()` husselt zelf, maar wie opties
   rechtstreeks met `mcButtons()` toont moet `shuffle()` gebruiken (de Kolommentabel had altijd het goede antwoord
