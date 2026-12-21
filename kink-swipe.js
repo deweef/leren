@@ -54,6 +54,9 @@ async function api(path,opt={}){
 
 // ---------- kaarten ----------
 const K=()=>window.KINK;
+const hoes={};
+// gebogen pijl: vanaf onder-midden met een boog omhoog naar de zijkant, zoals je vinger veegt (rechts = gespiegeld via CSS)
+const PIJL='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 56 C52 30 40 16 14 16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M24 4 L10 16 L24 28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const tracks=a=>a._t||(a._t=a.tr.length?a.tr.map(t=>({...t,s:okId(t.s)?t.s:null})):[{t:'',pop:1,b:{},n:0,y:['','']}]);
 const bewaard=a=>{const k=K().S.c[a.k];return (k?.tr?.length||0)+(k?.e?1:0)};
 const lists=b=>Object.entries(b).map(([l,p])=>l+' #'+p).join(' · ');
@@ -64,9 +67,9 @@ function kaart(a,back){const t=tracks(a)[back?0:ti]||tracks(a)[0],n=tracks(a).le
 <div class="rk">#${a.rank} van ${K().A.length}${n>1?` · nummer ${(back?0:ti)+1} van ${n}`:''}${!back&&bewaard(a)?` · ${bewaard(a)} bewaard`:''}</div><h2>${esc(a.a)}</h2>
 <div class="song">${t.t?esc(t.t):'Populair nummer…'}</div>
 <div class="mt">${t.pop?'Staat alleen met albums in de lijsten'+(a.al.length?': '+esc(a.al.slice(0,2).map(x=>x.t).join(', ')):''):esc(lists(t.b))+(t.n>1?` · ${t.n}× genoteerd`:'')+(!t.y?'':' · '+(t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1]))}</div>
-${!back&&modus==='B'?'<div class="emb" id="swEmb"></div>':''}
+${!back&&modus==='A'?`<div class="cov"${t.s&&hoes[t.s]?` style="background-image:url('${hoes[t.s]}')"`:''}></div>`:''}${!back&&modus==='B'?'<div class="emb" id="swEmb"></div>':''}
 <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="hint"><span class="hn">← niet</span><span class="hj">bewaren →</span></div></div>`}
+<div class="hint"><span class="hn">${PIJL}niet</span><span class="hj">bewaren${PIJL}</span></div></div>`}
 function teken(){
   const a=Q[pos],b=Q[pos+1],st=$('swStage');
   if(!a){st.innerHTML='<div class="swc"><h2>Klaar!</h2><p>Alle artiesten zijn langs geweest. Zeg tegen Claude dat je klaar bent, dan maakt Claude de afspeellijst.</p></div>';tel();return}
@@ -131,12 +134,14 @@ async function speel(vanaf){
     if(!dev)await apparaat();
     await api('/me/player/play?device_id='+encodeURIComponent(dev),{method:'PUT',body:JSON.stringify({uris:['spotify:track:'+t.s],position_ms:0})});
     speelt=true;$('swPauze').textContent='❚❚';document.querySelector('.swc:not(.back)')?.classList.add('playing');melding('');
-    if(vanaf!=='begin'){
-      // de lengte lezen we uit de speler zelf (geen catalogus-opvraag nodig), dan naar 45%
-      for(const w of [700,1200]){await new Promise(r=>setTimeout(r,w));if(my!==gen)return;
-        let p=null;try{p=await api('/me/player/currently-playing')}catch(e){}
-        const d=p?.item?.duration_ms;if(d&&p.item.id===t.s){if(d>60000)await api('/me/player/seek?position_ms='+Math.floor(d*0.45)+'&device_id='+encodeURIComponent(dev),{method:'PUT'});break}}
-    }
+    // lengte en hoesje lezen we uit de speler zelf (geen catalogus-opvraag nodig), dan naar 45%
+    for(const w of [700,1200,1500]){await new Promise(r=>setTimeout(r,w));if(my!==gen)return;
+      let p=null;try{p=await api('/me/player/currently-playing')}catch(e){}
+      const it=p?.item;if(!it||it.id!==t.s)continue;
+      const im=it.album?.images||[];const u=(im.find(x=>x.width&&x.width<=320&&x.width>=200)||im[0])?.url;
+      if(u){hoes[t.s]=u;const el=document.querySelector('.swc:not(.back) .cov');if(el)el.style.backgroundImage=`url('${u}')`}
+      if(vanaf!=='begin'&&it.duration_ms>60000)await api('/me/player/seek?position_ms='+Math.floor(it.duration_ms*0.45)+'&device_id='+encodeURIComponent(dev),{method:'PUT'});
+      break}
   }catch(e){
     if(my!==gen)return;speelt=false;
     if(e?.s==='login')melding('Log in bij Spotify om af te spelen.','Inloggen bij Spotify');
@@ -176,8 +181,26 @@ function kiesScherm(){
   $('swA').disabled=!heeft;$('swAuit').textContent=heeft?'Nummers starten vanzelf halverwege op je iPhone (Spotify Premium).':'Nog niet ingesteld: Claude heeft eerst de Client ID van je Spotify-app nodig.';
   $('swUit').hidden=!ingelogd;tel();
 }
+// ▶ in de gewone lijst: met Spotify-login gewoon op de achtergrond afspelen i.p.v. naar de Spotify-app
+let lijstNr=null;
+function toast(t){let e=$('swToast');if(!e){e=document.createElement('div');e.id='swToast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.hidden=!t;clearTimeout(e._t);if(t)e._t=setTimeout(()=>e.hidden=true,4000)}
+async function lijstSpeel(ev){
+  const l=ev.target.closest('a[href^="https://open.spotify.com/track/"]');if(!l||l.closest('#sw')||!SPOTIFY_ID||!tok())return;
+  ev.preventDefault();const id=l.href.split('/track/')[1].split(/[?#]/)[0];
+  document.querySelectorAll('a.lspeelt').forEach(x=>{x.classList.remove('lspeelt');x.textContent='▶'});
+  try{
+    if(lijstNr===id){await api('/me/player/pause',{method:'PUT'});lijstNr=null;return}
+    if(!dev)await apparaat();
+    await api('/me/player/play?device_id='+encodeURIComponent(dev),{method:'PUT',body:JSON.stringify({uris:['spotify:track:'+id]})});
+    lijstNr=id;l.classList.add('lspeelt');l.textContent='❚❚';toast('Speelt op je iPhone · tik nog eens om te stoppen');
+  }catch(e){lijstNr=null;
+    if(e?.s===404){dev=null;toast('Je iPhone is niet bereikbaar. Open Spotify, laat iets spelen en tik opnieuw.')}
+    else if(e?.s==='login')toast('Log opnieuw in via 🎧 Swipen.');
+    else toast('Spotify gaf een fout ('+(e?.s||'onbekend')+').')}
+}
 function init(){
   if(!window.KINK)return setTimeout(init,200);
+  document.addEventListener('click',lijstSpeel);
   $('swOpen').onclick=kiesScherm;$('swDicht').onclick=dicht;$('swDicht2').onclick=dicht;
   $('swA').onclick=()=>tok()?open('A'):login();$('swB').onclick=()=>open('B');
   $('swUit').onclick=()=>{zetTok(null);kiesScherm()};
