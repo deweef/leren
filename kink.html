@@ -174,7 +174,12 @@ $('copy').onclick=async()=>{
   $('copyTxt').value=txt;$('copyTxt').hidden=false;
   try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='Gekopieerd: '+L.length+' artiesten.'}catch(e){$('copyTxt').select();$('copyMsg').textContent='Selecteer de tekst hieronder en kopieer.'}
 };
-fetch('kink-artiesten.json?v=1').then(r=>r.json()).then(j=>{A=j.map((a,i)=>({...a,rank:i+1}));render()}).catch(()=>{$('list').innerHTML='<p class="m">Kon de artiestenlijst niet laden. Probeer het opnieuw.</p>'});
+// Door elkaar: de lijst (op score) gaat in 10 banden; elke pagina krijgt er één uit elke band, dus 1 topband + 9 andere.
+// Vaste hussel (hash van de naam), zodat de volgorde op elk apparaat gelijk is.
+const hash=s=>{let h=2166136261;for(const c of s+'kink1')h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function hussel(L){const n=10,z=Math.ceil(L.length/n),B=[];for(let i=0;i<n;i++)B.push(L.slice(i*z,i*z+z).sort((x,y)=>hash(x.k)-hash(y.k)));
+  const out=[];for(let r=0;r<z;r++){const pg=[];B.forEach(b=>{if(b[r])pg.push(b[r])});pg.sort((x,y)=>hash(x.k+r)-hash(y.k+r));out.push(...pg)}return out}
+fetch('kink-artiesten.json?v=1').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)=>({...a,rank:i+1})));render()}).catch(()=>{$('list').innerHTML='<p class="m">Kon de artiestenlijst niet laden. Probeer het opnieuw.</p>'});
 }
 </script>
 </body>
