@@ -62,6 +62,43 @@ section.add{background:var(--card);border:1px solid var(--line);border-radius:12
 section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
 #own li{padding:4px 0}
 @media (max-width:600px){header p{display:none}}
+
+#swOpen{background:#1DB954;border-color:#1DB954;color:#fff}
+#sw{position:fixed;inset:0;z-index:50;background:#151213;color:#f4efef;display:flex;flex-direction:column}
+#sw[hidden],#sw [hidden]{display:none!important}
+.swh{display:flex;align-items:center;gap:10px;padding:12px 16px 4px;flex-wrap:wrap}
+.swh h2{font:400 22px/1 "Archivo Black",sans-serif;margin:0;flex:1 0 auto}.swh .swn{flex-basis:100%;order:3}.swh h2 b{color:#e0173a;font-weight:400}
+.swn{font-size:14px;color:#b3a8aa;font-weight:600}.swn span{color:#fff}
+#sw button{background:#221d1f;border-color:#3a3335;color:#f4efef}
+#swMsg{margin:6px 16px 0;padding:10px 12px;border-radius:10px;background:#3b2a12;color:#ffe3b0;font-size:15px}
+#swMsg button{margin-top:8px}
+#swKies,#swSpel{flex:1;display:flex;flex-direction:column;min-height:0}
+#swKies{justify-content:center;gap:12px;padding:20px;max-width:560px;margin:0 auto;width:100%}
+#swKies h3{font:400 28px/1.1 "Archivo Black",sans-serif;margin:0}#swKies p{margin:0;color:#b3a8aa;font-size:15px}
+#swKies .gr{background:#1DB954!important;border-color:#1DB954!important;color:#fff!important;min-height:56px;font-size:17px}
+#swKies button:disabled{opacity:.45}
+#swStage{flex:1;position:relative;margin:10px 16px;min-height:0}
+.swc{position:absolute;inset:0;background:#221d1f;border:1px solid #3a3335;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.swc.back{transform:scale(.95) translateY(10px);opacity:.5;pointer-events:none}
+.swc .rk{font-size:14px;color:#b3a8aa;font-weight:700}
+.swc h2{font:400 clamp(30px,9vw,50px)/1.02 "Archivo Black",sans-serif;margin:0;overflow-wrap:anywhere}
+.swc .song{font-size:clamp(21px,6vw,30px);font-weight:700;line-height:1.15}
+.swc .mt{font-size:14px;color:#b3a8aa}
+.swc .emb{touch-action:auto}.swl{color:#1DB954;font-weight:700}
+.swc .eq{margin-top:auto;display:flex;align-items:flex-end;gap:5px;height:40px}
+.swc .eq i{width:8px;background:#e0173a;border-radius:3px;height:20%}
+.swc.playing .eq i{animation:swb 1s ease-in-out infinite}
+.swc .eq i:nth-child(2){animation-delay:.2s}.swc .eq i:nth-child(3){animation-delay:.4s}.swc .eq i:nth-child(4){animation-delay:.1s}
+@keyframes swb{0%,100%{height:20%}50%{height:100%}}
+.hint{display:flex;justify-content:space-between;font-weight:700;font-size:17px}.hn{color:#e0173a}.hj{color:#2fbf71}
+.stamp{position:absolute;top:24px;padding:6px 14px;border:4px solid;border-radius:10px;font:400 24px/1 "Archivo Black",sans-serif;opacity:0;transform:rotate(-12deg)}
+.stamp.ja{left:16px;color:#2fbf71;border-color:#2fbf71}.stamp.nee{right:16px;color:#e0173a;border-color:#e0173a;transform:rotate(12deg)}
+.swt{display:flex;justify-content:center;gap:8px;padding:0 12px 6px;flex-wrap:wrap}
+.swb{display:flex;justify-content:center;align-items:center;gap:18px;padding:4px 16px calc(14px + env(safe-area-inset-bottom))}
+.swb .lb{display:flex;align-items:center;gap:8px;font-weight:700;color:#b3a8aa}
+.rnd{width:70px;height:70px;border-radius:50%!important;font-size:28px;padding:0}
+#swNeeB{color:#e0173a!important;border-color:#e0173a!important}#swJaB{color:#2fbf71!important;border-color:#2fbf71!important}
+@media (prefers-reduced-motion:reduce){.swc.playing .eq i{animation:none;height:60%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -86,6 +123,7 @@ section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
 <button id="prev" aria-label="Vorige">‹</button>
 <span class="pg" id="pg"></span>
 <button id="next" class="p">Volgende ›</button>
+<button id="swOpen">🎧 Swipen</button>
 </div></div>
 <main class="w" id="list"><p class="m">Artiesten laden…</p></main>
 <div class="w foot">
@@ -182,8 +220,28 @@ $('copy').onclick=async()=>{
 const hash=s=>{let h=2166136261;for(const c of s+'kink1')h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 function hussel(L){const n=10,z=Math.ceil(L.length/n),B=[];for(let i=0;i<n;i++)B.push(L.slice(i*z,i*z+z).sort((x,y)=>hash(x.k)-hash(y.k)));
   const out=[];for(let r=0;r<z;r++){const pg=[];B.forEach(b=>{if(b[r])pg.push(b[r])});pg.sort((x,y)=>hash(x.k+r)-hash(y.k+r));out.push(...pg)}return out}
+window.KINK={get A(){return A},get S(){return S},save,render};
 fetch('kink-artiesten.json?v=2').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)=>({...a,rank:i+1})));render()}).catch(()=>{$('list').innerHTML='<p class="m">Kon de artiestenlijst niet laden. Probeer het opnieuw.</p>'});
 }
 </script>
+<div id="sw" hidden>
+<div class="swh"><h2>KINK<b>·</b>swipe</h2><div class="swn"><span id="swJa">0</span> bewaard · <span id="swNee">0</span> weg · <span id="swTe">…</span> te gaan</div><button id="swDicht" aria-label="Sluiten">✕ Sluiten</button></div>
+<div id="swMsg" hidden></div>
+<div id="swKies">
+<h3>Swipe je afspeellijst bij elkaar</h3>
+<p><b style="color:#2fbf71">Naar rechts = bewaren ♥</b>, <b style="color:#e0173a">naar links = weg ✕</b>. Je keuzes komen bij je vinkjes.</p>
+<button class="gr" id="swA">Inloggen bij Spotify en starten</button><p id="swAuit"></p>
+<button id="swB">Zonder inloggen: met de speler in de pagina</button><p>Reserve: op de iPhone tik je per nummer zelf op ▶, en je hoort een fragment van 30 seconden.</p>
+<button id="swUit" hidden>Uitloggen bij Spotify</button>
+<button id="swDicht2">Terug naar de lijst</button>
+</div>
+<div id="swSpel" hidden>
+<p class="swn" id="swMode" style="margin:0 16px"></p>
+<div id="swStage"></div>
+<div class="swt"><button id="swTerug">↶ Terug</button><button id="swHeel">Heel nummer</button><button id="swAnder">Ander nummer</button><button id="swPauze">❚❚</button></div>
+<div class="swb"><span class="lb">Weg<button class="rnd" id="swNeeB" aria-label="Weg">✕</button></span><span class="lb"><button class="rnd" id="swJaB" aria-label="Bewaren">♥</button>Bewaren</span></div>
+</div>
+</div>
+<script src="kink-swipe.js?v=1"></script>
 </body>
 </html>

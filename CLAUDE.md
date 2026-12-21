@@ -394,7 +394,12 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
 - **KINK-afspeellijst** (`kink.html`, alleen Marcel (en Anja), blok `<section data-who="marcel">`, dec 2026): keuzetool voor een Spotify-afspeellijst. Data `kink-artiesten.json`
   (± 1380 artiesten uit KINK 1500 2010/2019-2025, Album Top 1000, KINK 500, Playlist of the Year, plus Pinguin Radio: Snob 2000 2012-2026 en Top 150 van de IJsberg (nieuwe artiesten alleen uit de IJsberg of ≥ 8 jaargangen Snob); gebouwd in de repo deweef/Muziek, `spotify/kink/scripts/keuzedata.py`).
   Per 5 of 10 artiesten (keuze `per`, door elkaar: elke pagina één per tiende van de ranglijst, vaste hash-hussel) nummers aanvinken, eigen nummer, ‘Niet opnemen’, artiest op Spotify (zoeklink), ▶ per nummer. Opslag `kink-keuzes-v1` = {c:{sleutel:{tr,e,st}}, own, p}
-  (leerlog synchroniseert hem). ‘Keuzes kopiëren’ geeft tekst om in de chat te plakken (reserve). Claude leest de keuzes zelf via `?actie=stand&naam=marcel` (sleutel `v2-kink-keuzes-v1`; script.google.com en script.googleusercontent.com staan sinds 21 dec in het netwerk van de cloudsessie) en maakt de lijst via de Spotify-connector.
+  (leerlog synchroniseert hem).
+  **Swipe-modus** (knop 🎧 Swipen, `kink-swipe.js?v=N`, scherm `#sw`; Dana's idee): kaart per artiest + nummer, rechts = bewaren, links = weg,
+  keuzes in dezelfde `kink-keuzes-v1` (st 'ja'/'nee', titel in `tr`; album-artiest: gevonden titel in `e`). A = Spotify Web API met Marcels eigen
+  Spotify-app (`SPOTIFY_ID` bovenin kink-swipe.js, PKCE-login, redirect = kink.html, tokens in `leren-spotify` zodat ze niet synchroniseren):
+  `PUT /me/player/play` met `position_ms` = 45% (duur via `/tracks/{id}`), apparaat = iPhone uit `/me/player/devices`, ontbrekend id via `/search`.
+  B = reserve zonder inloggen: Spotify Embed IFrame API (iPhone: zelf op ▶ tikken, 30 s-fragment). ‘Keuzes kopiëren’ geeft tekst om in de chat te plakken (reserve). Claude leest de keuzes zelf via `?actie=stand&naam=marcel` (sleutel `v2-kink-keuzes-v1`; script.google.com en script.googleusercontent.com staan sinds 21 dec in het netwerk van de cloudsessie) en maakt de lijst via de Spotify-connector.
 
 ## Valkuilen (uit eerdere fouten)
 - Meerkeuze-opties altijd husselen. `opt4()` zet het goede antwoord vooraan; `ask()` husselt zelf, maar wie opties

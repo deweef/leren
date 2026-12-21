@@ -1,0 +1,173 @@
+/* KINK-swipe: per kaart één artiest + nummer, rechts = bewaren, links = weg.
+   A: bedient je eigen Spotify-app via de Spotify Web API (eigen Spotify-app van Marcel, inloggen met PKCE, geen server nodig).
+      Speelt vanaf 45% van het nummer. Sleutels in localStorage onder 'leren-spotify' (leren-* wordt niet gesynchroniseerd).
+   B: reserve zonder inloggen: de Spotify-speler in de pagina (iPhone: tik op ▶ in de speler, 30 s-fragment).
+   Keuzes gaan in dezelfde opslag als de vinkjes (KINK.S.c), dus leerlog synchroniseert ze. */
+(function(){
+const SPOTIFY_ID=''; // Client ID van Marcels Spotify-app (developer.spotify.com); leeg = alleen B
+const REDIR=location.origin+location.pathname;
+const SCOPES='user-modify-playback-state user-read-playback-state';
+const TK='leren-spotify';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okId=s=>typeof s==='string'&&/^[A-Za-z0-9]{10,}$/.test(s);
+let Q=[],pos=0,ti=0,hist=[],modus=null,dev=null,speelt=false,gen=0,bezig=false,dur={},gevonden={};
+
+// ---------- Spotify-inlog (PKCE) ----------
+const tok=()=>{try{return JSON.parse(localStorage.getItem(TK)||'null')}catch(e){return null}};
+const zetTok=t=>{try{t?localStorage.setItem(TK,JSON.stringify(t)):localStorage.removeItem(TK)}catch(e){}};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function login(){
+  const v=b64(crypto.getRandomValues(new Uint8Array(48)));
+  const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+  try{sessionStorage.setItem('leren-sp-v',v)}catch(e){}
+  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:SPOTIFY_ID,scope:SCOPES,redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:ch,state:'kink'});
+}
+async function tokenAanvraag(body){
+  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:SPOTIFY_ID,...body})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||'inloggen mislukt');
+  const old=tok()||{};zetTok({a:j.access_token,r:j.refresh_token||old.r,t:Date.now()+(j.expires_in-60)*1000});
+}
+async function terugVanSpotify(){
+  const p=new URLSearchParams(location.search);if(p.get('state')!=='kink')return false;
+  history.replaceState(null,'',REDIR);
+  if(p.get('error')){alertje('Inloggen bij Spotify is afgebroken.');return true}
+  let v=null;try{v=sessionStorage.getItem('leren-sp-v')}catch(e){}
+  try{await tokenAanvraag({grant_type:'authorization_code',code:p.get('code'),redirect_uri:REDIR,code_verifier:v||''})}catch(e){alertje('Inloggen bij Spotify mislukt: '+e.message)}
+  return true;
+}
+async function access(){
+  const t=tok();if(!t)throw {s:'login'};
+  if(Date.now()<t.t)return t.a;
+  try{await tokenAanvraag({grant_type:'refresh_token',refresh_token:t.r})}catch(e){zetTok(null);throw {s:'login'}}
+  return tok().a;
+}
+async function api(path,opt={}){
+  const a=await access();
+  const r=await fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+a,'Content-Type':'application/json'}});
+  if(r.status===204)return null;
+  let j=null;try{j=await r.json()}catch(e){}
+  if(r.status===401){zetTok(null);throw {s:'login'}}
+  if(!r.ok)throw {s:r.status,reden:j?.error?.reason||j?.error?.message||''};
+  return j;
+}
+
+// ---------- kaarten ----------
+const K=()=>window.KINK;
+const tracks=a=>a._t||(a._t=a.tr.length?a.tr.map(t=>({...t,s:okId(t.s)?t.s:null})):[{t:'',pop:1,b:{},n:0,y:['','']}]);
+const lists=b=>Object.entries(b).map(([l,p])=>l+' #'+p).join(' · ');
+function tel(){const c=K().S.c;let j=0,n=0;for(const v of Object.values(c)){if(v.st==='ja')j++;if(v.st==='nee')n++}
+  $('swJa').textContent=j;$('swNee').textContent=n;$('swTe').textContent=K().A.filter(a=>!c[a.k]?.st).length}
+function kaart(a,back){const t=tracks(a)[back?0:ti]||tracks(a)[0],n=tracks(a).length;
+  return `<div class="swc${back?' back':''}"><span class="stamp ja">BEWAREN</span><span class="stamp nee">WEG</span>
+<div class="rk">#${a.rank} van ${K().A.length}${n>1?` · nummer ${(back?0:ti)+1} van ${n}`:''}</div><h2>${esc(a.a)}</h2>
+<div class="song">${t.t?esc(t.t):'Populair nummer…'}</div>
+<div class="mt">${t.pop?'Staat alleen met albums in de lijsten'+(a.al.length?': '+esc(a.al.slice(0,2).map(x=>x.t).join(', ')):''):esc(lists(t.b))+(t.n>1?` · ${t.n}× genoteerd`:'')+' · '+(t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1])}</div>
+${!back&&modus==='B'?'<div class="emb" id="swEmb"></div>':''}
+<div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="hint"><span class="hn">← weg</span><span class="hj">bewaren →</span></div></div>`}
+function teken(){
+  const a=Q[pos],b=Q[pos+1],st=$('swStage');
+  if(!a){st.innerHTML='<div class="swc"><h2>Klaar!</h2><p>Alle artiesten zijn langs geweest. Zeg tegen Claude dat je klaar bent, dan maakt Claude de afspeellijst.</p></div>';tel();return}
+  st.innerHTML=(b?kaart(b,true):'')+kaart(a,false);
+  const c=st.lastElementChild;c.classList.toggle('playing',speelt&&modus==='A');veeg(c);tel();
+  if(modus==='B')embed();
+}
+function veeg(c){
+  let x0=null,dx=0;
+  c.addEventListener('pointerdown',e=>{if(e.target.closest('button,iframe,.emb'))return;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'});
+  c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;c.querySelector('.stamp.ja').style.opacity=Math.max(0,dx/100);c.querySelector('.stamp.nee').style.opacity=Math.max(0,-dx/100)});
+  const los=()=>{if(x0===null)return;x0=null;c.style.transition='transform .25s';
+    if(Math.abs(dx)>100){const r=dx>0;c.style.transform=`translateX(${r?600:-600}px) rotate(${r?30:-30}deg)`;bezig=true;setTimeout(()=>{bezig=false;kies(r?'ja':'nee')},180)}
+    else{c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}};
+  c.addEventListener('pointerup',los);c.addEventListener('pointercancel',los);
+}
+function kies(keuze){
+  const a=Q[pos];if(!a||bezig)return;const t=tracks(a)[ti];const c=K().S.c;
+  hist.push({pos,ti,oud:c[a.k]?JSON.parse(JSON.stringify(c[a.k])):null});
+  c[a.k]=keuze==='ja'?{...(c[a.k]||{}),tr:[...new Set([...(c[a.k]?.tr||[]),...(t.t?[t.t]:[])])],e:c[a.k]?.e||(t.t?'':'(Claude kiest)'),st:'ja'}:{...(c[a.k]||{}),st:'nee',tr:[],e:''};
+  if(t.pop&&t.t&&keuze==='ja'){c[a.k].tr=[];c[a.k].e=t.t}
+  K().save();pos++;ti=0;while(Q[pos]&&c[Q[pos].k]?.st)pos++;teken();speel();
+}
+
+// ---------- A: afspelen via de Web API ----------
+function melding(t,knop){const m=$('swMsg');m.innerHTML=t?esc(t)+(knop?`<br><button id="swOpn">${esc(knop)}</button>`:''):'';m.hidden=!t;
+  if(knop)$('swOpn').onclick=()=>knop.startsWith('Inloggen')?login():(dev=null,speel())}
+async function zoekId(a,t){
+  const k=a.k+'|'+t.t;if(k in gevonden)return gevonden[k];
+  const q=t.t?`track:${t.t} artist:${a.a}`:`artist:${a.a}`;
+  let j=await api('/search?'+new URLSearchParams({q,type:'track',limit:'1',market:'from_token'}));
+  let it=j?.tracks?.items?.[0];
+  if(!it&&t.t){j=await api('/search?'+new URLSearchParams({q:t.t+' '+a.a,type:'track',limit:'1',market:'from_token'}));it=j?.tracks?.items?.[0]}
+  gevonden[k]=it?{id:it.id,d:it.duration_ms,n:it.name}:null;return gevonden[k];
+}
+async function duur(id){if(dur[id])return dur[id];const j=await api('/tracks/'+id);dur[id]=j?.duration_ms||0;return dur[id]}
+async function apparaat(){
+  const j=await api('/me/player/devices');const d=j?.devices||[];
+  dev=(d.find(x=>x.is_active&&x.type==='Smartphone')||d.find(x=>x.type==='Smartphone')||d.find(x=>x.is_active)||d[0])?.id||null;
+  if(!dev)throw {s:404,reden:'NO_ACTIVE_DEVICE'};
+}
+async function speel(vanaf){
+  if(modus!=='A')return;const a=Q[pos];if(!a)return;const my=++gen;const t=tracks(a)[ti];
+  try{
+    if(!t.s){const f=await zoekId(a,t);if(my!==gen)return;if(!f){melding('Dit nummer staat niet op Spotify. Kies een ander nummer of swipe verder.');return}
+      t.s=f.id;dur[f.id]=f.d;if(!t.t){t.t=f.n;const so=document.querySelector('.swc:not(.back) .song');if(so)so.textContent=f.n}}
+    const d=await duur(t.s);if(my!==gen)return;
+    if(!dev)await apparaat();
+    const ms=vanaf==='begin'||d<60000?0:Math.floor(d*0.45);
+    await api('/me/player/play?device_id='+encodeURIComponent(dev),{method:'PUT',body:JSON.stringify({uris:['spotify:track:'+t.s],position_ms:ms})});
+    speelt=true;$('swPauze').textContent='❚❚';document.querySelector('.swc:not(.back)')?.classList.add('playing');melding('');
+    vooruit();
+  }catch(e){
+    if(my!==gen)return;speelt=false;
+    if(e?.s==='login')melding('Log in bij Spotify om af te spelen.','Inloggen bij Spotify');
+    else if(e?.s===404){dev=null;melding('Je iPhone is niet bereikbaar voor Spotify. Open Spotify, laat iets spelen en tik dan hieronder.','Opnieuw verbinden')}
+    else if(e?.s===403)melding('Spotify weigert het afspelen'+(e.reden?' ('+e.reden+')':'')+'. Afspelen bedienen kan alleen met Premium.');
+    else melding('Spotify gaf een fout ('+(e?.s||e?.message||'onbekend')+'). Probeer opnieuw of swipe verder.','Opnieuw verbinden');
+  }
+}
+function vooruit(){for(let i=pos+1;i<Math.min(Q.length,pos+4);i++){const t=tracks(Q[i])[0];if(t.s)duur(t.s).catch(()=>{})}}
+
+// ---------- B: Spotify-speler in de pagina ----------
+let ifApi=null,ctl=null,ctlKlaar=false,wilUri=null;
+function embed(){
+  const a=Q[pos],t=tracks(a)[ti],el=$('swEmb');if(!el)return;
+  if(!t.s){el.innerHTML=`<a class="swl" href="https://open.spotify.com/search/${encodeURIComponent((t.t?t.t+' ':'')+a.a)}" target="_blank" rel="noopener">Zoek op Spotify ↗</a>`;ctl=null;return}
+  wilUri='spotify:track:'+t.s;
+  if(!ifApi){if(!window.__spApi){window.__spApi=1;window.onSpotifyIframeApiReady=x=>{ifApi=x;embed()};const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.body.appendChild(s)}return}
+  const host=document.createElement('div');el.innerHTML='';el.appendChild(host);ctlKlaar=false;
+  ifApi.createController(host,{uri:wilUri,width:'100%',height:80},c=>{ctl=c;c.addListener('ready',()=>{ctlKlaar=true;try{c.play()}catch(e){}})});
+}
+
+// ---------- scherm ----------
+function alertje(t){const m=$('swMsg');if(m){m.textContent=t;m.hidden=false}}
+function open(m){
+  modus=m;const c=K().S.c;Q=K().A.slice();pos=0;ti=0;hist=[];while(Q[pos]&&c[Q[pos].k]?.st)pos++;
+  $('sw').hidden=false;document.body.style.overflow='hidden';$('swKies').hidden=true;$('swSpel').hidden=false;
+  $('swMode').textContent=m==='A'?'Speelt via je Spotify-app':'Tik op ▶ in de speler';
+  $('swPauze').hidden=$('swHeel').hidden=m!=='A';
+  melding('');teken();speel();
+}
+function dicht(){$('sw').hidden=true;document.body.style.overflow='';if(modus==='A'&&speelt)api('/me/player/pause',{method:'PUT'}).catch(()=>{});speelt=false;modus=null;K().render()}
+function kiesScherm(){
+  $('sw').hidden=false;document.body.style.overflow='hidden';$('swKies').hidden=false;$('swSpel').hidden=true;
+  const heeft=!!SPOTIFY_ID,ingelogd=!!tok();
+  $('swA').textContent=ingelogd?'Start: speel via mijn Spotify-app':'Inloggen bij Spotify en starten';
+  $('swA').disabled=!heeft;$('swAuit').textContent=heeft?'Nummers starten vanzelf halverwege op je iPhone (Spotify Premium).':'Nog niet ingesteld: Claude heeft eerst de Client ID van je Spotify-app nodig.';
+  $('swUit').hidden=!ingelogd;tel();
+}
+function init(){
+  if(!window.KINK)return setTimeout(init,200);
+  $('swOpen').onclick=kiesScherm;$('swDicht').onclick=dicht;$('swDicht2').onclick=dicht;
+  $('swA').onclick=()=>tok()?open('A'):login();$('swB').onclick=()=>open('B');
+  $('swUit').onclick=()=>{zetTok(null);kiesScherm()};
+  $('swJaB').onclick=()=>kies('ja');$('swNeeB').onclick=()=>kies('nee');
+  $('swHeel').onclick=()=>speel('begin');
+  $('swAnder').onclick=()=>{const a=Q[pos];if(!a)return;const n=tracks(a).length;if(n<2)return melding('Van deze artiest is er maar één nummer.');ti=(ti+1)%n;teken();speel()};
+  $('swPauze').onclick=async()=>{try{if(speelt){await api('/me/player/pause',{method:'PUT'});speelt=false;$('swPauze').textContent='▶';document.querySelector('.swc:not(.back)')?.classList.remove('playing')}else speel()}catch(e){}};
+  $('swTerug').onclick=()=>{const h=hist.pop();if(!h)return;const a=Q[h.pos];const c=K().S.c;if(h.oud)c[a.k]=h.oud;else delete c[a.k];K().save();pos=h.pos;ti=h.ti;teken();speel()};
+  document.addEventListener('keydown',e=>{if($('sw').hidden||$('swSpel').hidden)return;if(e.key==='ArrowRight')kies('ja');if(e.key==='ArrowLeft')kies('nee');if(e.key==='Escape')dicht()});
+  terugVanSpotify().then(t=>{if(t&&tok()){const w=()=>K().A.length?open('A'):setTimeout(w,200);w()}});
+}
+init();
+})();
