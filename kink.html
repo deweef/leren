@@ -69,7 +69,7 @@ section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
 <header><div class="w">
 <a href="index.html" class="terug">‹ Alle vakken</a>
 <h1>KINK-afspeellijst</h1>
-<p>Alle artiesten uit de KINK 1500 (2010 en 2019–2025), de Album Top 1000, de KINK 500 en de jaarlijsten. Vink per artiest de nummers aan die op de Spotify-lijst moeten. Alles wordt bewaard en gaat mee naar je andere apparaten.</p>
+<p>Alle artiesten uit de KINK 1500 (2010 en 2019–2025), de Album Top 1000, de KINK 500, de KINK-jaarlijsten en van Pinguin Radio de Snob 2000 (2012–2026) en de Top 150 van de IJsberg. Vink per artiest de nummers aan die op de Spotify-lijst moeten. Alles wordt bewaard en gaat mee naar je andere apparaten.</p>
 <div class="prog"><span><b id="pTe">…</b>nog te gaan</span><span><b id="pBek">0</b>van <span id="pTot">…</span> bekeken</span><span><b id="pArt">0</b>artiesten</span><span><b id="pNr">0</b>nummers</span></div>
 <div class="bar"><i id="pBar"></i></div>
 </div></header>
@@ -94,7 +94,7 @@ section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
 </div>
 <div class="w"><section class="add">
 <h2>Zelf toevoegen</h2>
-<p class="m">Een artiest die in geen KINK-lijst staat, zoals Shaka Ponk.</p>
+<p class="m">Een artiest die in geen van de lijsten staat.</p>
 <div class="row"><input type="text" id="addA" placeholder="Artiest" aria-label="Artiest"><input type="text" id="addT" placeholder="Nummer(s), met ; ertussen" aria-label="Nummers"><button id="addB" class="p">Toevoegen</button></div>
 <ul id="own"></ul>
 <h2 style="margin-top:16px">Klaar? Naar Claude</h2>
@@ -119,8 +119,8 @@ function filtered(){
     if(f==='open'&&s)return false;if(f==='ja'&&s!=='ja')return false;if(f==='nee'&&s!=='nee')return false;if(f==='gezien'&&s!=='gezien')return false;
     if(q&&!a.a.toLowerCase().includes(q)&&!a.tr.some(t=>t.t.toLowerCase().includes(q)))return false;return true});
 }
-const lists=b=>Object.entries(b).map(([l,p])=>(l==='Album'?'':'KINK ')+l+' #'+p).join(', ');
-function counts(a){const [k,al,j,f]=a.c,o=[];if(k)o.push(k+'× KINK 1500');if(f)o.push(f+'× KINK 500');if(al)o.push(al+'× Album Top 1000');if(j)o.push(j+'× jaarlijst');return o.join(' · ')||'Staat in geen KINK-lijst'}
+const lists=b=>Object.entries(b).map(([l,p])=>l+' #'+p).join(', ');
+function counts(a){const [k,al,j,f,sn,ij]=a.c,o=[];if(k)o.push(k+'× KINK 1500');if(f)o.push(f+'× KINK 500');if(al)o.push(al+'× Album Top 1000');if(j)o.push(j+'× KINK jaarlijst');if(sn)o.push(sn+'× Snob 2000');if(ij)o.push(ij+'× IJsberg');return o.join(' · ')||'Staat in geen lijst'}
 const spArt=a=>'https://open.spotify.com/search/'+encodeURIComponent(a)+'/artists';
 function card(a){
   const k=S.c[a.k]||{},sel=new Set(k.tr||[]),s=k.st||'',all=open.has(a.k),show=all?a.tr:a.tr.slice(0,6);
@@ -182,7 +182,7 @@ $('copy').onclick=async()=>{
 const hash=s=>{let h=2166136261;for(const c of s+'kink1')h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 function hussel(L){const n=10,z=Math.ceil(L.length/n),B=[];for(let i=0;i<n;i++)B.push(L.slice(i*z,i*z+z).sort((x,y)=>hash(x.k)-hash(y.k)));
   const out=[];for(let r=0;r<z;r++){const pg=[];B.forEach(b=>{if(b[r])pg.push(b[r])});pg.sort((x,y)=>hash(x.k+r)-hash(y.k+r));out.push(...pg)}return out}
-fetch('kink-artiesten.json?v=1').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)=>({...a,rank:i+1})));render()}).catch(()=>{$('list').innerHTML='<p class="m">Kon de artiestenlijst niet laden. Probeer het opnieuw.</p>'});
+fetch('kink-artiesten.json?v=2').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)=>({...a,rank:i+1})));render()}).catch(()=>{$('list').innerHTML='<p class="m">Kon de artiestenlijst niet laden. Probeer het opnieuw.</p>'});
 }
 </script>
 </body>
