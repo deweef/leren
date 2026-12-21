@@ -70,7 +70,7 @@ section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
 <a href="index.html" class="terug">‹ Alle vakken</a>
 <h1>KINK-afspeellijst</h1>
 <p>Alle artiesten uit de KINK 1500 (2010 en 2019–2025), de Album Top 1000, de KINK 500 en de jaarlijsten. Vink per artiest de nummers aan die op de Spotify-lijst moeten. Alles wordt bewaard en gaat mee naar je andere apparaten.</p>
-<div class="prog"><span><b id="pBek">0</b>van <span id="pTot">…</span> bekeken</span><span><b id="pArt">0</b>artiesten</span><span><b id="pNr">0</b>nummers</span></div>
+<div class="prog"><span><b id="pTe">…</b>nog te gaan</span><span><b id="pBek">0</b>van <span id="pTot">…</span> bekeken</span><span><b id="pArt">0</b>artiesten</span><span><b id="pNr">0</b>nummers</span></div>
 <div class="bar"><i id="pBar"></i></div>
 </div></header>
 <div class="tools"><div class="w">
@@ -79,6 +79,7 @@ section.add h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:0 0 6px}
 <option value="all">Alle artiesten</option>
 <option value="open">Nog niet bekeken</option>
 <option value="ja">Gekozen</option>
+<option value="gezien">Bekeken, geen keuze</option>
 <option value="nee">Niet opnemen</option>
 </select>
 <select id="per" aria-label="Artiesten per keer"><option value="5">5 per keer</option><option value="10">10 per keer</option></select>
@@ -115,7 +116,7 @@ const st=a=>S.c[a.k]?.st||'';
 function filtered(){
   const q=$('q').value.trim().toLowerCase(),f=$('f').value;
   return A.filter(a=>{const s=st(a);
-    if(f==='open'&&s)return false;if(f==='ja'&&s!=='ja')return false;if(f==='nee'&&s!=='nee')return false;
+    if(f==='open'&&s)return false;if(f==='ja'&&s!=='ja')return false;if(f==='nee'&&s!=='nee')return false;if(f==='gezien'&&s!=='gezien')return false;
     if(q&&!a.a.toLowerCase().includes(q)&&!a.tr.some(t=>t.t.toLowerCase().includes(q)))return false;return true});
 }
 const lists=b=>Object.entries(b).map(([l,p])=>(l==='Album'?'':'KINK ')+l+' #'+p).join(', ');
@@ -144,7 +145,7 @@ function render(){
 function nrs(k){return (k.tr?.length||0)+(k.e?k.e.split(';').filter(x=>x.trim()).length:0)}
 function stats(){
   const v=Object.values(S.c),bek=v.filter(k=>k.st).length;
-  $('pBek').textContent=bek;$('pTot').textContent=A.length;
+  $('pBek').textContent=bek;$('pTe').textContent=A.filter(a=>!st(a)).length;$('pTot').textContent=A.length;
   $('pArt').textContent=v.filter(k=>k.st==='ja').length+S.own.length;
   $('pNr').textContent=v.reduce((s,k)=>s+(k.st==='ja'?nrs(k):0),0)+S.own.reduce((s,o)=>s+o.tr.length,0);
   $('pBar').style.width=(A.length?bek/A.length*100:0)+'%';
