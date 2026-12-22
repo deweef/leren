@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>Spotify-test</title>
+<style>
+*{touch-action:manipulation}
+body{margin:0;background:#151213;color:#f4efef;font:17px/1.5 system-ui,sans-serif;padding:20px;max-width:560px}
+h1{font-size:26px;margin:0 0 8px}p{color:#b3a8aa}
+li{margin:8px 0}b.ok{color:#2fbf71}b.nee{color:#e0173a}
+a{color:#1DB954}
+</style>
+</head>
+<body>
+<h1>Spotify-test</h1>
+<p>Deze pagina kijkt welke soorten opvragingen Spotify toestaat voor jouw app. Claude leest de uitkomst automatisch.</p>
+<ol id="uit"><li>Bezig…</li></ol>
+<p id="eind"></p>
+<script>
+(async()=>{
+const ID='89ec06d74c5444a3810a096fe075d5c4',TK='leren-spotify',uit=document.getElementById('uit');
+const tok=()=>{try{return JSON.parse(localStorage.getItem(TK)||'null')}catch(e){return null}};
+let t=tok();
+if(!t){uit.innerHTML='<li>Je bent niet ingelogd bij Spotify. Open eerst de <a href="kink.html">KINK-pagina</a>, tik op 🎧 Swipen en log in. Kom daarna hier terug.</li>';return}
+if(Date.now()>=t.t){try{const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:ID,grant_type:'refresh_token',refresh_token:t.r})});const j=await r.json();if(!r.ok)throw 0;t={a:j.access_token,r:j.refresh_token||t.r,t:Date.now()+(j.expires_in-60)*1000,sc:j.scope??t.sc};localStorage.setItem(TK,JSON.stringify(t))}catch(e){uit.innerHTML='<li>Inloggen is verlopen. Open de <a href="kink.html">KINK-pagina</a>, tik op 🎧 Swipen en log opnieuw in.</li>';return}}
+const T=[['Albums van een artiest','/artists/7gW0r5CkdEUMm42w9XpyZO/albums?include_groups=album,single,appears_on&limit=5'],
+ ['Nummers op een album','/albums/1rpCHilZQkw84A3Y9czvMO/tracks?limit=5'],
+ ['Lengte van nummers','/tracks?ids=43iIQbw5hx986dUEZbr3eN'],
+ ['Eén nummer','/tracks/43iIQbw5hx986dUEZbr3eN'],
+ ['Populairste nummers','/artists/7gW0r5CkdEUMm42w9XpyZO/top-tracks'],
+ ['Zoeken','/search?q=Laufey&type=artist&limit=1']];
+const res={};uit.innerHTML='';
+for(const [n,p] of T){let s,x='';try{const r=await fetch('https://api.spotify.com/v1'+p,{headers:{Authorization:'Bearer '+t.a}});s=r.status;const j=await r.json().catch(()=>null);x=s===200?'':(j?.error?.message||'');if(s===200)x=JSON.stringify(j).length+' tekens'}catch(e){s='fout';x=String(e)}
+ res[n]=s+' '+x;uit.insertAdjacentHTML('beforeend','<li>'+n+': '+(s===200?'<b class="ok">mag</b>':'<b class="nee">geweigerd</b> ('+s+' '+x.replace(/[<>&]/g,'')+')')+'</li>')}
+try{localStorage.setItem('spotify-test',JSON.stringify({ts:new Date().toISOString(),res}))}catch(e){}
+document.getElementById('eind').textContent='Klaar. Zeg tegen Claude dat de test gedaan is.';
+})();
+</script>
+</body>
+</html>
