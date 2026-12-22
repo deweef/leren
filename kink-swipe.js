@@ -55,21 +55,32 @@ async function api(path,opt={}){
 // ---------- kaarten ----------
 const K=()=>window.KINK;
 const hoes={};
+// spelers: het hoesje (--hoes) komt in het midden van de plaat / cd / cassette / tussen de speakers
+const DEK={
+ lp:'<div class="dek"><div class="sp"><div class="draai plaat"><i class="lab"></i></div><i class="glans"></i><i class="arm"></i></div></div>',
+ cd:'<div class="dek"><div class="sp"><div class="draai plaat"><i class="lab"></i></div><i class="glans"></i></div></div>',
+ cas:'<div class="dek"><div class="sp"><i class="etiket"></i><div class="raam"><i class="draai spoel"></i><i class="draai spoel"></i></div></div></div>',
+ radio:'<div class="dek"><div class="sp"><i class="rooster"></i><div class="vu"><i class="schaal"></i><i class="naald"></i><i class="lab"></i></div><i class="rooster"></i></div></div>',
+ spk:'<div class="dek"><div class="sp"><div class="box"><i class="kegel"></i><i class="kegel klein"></i></div><i class="lab"></i><div class="box"><i class="kegel"></i><i class="kegel klein"></i></div></div></div>'};
 // gebogen pijl: vanaf onder-midden met een boog omhoog naar de zijkant, zoals je vinger veegt (rechts = gespiegeld via CSS)
 const PIJL='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 56 C52 30 40 16 14 16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M24 4 L10 16 L24 28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// per nummer willekeurig (maar vast) een speler: plaat, cd, cassette, radio of speakers
+function stijl(a){const x=a.k+'|'+ti;let h=2166136261;for(let i=0;i<x.length;i++)h=Math.imul(h^x.charCodeAt(i),16777619)>>>0;return ['lp','cd','cas','radio','spk'][h%5]}
+
 const tracks=a=>a._t||(a._t=a.tr.length?a.tr.map(t=>({...t,s:okId(t.s)?t.s:null})):[{t:'',pop:1,b:{},n:0,y:['','']}]);
 const bewaard=a=>{const k=K().S.c[a.k];return (k?.tr?.length||0)+(k?.e?1:0)};
 const lists=b=>Object.entries(b).map(([l,p])=>l+' #'+p).join(' · ');
 function tel(){const c=K().S.c;let j=0,n=0;for(const v of Object.values(c)){if(v.st==='ja')j++;if(v.st==='nee')n++}
   $('swJa').textContent=j;$('swNee').textContent=n;$('swTe').textContent=K().A.filter(a=>!c[a.k]?.st&&(modus!=='A'||a.tr.length)).length}
 function kaart(a,back){const t=tracks(a)[back?0:ti]||tracks(a)[0],n=tracks(a).length;
-  return `<div class="swc${back?' back':''}"><span class="stamp ja">BEWAREN</span><span class="stamp nee">NIET</span>
+  const h=!back&&t.s&&hoes[t.s],sty=back?'':stijl(a);
+  return `<div class="swc${back?' back':''}${h?' heeft':''} st-${sty}"${h?` style="--hoes:url('${h}')"`:''}><span class="stamp ja">BEWAREN</span><span class="stamp nee">NIET</span>
 <div class="rk">#${a.rank} van ${K().A.length}${n>1?` · nummer ${(back?0:ti)+1} van ${n}`:''}${!back&&bewaard(a)?` · ${bewaard(a)} bewaard`:''}</div><h2>${esc(a.a)}</h2>
 <div class="song">${t.t?esc(t.t):'Populair nummer…'}</div>
 <div class="mt">${t.pop?'Staat alleen met albums in de lijsten'+(a.al.length?': '+esc(a.al.slice(0,2).map(x=>x.t).join(', ')):''):esc(lists(t.b))+(t.n>1?` · ${t.n}× genoteerd`:'')+(!t.y?'':' · '+(t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1]))}</div>
-${!back&&modus==='A'?`<div class="cov"${t.s&&hoes[t.s]?` style="background-image:url('${hoes[t.s]}')"`:''}></div>`:''}${!back&&modus==='B'?'<div class="emb" id="swEmb"></div>':''}
-<div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="hint"><span class="hn">${PIJL}niet</span><span class="hj">bewaren${PIJL}</span></div></div>`}
+${!back&&modus==='B'?'<div class="emb" id="swEmb"></div>':''}
+${back||modus!=='A'?'<div class="eq"><i></i><i></i><i></i><i></i><i></i></div>':DEK[sty]}
+<div class="hint"><span class="hn">${PIJL}niet</span><span class="hj">${PIJL}bewaren</span></div></div>`}
 function teken(){
   const a=Q[pos],b=Q[pos+1],st=$('swStage');
   if(!a){st.innerHTML='<div class="swc"><h2>Klaar!</h2><p>Alle artiesten zijn langs geweest. Zeg tegen Claude dat je klaar bent, dan maakt Claude de afspeellijst.</p></div>';tel();return}
@@ -139,7 +150,7 @@ async function speel(vanaf){
       let p=null;try{p=await api('/me/player/currently-playing')}catch(e){}
       const it=p?.item;if(!it||it.id!==t.s)continue;
       const im=it.album?.images||[];const u=(im.find(x=>x.width&&x.width<=320&&x.width>=200)||im[0])?.url;
-      if(u){hoes[t.s]=u;const el=document.querySelector('.swc:not(.back) .cov');if(el)el.style.backgroundImage=`url('${u}')`}
+      if(u){hoes[t.s]=u;const el=document.querySelector('.swc:not(.back)');if(el){el.style.setProperty('--hoes',`url('${u}')`);el.classList.add('heeft')}}
       if(vanaf!=='begin'&&it.duration_ms>60000)await api('/me/player/seek?position_ms='+Math.floor(it.duration_ms*0.45)+'&device_id='+encodeURIComponent(dev),{method:'PUT'});
       break}
   }catch(e){
