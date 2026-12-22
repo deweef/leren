@@ -121,6 +121,15 @@ a.lspeelt{color:#1DB954}
 .st-lp .arm::before{content:"";position:absolute;left:50%;top:0;width:28%;height:100%;transform:translateX(-50%);background:linear-gradient(#ccc,#888);border-radius:3px}
 .st-lp .arm::after{content:"";position:absolute;left:-10%;bottom:-6%;width:120%;height:16%;background:#555;border-radius:3px}
 .swc.playing.st-lp .arm{transform:rotate(18deg)}
+/* bijzondere LP's */
+.st-lp.lpv1 .plaat{background:radial-gradient(circle,transparent 0 31%,#0005 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#0000 0 1.2px,#0000002e 1.6px 2.6px),radial-gradient(circle,#ff5a78,#c3002a 70%,#7d0019);opacity:.93}
+.st-lp.lpv2 .plaat{background:radial-gradient(circle,transparent 0 31%,#0005 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#0000 0 1.2px,#0000002e 1.6px 2.6px),conic-gradient(from 20deg,#f5f0e6,#7fb3d5 12%,#f5f0e6 22%,#d98fb0 35%,#f5f0e6 48%,#9ad1b0 60%,#f5f0e6 72%,#f2c66d 85%,#f5f0e6)}
+.st-lp.lpv3 .plaat{background:radial-gradient(circle,transparent 0 31%,#0005 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#0000 0 1.2px,#0000002e 1.6px 2.6px),radial-gradient(circle at 30% 30%,#ff2d75 0 4%,transparent 4.5%),radial-gradient(circle at 70% 25%,#2dc6ff 0 3%,transparent 3.5%),radial-gradient(circle at 25% 70%,#ffd400 0 5%,transparent 5.5%),radial-gradient(circle at 75% 72%,#7a2dff 0 4%,transparent 4.5%),radial-gradient(circle at 55% 85%,#00c48c 0 3%,transparent 3.5%),radial-gradient(circle at 85% 50%,#ff7a00 0 2.5%,transparent 3%),radial-gradient(circle at 12% 48%,#ff2d75 0 2.5%,transparent 3%),#f4efe6}
+.st-lp.lpv4 .plaat{background:radial-gradient(circle,transparent 0 31%,#0005 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#0000 0 1.2px,#0000002e 1.6px 2.6px),var(--hoes,radial-gradient(circle,#f2c66d,#c58b1d)) center/cover}
+.st-lp.lpv4 .lab{inset:40%}
+.st-lp.lpv5 .plaat{background:radial-gradient(circle,transparent 0 31%,#0005 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#0000 0 1.2px,#0000002e 1.6px 2.6px),linear-gradient(90deg,#ff8fb8 50%,#7fd3ff 50%)}
+.st-lp.lpv6 .plaat{background:radial-gradient(circle,transparent 0 31%,#0005 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#0000 0 1.2px,#0000002e 1.6px 2.6px),conic-gradient(#f9e27d,#c58b1d,#fff3b0,#b07a12,#f9e27d,#c58b1d,#fff3b0,#b07a12,#f9e27d)}
+.st-lp.lpv7 .plaat{background:radial-gradient(circle,transparent 0 31%,#0005 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#0000 0 1.2px,#0000002e 1.6px 2.6px),radial-gradient(circle,#b8f2ff 0 34%,#3aa7d9 35% 55%,#1a4f8c 56% 75%,#0b2346 76%);opacity:.95}
 /* CD */
 .st-cd .draai{animation-duration:1s}
 .st-cd .plaat{background:radial-gradient(circle,transparent 0 6%,#cfd3d8 6.5% 15%,#9aa0a6 15.5% 16%,transparent 16.5%),conic-gradient(#d9dde2,#f2c4e0,#c6e8f2,#e8f2c6,#d9dde2,#c4d0f2,#f2e2c4,#d9dde2);box-shadow:0 6px 22px #000a}
@@ -295,6 +304,6 @@ fetch('kink-artiesten.json?v=3').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)
 <div class="swb"><span class="lb">Niet<button class="rnd" id="swNeeB" aria-label="Dit nummer niet">✕</button></span><span class="lb"><button class="rnd" id="swJaB" aria-label="Dit nummer bewaren">♥</button>Bewaren</span></div>
 </div>
 </div>
-<script src="kink-swipe.js?v=10"></script>
+<script src="kink-swipe.js?v=11"></script>
 </body>
 </html>

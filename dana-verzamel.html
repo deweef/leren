@@ -37,13 +37,17 @@ const tok=()=>{try{return JSON.parse(localStorage.getItem(TK)||'null')}catch(e){
 async function access(){let t=tok();if(!t)throw new Error('login');if(Date.now()<t.t)return t.a;
  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:ID,grant_type:'refresh_token',refresh_token:t.r})});
  const j=await r.json();if(!r.ok)throw new Error('login');t={a:j.access_token,r:j.refresh_token||t.r,t:Date.now()+(j.expires_in-60)*1000,sc:j.scope??t.sc};localStorage.setItem(TK,JSON.stringify(t));return t.a}
-async function api(p){for(let n=0;n<6;n++){const r=await fetch('https://api.spotify.com/v1'+p,{headers:{Authorization:'Bearer '+await access()}});
-  if(r.status===429){const s=+(r.headers.get('Retry-After')||5);log('Spotify vraagt even te wachten ('+s+' s)…');await wacht((s+1)*1000);continue}
-  if(r.status>=500){await wacht(2000);continue}
+// rustig aan: minstens 350 ms tussen opvragingen; bij 'te snel' steeds langer wachten en niet opgeven
+let laatst=0,rem=0;
+async function api(p){for(let n=0,fout=0;;n++){const nu=Date.now(),w=laatst+350-nu;if(w>0)await wacht(w);laatst=Date.now();
+  const r=await fetch('https://api.spotify.com/v1'+p,{headers:{Authorization:'Bearer '+await access()}});
+  if(r.status===429){rem++;const h=+(r.headers.get('Retry-After')||0);const s=Math.max(h,Math.min(60,5*2**Math.min(rem-1,4)));log('Spotify vraagt even te wachten ('+s+' s)…');await wacht(s*1000);continue}
+  rem=Math.max(0,rem-1);
+  if(r.status>=500){if(++fout>5)throw new Error('Spotify reageert niet');await wacht(3000);continue}
   const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j?.error?.message||'')+' ('+r.status+')');e.s=r.status;throw e}return j}
- throw new Error('Spotify reageert niet')}
+}
 // alles ophalen in pagina's; valt terug op kleinere pagina's als Spotify een grote limiet weigert
-let LIM=50;
+let LIM=50,perStuk=false;
 async function alle(pad){const uit=[];let off=0;for(;;){let j;try{j=await api(pad+(pad.includes('?')?'&':'?')+'limit='+LIM+'&offset='+off)}catch(e){if(e.s===400&&LIM>10){LIM=10;continue}throw e}
   const it=j.items||j.tracks?.items||j.albums?.items||[];uit.push(...it);off+=it.length;if(!it.length||!(j.next||j.tracks?.next||j.albums?.next))break}return uit}
 const SLECHT=/(\(|\[| - | – ).*\b(live|remix|rmx|mix|acoustic|akoestisch|demo|instrumental|karaoke|sped|slowed|reverb|remaster(ed)?|commentary|a ?cappella|session|sessions|stripped|orchestral|version|edit|voice memo|rehearsal|bonus)\b/i;
@@ -63,7 +67,12 @@ async function artiest(naam){
  }else{
    const albums=(await alle('/artists/'+ar.id+'/albums?include_groups=album,single,appears_on'))
      .filter(al=>!SLECHTALBUM.test(al.name)&&!(al.album_group==='appears_on'&&al.album_type==='compilation'));
-   for(const al of albums){const tr=await alle('/albums/'+al.id+'/tracks');tr.forEach(t=>neem(t,al))}
+   // per 20 albums tegelijk, met hun nummers erbij; lukt dat niet, dan per album
+   for(let i=0;i<albums.length;i+=20){const deel=albums.slice(i,i+20);let j=null;
+     if(perStuk===false){try{j=await api('/albums?ids='+deel.map(x=>x.id).join(','))}catch(e){if(e.s===403||e.s===400||e.s===404)perStuk=true;else throw e}}
+     if(j){for(const al of j.albums||[]){if(!al)continue;const g=deel.find(x=>x.id===al.id);const tr=al.tracks?.next?await alle('/albums/'+al.id+'/tracks'):(al.tracks?.items||[]);
+         tr.forEach(t=>neem(t,{...al,album_group:g?.album_group}))}}
+     else for(const al of deel){const tr=await alle('/albums/'+al.id+'/tracks');tr.forEach(t=>neem(t,al))}}
  }
  return {a:ar.name,id:ar.id,t:[...nummers.values()].map(x=>[x.id,x.n,x.m,x.j])};
 }

@@ -65,7 +65,10 @@ const DEK={
 // gebogen pijl: vanaf onder-midden met een boog omhoog naar de zijkant, zoals je vinger veegt (rechts = gespiegeld via CSS)
 const PIJL='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 56 C52 30 40 16 14 16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M24 4 L10 16 L24 28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // per nummer willekeurig (maar vast) een speler: plaat, cd, cassette, radio of speakers
-function stijl(a){const x=a.k+'|'+ti;let h=2166136261;for(let i=0;i<x.length;i++)h=Math.imul(h^x.charCodeAt(i),16777619)>>>0;return ['lp','cd','cas','radio','spk'][h%5]}
+function hash(x){let h=2166136261;for(let i=0;i<x.length;i++)h=Math.imul(h^x.charCodeAt(i),16777619)>>>0;return h}
+function stijl(a){return ['lp','cd','cas','radio','spk'][hash(a.k+'|'+ti)%5]}
+// LP: ongeveer de helft gewoon zwart (0), de rest een bijzondere plaat (1-7)
+function plaatSoort(a){const h=hash('plaat|'+a.k+'|'+ti);return h%2?0:1+(h>>>1)%7}
 
 const tracks=a=>a._t||(a._t=a.tr.length?a.tr.map(t=>({...t,s:okId(t.s)?t.s:null})):[{t:'',pop:1,b:{},n:0,y:['','']}]);
 const bewaard=a=>{const k=K().S.c[a.k];return (k?.tr?.length||0)+(k?.e?1:0)};
@@ -74,7 +77,7 @@ function tel(){const c=K().S.c;let j=0,n=0;for(const v of Object.values(c)){if(v
   $('swJa').textContent=j;$('swNee').textContent=n;$('swTe').textContent=K().A.filter(a=>!c[a.k]?.st&&(modus!=='A'||a.tr.length)).length}
 function kaart(a,back){const t=tracks(a)[back?0:ti]||tracks(a)[0],n=tracks(a).length;
   const h=!back&&t.s&&hoes[t.s],sty=back?'':stijl(a);
-  return `<div class="swc${back?' back':''}${h?' heeft':''} st-${sty}"${h?` style="--hoes:url('${h}')"`:''}><span class="stamp ja">BEWAREN</span><span class="stamp nee">NIET</span>
+  return `<div class="swc${back?' back':''}${h?' heeft':''} st-${sty}${sty==='lp'?' lpv'+plaatSoort(a):''}"${h?` style="--hoes:url('${h}')"`:''}><span class="stamp ja">BEWAREN</span><span class="stamp nee">NIET</span>
 <div class="rk">#${a.rank} van ${K().A.length}${n>1?` · nummer ${(back?0:ti)+1} van ${n}`:''}${!back&&bewaard(a)?` · ${bewaard(a)} bewaard`:''}</div><h2>${esc(a.a)}</h2>
 <div class="song">${t.t?esc(t.t):'Populair nummer…'}</div>
 <div class="mt">${t.pop?'Staat alleen met albums in de lijsten'+(a.al.length?': '+esc(a.al.slice(0,2).map(x=>x.t).join(', ')):''):esc(lists(t.b))+(t.n>1?` · ${t.n}× genoteerd`:'')+(!t.y?'':' · '+(t.y[0]===t.y[1]?t.y[0]:t.y[0]+'–'+t.y[1]))}</div>
