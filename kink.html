@@ -104,9 +104,9 @@ a.lspeelt{color:#1DB954}
 #swNeeB{color:#e0173a!important;border-color:#e0173a!important}#swJaB{color:#2fbf71!important;border-color:#2fbf71!important}
 @media (prefers-reduced-motion:reduce){.swc.playing .eq i{animation:none;height:60%}}
 /* spelers */
-.swc{padding-bottom:14px}.swc.st-hoes,.swc.back{padding-bottom:86px}.st-hoes .eq{align-self:center}.swc>.hint:not(.cov):not(.stamp){position:absolute;left:18px;right:18px;bottom:14px;z-index:1}.swc .eq{margin-bottom:4px}
-.swc .dek{flex:1 1 0;min-height:0;margin-top:4px;display:grid;place-items:center;container-type:size;position:relative}
-.dek .sp{position:relative;width:min(calc(100cqw - 150px),100cqh);aspect-ratio:1}
+.swc{padding-bottom:14px}.dek{--r:1}.st-cas .dek{--r:1.6}.st-radio .dek{--r:1.7}.st-spk .dek{--r:2.2}.swc.st-hoes,.swc.back{padding-bottom:86px}.st-hoes .eq{align-self:center}.swc>.hint:not(.cov):not(.stamp){position:absolute;left:18px;right:18px;bottom:14px;z-index:1}.swc .eq{margin-bottom:4px}
+.swc .dek{flex:1 1 0;min-height:0;margin-top:8px;display:grid;place-items:start center;container-type:size;position:relative}
+.dek .sp{position:relative;aspect-ratio:var(--r);width:max(min(100cqw,(100cqh - 88px)*var(--r)),min(100cqw - 150px,100cqh*var(--r)))}
 .dek i{display:block}
 .draai{animation:draai 1.8s linear infinite;animation-play-state:paused}.swc.playing .draai{animation-play-state:running}
 @keyframes draai{to{transform:rotate(360deg)}}
@@ -127,22 +127,23 @@ a.lspeelt{color:#1DB954}
 .st-cd .lab{position:absolute;inset:26%;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 0 23%,#000 24%);mask:radial-gradient(circle,transparent 0 23%,#000 24%);opacity:.95}
 .st-cd .lab::after{display:none}
 /* cassette */
-.st-cas .sp{width:min(calc(100cqw - 150px),160cqh);aspect-ratio:1.6;background:linear-gradient(#2b2b2e,#18181a);border-radius:8%/12%;box-shadow:0 6px 22px #000c,inset 0 0 0 2px #444}
+ .st-cas .sp{aspect-ratio:1.6;background:linear-gradient(#2b2b2e,#18181a);border-radius:8%/12%;box-shadow:0 6px 22px #000c,inset 0 0 0 2px #444}
 .st-cas .etiket{position:absolute;left:7%;right:7%;top:8%;height:58%;border-radius:4px;background:linear-gradient(#0000 0 70%,#f4efef 70%),var(--hoes,linear-gradient(#e0173a,#8a0d24)) center/cover}
 .st-cas .raam{position:absolute;left:22%;right:22%;top:30%;height:26%;background:#111c;border-radius:30px;display:flex;justify-content:space-between;align-items:center;padding:0 6%;box-shadow:inset 0 0 0 2px #000}
 .st-cas .spoel{height:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#111 0 22%,transparent 23%),repeating-conic-gradient(#eee 0 10deg,#999 10deg 60deg);box-shadow:0 0 0 3px #4a3626}
 .st-cas .draai{animation-duration:2.4s}
 /* oude radio met VU-meter in het midden */
-.st-radio .sp{width:min(calc(100cqw - 150px),170cqh);aspect-ratio:1.7;background:linear-gradient(#7a4a26,#4f2e16);border-radius:14px;display:flex;align-items:center;gap:4%;padding:5%;box-shadow:0 6px 22px #000c,inset 0 2px 0 #ffffff30}
+.st-radio .sp{background:linear-gradient(#7a4a26,#4f2e16);border-radius:14px;display:flex;align-items:center;gap:4%;padding:5%;box-shadow:0 6px 22px #000c,inset 0 2px 0 #ffffff30}
 .st-radio .rooster{flex:1;align-self:stretch;border-radius:8px;background:repeating-linear-gradient(90deg,#2a1a0e 0 3px,#c9b38a 3px 6px);box-shadow:inset 0 0 0 2px #2a1a0e}
-.st-radio .vu{position:relative;flex:1.5;align-self:stretch;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 120%,#fff3cf,#e8cf8f);box-shadow:inset 0 0 0 3px #2a1a0e,inset 0 0 18px #a0782880}
-.st-radio .schaal{position:absolute;left:10%;right:10%;top:18%;height:150%;border-radius:50%;border:2px solid #2a1a0e;-webkit-mask:linear-gradient(#000 0 40%,transparent 40%);mask:linear-gradient(#000 0 40%,transparent 40%);background:conic-gradient(from -50deg at 50% 50%,transparent 0 78deg,#c8102e 78deg 100deg,transparent 100deg)}
-.st-radio .naald{position:absolute;left:50%;bottom:6%;width:2px;height:72%;background:#111;transform-origin:50% 100%;transform:rotate(-40deg);transition:transform .3s}
+.st-radio .vu{position:relative;container-type:size;flex:1.5;align-self:stretch;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 120%,#fff3cf,#e8cf8f);box-shadow:inset 0 0 0 3px #2a1a0e,inset 0 0 18px #a0782880}
+.st-radio .schaal{position:absolute;left:12%;width:76%;bottom:30%;aspect-ratio:2/1;border:2px solid #2a1a0e;border-bottom:0;border-radius:999px 999px 0 0;background:conic-gradient(from 45deg at 50% 100%,#c8102e 0 32deg,transparent 32deg 360deg)}
+.st-radio .schaal::before{content:'';position:absolute;inset:14% 14% 0;border:1px dashed #2a1a0e;border-bottom:0;border-radius:999px 999px 0 0}
+.st-radio .naald{position:absolute;left:50%;bottom:30%;width:2px;height:36cqw;margin-left:-1px;background:#111;transform-origin:50% 100%;transform:rotate(-40deg);transition:transform .3s}
 .swc.playing.st-radio .naald{animation:vu 1.3s ease-in-out infinite}
 @keyframes vu{0%{transform:rotate(-30deg)}20%{transform:rotate(18deg)}35%{transform:rotate(-5deg)}55%{transform:rotate(32deg)}70%{transform:rotate(8deg)}85%{transform:rotate(25deg)}100%{transform:rotate(-30deg)}}
-.st-radio .lab{position:absolute;left:50%;bottom:4%;width:22%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;box-shadow:0 0 0 2px #2a1a0e}
+.st-radio .lab{position:absolute;left:50%;bottom:calc(30% - 9cqw);width:18cqw;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;box-shadow:0 0 0 2px #2a1a0e}
 /* speakers */
-.st-spk .sp{width:min(calc(100cqw - 150px),220cqh);aspect-ratio:2.2;display:flex;align-items:center;gap:4%}
+.st-spk .sp{display:flex;align-items:center;gap:4%}
 .st-spk .box{flex:1;align-self:stretch;background:linear-gradient(#2a2a2d,#161618);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;box-shadow:0 6px 22px #000c,inset 0 0 0 2px #3a3a3e}
 .st-spk .kegel{width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#555 0 14%,#111 15% 18%,#333 19% 60%,#111 61% 66%,#444 67%)}
 .st-spk .kegel.klein{width:30%}
@@ -294,6 +295,6 @@ fetch('kink-artiesten.json?v=3').then(r=>r.json()).then(j=>{A=hussel(j.map((a,i)
 <div class="swb"><span class="lb">Niet<button class="rnd" id="swNeeB" aria-label="Dit nummer niet">✕</button></span><span class="lb"><button class="rnd" id="swJaB" aria-label="Dit nummer bewaren">♥</button>Bewaren</span></div>
 </div>
 </div>
-<script src="kink-swipe.js?v=9"></script>
+<script src="kink-swipe.js?v=10"></script>
 </body>
 </html>

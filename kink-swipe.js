@@ -91,10 +91,10 @@ function teken(){
 function veeg(c){
   let x0=null,dx=0;
   c.addEventListener('pointerdown',e=>{if(e.target.closest('button,iframe,.emb'))return;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'});
-  c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;c.querySelector('.stamp.ja').style.opacity=Math.max(0,dx/100);c.querySelector('.stamp.nee').style.opacity=Math.max(0,-dx/100)});
+  c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;c.querySelector('.stamp.ja').style.opacity=Math.max(0,dx/100);c.querySelector('.stamp.nee').style.opacity=Math.max(0,-dx/100);if(speelt)zetVol(vol*(1-Math.min(1,Math.abs(dx)/160)))});
   const los=()=>{if(x0===null)return;x0=null;c.style.transition='transform .25s';
     if(Math.abs(dx)>100){const r=dx>0;c.style.transform=`translateX(${r?600:-600}px) rotate(${r?30:-30}deg)`;bezig=true;setTimeout(()=>{bezig=false;kies(r?'ja':'nee')},180)}
-    else{c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}};
+    else{c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);if(speelt)zetVol(vol,true)}};
   c.addEventListener('pointerup',los);c.addEventListener('pointercancel',los);
 }
 function kies(keuze){
@@ -127,9 +127,16 @@ async function zoekId(a,t){
   gevonden[k]=it?{id:it.id,d:it.duration_ms,n:it.name}:null;return gevonden[k];
 }
 async function duur(id){if(dur[id])return dur[id];const j=await api('/tracks/'+id);dur[id]=j?.duration_ms||0;return dur[id]}
+// volume: alleen als Spotify het voor dit toestel toestaat (supports_volume); anders geen faden
+let volMag=false,vol=60,volNu=null,volT=0,volWacht=null;
+async function zetVol(v,nu){v=Math.round(Math.max(0,Math.min(100,v)));if(!volMag||v===volNu)return;
+  const doe=async()=>{volWacht=null;volT=Date.now();volNu=v;try{await api('/me/player/volume?volume_percent='+v+'&device_id='+encodeURIComponent(dev),{method:'PUT'})}catch(e){if(e?.s===403)volMag=false}};
+  if(nu||Date.now()-volT>250)return doe();clearTimeout(volWacht?.t);volWacht={t:setTimeout(doe,250-(Date.now()-volT))}}
+async function fadeIn(my){for(let i=1;i<=6;i++){if(my!==gen)return;await zetVol(vol*i/6,true);await new Promise(r=>setTimeout(r,450))}}
 async function apparaat(){
   const j=await api('/me/player/devices');const d=j?.devices||[];
-  dev=(d.find(x=>x.is_active&&x.type==='Smartphone')||d.find(x=>x.type==='Smartphone')||d.find(x=>x.is_active)||d[0])?.id||null;
+  const g=d.find(x=>x.is_active&&x.type==='Smartphone')||d.find(x=>x.type==='Smartphone')||d.find(x=>x.is_active)||d[0];dev=g?.id||null;
+  volMag=!!g?.supports_volume&&g.volume_percent!=null;if(volMag&&g.volume_percent>5)vol=g.volume_percent;
   if(!dev)throw {s:404,reden:'NO_ACTIVE_DEVICE'};
 }
 let zoekenMag=true;
@@ -143,7 +150,12 @@ async function speel(vanaf){
       if(!f){melding(zoekenMag?'Dit nummer staat niet op Spotify. Swipe verder.':'Van dit nummer heb ik nog geen Spotify-link, dus het speelt niet af. Swipe op de titel of tik op Klaar met band.');speelt=false;return}
       t.s=f.id;if(!t.t){t.t=f.n;const so=document.querySelector('.swc:not(.back) .song');if(so)so.textContent=f.n}}
     if(!dev)await apparaat();
-    await api('/me/player/play?device_id='+encodeURIComponent(dev),{method:'PUT',body:JSON.stringify({uris:['spotify:track:'+t.s],position_ms:0})});
+    // bekend nummer (lengte al gezien): meteen op 45%. Anders stil starten (als volume mag) of op 1:00, en daarna naar 45%
+    const bekend=dur[t.s],midden=bekend>60000?Math.floor(bekend*0.45):0;
+    if(vanaf!=='begin'&&!bekend)await zetVol(0,true);
+    await api('/me/player/play?device_id='+encodeURIComponent(dev),{method:'PUT',body:JSON.stringify({uris:['spotify:track:'+t.s],position_ms:vanaf==='begin'?0:bekend?midden:(volMag?0:60000)})});
+    if(vanaf==='begin'||bekend)zetVol(vol,true);
+    vooruit();
     speelt=true;$('swPauze').textContent='❚❚';document.querySelector('.swc:not(.back)')?.classList.add('playing');melding('');
     // lengte en hoesje lezen we uit de speler zelf (geen catalogus-opvraag nodig), dan naar 45%
     for(const w of [700,1200,1500]){await new Promise(r=>setTimeout(r,w));if(my!==gen)return;
@@ -151,8 +163,10 @@ async function speel(vanaf){
       const it=p?.item;if(!it||it.id!==t.s)continue;
       const im=it.album?.images||[];const u=(im.find(x=>x.width&&x.width<=320&&x.width>=200)||im[0])?.url;
       if(u){hoes[t.s]=u;const el=document.querySelector('.swc:not(.back)');if(el){el.style.setProperty('--hoes',`url('${u}')`);el.classList.add('heeft')}}
-      if(vanaf!=='begin'&&it.duration_ms>60000)await api('/me/player/seek?position_ms='+Math.floor(it.duration_ms*0.45)+'&device_id='+encodeURIComponent(dev),{method:'PUT'});
+      dur[t.s]=it.duration_ms;
+      if(vanaf!=='begin'&&!bekend){if(it.duration_ms>60000)await api('/me/player/seek?position_ms='+Math.floor(it.duration_ms*0.45)+'&device_id='+encodeURIComponent(dev),{method:'PUT'});fadeIn(my)}
       break}
+    if(vanaf!=='begin'&&!bekend&&my===gen&&volNu===0)fadeIn(my);
   }catch(e){
     if(my!==gen)return;speelt=false;
     if(e?.s==='login')melding('Log in bij Spotify om af te spelen.','Inloggen bij Spotify');
@@ -162,7 +176,11 @@ async function speel(vanaf){
     else melding('Spotify gaf een fout ('+(e?.s||e?.message||'onbekend')+(e?.pad?' bij '+e.pad:'')+'). Probeer opnieuw of swipe verder.','Opnieuw verbinden');
   }
 }
-function vooruit(){}
+// lengte van de volgende nummers vooraf ophalen, zodat ze meteen op 45% starten (zonder sprong); stopt als Spotify dit weigert
+let lengteMag=true;
+async function vooruit(){if(!lengteMag||modus!=='A')return;const L=[];
+  for(let p=pos,t=ti;p<Q.length&&L.length<4;p++,t=0){for(const x of tracks(Q[p]).slice(p===pos?t:0,(p===pos?t:0)+3))if(x.s&&!dur[x.s])L.push(x.s);}
+  if(!L.length)return;try{const j=await api('/tracks?ids='+L.slice(0,4).join(','));for(const x of j?.tracks||[])if(x?.id)dur[x.id]=x.duration_ms}catch(e){if(e?.s===403||e?.s===404)lengteMag=false}}
 
 // ---------- B: Spotify-speler in de pagina ----------
 let ifApi=null,ctl=null,ctlKlaar=false,wilUri=null;
