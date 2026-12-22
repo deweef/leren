@@ -37,12 +37,12 @@ const tok=()=>{try{return JSON.parse(localStorage.getItem(TK)||'null')}catch(e){
 async function access(){let t=tok();if(!t)throw new Error('login');if(Date.now()<t.t)return t.a;
  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:ID,grant_type:'refresh_token',refresh_token:t.r})});
  const j=await r.json();if(!r.ok)throw new Error('login');t={a:j.access_token,r:j.refresh_token||t.r,t:Date.now()+(j.expires_in-60)*1000,sc:j.scope??t.sc};localStorage.setItem(TK,JSON.stringify(t));return t.a}
-// rustig aan: minstens 350 ms tussen opvragingen; bij 'te snel' steeds langer wachten en niet opgeven
+// rustig aan: minstens 1 s tussen opvragingen; bij 'te snel' steeds langer wachten en niet opgeven
 let laatst=0,rem=0;
-async function api(p){for(let n=0,fout=0;;n++){const nu=Date.now(),w=laatst+350-nu;if(w>0)await wacht(w);laatst=Date.now();
+async function api(p){for(let n=0,fout=0;;n++){const nu=Date.now(),w=laatst+1000-nu;if(w>0)await wacht(w);laatst=Date.now();
   const r=await fetch('https://api.spotify.com/v1'+p,{headers:{Authorization:'Bearer '+await access()}});
-  if(r.status===429){rem++;const h=+(r.headers.get('Retry-After')||0);const s=Math.max(h,Math.min(60,5*2**Math.min(rem-1,4)));log('Spotify vraagt even te wachten ('+s+' s)…');await wacht(s*1000);continue}
-  rem=Math.max(0,rem-1);
+  if(r.status===429){rem++;if(rem>=5){const e=new Error('pauze');e.s=429;throw e}const h=+(r.headers.get('Retry-After')||0);const s=Math.max(h,Math.min(60,5*2**Math.min(rem-1,4)));log('Spotify vraagt even te wachten ('+s+' s)…');await wacht(s*1000);continue}
+  rem=0;
   if(r.status>=500){if(++fout>5)throw new Error('Spotify reageert niet');await wacht(3000);continue}
   const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j?.error?.message||'')+' ('+r.status+')');e.s=r.status;throw e}return j}
 }
@@ -83,7 +83,7 @@ $('go').onclick=async()=>{if(loopt)return;loopt=true;$('go').disabled=true;$('go
  try{for(let i=0;i<A.length;i++){if(localStorage.getItem(KEY(i)))continue;log('Bezig met <b>'+esc(A[i])+'</b>…');
    const r=await artiest(A[i]);localStorage.setItem(KEY(i),JSON.stringify(r));log('<b>'+esc(r.a)+'</b>: '+r.t.length+' nummers'+(r.fout?' ('+r.fout+')':''));stand()}
   $('go').textContent='Klaar';log('<b>Klaar!</b> Zeg tegen Claude dat de nummers voor Dana binnen zijn.');
- }catch(e){if(e.message==='login')log('Je bent niet (meer) ingelogd bij Spotify. Open de <a href="kink.html">KINK-pagina</a>, tik op 🎧 Swipen om in te loggen en kom terug.');else log('Gestopt: '+esc(e.message)+'. Tik opnieuw op Start om verder te gaan.');
+ }catch(e){if(e.message==='login')log('Je bent niet (meer) ingelogd bij Spotify. Open de <a href="kink.html">KINK-pagina</a>, tik op 🎧 Swipen om in te loggen en kom terug.');else if(e.message==='pauze')log('<b>Spotify heeft je app even op pauze gezet</b> omdat er te veel werd gevraagd. Sluit deze pagina en probeer het over een paar uur opnieuw met Verder. Wat al binnen is, blijft bewaard.');else log('Gestopt: '+esc(e.message)+'. Tik opnieuw op Start om verder te gaan.');
   $('go').disabled=false;$('go').textContent='Verder'}
  loopt=false};
 if(stand()===A.length){$('go').textContent='Klaar';$('go').disabled=true}
