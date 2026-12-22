@@ -35,7 +35,7 @@ button.groot:disabled{opacity:.5}#log{font-size:15px;color:#b3a8aa;margin-top:8p
 </ol>
 <p>Plak je nog een tweede lijst bij dezelfde artiest, dan komen de nummers erbij; dubbele gaan er vanzelf uit. Titels, live-versies en remixen zoek ik later uit.</p>
 <div class="auto"><p><b>Of laat de pagina het doen:</b> deze knop haalt via je Spotify-app de nummers uit de eerste 4 fan-lijsten van elke artiest en voegt ze samen, zonder dubbele. Wat je al geplakt hebt blijft staan. Rustig aan, ongeveer 4 à 8 verzoeken per artiest. Stopt hij, tik dan later opnieuw: wat binnen is, blijft bewaard.</p>
-<button id="auto" class="groot">Haal alles automatisch op</button><div id="fout"><b>Foutmelding (kopieer deze voor Claude):</b><pre id="foutTekst"></pre><button id="kopieer">Kopieer foutmelding</button></div><div id="log"></div></div>
+<button id="auto" class="groot">Haal alles automatisch op</button><button id="stuur" class="groot" style="margin-left:8px">Stuur alles naar Claude</button><div id="fout"><b>Foutmelding (kopieer deze voor Claude):</b><pre id="foutTekst"></pre><button id="kopieer">Kopieer foutmelding</button></div><div id="log"></div></div>
 <div class="bar"><i id="bar"></i></div>
 <p id="stand"></p>
 <label><input type="checkbox" id="verberg"> Verberg artiesten die al klaar zijn</label>
@@ -104,6 +104,15 @@ function rijen(items,naam){const n=s=>s.toLowerCase().normalize('NFKD').replace(
   uit.push([t.id,t.name||'',art.filter(a=>n(a.name)!==n(naam)).map(a=>a.name).join(', '),(t.album?.release_date||'').slice(0,4)])}
  return uit}
 $('kopieer').addEventListener('click',()=>{const t=$('foutTekst').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('kopieer').textContent='Gekopieerd ✓',()=>{const g=document.createRange();g.selectNodeContents($('foutTekst'));getSelection().removeAllRanges();getSelection().addRange(g)})});
+async function stuurAlles(){const b=$('stuur');b.disabled=true;const naam=localStorage.getItem('leren-wie');
+ const U='https://script.google.com/macros/s/AKfycbzo6b4TQRiL2j1ZhEtBa6xpbNcBxmL7IIIB6e1FdYWnswDIxJ1MphWAlAjm12aK_J9U/exec';let n=0;
+ if(!/^(ben|dana|marcel|anja)$/.test(naam||'')){log('Kies eerst wie je bent op de startpagina.');b.disabled=false;return}
+ for(let i=0;i<A.length;i++){const d=localStorage.getItem(KEY(i));if(!d)continue;
+  b.textContent='Versturen… '+(i+1)+'/'+A.length;
+  try{await fetch(U,{method:'POST',mode:'no-cors',body:new URLSearchParams({actie:'bewaar',naam,sleutel:'v2-'+KEY(i),tijd:String(Date.now()),data:d})});n++}catch(e){log('Versturen van <b>'+esc(A[i])+'</b> mislukte: '+esc(e.message))}
+  await wacht(1500)}
+ b.textContent='Verstuurd ✓ ('+n+' artiesten)';log('<b>'+n+' artiesten verstuurd.</b> Zeg het tegen Claude, dan kijkt hij of alles is aangekomen.');b.disabled=false}
+$('stuur').addEventListener('click',stuurAlles);
 $('auto').addEventListener('click',async()=>{$('fout').style.display='none';const b=$('auto');b.disabled=true;
  if(!tok()){log('Je bent nog niet ingelogd bij Spotify op deze computer. Open eerst <a href="kink.html">de KINK-pagina</a>, log daar in via swipen, en kom dan terug.');b.disabled=false;return}
  let gedaan=0,weig=0;
