@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>Nummers plakken voor Dana</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151213;color:#f4efef;font:17px/1.5 system-ui,sans-serif;padding:20px;max-width:720px}
+h1{font-size:26px;margin:0 0 8px}p{color:#b3a8aa;margin:0 0 12px}ol{color:#b3a8aa;padding-left:22px}
+a{color:#1DB954}
+.bar{height:12px;background:#221d1f;border-radius:6px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;width:0;background:#1DB954}
+.k{background:#1f1a1c;border-radius:14px;padding:14px;margin:12px 0}
+.k.ok{border-left:6px solid #1DB954}.k h2{font-size:19px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.k h2 span{color:#1DB954;font-size:16px;white-space:nowrap}
+.k .l a{margin-right:14px}
+textarea{width:100%;min-height:70px;margin-top:8px;background:#151213;color:#f4efef;border:1px solid #3a3335;border-radius:10px;padding:8px;font:14px monospace}
+.m{font-size:14px;color:#b3a8aa;margin-top:4px}
+button{font:inherit;font-size:14px;background:none;border:1px solid #3a3335;color:#b3a8aa;border-radius:8px;padding:4px 10px;margin-top:6px}
+label{font-size:15px;color:#b3a8aa}
+</style>
+</head>
+<body>
+<h1>Nummers plakken voor Dana</h1>
+<p>Per artiest staat hieronder een afspeellijst die fans hebben gemaakt. Zo zet je de nummers erin:</p>
+<ol>
+<li>Tik op <b>Open lijst</b>. De lijst opent in de Spotify-app op je computer.</li>
+<li>Klik op één nummer in de lijst, druk op <b>Ctrl+A</b> (alles kiezen) en dan <b>Ctrl+C</b> (kopiëren).</li>
+<li>Klik in het vak <b>Plak hier</b> bij die artiest en druk op <b>Ctrl+V</b>. Het wordt meteen bewaard.</li>
+</ol>
+<p>Plak je nog een tweede lijst bij dezelfde artiest, dan komen de nummers erbij; dubbele gaan er vanzelf uit. Titels, live-versies en remixen zoek ik later uit.</p>
+<div class="bar"><i id="bar"></i></div>
+<p id="stand"></p>
+<label><input type="checkbox" id="verberg"> Verberg artiesten die al klaar zijn</label>
+<div id="lijst"></div>
+<script>
+(()=>{
+const A=["Olivia Rodrigo", "Conan Gray", "Gracie Abrams", "Tate McRae", "Sabrina Carpenter", "Chappell Roan", "Lizzy McAlpine", "Lauren Spencer-Smith", "Madison Beer", "Audrey Hobert", "Sydney Rose", "Lola Young", "sombr", "Esha Tewari", "Alyssa Grace", "Sienna Spiro", "Clairo", "beabadoobee", "girl in red", "Phoebe Bridgers", "Dominic Fike", "Role Model", "Remi Wolf", "Måneskin", "Alex Warren", "Benson Boone", "Harry Styles", "Niall Horan", "Lewis Capaldi", "Tom Odell", "Noah Kahan", "Hozier", "James Arthur", "Sam Fender", "Mark Ambor", "David Kushner", "Alec Benjamin", "JVKE", "Billie Eilish", "Olivia Dean", "Laufey", "RAYE", "Lorde", "Lana Del Rey", "Florence + The Machine", "Adele", "Amy Winehouse", "FINNEAS", "Dolly Parton"];
+const P={"Olivia Rodrigo": ["6PVHgTRAz4bWZTHxtfxTMI"], "Conan Gray": ["6Gs1WfKDbn533HuC4KmdJY", "6vgzHr2mkEUelN4fJgC2YG"], "Gracie Abrams": ["587i4FUDB8QQX02EiNzUme", "3wM6FofNnEkQCsLiY4iCnk"], "Tate McRae": ["1ZOMGrJx2eqB523PiXk0pr", "42McbFia6oGf1CIypsUqv0"], "Sabrina Carpenter": ["0IvvDtJwW1W75q0eOAY8ps", "5O9S14WFXOTt6yOqidEsdX"], "Chappell Roan": ["2Job5AlCbhjG6I2z53l8HU", "0ntRjSh6fGdhOVtGm0CKAi"], "Lizzy McAlpine": ["6ywrKYIubK9M7sRyCw2j51", "32haGOPWTErBwxnnhUf8M4"], "Lauren Spencer-Smith": ["63TVUTXb0GyHU8zv9Lzi4r", "5PSXjGFTmZXTb1rwG7t7fE"], "Madison Beer": ["00KrHOCHCicqxlqd6rTqQB", "2RRARUfOjckaUXigB3rYVg"], "Audrey Hobert": ["7alRSpmg1kcRnD0meIarCq", "37i9dQZF1EIXRGrw2Q8haI"], "Sydney Rose": ["4ZC6ioUU19E9YirxGAtM9r", "6MFujIYfYhU1InPjU75D8b"], "Lola Young": ["7MH76XeX4RoIP2nx36K4JI", "1qMMdwE6YuuPOQszMAzRJT"], "sombr": ["6OiG4BgdYR9JVgtOoOtp0b", "1caFyiAptzXu1OdFHHTcCL"], "Esha Tewari": ["5ML98RbPty0FE2YOYpiYrP", "6QBH9rORiVPPRbhHwuYlOr"], "Alyssa Grace": ["7JrCULVUiraZefc6nGkuWK", "7FvhQaskmkVYw5EBQ6MGJc"], "Sienna Spiro": ["3gnwF7zonfk0uFo1jiofqW", "5RdiWffWuibAcAPEwcnQVL"], "Clairo": ["1PorzXCwcY6MnGAFbmK71j", "3CmcKoWHgK4nSRyuTpkAM3"], "beabadoobee": ["3SQMcqktiSJxvDvooCrBJu", "7olH1jGH5Akwuq07F9thXE"], "girl in red": ["6Hckt9lOmkPaB6zhLlqGkg", "02Ps2zK4qsHVRQIJhwm6An"], "Phoebe Bridgers": ["2GgTpiqee3MDjy2h4nTkWb", "1CSuH4H5fYTdtkv5iT1C6o"], "Dominic Fike": ["5mWfylkE3iwfE2VWdLsmAz", "0G2DKbWU8mXXsj5fpHxShd"], "Role Model": ["0SEuamw3hE4TB6W2iC9GZs"], "Remi Wolf": ["0rGJbMo0jbpoXRBKzezbaQ", "37i9dQZF1DZ06evO0pmFqM"], "Måneskin": ["0RQ1mwl1v52m18UL0na5I8", "3KZuNahSttBxJPVDhjepYg"], "Alex Warren": ["2yeiIe3D3Q2XrT2gZyO6GT"], "Benson Boone": ["53YxXTk4m2xVrAvRz3WeI5", "4SGYV3M0d2qW4LQwPPEKiP"], "Harry Styles": ["0X5yRL2V6dWPyNyR7qLsHO", "6koX8aALSI7CJvSStJBk8q"], "Niall Horan": ["0PzqvZIoCN1dmQvBHTqZXs", "2K0eWRN8LjHKTVhkfuZw5D"], "Lewis Capaldi": ["4vG2ppEihjcVp9Hk1LDRWs", "5vsVEsAqzKWbHXHbk4uL7S"], "Tom Odell": ["6IVWRGG6qnCYefTdvLYLSm", "3njm6OaUKWvTEBvckUK4lF"], "Noah Kahan": ["0GouFXUnh82NT8cgIO7iiV", "2yM2HgI8Mc5G6Nkd34XkTa"], "Hozier": ["0FgNIM2rtRT7WRA21hXRow", "0Riv4gG9aF5BeJ420LEszD"], "James Arthur": ["17ISTokidwK21KiITMnAjg", "6F7z7tq6fHGb6FNSbY2Frq"], "Sam Fender": ["0SCZv6JovpNaM36Nfo2Rdy", "1yVEe02bTdzzx0cxSjuU9c"], "Mark Ambor": ["6YwpINSPLYTGZAJsvO1yXK", "37i9dQZF1DZ06evO0xFI2d"], "David Kushner": ["7xPBmkqM2C7EMRKq9wKnDK", "5H8pF1VqgnDPsIblj2CiEa"], "Alec Benjamin": ["6BxTJIUBdlXjkYQ0nSwcE4", "0k00SmvOBudqScM2EfUWvW"], "JVKE": ["4IfUIdWEonPys9mYs7zXna", "44Mwae0AQMupBqHV5T1LX6"], "Billie Eilish": ["0PkMMdSyNnt48Kio7tx62Y", "0yoLEOp92Gs9XgMo6MKUlV"], "Olivia Dean": ["5gKHj9Io1bgGFYM23X5tgp", "6NWsjbdlXkFBqLYX1DKyeB"], "Laufey": ["1d35rtHvmKx6SlgXrWWTvU", "4eKdwmZFml1u9dbOfPhmB2"], "RAYE": ["3FId7XuhO1HYA9emtrwnMz", "13flLXp3yP9E494aKdi3h1"], "Lorde": ["2Hoc8I2JZTitrOLh2drdCv", "4xrKeBI5h4nb5gBa0su4O6"], "Lana Del Rey": ["6uIQIn3NdpTagDvzisThR3"], "Florence + The Machine": ["0T2DlJy6mZwmRLzRTU6FET", "2HxTr8Ir9kvGhERyywxRNC"], "Adele": ["0KmVOA4BoyJ9qpdSQOzDyO", "5qIEBvDq2F6lxCHNqbj3Tt"], "Amy Winehouse": ["4TNRexKEWHP8vdoSmwyEEx"], "FINNEAS": ["7aI4lmFJznlBGBWenuvkPt", "1ENkDUD3TJuTgLMDcAJ3Sy"], "Dolly Parton": ["6vWJ7MMxKw8PGtkJzz5Asf", "37i9dQZF1DWSGY0417p7t9"]};
+const CONAN=["02lKKPDA4OmxnyNM7vPGzJ", "03CC7YlDchpAeniRAwB1mF", "04ed5YGJ2Qx81fBzcwyL2h", "056bKm6W5j9QodOftRznUV", "05JtBVWRtSzqLoj7jj30kn", "0KmgJyW4GDgonqsoyx0CZ3", "0cXRafInOlc1QH519RXltN", "0iNZGC211wst3VjtobNnC5", "0kn2gu8Pd03DiYHzRvX2Xk", "0u1jUuJRzQfsfukx9Jvc9G", "0vq7fkHZl2khMonn5G7d9l", "0yfDVYKVKYrHknz9gVOlQr", "12uJ3SJ4opxVIWpeMx3Apb", "19qvgrwvKLFn4KjWxAs9OQ", "1Af5YuivZeglotxBxXz8dl", "1TCk8ihI9b4ZteNIoHddd0", "1WVunZLZM2zLTm5rAvKZkF", "1WzOonguDKuWQrTTf5yR0D", "1jGC00ZVUuVXwNdJjV17kJ", "1sTUyx1NWS3eAjnlUF7EXW", "24rsvp5JlOwPfxfnnfNNTl", "27K0oj8H0rxDnyR5YyM76r", "2CNObFGxQ6pMdYNjuwCp68", "2HY306MGZta1tgLqbA1qz8", "2JN3ugW1cEahbYw0I5mw5U", "2TjBKnjnOXFaF2zy4W4hfE", "2ga2pSXSOC0WR2AZmydP0x", "2k6FKrR0wDIs6xCtU51GZ7", "2ktXGIsTqDYQt0bX4ca9Pl", "2mAy8zQhZJICLFUEVGQzbE", "2prXQS0ZdOcbndtHQYfiLQ", "2sHwSBNDZN2yjCtgwStYt1", "2yrd7pGfHvMwfw7YsPN9qo", "2z4Tbiid2ui55O5RHYw4uu", "2zg5ClMcmqNIBrHATdxftp", "3KknxobyltvsTh70pfVKUP", "3OaHCV8E8aEgOpg9VpZS3d", "3QyoC6OvQUmpQwQZ18iaTs", "3SWGtKHaCFEUqfm9ydUFVw", "3SnpCALgmzVy7k07aAXbuA", "3TFoEJe5zNuHZStRboWPxg", "3XOHxCoPkXW0pvR6xl4f0M", "3Z39gbqdaGL3WJXBG0gcuE", "3rPVtXLBfJz59U1LgrGHhb", "43awRzMhW0Dfcg6MrBBnw0", "4BJkANDPpT1HlTDj02j0s6", "4FI4Q60N6SXFvBl5OaJ0a2", "4JeOesjcWWlprTAvucDSJX", "4K3gM7kzX4POAfrs71HomN", "4U6Mq3JeRNyrNdG70cPsyJ", "4h2KgbKNdOSVC3IJnFOFoV", "4hjsXIvXtLE4KCtIEZmuX7", "4mhLbdLY7KQBhdv6bYbWOD", "4r6NyyZ8zCs4leSBemHuEY", "4xqrdfXkTW4T0RauPLv3WA", "50JEoj7rigjIYJaPb0uMsZ", "52jyBtCB2MJT7U3DDo6Brj", "5468fNbvpCnangJjmnc5V0", "54GASuUdLbhhdyECNUp3Pb", "58RHoDGCpfke4frcBzdGIN", "5AbuOvYlwjDaBaTC4Rhfuq", "5GVPVxgdgTKJFxSxLVIw1A", "5Qdf0VHYNfEHim19umq5pn", "5UXJzLFdBn6u9FJTCnoHrH", "5XT1iN57IZZxmKEtecOGUc", "5iJBlaW3aJCfFwAiROfKrp", "5ioB3LzMIXG31NYMXV685k", "5sY6ULoew3Uf6IXTSZE6SN", "5tYQyMpNuO0Y9gkvivoYk7", "60mJHAb1XIDyk9bTLnyaQU", "61cy3MyZTZkYbKPAoRfzqP", "6FH6fmlh9DbvssuEQyQEVd", "6KfoDhO4XUWSbnyKjNp9c4", "6LGLYAoPrTXStgcebM1XGi", "6PDWMQJ55ZYrGrSx3EZzl4", "6Ql76QUTIXajTh9cVjrAZl", "6ULNZ5Gw0JdVL38It7JFcv", "6VZXTCIXbgypt0erc2U1Uk", "6bOd4UM7FaQOZXR2MBzSPi", "6nmGiqhRFsRGWM6jbbQbVQ", "6peg0FodJgNIVJ5hUuR2tu", "6qOHp1FkEkv782ggdUFEiK", "6uaBrivDHCaV0uBTiwHTUi", "6vOcpn5zG3tAgSs5TCYR1o", "6vWoriAl4Njc3JGkBQmP9T", "76IYrfsl3m5tqGMBMnII5n", "79e2GU4RLPjAqnijfvsXYr", "7AYP21Q4qnxw2WxETEvSRb", "7BpqydHSxMviDR0DNTne6J", "7EE6PztbRtW2S5u6Nj5BZh", "7H5jHyfHk4sAYoS8J8f112", "7Hst7K3DBhfogOf7SFlK9d", "7KJXiuMXQu723ODChoxENp", "7fnrjy0Sd6Lj1IBalr424v", "7jrYMBC1bS1SCwxE2bt3AP", "7l8SJcndeQa1TAs8H6cDeG", "7oa6zCemoLu9B7U5LImWFS", "7vn3J5Io100bjDdKaW4Aw2", "7vzePUYLztIeZzNWNoMiKw", "7wTqEW5nrMhvyEhEyTnOMd"];
+const KEY=i=>'dana-a-'+String(i).padStart(2,'0');
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=i=>{try{return JSON.parse(localStorage.getItem(KEY(i))||'null')}catch(e){return null}};
+function bewaar(i,ids){const oud=lees(i);const t=oud&&oud.t?oud.t.slice():[];const al=new Set(t.map(x=>x[0]));let n=0;
+ ids.forEach(id=>{if(!al.has(id)){al.add(id);t.push([id,'','','']);n++}});
+ localStorage.setItem(KEY(i),JSON.stringify({a:A[i],id:oud&&oud.id||'',t,bron:!oud?'playlist':/playlist/.test(oud.bron||'')?oud.bron:(oud.bron||'api')+'+playlist'}));return n}
+// Conan Gray: twee al geplakte lijsten
+if(!lees(1))bewaar(1,CONAN);
+function teken(){let k=0,n=0;const verberg=$('verberg').checked;let h='';
+ A.forEach((a,i)=>{const v=lees(i),c=v&&v.t?v.t.length:0;if(c){k++;n+=c}
+  if(verberg&&c)return;
+  h+='<div class="k'+(c?' ok':'')+'"><h2>'+esc(a)+(c?'<span>✓ '+c+' nummers</span>':'')+'</h2><div class="l">'+
+   (P[a]||[]).map((p,j)=>'<a href="https://open.spotify.com/playlist/'+p+'" target="_blank" rel="noopener">'+(j?'Andere lijst':'Open lijst')+'</a>').join('')+
+   '</div><textarea data-i="'+i+'" placeholder="Plak hier"></textarea><div class="m" id="m'+i+'"></div>'+
+   (c?'<button data-w="'+i+'">Leegmaken</button>':'')+'</div>'});
+ $('lijst').innerHTML=h;$('bar').style.width=(k/A.length*100)+'%';
+ $('stand').textContent=k+' van '+A.length+' artiesten binnen · '+n+' nummers'}
+$('lijst').addEventListener('input',e=>{const ta=e.target;if(!ta.dataset.i)return;const i=+ta.dataset.i;
+ const ids=[...new Set([...ta.value.matchAll(/track[\/:]([A-Za-z0-9]{22})/g)].map(m=>m[1]))];
+ if(!ids.length){$('m'+i).textContent='Geen Spotify-nummers gevonden in wat je plakte.';return}
+ const n=bewaar(i,ids);ta.value='';const v=lees(i);teken();
+ const m=$('m'+i);if(m)m.textContent=ids.length+' nummers geplakt, '+n+' nieuw. Totaal nu '+v.t.length+'.';
+ else{$('stand').textContent+=' · '+A[i]+': '+n+' nieuw'}});
+$('lijst').addEventListener('click',e=>{const w=e.target.dataset&&e.target.dataset.w;if(w==null)return;
+ if(confirm('Alle nummers van '+A[+w]+' weghalen?')){localStorage.removeItem(KEY(+w));teken()}});
+$('verberg').addEventListener('change',teken);
+teken();
+})();
+</script>
+</body>
+</html>
