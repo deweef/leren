@@ -182,8 +182,8 @@ async function speel(vanaf){
 // lengte van de volgende nummers vooraf ophalen, zodat ze meteen op 45% starten (zonder sprong); stopt als Spotify dit weigert
 let lengteMag=true;
 async function vooruit(){if(!lengteMag||modus!=='A')return;const L=[];
-  for(let p=pos,t=ti;p<Q.length&&L.length<4;p++,t=0){for(const x of tracks(Q[p]).slice(p===pos?t:0,(p===pos?t:0)+3))if(x.s&&!dur[x.s])L.push(x.s);}
-  if(!L.length)return;try{const j=await api('/tracks?ids='+L.slice(0,4).join(','));for(const x of j?.tracks||[])if(x?.id)dur[x.id]=x.duration_ms}catch(e){if(e?.s===403||e?.s===404)lengteMag=false}}
+  for(let p=pos,t=ti;p<Q.length&&L.length<4;p++,t=0){for(const x of tracks(Q[p]).slice(p===pos?t:0,(p===pos?t:0)+2))if(x.s&&!dur[x.s])L.push(x.s);}
+  if(!L.length)return;try{const j=await api('/tracks?ids='+L.slice(0,2).join(','));for(const x of j?.tracks||[])if(x?.id)dur[x.id]=x.duration_ms}catch(e){if(e?.s===403||e?.s===404||e?.s===429)lengteMag=false}}
 
 // ---------- B: Spotify-speler in de pagina ----------
 let ifApi=null,ctl=null,ctlKlaar=false,wilUri=null;
