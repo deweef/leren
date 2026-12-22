@@ -20,6 +20,9 @@ textarea{width:100%;min-height:70px;margin-top:8px;background:#151213;color:#f4e
 .m{font-size:14px;color:#b3a8aa;margin-top:4px}
 button{font:inherit;font-size:14px;background:none;border:1px solid #3a3335;color:#b3a8aa;border-radius:8px;padding:4px 10px;margin-top:6px}
 label{font-size:15px;color:#b3a8aa}
+.auto{background:#1f1a1c;border-radius:14px;padding:14px;margin:14px 0}
+button.groot{font-size:18px;font-weight:700;min-height:52px;padding:0 20px;border-radius:12px;border:0;background:#1DB954;color:#fff;margin:0}
+button.groot:disabled{opacity:.5}#log{font-size:15px;color:#b3a8aa;margin-top:8px}#log b{color:#f4efef}
 </style>
 </head>
 <body>
@@ -31,6 +34,8 @@ label{font-size:15px;color:#b3a8aa}
 <li>Klik in het vak <b>Plak hier</b> bij die artiest en druk op <b>Ctrl+V</b>. Het wordt meteen bewaard.</li>
 </ol>
 <p>Plak je nog een tweede lijst bij dezelfde artiest, dan komen de nummers erbij; dubbele gaan er vanzelf uit. Titels, live-versies en remixen zoek ik later uit.</p>
+<div class="auto"><p><b>Of laat de pagina het doen:</b> deze knop haalt via je Spotify-app de nummers uit de eerste lijst van elke artiest die nog leeg is. Rustig aan, ongeveer 1 à 2 verzoeken per artiest. Stopt hij, tik dan later opnieuw: wat binnen is, blijft bewaard.</p>
+<button id="auto" class="groot">Haal de rest automatisch op</button><div id="log"></div></div>
 <div class="bar"><i id="bar"></i></div>
 <p id="stand"></p>
 <label><input type="checkbox" id="verberg"> Verberg artiesten die al klaar zijn</label>
@@ -68,6 +73,52 @@ $('lijst').addEventListener('click',e=>{const w=e.target.dataset&&e.target.datas
  if(confirm('Alle nummers van '+A[+w]+' weghalen?')){localStorage.removeItem(KEY(+w));teken()}});
 $('verberg').addEventListener('change',teken);
 teken();
+
+// ---- automatisch ophalen uit de fan-lijsten ----
+const ID='89ec06d74c5444a3810a096fe075d5c4',TK='leren-spotify';
+const log=h=>$('log').insertAdjacentHTML('afterbegin','<div>'+h+'</div>');
+const wacht=ms=>new Promise(r=>setTimeout(r,ms));
+const tok=()=>{try{return JSON.parse(localStorage.getItem(TK)||'null')}catch(e){return null}};
+async function access(){let t=tok();if(!t)throw new Error('login');if(Date.now()<t.t)return t.a;
+ const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:ID,grant_type:'refresh_token',refresh_token:t.r})});
+ const j=await r.json();if(!r.ok)throw new Error('login');t={a:j.access_token,r:j.refresh_token||t.r,t:Date.now()+(j.expires_in-60)*1000,sc:j.scope??t.sc};localStorage.setItem(TK,JSON.stringify(t));return t.a}
+let laatst=0,rem=0;
+async function api(p){for(let fout=0;;){const w=laatst+1500-Date.now();if(w>0)await wacht(w);laatst=Date.now();
+  const r=await fetch('https://api.spotify.com/v1'+p,{headers:{Authorization:'Bearer '+await access()}});
+  if(r.status===429){const jb=await r.json().catch(()=>null);if(jb?.error?.reason==='QUOTA_EXCEEDED'){const e=new Error('quota');e.s=429;throw e}
+    rem++;if(rem>=5){const e=new Error('pauze');e.s=429;throw e}const s=Math.max(+(r.headers.get('Retry-After')||0),Math.min(60,5*2**Math.min(rem-1,4)));log('Spotify vraagt even te wachten ('+s+' s)…');await wacht(s*1000);continue}
+  rem=0;if(r.status>=500){if(++fout>5)throw new Error('Spotify reageert niet');await wacht(3000);continue}
+  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j?.error?.message||'')+' ('+r.status+')');e.s=r.status;throw e}return j}}
+let PAD=null; // '/items' (nieuw) of '/tracks' (oud)
+async function lijst(pid){const uit=[];let off=0;
+ for(;;){let j;
+  if(!PAD){try{j=await api('/playlists/'+pid+'/items?limit=50&offset=0');PAD='/items'}catch(e){if(e.s!==404&&e.s!==403&&e.s!==400)throw e;j=await api('/playlists/'+pid+'/tracks?limit=50&offset=0');PAD='/tracks'}}
+  else j=await api('/playlists/'+pid+PAD+'?limit=50&offset='+off);
+  const it=j?.items||[];uit.push(...it);off+=it.length;if(!it.length||!j?.next||off>=1000)break}
+ return uit}
+const SLECHT=/(\(|\[| - | – ).*\b(live|remix|rmx|acoustic|demo|instrumental|karaoke|sped|slowed|reverb|commentary|a ?cappella|voice memo|rehearsal)\b/i;
+function rijen(items,naam){const n=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');const uit=[],al=new Set();
+ for(const x of items){const t=x.item||x.track;if(!t||!t.id||t.type==='episode'||al.has(t.id))continue;
+  const art=t.artists||[];if(art.length&&!art.some(a=>n(a.name)===n(naam)))continue; // alleen nummers van deze artiest
+  if(SLECHT.test(t.name||''))continue;al.add(t.id);
+  uit.push([t.id,t.name||'',art.filter(a=>n(a.name)!==n(naam)).map(a=>a.name).join(', '),(t.album?.release_date||'').slice(0,4)])}
+ return uit}
+$('auto').addEventListener('click',async()=>{const b=$('auto');b.disabled=true;
+ if(!tok()){log('Je bent nog niet ingelogd bij Spotify op deze computer. Open eerst <a href="kink.html">de KINK-pagina</a>, log daar in via swipen, en kom dan terug.');b.disabled=false;return}
+ let gedaan=0;
+ try{for(let i=0;i<A.length;i++){if(lees(i))continue;const pid=(P[A[i]]||[])[0];if(!pid)continue;
+   log('Bezig met <b>'+esc(A[i])+'</b>…');let r;try{r=rijen(await lijst(pid),A[i])}catch(e){if((e.s===403||e.s===404)&&gedaan){log('<b>'+esc(A[i])+'</b>: Spotify gaf deze lijst niet vrij, die moet je plakken.');continue}throw e}
+   if(!r.length){log('<b>'+esc(A[i])+'</b>: geen nummers gevonden, die moet je plakken.');continue}
+   localStorage.setItem(KEY(i),JSON.stringify({a:A[i],id:'',t:r,bron:'playlist-api'}));gedaan++;
+   log('<b>'+esc(A[i])+'</b>: '+r.length+' nummers');teken()}
+  log('<b>Klaar!</b> Alle artiesten zijn binnen.');b.textContent='Klaar'}
+ catch(e){const m=e.message;
+  if(m==='login')log('Je Spotify-login is verlopen. Log opnieuw in via <a href="kink.html">de KINK-pagina</a> en tik dan hier weer op de knop.');
+  else if(m==='quota')log('<b>Het dagmaximum van je Spotify-app is op.</b> Probeer het morgen opnieuw; wat binnen is, blijft bewaard.');
+  else if(m==='pauze')log('Spotify wil even rust. Probeer het over een uur opnieuw.');
+  else if(e.s===403||e.s===404)log('<b>Spotify staat dit niet toe</b> ('+esc(m)+'). Dan blijft plakken met de hand de enige manier, sorry.');
+  else log('Er ging iets mis: '+esc(m));
+  b.disabled=false}});
 })();
 </script>
 </body>
