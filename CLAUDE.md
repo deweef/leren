@@ -444,3 +444,6 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
 - Zoutnamen zonder di/tri (aluminiumchloride, niet -trichloride): leg steeds uit **waarom** (ladingen leggen de verhouding vast; bij
   moleculen niet, CO/CO₂). Staat in `TH.naam` en in de uitleg van de naamvraag (Ben vroeg "waarom geen trichloride?").
 - Bekijk nieuwe schermen altijd op telefoonbreedte (390 px), in licht én donker, voordat je ze live zet.
+
+### Dana-lijst (in opbouw)
+`dana-verzamel.html` haalt met Marcels Spotify-login (dev-app, Client ID in kink-swipe.js) per artiest alle nummers op: `/search` (artiest), `/artists/{id}/albums?include_groups=album,single,appears_on`, `/albums/{id}/tracks`. Live/remix/acoustic/demo e.d. eruit, ontdubbeld op titel (albumversie wint), Dolly Parton max. 50 via zoeken. Per artiest bewaard als localStorage `dana-a-NN` = `{a,id,t:[[trackId,titel,meeartiesten,jaar]]}` en dus gesynct (`v2-dana-a-NN`, lees via `?actie=stand&naam=marcel`). `spotify-test.html` toont welke Web API-endpoints de dev-app mag (top-tracks: 403).

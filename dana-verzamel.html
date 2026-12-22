@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="leerlog.js"></script><script>(function(){try{if(localStorage.getItem('leren-ok')!=='53a39a231246354922d1b5f7242c1639ebdc75da84bde2e766eed704f5a89cf8'){location.replace('index.html')}}catch(e){location.replace('index.html')}})();</script>
+<title>Nummers verzamelen voor Dana</title>
+<style>
+*{touch-action:manipulation;box-sizing:border-box}
+body{margin:0;background:#151213;color:#f4efef;font:17px/1.5 system-ui,sans-serif;padding:20px;max-width:620px}
+h1{font-size:26px;margin:0 0 8px}p{color:#b3a8aa;margin:0 0 12px}
+button{font:inherit;font-weight:700;min-height:52px;padding:0 20px;border-radius:12px;border:0;background:#1DB954;color:#fff;font-size:18px}
+button:disabled{opacity:.5}
+.bar{height:12px;background:#221d1f;border-radius:6px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;width:0;background:#1DB954}
+#log{font-size:15px;color:#b3a8aa}#log b{color:#f4efef}
+a{color:#1DB954}
+</style>
+</head>
+<body>
+<h1>Nummers verzamelen voor Dana</h1>
+<p>Deze pagina haalt via jouw Spotify-app alle nummers op van Dana's artiesten: albums, singles en samenwerkingen. Live-versies, remixen en dubbele nummers gaan eruit. Laat de pagina open tot hij klaar is. Stopt hij, tik dan opnieuw op Start: wat al binnen is, blijft bewaard.</p>
+<button id="go">Start</button>
+<div class="bar"><i id="bar"></i></div>
+<p id="stand"></p>
+<div id="log"></div>
+<script>
+(()=>{
+const ID='89ec06d74c5444a3810a096fe075d5c4',TK='leren-spotify',$=i=>document.getElementById(i);
+const A=['Olivia Rodrigo','Conan Gray','Gracie Abrams','Tate McRae','Sabrina Carpenter','Chappell Roan','Lizzy McAlpine','Lauren Spencer-Smith','Madison Beer','Audrey Hobert','Sydney Rose','Lola Young','sombr','Esha Tewari','Alyssa Grace','Sienna Spiro','Clairo','beabadoobee','girl in red','Phoebe Bridgers','Dominic Fike','Role Model','Remi Wolf','Måneskin','Alex Warren','Benson Boone','Harry Styles','Niall Horan','Lewis Capaldi','Tom Odell','Noah Kahan','Hozier','James Arthur','Sam Fender','Mark Ambor','David Kushner','Alec Benjamin','JVKE','Billie Eilish','Olivia Dean','Laufey','RAYE','Lorde','Lana Del Rey','Florence + The Machine','Adele','Amy Winehouse','FINNEAS','Dolly Parton'];
+const MAX={'Dolly Parton':50};
+const KEY=i=>'dana-a-'+String(i).padStart(2,'0');
+const log=h=>$('log').insertAdjacentHTML('afterbegin','<div>'+h+'</div>');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wacht=ms=>new Promise(r=>setTimeout(r,ms));
+const tok=()=>{try{return JSON.parse(localStorage.getItem(TK)||'null')}catch(e){return null}};
+async function access(){let t=tok();if(!t)throw new Error('login');if(Date.now()<t.t)return t.a;
+ const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:ID,grant_type:'refresh_token',refresh_token:t.r})});
+ const j=await r.json();if(!r.ok)throw new Error('login');t={a:j.access_token,r:j.refresh_token||t.r,t:Date.now()+(j.expires_in-60)*1000,sc:j.scope??t.sc};localStorage.setItem(TK,JSON.stringify(t));return t.a}
+async function api(p){for(let n=0;n<6;n++){const r=await fetch('https://api.spotify.com/v1'+p,{headers:{Authorization:'Bearer '+await access()}});
+  if(r.status===429){const s=+(r.headers.get('Retry-After')||5);log('Spotify vraagt even te wachten ('+s+' s)…');await wacht((s+1)*1000);continue}
+  if(r.status>=500){await wacht(2000);continue}
+  const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j?.error?.message||'')+' ('+r.status+')');e.s=r.status;throw e}return j}
+ throw new Error('Spotify reageert niet')}
+// alles ophalen in pagina's; valt terug op kleinere pagina's als Spotify een grote limiet weigert
+let LIM=50;
+async function alle(pad){const uit=[];let off=0;for(;;){let j;try{j=await api(pad+(pad.includes('?')?'&':'?')+'limit='+LIM+'&offset='+off)}catch(e){if(e.s===400&&LIM>10){LIM=10;continue}throw e}
+  const it=j.items||j.tracks?.items||j.albums?.items||[];uit.push(...it);off+=it.length;if(!it.length||!(j.next||j.tracks?.next||j.albums?.next))break}return uit}
+const SLECHT=/(\(|\[| - | – ).*\b(live|remix|rmx|mix|acoustic|akoestisch|demo|instrumental|karaoke|sped|slowed|reverb|remaster(ed)?|commentary|a ?cappella|session|sessions|stripped|orchestral|version|edit|voice memo|rehearsal|bonus)\b/i;
+const SLECHTALBUM=/\b(live|karaoke|instrumental|remix(es)?|sped up|slowed|commentary)\b/i;
+const sleutel=t=>t.toLowerCase().replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/\s+-\s+.*$/,'').replace(/[^a-z0-9à-ÿ]+/g,'');
+function zelfde(a,b){const n=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');return n(a)===n(b)}
+async function artiest(naam){
+ const z=await api('/search?type=artist&limit=10&q='+encodeURIComponent(naam));const L=z.artists?.items||[];
+ const ar=L.find(x=>zelfde(x.name,naam))||L[0];if(!ar)return {a:naam,t:[],fout:'niet gevonden'};
+ const nummers=new Map();
+ const neem=(t,al)=>{if(!t||!t.id||!t.artists?.some(x=>x.id===ar.id))return;if(SLECHT.test(t.name))return;
+   const k=sleutel(t.name);if(!k)return;const jaar=(al?.release_date||'').slice(0,4);const rang=(al?.album_group==='album'||al?.album_type==='album'?0:al?.album_group==='single'?1:2);
+   const oud=nummers.get(k);const nw={id:t.id,n:t.name,m:t.artists.filter(x=>x.id!==ar.id).map(x=>x.name).join(', '),j:jaar,r:rang};
+   if(!oud||rang<oud.r||(rang===oud.r&&jaar&&jaar<oud.j))nummers.set(k,nw)};
+ if(MAX[naam]){ // te groot: alleen de bekendste via zoeken (op populariteit gesorteerd door Spotify)
+   for(let off=0;off<150&&nummers.size<MAX[naam];off+=10){const j=await api('/search?type=track&limit=10&offset='+off+'&q='+encodeURIComponent('artist:"'+naam+'"'));const it=j.tracks?.items||[];if(!it.length)break;it.forEach(t=>{if(nummers.size<MAX[naam])neem(t,t.album)})}
+ }else{
+   const albums=(await alle('/artists/'+ar.id+'/albums?include_groups=album,single,appears_on'))
+     .filter(al=>!SLECHTALBUM.test(al.name)&&!(al.album_group==='appears_on'&&al.album_type==='compilation'));
+   for(const al of albums){const tr=await alle('/albums/'+al.id+'/tracks');tr.forEach(t=>neem(t,al))}
+ }
+ return {a:ar.name,id:ar.id,t:[...nummers.values()].map(x=>[x.id,x.n,x.m,x.j])};
+}
+function stand(){let k=0,n=0;A.forEach((a,i)=>{const v=localStorage.getItem(KEY(i));if(v){k++;try{n+=JSON.parse(v).t.length}catch(e){}}});
+ $('bar').style.width=(k/A.length*100)+'%';$('stand').textContent=k+' van '+A.length+' artiesten binnen · '+n+' nummers';return k}
+let loopt=false;
+$('go').onclick=async()=>{if(loopt)return;loopt=true;$('go').disabled=true;$('go').textContent='Bezig…';
+ try{for(let i=0;i<A.length;i++){if(localStorage.getItem(KEY(i)))continue;log('Bezig met <b>'+esc(A[i])+'</b>…');
+   const r=await artiest(A[i]);localStorage.setItem(KEY(i),JSON.stringify(r));log('<b>'+esc(r.a)+'</b>: '+r.t.length+' nummers'+(r.fout?' ('+r.fout+')':''));stand()}
+  $('go').textContent='Klaar';log('<b>Klaar!</b> Zeg tegen Claude dat de nummers voor Dana binnen zijn.');
+ }catch(e){if(e.message==='login')log('Je bent niet (meer) ingelogd bij Spotify. Open de <a href="kink.html">KINK-pagina</a>, tik op 🎧 Swipen om in te loggen en kom terug.');else log('Gestopt: '+esc(e.message)+'. Tik opnieuw op Start om verder te gaan.');
+  $('go').disabled=false;$('go').textContent='Verder'}
+ loopt=false};
+if(stand()===A.length){$('go').textContent='Klaar';$('go').disabled=true}
+})();
+</script>
+</body>
+</html>
