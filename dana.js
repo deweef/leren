@@ -149,9 +149,9 @@ async function speel(){
 }
 
 // ---------- schermen ----------
-function scherm(w){$('swKies').hidden=w!=='kies';$('swSpel').hidden=w!=='spel';$('swLijst').hidden=w!=='lijst';$('naarLijst').hidden=w==='lijst';$('naarStart').hidden=w==='kies'}
+function scherm(w){if(w!=='luister'){luister=false;clearTimeout(lt)}$('swLuister').hidden=w!=='luister';$('swKies').hidden=w!=='kies';$('swSpel').hidden=w!=='spel';$('swLijst').hidden=w!=='lijst';$('naarLijst').hidden=w==='lijst';$('naarStart').hidden=w==='kies'}
 function kiesScherm(){scherm('kies');const ingelogd=!!tok();
-  $('startA').textContent=ingelogd?'Start: speel via mijn Spotify-app':'Inloggen bij Spotify en starten';$('uitlog').hidden=!ingelogd;
+  $('startA').textContent=ingelogd?'Start: speel via mijn Spotify-app':'Inloggen bij Spotify en starten';$('uitlog').hidden=!ingelogd;$('startL').textContent='▶ Luister naar mijn favorieten ('+K.j.length+')';$('startL').hidden=!K.j.length;
   const wie=localStorage.getItem('leren-wie');$('wieMelding').textContent=wie&&wie!=='dana'?'Let op: deze site staat nu op "'+wie+'". Je keuzes worden voor '+wie+' bewaard, niet voor Dana.':'';tel()}
 function start(m){modus=m;maakQ();hist=[];scherm('spel');$('swPauze').hidden=m!=='A';melding('');teken();speel()}
 function stop(){if(modus==='A'&&speelt)api('/me/player/pause',{method:'PUT'}).catch(()=>{});speelt=false}
@@ -161,13 +161,50 @@ function lijstScherm(){
 <div class="knoppen"><button id="lSpeel">▶ Speel mijn keuzes door elkaar</button><button id="lKop">Kopieer lijst</button></div>
 <p class="swn">Tip: in Spotify maak je zelf een afspeellijst. Met ▶ speel je een nummer, met ↗ open je het in Spotify en tik je daar op ··· → Toevoegen aan afspeellijst.</p>
 ${L.map(t=>`<div class="rij" data-id="${t[0]}"><div><b>${esc(titel(t)||'(titel volgt)')}</b><small>${esc(t[2])}${t[3]?' · met '+esc(t[3]):''}${t[4]?' · '+esc(t[4]):''}</small></div><button class="r1" aria-label="Speel">▶</button><a href="https://open.spotify.com/track/${t[0]}" target="_blank" rel="noopener" aria-label="Open in Spotify">↗</a><button class="r2" aria-label="Weghalen">✕</button></div>`).join('')||'<p>Nog niets bewaard. Swipe naar rechts om een nummer te bewaren.</p>'}`;
-  $('lSpeel').onclick=async()=>{if(!L.length)return;if(!tok())return login();
-    try{const u=hussel(L.map(t=>'spotify:track:'+t[0]),Date.now()>>>0).slice(0,100);await speelUris(u);modus='A';speelt=true;melding('Speelt nu je keuzes door elkaar op je telefoon ('+u.length+' nummers).')}catch(e){modus='A';foutAfspelen(e)}};
+  $('lSpeel').onclick=()=>luisterStart();
   $('lKop').onclick=()=>{const t=L.map(x=>(titel(x)||'?')+' — '+x[2]+(x[3]?' (met '+x[3]+')':'')+'  https://open.spotify.com/track/'+x[0]).join('\n');navigator.clipboard?.writeText(t).then(()=>$('lKop').textContent='Gekopieerd ✓',()=>{})};
   $('swLijst').querySelectorAll('.rij').forEach(r=>{const id=r.dataset.id;
-    r.querySelector('.r1').onclick=async()=>{if(!tok())return login();try{await speelUris(['spotify:track:'+id]);modus='A';speelt=true;melding('')}catch(e){modus='A';foutAfspelen(e)}};
+    r.querySelector('.r1').onclick=()=>luisterStart(id);
     r.querySelector('.r2').onclick=()=>{if(!confirm('Dit nummer uit je lijst halen?'))return;K.j=K.j.filter(x=>x!==id);save();lijstScherm()}});
 }
+
+// ---------- luisteren naar de favorieten: speler in beeld, Spotify speelt de rij zelf af ----------
+let LQ=[],luister=false,lt=null,lNu=null;
+function volg(ms){clearTimeout(lt);if(luister)lt=setTimeout(peil,ms)}
+async function luisterStart(eerst){
+  const ids=K.j.filter(id=>byId[id]);if(!ids.length)return;if(!tok())return login();
+  LQ=hussel(ids.filter(x=>x!==eerst),Date.now()>>>0);if(eerst)LQ.unshift(eerst);LQ=LQ.slice(0,100);
+  modus='A';scherm('luister');luister=true;melding('');lNu=null;toonL(byId[LQ[0]],null,false);
+  try{await speelUris(LQ.map(id=>'spotify:track:'+id));speelt=true;$('lPauze').textContent='❚❚';volg(1200)}
+  catch(e){foutAfspelen(e)}
+}
+function toonL(t,it,speeltNu){
+  if(!t&&it)t=[it.id,it.name,(it.artists||[])[0]?.name||'',(it.artists||[]).slice(1).map(a=>a.name).join(', '),(it.album?.release_date||'').slice(0,4)];
+  if(!t){$('lStage').innerHTML='<div class="swc"><h2>Even wachten…</h2><p>Spotify speelt nu niets af. Tik op ▶ of op ⏭.</p></div>';return}
+  const im=it?.album?.images||[];const u=(im.find(x=>x.width&&x.width<=320&&x.width>=200)||im[0])?.url;if(u)hoes[t[0]]=u;
+  if(it?.name&&!t[1]&&!K.tt[t[0]]){K.tt[t[0]]=it.name;save()}
+  const n=LQ.indexOf(t[0]);$('lInfo').textContent='Mijn favorieten, door elkaar'+(n>=0?' · nummer '+(n+1)+' van '+LQ.length:'');
+  $('lStage').innerHTML=kaart(t,false);const c=$('lStage').lastElementChild;c.classList.toggle('playing',!!speeltNu);
+}
+async function peil(){
+  if(!luister)return;let p=null;
+  try{p=await api('/me/player/currently-playing')}catch(e){return volg(20000)}
+  if(!luister)return;const it=p?.item;
+  if(!it){toonL(null);return volg(30000)}
+  speelt=!!p.is_playing;$('lPauze').textContent=speelt?'❚❚':'▶';
+  if(it.id!==lNu||!document.querySelector('#lStage .swc')){lNu=it.id;toonL(byId[it.id],it,speelt)}
+  else document.querySelector('#lStage .swc')?.classList.toggle('playing',speelt);
+  // pas weer kijken als het nummer bijna af is (spaart Spotify-verzoeken)
+  const rest=(it.duration_ms||0)-(p.progress_ms||0);
+  volg(speelt?Math.min(Math.max(rest+1500,2500),300000):60000);
+}
+async function lKnop(pad,methode){try{if(!dev)await apparaat();await api(pad+(pad.includes('?')?'&':'?')+'device_id='+encodeURIComponent(dev),{method:methode});volg(900)}catch(e){foutAfspelen(e)}}
+$('lVorig').onclick=()=>lKnop('/me/player/previous','POST');
+$('lVolg').onclick=()=>lKnop('/me/player/next','POST');
+$('lPauze').onclick=async()=>{if(speelt){await lKnop('/me/player/pause','PUT');speelt=false;$('lPauze').textContent='▶';document.querySelector('#lStage .swc')?.classList.remove('playing')}else{await lKnop('/me/player/play','PUT');speelt=true;$('lPauze').textContent='❚❚'}};
+$('lNaarLijst').onclick=()=>lijstScherm();
+$('startL').onclick=()=>luisterStart();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&luister)volg(300)});
 
 // ---------- knoppen ----------
 $('startA').onclick=()=>tok()?start('A'):login();

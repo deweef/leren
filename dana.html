@@ -176,7 +176,7 @@ html,body{height:100%}body{background:#151213;color:#f4efef}
 #fout{margin:6px 16px 0;padding:10px 12px;border-radius:10px;background:#2a1215;border:1px solid #d9534f}
 #fout pre{white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;color:#ffd7d5;font-size:12px;margin:6px 0}
 .emb iframe{width:100%;height:80px;border:0;border-radius:12px}
-.swc .co{font-size:15px;color:#d9cfd1}
+#swLuister{flex:1;display:flex;flex-direction:column;min-height:0}#swLuister .hint,#swLuister .stamp{display:none}#startL{background:#2fbf71!important;border-color:#2fbf71!important;color:#fff!important;min-height:52px;font-size:17px}.swc .co{font-size:15px;color:#d9cfd1}
 </style>
 </head>
 <body>
@@ -191,6 +191,7 @@ html,body{height:100%}body{background:#151213;color:#f4efef}
 <p id="startAuit">Speelt af op je telefoon via je eigen Spotify-app (Premium).</p>
 <button id="startB">Zonder inloggen: speler in de pagina</button>
 <p>Reserve: je tikt zelf op ▶ en hoort een stukje van het nummer.</p>
+<button id="startL">▶ Luister naar mijn favorieten</button>
 <button id="uitlog" hidden>Uitloggen bij Spotify</button>
 <p id="wieMelding"></p>
 </div>
@@ -200,7 +201,13 @@ html,body{height:100%}body{background:#151213;color:#f4efef}
 <div class="swb"><span class="lb">Niet<button class="rnd" id="swNeeB" aria-label="Niet">✕</button></span><span class="lb"><button class="rnd" id="swJaB" aria-label="Bewaren">♥</button>Bewaren</span></div>
 </div>
 <div id="swLijst" class="lijst" hidden></div>
+<div id="swLuister" hidden>
+<p class="swn" id="lInfo" style="margin:4px 16px 0">Mijn favorieten, door elkaar</p>
+<div id="lStage" style="flex:1;position:relative;margin:10px 16px;min-height:0"></div>
+<div class="swb"><button class="rnd" id="lVorig" aria-label="Vorige">⏮</button><button class="rnd" id="lPauze" aria-label="Pauze">❚❚</button><button class="rnd" id="lVolg" aria-label="Volgende">⏭</button></div>
+<div class="swt"><button id="lNaarLijst">♥ Naar mijn lijst</button></div>
 </div>
-<script src="dana.js?v=1"></script>
+</div>
+<script src="dana.js?v=2"></script>
 </body>
 </html>
