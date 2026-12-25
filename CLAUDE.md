@@ -399,6 +399,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   `Documenten/Claude Code/Leren/<vak>/`. Haal ze daar zelf op met de Microsoft 365-connector
   (`sharepoint_folder_search` / `read_resource`) in plaats van om uploads te vragen.
 
+- **Kwistraining 2026**: kaart in hetzelfde blok onder KINK, linkt naar `/spelletjes/kwis/` (staat in de repo deweef/spelletjes, uitleg `kwis/LEESMIJ.md`). Mag weg na 29 dec 2026.
 - **KINK-afspeellijst** (`kink.html`, alleen Marcel (en Anja), blok `<section data-who="marcel">`, dec 2026): keuzetool voor een Spotify-afspeellijst. Data `kink-artiesten.json`
   (± 1380 artiesten uit KINK 1500 2010/2019-2025, Album Top 1000, KINK 500, Playlist of the Year, plus Pinguin Radio: Snob 2000 2012-2026 en Top 150 van de IJsberg (nieuwe artiesten alleen uit de IJsberg of ≥ 8 jaargangen Snob); gebouwd in de repo deweef/Muziek, `spotify/kink/scripts/keuzedata.py`).
   Per 5 of 10 artiesten (keuze `per`, door elkaar: elke pagina één per tiende van de ranglijst, vaste hash-hussel) nummers aanvinken, eigen nummer, ‘Niet opnemen’, artiest op Spotify (zoeklink), ▶ per nummer. Opslag `kink-keuzes-v1` = {c:{sleutel:{tr,e,st}}, own, p}
