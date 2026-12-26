@@ -444,6 +444,7 @@ schermen `show('home'|'play')`, `goHome()`, `ask()`, `practice(sec)` (oefenronde
   Daarom staan Na en Ca nooit samen in de Metalenrace (Ben zag het verschil met Binas).
 - Zoutnamen zonder di/tri (aluminiumchloride, niet -trichloride): leg steeds uit **waarom** (ladingen leggen de verhouding vast; bij
   moleculen niet, CO/CO₂). Staat in `TH.naam` en in de uitleg van de naamvraag (Ben vroeg "waarom geen trichloride?").
+- Opties van ‘Even checken’ op leerpad-kaartjes gingen door `esc()`, waardoor C<sub>3</sub>H<sub>8</sub> als code verscheen (Ben, dec). Nu: opties met `<sub>`/`<sup>`/`<b>`/`<i>` worden als HTML getoond, de rest blijft ge-escaped (in alle pagina's en het sjabloon).
 - Bekijk nieuwe schermen altijd op telefoonbreedte (390 px), in licht én donker, voordat je ze live zet.
 
 ### Dana-lijst (in opbouw)
